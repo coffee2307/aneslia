@@ -19,8 +19,7 @@ function ServiceScene({slug}:{slug:string}){
   <span className="dna-scene-tag">MAINTAIN / IMPROVE</span>
  </div>;
  return <div className="dna-scene dna-scene-ai" aria-label="Luồng tự động hóa AI có bước kiểm tra của con người">
-  <div className="dna-ai-graph"><div className="dna-ai-node"><small>01 / INPUT</small><strong>Tài liệu</strong></div><span aria-hidden="true">→</span><div className="dna-ai-node dna-ai-node-focus"><small>02 / PROCESS</small><strong>AI hỗ trợ</strong></div><span aria-hidden="true">→</span><div className="dna-ai-node"><small>03 / VERIFY</small><strong>Con người</strong></div></div>
-  <span className="dna-scene-tag">CONNECT / AUTOMATE</span>
+  <div className="athena-ai-paper"><p>VÍ DỤ ỨNG DỤNG</p><h4>Khách hỏi.<br/>Bạn trả lời nhanh hơn.</h4><div><span>Khách hàng</span><p>Cửa hàng có mở Chủ nhật không?</p></div><div><span>Bản nháp trả lời</span><p>Kiểm tra lịch mở cửa trước khi gửi.</p></div><small>Minh họa · không phải hội thoại thật</small></div>
  </div>;
 }
 

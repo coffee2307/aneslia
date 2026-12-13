@@ -1,7 +1,9 @@
 import {HomeTemplateShowcase} from "@/components/home/HomeTemplateShowcase";
 import {AthenaHeroStage} from "@/components/home/AthenaHeroStage";
 import {AthenaServiceShowcase} from "@/components/home/AthenaServiceShowcase";
-import {ServiceTicker} from "@/components/experience/ServiceTicker";
+import {WebsitePackageCards} from "@/components/home/WebsitePackageCards";
+import {contactChannels} from "@/lib/contact-channels";
+import {websitePackages} from "@/lib/website-packages";
 import Link from "next/link";
 import {createMetadata} from "@/lib/metadata";
 
@@ -22,22 +24,24 @@ export default function HomePage(){
   <section className="dna-home-hero" aria-labelledby="hero-title">
    <div className="container dna-home-hero-grid">
     <div className="dna-home-hero-copy">
-     <p className="dna-eyebrow"><span className="dna-dot"/> CREATIVE ENGINEERING STUDIO</p>
-     <h1 id="hero-title">Ý tưởng của bạn.<br/><em>Thành trải nghiệm.</em></h1>
-     <p>Website có bản sắc. Hệ thống vận hành tốt. AI phục vụ những công việc thực tế. Athena thiết kế và xây dựng từ nhu cầu của bạn.</p>
-     <div className="dna-hero-actions"><Link className="dna-button dna-button-primary" href="/start">Bắt đầu dự án</Link><Link className="dna-button dna-button-quiet" href="/projects">Xem sản phẩm đã làm <span aria-hidden="true">→</span></Link></div>
-     <span className="dna-hero-footnote">Từ định hướng, giao diện đến lập trình và bàn giao.</span>
+     <p className="dna-eyebrow"><span className="dna-dot"/> THIẾT KẾ WEBSITE CHO DOANH NGHIỆP</p>
+     <h1 id="hero-title">Website chuyên nghiệp.<br/><em>Chi phí hợp lý.</em></h1>
+     <p>Dù là cửa hàng nhỏ hay doanh nghiệp, Athena giúp bạn có website giới thiệu sản phẩm, dịch vụ và nhận liên hệ từ khách hàng. Bạn không cần biết lập trình.</p>
+     <div className="athena-hero-price"><span>Chi phí thiết kế từ</span><strong>{websitePackages[0].price}</strong><small>Gói một trang · xem điều kiện tại bảng giá</small></div><div className="dna-hero-actions"><Link className="dna-button dna-button-primary" href="/pricing">Xem bảng giá</Link><Link className="dna-button dna-button-quiet" href="/services/web-development/templates">Xem mẫu website</Link></div><a className="athena-hero-contact" href={contactChannels.zalo} target="_blank" rel="noopener noreferrer">Nhắn Zalo để được tư vấn</a>
+     <span className="dna-hero-footnote">Không cần tài khoản. Chi phí được xác nhận trước khi làm.</span>
     </div>
     <AthenaHeroStage/>
    </div>
   </section>
-  <ServiceTicker/>
-  <div className="athena-editorial-seam" aria-label="Nguyên tắc thực hiện"><div className="container athena-editorial-seam-inner"><span>Phạm vi rõ ràng</span><span>Kiểm thử trước bàn giao</span><span>Hỗ trợ theo thỏa thuận</span></div></div>
+
+  <div className="athena-editorial-seam" aria-label="Nguyên tắc thực hiện"><div className="container athena-editorial-seam-inner"><span>Hiển thị tốt trên điện thoại</span><span>Kiểm thử trước bàn giao</span><span>Hỗ trợ theo thỏa thuận</span></div></div>
 
 
+  <HomeTemplateShowcase/>
+  <section className="athena-home-pricing" aria-labelledby="home-price-title"><div className="container"><p className="dna-eyebrow">BẢNG GIÁ WEBSITE</p><h2 id="home-price-title">Chọn gói phù hợp với bạn.</h2><p className="athena-sales-intro">Từ trang giới thiệu nhỏ đến website riêng cho doanh nghiệp. Xem giá và phạm vi trước khi liên hệ.</p><WebsitePackageCards/><Link href="/pricing" className="athena-hero-contact">Xem chi tiết chi phí và bàn giao</Link></div></section>
   <section id="giai-phap" className="dna-home-services" aria-labelledby="solutions-title">
    <div className="container">
-    <div className="dna-section-intro"><div><p className="dna-eyebrow">01 / KHẢ NĂNG CỦA ATHENA</p><h2 id="solutions-title">Ba hướng giải quyết.<br/><em>Một trải nghiệm riêng.</em></h2></div><p>Không bắt đầu từ một mẫu có sẵn. Chúng mình hiểu vấn đề trước rồi chọn công nghệ, bố cục và cách triển khai phù hợp.</p></div>
+    <div className="dna-section-intro"><div><p className="dna-eyebrow">DỊCH VỤ KHÁC</p><h2 id="solutions-title">Không chỉ làm website.<br/><em>Hỗ trợ khi bạn cần.</em></h2></div><p>Chọn mẫu để tiết kiệm chi phí, hoặc thiết kế riêng nếu cần. Athena cũng hỗ trợ sửa website hiện có và tự động hóa công việc.</p></div>
     <AthenaServiceShowcase/>
     <div className="dna-after-services"><p>Không chắc mình cần gì? Chỉ cần mô tả vấn đề hiện tại.</p><Link className="dna-button dna-button-secondary" href="/contact">Trao đổi với Athena</Link></div>
    </div>
@@ -55,12 +59,10 @@ export default function HomePage(){
    </div>
   </div></section>
 
-  <HomeTemplateShowcase/>
-
   <section className="dna-product-lab" aria-label="Product Lab đang nghiên cứu">
-   <div className="container dna-product-lab-inner">
-    <div className="dna-product-lab-art" aria-hidden="true"><div className="dna-lab-orbit dna-lab-orbit-back"/><div className="dna-lab-core"><span className="dna-lab-core-plus">+</span><span>IDEA</span><span className="dna-lab-core-star">+</span></div><div className="dna-lab-orbit dna-lab-orbit-front"/><span className="dna-lab-tag dna-lab-tag-one">EXPLORE</span><span className="dna-lab-tag dna-lab-tag-two">BUILD / TEST</span></div>
-    <div><p className="dna-eyebrow">PRODUCT LAB / RESEARCH</p><h2>Những ý tưởng<br/><em>chưa ngừng lớn lên.</em></h2>
+   <div className="container athena-lab-inline">
+
+    <div><p className="dna-eyebrow">PRODUCT LAB / RESEARCH</p><h2>Góc nghiên cứu Athena</h2>
      <p>Product Lab và SitePulse hiện ở giai đoạn nghiên cứu, chưa mở bán. Khám phá định hướng và trạng thái của từng dự án.</p>
     </div>
     <Link href="/products" className="dna-button dna-button-quiet">Tìm hiểu Product Lab</Link>
@@ -68,9 +70,9 @@ export default function HomePage(){
   </section>
   <section className="closing-block"><div className="container closing-inner">
    <p className="eyebrow"><span className="eyebrow-dot"/> TRAO ĐỔI NHU CẦU THỰC TẾ</p>
-   <h2>Đang gặp vấn đề<br/><span>với website hoặc quy trình?</span></h2>
+   <h2>Bạn cần một website<br/><span>cho doanh nghiệp?</span></h2>
    <p className="client-closing-copy">Hãy mô tả ngắn gọn điều đang gây khó khăn. Athena sẽ xem xét để trao đổi phạm vi và hướng xử lý phù hợp, không yêu cầu bạn phải chuẩn bị tài liệu kỹ thuật.</p>
-   <Link href="/start" className="pill-link pill-light">Bắt đầu trao đổi</Link>
+   <Link href="/start" className="pill-link pill-light">Gửi yêu cầu làm website</Link>
    <span className="closing-watermark" aria-hidden="true">ATHENA</span>
   </div></section>
  </>;

@@ -7,17 +7,17 @@ import {Icon} from "@/components/ui/Icon";
 import Link from "next/link";
 
 const services=[
- {id:"web-development",title:"Website mới",detail:"Website giới thiệu, landing page, bán hàng, thư viện mẫu"},
+ {id:"web-development",title:"Website mới",detail:"Website giới thiệu cửa hàng, doanh nghiệp hoặc bán hàng"},
  {id:"website-care",title:"Chăm sóc website",detail:"Sửa lỗi, cải thiện giao diện, tốc độ và bảo trì"},
- {id:"ai-integration",title:"Tích hợp AI",detail:"Tự động hóa công việc có kiểm duyệt và kiểm định"},
+ {id:"ai-integration",title:"Tích hợp AI",detail:"Hỗ trợ trả lời câu hỏi, xử lý tài liệu và việc lặp lại"},
  {id:"other",title:"Cần tư vấn",detail:"Chưa chắc đâu là giải pháp phù hợp"}
 ] as const;
 const stages=["Dịch vụ","Phạm vi","Thông tin liên hệ"] as const;
 
-export function LaunchIntake(){
+export function LaunchIntake({initialPackage}:{initialPackage?:{name:string;price:string}}={}){
  const [step,setStep]=useState(0);
- const [service,setService]=useState("");
- const [goal,setGoal]=useState("");
+ const [service,setService]=useState(initialPackage?"web-development":"");
+ const [goal,setGoal]=useState(initialPackage?"Quan tâm gói "+initialPackage.name+" ("+initialPackage.price+")":"");
  const [details,setDetails]=useState("");
  const [budget,setBudget]=useState("");
  const [timeline,setTimeline]=useState("");
@@ -43,14 +43,15 @@ export function LaunchIntake(){
   catch{setError("Không thể sao chép tự động. Hãy chọn phần nội dung bên dưới để sao chép.");}
  }
  return <div className="launch-flow">
+  {initialPackage&&<p className="athena-selected-package">Gói bạn đang xem: <strong>{initialPackage.name} · {initialPackage.price}</strong> (giá tham khảo)</p>}
   <div className="launch-flow-progress" aria-label="Tiến độ chuẩn bị yêu cầu">
    {stages.map((label,i)=><div key={label} className={step===i?"is-active":i<step?"is-complete":""}><span>0{i+1}</span><strong>{label}</strong></div>)}
   </div>
   <div className="launch-flow-body">
-   {step===0&&<fieldset className="launch-flow-fieldset"><legend>Bạn đang cần giải quyết việc gì?</legend><p>Chọn hướng gần nhất. Athena sẽ trao đổi lại phạm vi trước khi báo giá.</p><div className="launch-service-grid">{services.map((s,i)=><button key={s.id} type="button" aria-pressed={service===s.id} onClick={()=>{setService(s.id);invalidate();}}><span>0{i+1}</span><strong>{s.title}</strong><small>{s.detail}</small><Icon name={service===s.id?"check":"arrow-right"} size={19}/></button>)}</div></fieldset>}
-   {step===1&&<fieldset className="launch-flow-fieldset"><legend>Hãy mô tả dự án của bạn.</legend><p>Không gửi tài khoản đăng nhập, API key, mật khẩu hoặc thông tin nhạy cảm.</p>
+   {step===0&&<fieldset className="launch-flow-fieldset"><legend>Bạn muốn làm gì?</legend><p>Chọn hướng gần nhất. Athena sẽ trao đổi lại phạm vi trước khi báo giá.</p><div className="launch-service-grid">{services.map((s,i)=><button key={s.id} type="button" aria-pressed={service===s.id} onClick={()=>{setService(s.id);invalidate();}}><span>0{i+1}</span><strong>{s.title}</strong><small>{s.detail}</small><Icon name={service===s.id?"check":"arrow-right"} size={19}/></button>)}</div></fieldset>}
+   {step===1&&<fieldset className="launch-flow-fieldset"><legend>Bạn cần hỗ trợ điều gì?</legend><p>Không gửi tài khoản đăng nhập, API key, mật khẩu hoặc thông tin nhạy cảm.</p>
     <label>Mục tiêu chính <span>(không bắt buộc)</span><input value={goal} onChange={e=>{setGoal(e.target.value);invalidate();}} maxLength={600} placeholder="Ví dụ: có website giới thiệu dịch vụ và nhận liên hệ"/></label>
-    <label>Vấn đề hiện tại và kết quả mong muốn <span>*</span><textarea value={details} onChange={e=>{setDetails(e.target.value);invalidate();}} required minLength={20} maxLength={3500} rows={6} placeholder="Mô tả công việc, các trang hoặc tính năng cần có, website hiện tại (nếu có)..." /></label>
+    <label>Nhu cầu của bạn <span>*</span><textarea value={details} onChange={e=>{setDetails(e.target.value);invalidate();}} required minLength={20} maxLength={3500} rows={6} placeholder="Ví dụ: Tôi có tiệm tóc, muốn giới thiệu bảng giá và nhận đặt lịch qua Zalo." /></label>
     <div className="launch-field-row"><label>Ngân sách định hướng <select value={budget} onChange={e=>{setBudget(e.target.value);invalidate();}}><option value="">Chưa xác định</option>{briefBudgets.map(o=><option key={o.value} value={o.value}>{o.label}</option>)}</select></label><label>Thời gian mong muốn <select value={timeline} onChange={e=>{setTimeline(e.target.value);invalidate();}}><option value="">Chưa xác định</option>{briefTimelines.map(o=><option key={o.value} value={o.value}>{o.label}</option>)}</select></label></div>
     <p className="launch-flow-footnote">Thông tin ngân sách và thời hạn chỉ để định hướng trao đổi, không phải báo giá hay cam kết bàn giao.</p>
    </fieldset>}

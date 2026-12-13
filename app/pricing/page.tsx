@@ -1,13 +1,9 @@
 import Link from "next/link";
 import {createMetadata} from "@/lib/metadata";
 import {Icon} from "@/components/ui/Icon";
+import {WebsitePackageCards} from "@/components/home/WebsitePackageCards";
 
 export const metadata=createMetadata("Báo giá dịch vụ","Cách Athena Studio xác định phạm vi và báo giá website, bảo trì và AI; các yếu tố ảnh hưởng chi phí, hạng mục bàn giao và cách gửi yêu cầu.","/pricing");
-const packages=[
- {name:"Essential",price:"2.990.000đ",scope:"Website giới thiệu 1–3 trang dựa trên mẫu, responsive, liên hệ và SEO kỹ thuật cơ bản.",time:"Dự kiến 5–7 ngày làm việc"},
- {name:"Business",price:"5.990.000đ",scope:"Website 5–7 trang, giao diện theo nhận diện, hiệu ứng phù hợp, quản trị nội dung và đo lường cơ bản theo phạm vi.",time:"Dự kiến 10–15 ngày làm việc"},
- {name:"Signature",price:"Từ 11.990.000đ",scope:"Thiết kế riêng, tương tác nâng cao và tích hợp theo nhu cầu đã khảo sát.",time:"Dự kiến 15–30 ngày làm việc"}
-];
 const groups=[
  {name:"Thiết kế website",need:"Mục đích website, số trang/mẫu trang, nội dung, mức tùy biến, đa ngôn ngữ và các tích hợp bán hàng hoặc liên hệ.",scope:"Thiết kế/triển khai giao diện, responsive, quản trị nội dung và những chức năng được ghi trong báo giá."},
  {name:"Chăm sóc website",need:"Nền tảng hiện tại, số trang, mức lỗi, quyền truy cập, tần suất cập nhật và lịch theo dõi.",scope:"Kiểm tra, phân loại lỗi, sửa và bảo trì theo các hạng mục và định kỳ được thống nhất."},
@@ -17,18 +13,15 @@ export default function Pricing(){
  return <div className="page-shell agency-pricing-page">
   <section className="page-hero"><div className="container">
    <p className="page-kicker"><span className="eyebrow-dot"/> BÁO GIÁ THEO PHẠM VI THỰC TẾ</p>
-   <h1>Biết mình trả cho<br/><em>những công việc gì.</em></h1>
-   <div className="page-hero-lede"><p>Các gói bên dưới là mức giá tham khảo đang thử nghiệm, không phải báo giá cố định. Athena xác nhận phạm vi, chi phí và tiến độ cụ thể trước khi bắt đầu.</p><Link href="/start" className="pill-link pill-dark">Chuẩn bị yêu cầu báo giá <Icon name="arrow-right" size={18}/></Link></div>
+   <h1>Bảng giá làm website.<br/><em>Rõ ràng từ đầu.</em></h1>
+   <div className="page-hero-lede"><p>Chọn theo số trang, nhu cầu và ngân sách. Athena xác nhận tổng chi phí, thời gian và nội dung bàn giao trước khi bắt đầu.</p><Link href="/start" className="pill-link pill-dark">Nhận tư vấn báo giá <Icon name="arrow-right" size={18}/></Link></div>
   </div></section>
   <section className="page-section" aria-labelledby="website-packages"><div className="container">
    <p className="page-kicker">GÓI WEBSITE / GIÁ THAM KHẢO</p>
    <h2 id="website-packages" className="agency-faq-title">Chọn phạm vi phù hợp.</h2>
-   <div className="agency-price-grid">{packages.map(p=><article key={p.name} className="agency-price-card">
-    <span>ATHENA / {p.name.toUpperCase()}</span><h3>{p.name}</h3><strong>{p.price}</strong><p>{p.scope}</p><p>{p.time}</p>
-    <Link href="/start" className="pill-link pill-dark">Yêu cầu báo giá <Icon name="arrow-right" size={18}/></Link>
-   </article>)}</div>
-   <p className="agency-pricing-caveat">Mức tham khảo chưa bao gồm tên miền, hosting, dịch vụ bên thứ ba và thuế nếu phát sinh. Thời gian tính sau khi đủ nội dung và thống nhất phạm vi; không phải cam kết bàn giao.</p>
+   <WebsitePackageCards/>
   </div></section>
+  <section className="page-section athena-price-details"><div className="container"><h2 className="agency-faq-title">Chi phí ngoài thiết kế</h2><div className="athena-cost-list"><div><strong>Tên miền</strong><p>Phí mua và gia hạn theo đuôi tên miền bạn chọn.</p></div><div><strong>Hosting</strong><p>Phí máy chủ tùy dung lượng và lượt truy cập; có thể dùng gói miễn phí nếu phù hợp.</p></div><div><strong>Chỉnh sửa và bảo trì</strong><p>Số vòng chỉnh sửa, quyền sở hữu, thông tin bàn giao và thời hạn hỗ trợ được ghi trong báo giá.</p></div></div><p className="athena-sales-note">Không có khoản phí ngoài báo giá được tự động thu. Tổng chi phí năm đầu và chi phí gia hạn sẽ được xác nhận riêng.</p></div></section>
   <section className="page-section"><div className="container">
    <p className="section-index"><span className="index-circle">01</span> NHỮNG YẾU TỐ CẦN BIẾT</p>
    <h2 className="agency-faq-title">Mỗi bài toán cần<br/><span>một phạm vi riêng.</span></h2>

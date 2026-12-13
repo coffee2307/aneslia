@@ -4,5 +4,5 @@ export const navigation:NavigationItem[]=[
  {label:"Dự án",href:"/projects"},
  {label:"Quy trình",href:"/process"},
  {label:"Về Athena",href:"/about"},
- {label:"Sản phẩm",href:"/products"}
+ {label:"Bảng giá",href:"/pricing"}
 ];

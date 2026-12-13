@@ -2,13 +2,13 @@ import {test,expect} from "@playwright/test";
 
 test("A customer can identify a need and explore three authentic services without a text wall",async({page})=>{
  await page.goto("/");
- await expect(page.getByRole("heading",{level:1})).toContainText("Ý tưởng của bạn");
+ await expect(page.getByRole("heading",{level:1})).toContainText("Website chuyên nghiệp");
  const cards=page.locator(".dna-services-grid-home .dna-service-card");
  await expect(cards).toHaveCount(3);
  await expect(cards.nth(0)).toContainText("Thiết kế website");
  await expect(cards.nth(1)).toContainText("Chăm sóc website");
  await expect(cards.nth(2)).toContainText("Tích hợp AI");
- await expect(page.locator(".dna-home-hero a[href='/start']")).toBeVisible();
+ await expect(page.locator(".dna-home-hero a[href='/pricing']")).toBeVisible();
  await expect(page.locator(".dna-product-lab")).toContainText("chưa mở bán");
  await expect(page.locator("#website-mau")).toContainText("Một phong cách riêng");
  await expect(page.locator("#website-mau .home-demo-card")).toHaveCount(4);

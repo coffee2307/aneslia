@@ -1,5 +1,5 @@
-export const briefBudgets=[{value:"discuss",label:"Cần tư vấn"},{value:"under-10m",label:"Dưới 10 triệu đồng"},{value:"10-30m",label:"10–30 triệu đồng"},{value:"over-30m",label:"Trên 30 triệu đồng"}] as const;
-export const briefTimelines=[{value:"flexible",label:"Linh hoạt"},{value:"1-month",label:"Trong khoảng 1 tháng"},{value:"1-3-months",label:"Trong 1–3 tháng"},{value:"discuss",label:"Cần trao đổi thêm"}] as const;
+export const briefBudgets=[{value:"discuss",label:"Cần tư vấn"},{value:"under-1m",label:"Dưới 1 triệu đồng"},{value:"1-3m",label:"1–3 triệu đồng"},{value:"3-6m",label:"3–6 triệu đồng"},{value:"under-10m",label:"6–10 triệu đồng"},{value:"10-30m",label:"10–30 triệu đồng"},{value:"over-30m",label:"Trên 30 triệu đồng"}] as const;
+export const briefTimelines=[{value:"flexible",label:"Linh hoạt"},{value:"1-week",label:"Trong khoảng 1 tuần"},{value:"2-weeks",label:"Trong khoảng 2 tuần"},{value:"1-month",label:"Trong khoảng 1 tháng"},{value:"1-3-months",label:"Trong 1–3 tháng"},{value:"discuss",label:"Cần trao đổi thêm"}] as const;
 export type ProjectBriefFields={template?:string;templateSlug?:string;templateVersion?:string;projectGoal?:string;budget?:string;timeline?:string};
 function optional(value:string|undefined,max:number){
  if(value===undefined)return "";

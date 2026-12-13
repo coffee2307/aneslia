@@ -42,7 +42,7 @@ export function HomeTemplateShowcase(){
       </Link>
       <div className="home-demo-meta"><span>{String(i+1).padStart(2,"0")} / {item.industry}</span><span>{item.style}</span></div>
       <h3><Link href={href(item)}>{item.title}</Link></h3>
-      <p>{item.description}</p>
+      <p>{item.description}</p><p className="athena-demo-estimate">Ngân sách mẫu: {item.estimatedPrice} · <Link href={"/templates/"+item.slug}>Chi tiết &amp; báo giá</Link></p>
       <Link className="home-demo-visit" href={href(item)}>Trải nghiệm website <span aria-hidden="true">→</span></Link>
      </article>)}</div>
     <div className="home-demo-footer"><span>Muốn tạo một thiết kế riêng theo thương hiệu?</span><Link href="/contact">Thiết kế cho thương hiệu của bạn</Link></div>

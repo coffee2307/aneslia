@@ -62,6 +62,7 @@ import "@/public/athena-demo-info.css";
 import "@/app/athena-language.css";
 import "@/app/athena-preview-final.css";
 import "@/app/template-editorial-gallery.css";
+import "@/app/athena-customer-sales.css";
 
 fontAwesomeConfig.autoAddCss = false;
 
