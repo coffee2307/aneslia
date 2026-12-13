@@ -37,7 +37,7 @@ export default function ContactPage(){
     <p className="contact-note">Athena sẽ xem xét nhu cầu để trao đổi hướng xử lý và phạm vi có thể thực hiện. Chi phí, tiến độ và hạng mục sẽ được thống nhất riêng; không đưa ra cam kết chưa khảo sát.</p>
     <div className="contact-grid">
      <div><span>EMAIL</span><strong><a href={"mailto:"+siteConfig.email}>{siteConfig.email}</a></strong></div>
-     <div><span>ĐIỆN THOẠI</span><strong><a href="tel:+84965747147">{siteConfig.phone}</a></strong></div>
+     <div><span>ĐIỆN THOẠI</span><strong><a href={contactChannels.phone}>{siteConfig.phone}</a></strong></div>
     </div>
     <div className="contact-social agency-contact-links">
      <a href={contactChannels.phone}><Icon name="phone" size={18}/> Gọi điện</a>

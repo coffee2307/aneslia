@@ -26,7 +26,7 @@ for(const slug of slugs){
  const page=await browser.newPage({viewport:{width:1440,height:900},deviceScaleFactor:1,reducedMotion:slug==="auto-showroom"?"no-preference":"reduce"});
  const url=origin+(slug==="saas-product"?"/immersive/qrio/index.html":"/template-demos/"+slug);
  const isDigital=slug==="digital-creators";
- const filename=slug+(isDigital?".png":".jpg");
+ const filename=slug+".jpg";
  try{
   const errors=[];page.on("pageerror",e=>errors.push(e.message));
   const response=await page.goto(url,{waitUntil:"load",timeout:60000});
@@ -56,8 +56,8 @@ for(const slug of slugs){
   }));
   if(!state.heading||state.overflow>4||state.images.some(i=>!i.ready)||errors.length)throw Error("Invalid render "+JSON.stringify({state,errors}));
   const imagePath=join(temp,filename);
-  await page.screenshot({path:imagePath,type:isDigital?"png":"jpeg",quality:isDigital?undefined:85,animations:"disabled",timeout:30000});
-  const companion=["creative-studio","architecture-studio","auto-showroom"].includes(slug)?slug+".png":null;
+  await page.screenshot({path:imagePath,type:"jpeg",quality:85,animations:"disabled",timeout:30000});
+  const companion=["creative-studio","architecture-studio","auto-showroom","digital-creators"].includes(slug)?slug+".png":null;
   if(companion)await page.screenshot({path:join(temp,companion),type:"png",animations:"disabled",timeout:30000});
   const bytes=readFileSync(imagePath);
   if(bytes.length<10000)throw Error("Screenshot too small: "+bytes.length);
