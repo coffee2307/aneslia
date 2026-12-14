@@ -7,16 +7,37 @@ const slides=[
  {id:"experience",label:"Dự án PHAM",title:"Bản sắc riêng.",text:"Website thời trang và trải nghiệm sản phẩm 3D.",cta:"Xem dự án PHAM",href:"/projects/pham"},
  {id:"ai",label:"Gói Signature",title:"Tư vấn ngay trên website.",text:"Business miễn phí AI 3 tháng; Signature miễn phí 6 tháng. Vận hành theo lượt gọi AI.",cta:"Xem gói Signature",href:"/pricing/signature"}
 ] as const;
+const loopSlides=[slides[slides.length-1],...slides,slides[0]];
+const logicalIndex=(position:number)=>(position+slides.length-1)%slides.length;
 export function StudioCampaigns({inLibrary=false}:{inLibrary?:boolean}){
  const section=useRef<HTMLElement>(null);
- const [active,setActive]=useState(0),[visible,setVisible]=useState(false),[reduced,setReduced]=useState(false),[hovered,setHovered]=useState(false),[focused,setFocused]=useState(false),[documentVisible,setDocumentVisible]=useState(true);
+ const [motion,setMotion]=useState({position:1,animate:false});
+ const active=logicalIndex(motion.position);
+ const [visible,setVisible]=useState(false),[reduced,setReduced]=useState(false),[hovered,setHovered]=useState(false),[focused,setFocused]=useState(false),[documentVisible,setDocumentVisible]=useState(true);
  const [failedImages,setFailedImages]=useState<string[]>([]);
  useEffect(()=>{
   const failed=Array.from(section.current?.querySelectorAll<HTMLImageElement>(".campaign-full-link img")||[]).filter(img=>img.complete&&img.currentSrc.endsWith(".webp")&&!img.naturalWidth).map(img=>img.closest("article")?.getAttribute("data-campaign-id")).filter((id):id is string=>!!id);
   if(failed.length)setFailedImages(prev=>{const next=[...new Set([...prev,...failed])];return next.length===prev.length?prev:next;});
  },[active]);
  const lastManual=useRef(0),lastSwipe=useRef(0),touch=useRef<{x:number;y:number}|null>(null);
- const go=(index:number)=>{lastManual.current=Date.now();setActive((index+slides.length)%slides.length);};
+ const move=(delta:number)=>setMotion(m=>{
+  if(m.position===0||m.position===slides.length+1)return m;
+  const position=m.position+delta;
+  return reduced?{position:logicalIndex(position)+1,animate:false}:{position,animate:true};
+ });
+ const go=(index:number)=>{lastManual.current=Date.now();setMotion(m=>{
+  if(m.position===0||m.position===slides.length+1)return m;
+  const current=logicalIndex(m.position);
+  const target=index<0?0:index>=slides.length?slides.length+1:current===slides.length-1&&index===0?slides.length+1:current===0&&index===slides.length-1?0:index+1;
+  if(target===m.position)return m;
+  return reduced?{position:logicalIndex(target)+1,animate:false}:{position:target,animate:true};
+ })};
+ const settle=()=>setMotion(m=>m.position===0||m.position===slides.length+1?{position:logicalIndex(m.position)+1,animate:false}:m);
+ useEffect(()=>{
+  if(motion.position!==0&&motion.position!==slides.length+1)return;
+  const timer=window.setTimeout(()=>setMotion(m=>m.position===0||m.position===slides.length+1?{position:logicalIndex(m.position)+1,animate:false}:m),reduced?0:650);
+  return()=>window.clearTimeout(timer);
+ },[motion.position,reduced]);
  useEffect(()=>{
   const mq=window.matchMedia("(prefers-reduced-motion: reduce)"),update=()=>setReduced(mq.matches);
   update();mq.addEventListener("change",update);
@@ -27,18 +48,18 @@ export function StudioCampaigns({inLibrary=false}:{inLibrary?:boolean}){
  },[]);
  useEffect(()=>{
   if(!visible||reduced||hovered||focused||!documentVisible)return;
-  const timer=window.setInterval(()=>{if(Date.now()-lastManual.current>=6500)setActive(i=>(i+1)%slides.length);},7000);
+  const timer=window.setInterval(()=>{if(Date.now()-lastManual.current>=6500)move(1);},7000);
   return()=>window.clearInterval(timer);
  },[visible,reduced,hovered,focused,documentVisible]);
  return <section ref={section} className={"studio-campaigns campaign-full-image-edition"+(inLibrary?" campaign-billboard":"")} aria-label="Ưu đãi và trải nghiệm nổi bật" onMouseEnter={()=>setHovered(true)} onMouseLeave={()=>setHovered(false)} onFocusCapture={()=>setFocused(true)} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget as Node))setFocused(false);}}>
   <div className={inLibrary?"campaign-billboard-inner":"container"}>
    <div className="studio-campaign-viewport" tabIndex={0} aria-label="Các banner có thể vuốt ngang" onKeyDown={e=>{if(e.target!==e.currentTarget)return;if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();go(active+(e.key==="ArrowRight"?1:-1));}}} onTouchStart={e=>{const t=e.touches[0];touch.current=t?{x:t.clientX,y:t.clientY}:null;lastManual.current=Date.now();}} onTouchCancel={()=>{touch.current=null;}} onTouchEnd={e=>{const start=touch.current,t=e.changedTouches[0];touch.current=null;if(!start||!t)return;const dx=t.clientX-start.x,dy=t.clientY-start.y;if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.2){lastSwipe.current=Date.now();go(active+(dx<0?1:-1));}}}>
-    <div className="studio-campaign-track" data-active={active} style={{transform:"translate3d(-"+active*100+"%,0,0)"}}>
-    {slides.map((s,i)=><article key={s.id} data-campaign-id={s.id} className={"studio-campaign-card campaign-"+s.id} aria-label={s.label} aria-hidden={i!==active} inert={i!==active}>
+    <div className="studio-campaign-track" data-active={active} data-loop-position={motion.position} style={{transform:"translate3d(-"+motion.position*100+"%,0,0)",transition:motion.animate?undefined:"none"}} onTransitionEnd={e=>{if(e.target===e.currentTarget&&e.propertyName==="transform")settle()}}>
+    {loopSlides.map((s,i)=><article key={s.id+"-"+i} data-campaign-id={s.id} data-loop-clone={i===0||i===loopSlides.length-1?true:undefined} className={"studio-campaign-card campaign-"+s.id} aria-label={s.label} aria-hidden={i!==motion.position} inert={i!==motion.position}>
      <Link className="campaign-full-link" onClick={e=>{if(Date.now()-lastSwipe.current<450)e.preventDefault();}} href={inLibrary&&s.id==="commerce"?"#template-collection":s.href} aria-label={s.cta} draggable={false}>
       <picture>
        <source media="(min-width:761px)" srcSet={"/campaigns/"+s.id+"-wide-"+(s.id==="experience"?"v6":s.id==="ai"?"v10":"v7")+"."+(failedImages.includes(s.id)?"jpg":"webp")}/>
-       <img src={"/campaigns/"+s.id+"-full-"+(s.id==="experience"?"v6":s.id==="ai"?"v10":"v3")+"."+(failedImages.includes(s.id)?"jpg":"webp")} alt={s.id==="opening"?"Ưu đãi khai trương: 990.000đ, giá tiêu chuẩn 1.400.000đ, giảm 29,3%, tiết kiệm 410.000đ. 1–3 trang, thanh toán sau bàn giao.":s.id==="ai"?"Business: 3 tháng miễn phí vận hành AI. Signature: 6 tháng miễn phí vận hành AI. Sau ưu đãi tính theo lượt gọi AI. Hình minh họa chatbot.":s.id==="experience"?"Dự án PHAM. PHAM-001. Bản sắc riêng. Giới hạn 50. Cropped bomber jacket.":s.label+". "+s.title+" "+s.text} width={1120} height={1400} loading={i===0?"eager":"lazy"} decoding="async" draggable={false} onError={()=>setFailedImages(prev=>prev.includes(s.id)?prev:[...prev,s.id])}/>
+       <img src={"/campaigns/"+s.id+"-full-"+(s.id==="experience"?"v6":s.id==="ai"?"v10":"v3")+"."+(failedImages.includes(s.id)?"jpg":"webp")} alt={s.id==="opening"?"Ưu đãi khai trương: 990.000đ, giá tiêu chuẩn 1.400.000đ, giảm 29,3%, tiết kiệm 410.000đ. 1–3 trang, thanh toán sau bàn giao.":s.id==="ai"?"Business: 3 tháng miễn phí vận hành AI. Signature: 6 tháng miễn phí vận hành AI. Sau ưu đãi tính theo lượt gọi AI. Hình minh họa chatbot.":s.id==="experience"?"Dự án PHAM. PHAM-001. Bản sắc riêng. Giới hạn 50. Cropped bomber jacket.":s.label+". "+s.title+" "+s.text} width={1120} height={1400} loading={i<=1||i===loopSlides.length-1?"eager":"lazy"} decoding="async" draggable={false} onError={()=>setFailedImages(prev=>prev.includes(s.id)?prev:[...prev,s.id])}/>
       </picture>
      </Link>
     </article>)}
