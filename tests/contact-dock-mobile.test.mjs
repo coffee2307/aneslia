@@ -14,7 +14,7 @@ test("Mobile contact buttons float independently on the right",()=>{
  assert.match(css,/\.agency-contact-shortcuts\{display:flex;flex-direction:column/);
  assert.match(css,/\.agency-contact-action\{[^}]*width:48px;min-width:48px;height:48px/);
  assert.match(component,/max-width: 760px/);
- assert.doesNotMatch(css,/grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
+ assert.doesNotMatch(css,/\.agency-contact-shortcuts\{[^}]*grid-template-columns:/);
 });
 
 test("Menu transitions stagger separate buttons, suppress interaction, and respect reduced motion",()=>{
