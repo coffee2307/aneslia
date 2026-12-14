@@ -17,3 +17,17 @@ test("All ten pricing cards show distinct value and at least seven actual servic
   if(p.id.startsWith("ai-"))assert.equal(promotion.from,true);
  }
 });
+
+test("Matching benefits share identical wording and order across website packages",()=>{
+ const common=["Thiết kế riêng theo thương hiệu","Tối ưu desktop và mobile","Điều hướng giữa các trang","Tích hợp điện thoại, Zalo hoặc email","Kiểm thử trước bàn giao","Bàn giao quyền quản trị theo thỏa thuận","Hướng dẫn vận hành website"];
+ for(const p of websitePackages){
+  assert.equal(p.features[0],common[0]);
+  assert.deepEqual(p.features.slice(2,8),common.slice(1));
+  assert.ok(p.features[1].includes("trang"));
+ }
+ assert.ok(websitePackages[2].features.includes("Bảo mật nâng cao theo phạm vi"));
+ assert.ok(!websitePackages[0].features.includes("Tích hợp chatbot AI"));
+ assert.ok(websitePackages[3].features.includes("Miễn phí vận hành AI 3 tháng đầu"));
+ for(const p of maintenancePackages){assert.equal(p.features[1],"Kiểm tra khả năng truy cập");assert.ok(p.features.includes("Báo cáo công việc cuối kỳ"));}
+ for(const p of aiPackages){assert.ok(p.features.includes("Kiểm thử trước bàn giao"));assert.ok(p.features.includes("Hướng dẫn vận hành AI"));}
+});

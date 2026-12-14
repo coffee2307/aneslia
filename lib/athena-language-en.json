@@ -1520,5 +1520,21 @@
   "Thiết kế riêng theo thương hiệu": "Custom Brand Design",
   "Tối ưu điện thoại và liên hệ": "Mobile Optimization and Contact Integration",
   "11.990.000đ": "11,990,000 VND",
-  "Mức phí cụ thể được thông báo và thống nhất trước khi bắt đầu tính phí.": "The exact fee is communicated and agreed before charges begin."
+  "Mức phí cụ thể được thông báo và thống nhất trước khi bắt đầu tính phí.": "The exact fee is communicated and agreed before charges begin.",
+  "Số trang theo phạm vi đã chốt": "Page count as agreed in scope",
+  "Thiết lập SEO cơ bản": "Basic SEO setup",
+  "Ảnh dự phòng nếu mô hình 3D lỗi": "Fallback image if the 3D model fails",
+  "Thiết kế và tích hợp mô hình 3D theo nhu cầu": "Custom 3D model design and integration as requested",
+  "Kiểm thử phản hồi chatbot": "Chatbot response testing",
+  "Phương án chuyển tiếp nhân viên": "Staff handoff option",
+  "Sao lưu nếu nền tảng và quyền truy cập cho phép": "Backups where the platform and access permissions allow",
+  "Theo dõi khả dụng tự động nếu nền tảng hỗ trợ": "Automated availability monitoring where supported",
+  "Tùy chỉnh giao diện theo thương hiệu": "Brand-customized interface",
+  "Hướng dẫn vận hành AI": "AI operation guidance",
+  "Hướng dẫn tắt chatbot": "Chatbot shutdown guidance",
+  "Thiết kế trợ lý AI theo yêu cầu": "Custom AI assistant design",
+  "Thiết kế riêng theo thương hiệu, dựa trên logo, màu sắc và nhận diện; không bắt buộc dùng mẫu có sẵn.": "Custom brand design based on logo, colors and identity; no required off-the-shelf template.",
+  "Thiết kế riêng theo thương hiệu và lập trình 1–5 trang.": "Custom brand design and development of 1–5 pages.",
+  "Thiết kế riêng theo thương hiệu, thống nhất số trang và chức năng.": "Custom brand design with agreed page count and functionality.",
+  "Thiết kế riêng theo thương hiệu, hiệu ứng nâng cao và tạo mô hình 3D theo phạm vi được duyệt nếu khách yêu cầu.": "Custom brand design, advanced interactions and 3D model creation within the agreed scope if requested."
 }
