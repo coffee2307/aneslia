@@ -216,3 +216,6 @@
 
 .mobileMenuHeading button{border:0!important;background:transparent;border-radius:50%;width:44px;height:44px;min-width:44px;min-height:44px;padding:0}
 .mobileMenuHeading button:hover{background:#e5ebe4}
+
+/* V18 independent refinement */
+.north{--ink:#203638;--dark:#183b40;--deep:#123036;--paper:#f6f5ef;--light:#e5eeea;--accent:#b75a3c;--line:#c6d2ca}.heroCopy h1{line-height:1.11;letter-spacing:-.045em}.heroLead{line-height:1.75;max-width:53ch}.decisionPanel{border-radius:10px;box-shadow:0 15px 42px #16322e10}.problemChoice{min-height:48px}.primary,.consult{min-height:46px}

@@ -5,3 +5,6 @@
 /* Each FORMA study is an independent visual document; keep hover/focus cues scoped. */
 .shell :global([data-dna04-artifact="architecture-studio-atlas"]) {min-width:0;position:relative}
 .shell :global([data-dna04-artifact="architecture-studio-atlas"]) a:focus-visible{outline:2px solid #306a75;outline-offset:3px}
+
+/* V18 independent refinement */
+.shell{background:#edf0ed;color:#203c40}.header{background:#edf0ed;border-color:#b9c5bf}.wordmark>b{background:#24494b}.nav a{font-size:12px;line-height:1.5}

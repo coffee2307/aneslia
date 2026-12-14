@@ -59,3 +59,15 @@
  .templates-page .template-card-footer button{font-size:11px;min-height:33px}
 }
 @media(prefers-reduced-motion:reduce){.templates-page .template-card .template-preview-badge{transition:none;transform:none}}
+
+/* V18 gallery polish */
+.templates-page .templates-catalog .template-grid{gap:clamp(24px,3vw,44px) clamp(16px,2vw,30px)}
+.templates-page .templates-catalog .template-card-preview{padding:clamp(5px,1vw,15px);border-radius:10px}
+.templates-page .templates-catalog .template-card-content{padding:16px 0 20px}
+.templates-page .templates-catalog .template-card h3{font-size:clamp(22px,2.25vw,35px);line-height:1.22;letter-spacing:-.035em;margin:10px 0 8px}
+.templates-page .templates-catalog .template-card[data-presentation="lead"] h3{font-size:clamp(28px,3.3vw,49px)}
+.templates-page .templates-catalog .template-card-content>p{line-height:1.65}
+.templates-page .template-catalog .template-card-footer{margin-top:12px}
+.templates-page .templates-catalog .template-card-footer button{min-height:44px;text-decoration:none;border-bottom:1px solid currentColor}
+.templates-page .template-card[data-template="mellow-cafe"]{--gallery-tint:#e0e5cc;--gallery-accent:#304b38}
+@media(max-width:760px){.templates-page .templates-catalog .template-card h3{font-size:24px}.templates-page .templates-catalog .template-card[data-presentation="lead"] h3{font-size:27px}.templates-page .templates-catalog .template-card-preview{padding:6px}.templates-page .templates-catalog .template-card-content{padding:12px 0 20px}}

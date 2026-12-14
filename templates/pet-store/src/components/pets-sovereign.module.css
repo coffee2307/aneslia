@@ -125,3 +125,6 @@
  .heroFigure img{animation:poppy-snapshot 620ms cubic-bezier(.2,.75,.2,1) both}
  @keyframes poppy-snapshot{from{opacity:.2;transform:rotate(-1.4deg) scale(1.05)}to{opacity:1;transform:rotate(0) scale(1)}}
 }
+
+/* V18 independent refinement */
+.root{--ink:#513443;--paper:#fff8ef;--accent:#e5abb5}.header{border-bottom-color:#d6bcb8}

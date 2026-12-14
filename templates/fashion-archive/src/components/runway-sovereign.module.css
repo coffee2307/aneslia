@@ -306,3 +306,6 @@
 
 .menuPanel button{align-self:flex-start;background:transparent!important;color:#f5efe4!important;border:0!important;border-bottom:1px solid #e0b891!important;padding:14px 0 11px;text-align:left}
 .menuPanel button:hover{color:#e4bb90!important}
+
+/* V18 independent refinement */
+.root{--paper:#f5f2ec;--ink:#201e1c;--copper:#996342;--muted:#655e56}.lookFrame{background:#e9e5df;overflow:hidden}.lookMeta{gap:12px}.sectionIntro h2,.materialHeading h2{line-height:1.12;letter-spacing:-.045em}.detailCopy p{line-height:1.7}

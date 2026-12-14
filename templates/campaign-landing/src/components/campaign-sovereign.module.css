@@ -441,3 +441,6 @@
 
 .posterModalBar button{border:0!important;background:transparent!important;color:inherit;min-height:44px;border-radius:24px;padding:8px 12px}
 .posterModalBar button:hover{background:#ffffff1c!important}
+
+/* V18 independent refinement */
+.root{--night:#1d211b;--paper:#f6f3e6;--acid:#e4ed8c;--signal:#ce5632;--line:#30362b}.posterHeadline{line-height:.98;letter-spacing:-.045em}.posterIntro{line-height:1.65}.posterPrimary{min-height:46px}.posterChapter{min-height:44px}.sectionHeading h2{line-height:1.08}

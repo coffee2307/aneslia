@@ -6,6 +6,7 @@ export const WORLD_NAV_IDENTITIES:Record<string,WorldNavIdentity>={
  "creative-studio":{name:"gallery",bars:2,headline:"THE INDEX.",subtitle:"Studio / Selected paths",scene:"Editorial gallery"},
  "modern-corporate":{name:"terminal",bars:3,headline:"Điều hướng",subtitle:"NORTH / Business systems",scene:"Corporate utility rail"},
  "commerce-standard":{name:"catalog",bars:3,headline:"Danh mục cửa hàng",subtitle:"MỘC / Objects",scene:"Storefront bottom catalog"},
+ "mellow-cafe":{name:"beverage",bars:3,headline:"MELLOW MENU",subtitle:"Coffee & tea",scene:"Drink catalog"},
  "fashion-archive":{name:"atelier",bars:2,headline:"ATELIER INDEX",subtitle:"Collection N° 01",scene:"Fashion collection spread"},
  "saas-product":{name:"command",bars:3,headline:"Quick navigation",subtitle:"LUMA / WORKSPACE",scene:"App command palette"},
  "campaign-landing":{name:"poster",bars:3,headline:"MAKE SOME NOISE.",subtitle:"MỞ / FESTIVAL 2026",scene:"Festival poster takeover"},

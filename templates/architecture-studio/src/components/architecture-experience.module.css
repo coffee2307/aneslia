@@ -308,3 +308,6 @@
  .heroPicture figcaption{font-size:8px}
 }
 @media(prefers-reduced-motion:reduce){.heroPicture img,.primaryLink{animation:none!important;transition:none!important;transform:none!important}}
+
+/* V18 independent refinement */
+.experience{--paper:#f3f0e9;--ink:#34322d;--cream:#f7f4ed;--muted:#605d54;--line:#c9c3b8;--dark:#293b37;--gold:#ac936a}.experience h1,.experience h2{line-height:1.1;letter-spacing:-.045em}.experience p{line-height:1.7}

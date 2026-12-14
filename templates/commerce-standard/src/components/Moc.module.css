@@ -207,3 +207,6 @@
 .browseClose:hover{background:#f5e9df}
 .moc button[aria-label="Đóng giỏ"]{border:0!important;background:transparent!important;width:44px;height:44px;min-width:44px;min-height:44px;border-radius:50%;display:grid;place-items:center;font:400 27px/1 Arial,sans-serif}
 .moc button[aria-label="Đóng giỏ"]:hover{background:#e9dfd5!important}
+
+/* V18 independent refinement */
+.moc,.storeHead{background:#f9f5ed;color:#3d3228}.storeHead{border-color:#ded3c4}.showcaseCopy h1{line-height:1.08;letter-spacing:-.045em}.showcaseCopy p{line-height:1.7}.tile{background:#fffaf2}.tileImage{overflow:hidden;border-radius:3px}.tileFoot{gap:10px}.tileAdd{min-height:44px}.materialStory{line-height:1.7}

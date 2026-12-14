@@ -1273,7 +1273,7 @@
     "thật sự ý nghĩa.": "really meaningful.",
     "Hướng dẫn bảo quản": "Storage instructions",
     "THƯƠNG HIỆU": "BRAND",
-    "Câu chuyện": "Story",
+    "Câu chuyện": "Our story",
     "Liên hệ hỗ trợ": "Contact support",
     "THÔNG TIN": "INFORMATION",
     "Website thương mại mô phỏng. Không tạo đơn hàng hay thu tiền thật.": "Simulated commercial website. Does not create orders or collect real money.",
@@ -2211,7 +2211,18 @@
     "Bộ ảnh bàn ăn thay đổi có điều khiển rõ ràng": "Switchable dining-room photographs with accessible controls",
     "Thực đơn có bộ lọc món và các trang món ăn": "Categorized menu and dedicated dish pages",
     "Biểu mẫu đặt bàn tạo bản nháp, không giữ chỗ thực tế": "Reservation form creates a draft without a real booking",
-    "Bố cục mobile dạng tạp chí ẩm thực, hỗ trợ giảm chuyển động": "Mobile dining-editorial layout with reduced-motion support"
+    "Bố cục mobile dạng tạp chí ẩm thực, hỗ trợ giảm chuyển động": "Mobile dining-editorial layout with reduced-motion support",
+    "Mellow — Cà phê & trà sữa": "Mellow — Coffee & Milk Tea",
+    "Đồ uống & F&B": "Food & Beverage",
+    "Giới thiệu thực đơn và đặt đồ uống": "Browse drinks and order",
+    "Quán cà phê và trà sữa hiện đại, menu trực quan, tùy chỉnh đồ uống và giỏ hàng tương tác.": "Modern coffee and milk tea shop with an intuitive menu, customizable drinks and an interactive cart.",
+    "Thực đơn lọc theo nhóm đồ uống": "Filter menu by drink category",
+    "Chọn size, đường, đá và topping": "Choose size, sugar, ice and toppings",
+    "Giỏ hàng, số lượng và tổng giá tương tác": "Interactive bag, quantities and total",
+    "Giao diện tiếng Việt và tiếng Anh": "Vietnamese and English interface",
+    "Demo đặt món, không thanh toán thật": "Order demo, no real payment",
+    "Báo giá theo phạm vi": "Custom quote",
+    "Không gian": "Visit"
   },
   "meta": {
     "source": "public Athena Studio template demo copy",

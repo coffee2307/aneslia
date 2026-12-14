@@ -16,3 +16,6 @@
  @keyframes terra-field-wipe{from{clip-path:inset(0 100% 0 0);filter:contrast(1.15) saturate(.75)}to{clip-path:inset(0);filter:contrast(1) saturate(1)}}
 }
 @media(prefers-reduced-motion:reduce){.image img,.logDetail img,.processImage img,.timeline button{animation:none!important;transition:none!important}}
+
+/* V18 independent refinement */
+.root{--charcoal:#29352e;--paper:#f2f0e7;--orange:#c35d31}.header{background:#f2f0e7;border-bottom-color:#c9ccc0}.brand{color:#29352e}.headline h1{line-height:1.12;letter-spacing:-.045em}.logDetail p,.detail p{line-height:1.7}

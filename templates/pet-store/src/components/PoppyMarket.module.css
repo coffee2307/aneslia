@@ -18,3 +18,6 @@
 .stepper button{display:grid;place-items:center;border-radius:50%;width:36px;height:36px;min-width:36px;min-height:36px}
 .cartToggle b{line-height:1;min-width:28px;height:28px}
 @media(max-width:640px){.add{min-height:44px;font-size:10px;padding:6px 6px 6px 12px;gap:4px}.addGlyph{width:27px;height:27px;min-width:27px}}
+
+/* V18 independent refinement */
+.market,.detail,.guide,.story,.hello{background:#fff8ef;color:#473340}.head h1,.detailCopy h1,.guide h1,.story h1,.hello h1{line-height:1.11;letter-spacing:-.05em}.head p,.guideIntro p,.story p,.hello p{line-height:1.75}.product{border-radius:14px}.add,.mainCTA{min-height:44px}

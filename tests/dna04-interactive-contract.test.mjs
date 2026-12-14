@@ -28,6 +28,7 @@ test("all independent templates keep stable panels without cursor-driven tilt",(
   assert.doesNotMatch(site,/dna04Pointer|onPointerMove=\{dna04Pointer\}|onPointerOut=\{dna04PointerOut\}/,"Unwanted pointer-driven panel transforms in "+slug);
   assert.doesNotMatch(css,/--dna04-(?:shift|tilt|small-rotate|point)|transform:[^;{}]*rotate[XY]?\(var\(--dna04/,"Cursor-driven transforms must be absent in "+slug);
   const newExperience={
+   "mellow-cafe":["heroVisual","options","stepper"],
    "property-showcase":["stage","photoNavigation"],
    "wellness-clinic":["finder","answer"],
    "education-platform":["classroom","exercise"],
@@ -58,7 +59,7 @@ test("NORTH and MỘC own their dropdown components",()=>{
  }
 });
 test("all DNA04 skeleton experiments are removed without deleting existing loading routes",()=>{
- assert.equal(slugs.length,15);
+ assert.equal(slugs.length,16);
  for(const slug of slugs.filter(x=>x!=="digital-creators")){
   const base="templates/"+slug+"/src/";
   for(const file of ["app/loading.tsx","components/Loading.tsx","components/Loading.module.css"]){

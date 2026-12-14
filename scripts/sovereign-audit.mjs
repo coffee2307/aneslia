@@ -17,8 +17,8 @@ const known=[...registrySource.matchAll(/^ "([^"]+)":\{stage:"([^"]+)",archetype
 const failures=[],debt=[];
 const hash=p=>createHash("sha256").update(readFileSync(p)).digest("hex");
 const allFiles=path=>!existsSync(path)?[]:readdirSync(path,{withFileTypes:true}).flatMap(e=>e.isDirectory()?allFiles(join(path,e.name)):[join(path,e.name)]);
-if(templates.length!==15||known.length!==15)failures.push("Expected 15 unique registered templates and sovereign stages");
-if(new Set(known.map(x=>x.slug)).size!==15)failures.push("Duplicate sovereign registry slugs");
+if(templates.length!==16||known.length!==16)failures.push("Expected 16 unique registered templates and sovereign stages");
+if(new Set(known.map(x=>x.slug)).size!==16)failures.push("Duplicate sovereign registry slugs");
 if(JSON.stringify([...templates.map(x=>x.slug)].sort())!==JSON.stringify([...known.map(x=>x.slug)].sort()))failures.push("Sovereign registry does not match canonical template catalog");
 const routePaths=[
  "app/template-demos/[slug]/page.tsx",
@@ -81,7 +81,7 @@ for(const group of duplicateSourceGroups)debt.push("Identical exported UI source
 for(const group of duplicateCssGroups)debt.push("Identical exported style source: "+group.join(", "));
 const stages=Object.fromEntries(["legacy","native-static","sovereign"].map(k=>[k,rows.filter(x=>x.stage===k).length]));
 if(mode==="strict"){
- if(stages.legacy||stages["native-static"])failures.push("Strict sovereignty requires all 15 templates to be independent. Remaining: "+rows.filter(r=>r.stage!=="sovereign").map(r=>r.slug+" ["+r.stage+"]").join(", "));
+ if(stages.legacy||stages["native-static"])failures.push("Strict sovereignty requires all 16 templates to be independent. Remaining: "+rows.filter(r=>r.stage!=="sovereign").map(r=>r.slug+" ["+r.stage+"]").join(", "));
  if(duplicateSourceGroups.length)failures.push("Strict sovereignty forbids identical exported UI files");
  if(duplicateCssGroups.length)failures.push("Strict sovereignty forbids identical exported CSS");
  if(rows.some(r=>r.diagonal))failures.push("Forbidden diagonal glyph remains in standalone export");

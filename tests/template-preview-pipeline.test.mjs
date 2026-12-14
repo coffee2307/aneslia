@@ -12,9 +12,9 @@ const removed=["editorial-journal","music-label","live-concert","team-intranet",
 // These templates have approved separate VI/EN screenshots, in addition to legacy covers.
 const localized=[...registry.map(item=>item.slug)];
 
-test("the reduced gallery has exactly 15 standalone demos and no removed exposure",()=>{
- assert.equal(registry.length,15);
- assert.equal(new Set(registry.map(item=>item.slug)).size,15,"duplicate template slug");
+test("the reduced gallery has exactly 16 standalone demos and no removed exposure",()=>{
+ assert.equal(registry.length,16);
+ assert.equal(new Set(registry.map(item=>item.slug)).size,16,"duplicate template slug");
  for(const slug of removed){
   assert.equal(registry.some(item=>item.slug===slug),false,slug);
   assert.equal(existsSync(join(root,"templates",slug,"package.json")),false,slug+" removed standalone source remains");

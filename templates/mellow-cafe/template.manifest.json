@@ -1,0 +1,13 @@
+{
+  "slug": "mellow-cafe",
+  "name": "Mellow — Cà phê & trà sữa",
+  "layout": "beverage-menu",
+  "originalDemo": "/template-demos/mellow-cafe",
+  "status": "sovereign",
+  "license": {
+    "name": "Athena Studio original demo",
+    "url": "https://athena-studio-staging.onrender.com/template-demos/mellow-cafe",
+    "license": "Owner project"
+  },
+  "version": "1.0.0"
+}

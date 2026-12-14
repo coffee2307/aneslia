@@ -859,7 +859,7 @@
   "ẢNH CHỤP GIAO DIỆN THỰC TẾ": "REAL INTERFACE SCREENSHOT",
   "Giải pháp": "Solution",
   "Bộ sưu tập": "Collection",
-  "Câu chuyện": "Story",
+  "Câu chuyện": "Our story",
   "Về LUMA": "About LUMA",
   "Chương trình": "Program",
   "Thực đơn": "Menu",
@@ -2092,5 +2092,16 @@
   "Chuẩn bị email yêu cầu": "Prepare request email",
   "Lọc các dự án": "Filter projects",
   "Đọc hồ sơ dự án": "Read project case study",
-  "Không có dự án thuộc nhóm này.": "No projects in this category."
+  "Không có dự án thuộc nhóm này.": "No projects in this category.",
+  "Mellow — Cà phê & trà sữa": "Mellow — Coffee & Milk Tea",
+  "Đồ uống & F&B": "Food & Beverage",
+  "Giới thiệu thực đơn và đặt đồ uống": "Browse drinks and order",
+  "Quán cà phê và trà sữa hiện đại, menu trực quan, tùy chỉnh đồ uống và giỏ hàng tương tác.": "Modern coffee and milk tea shop with an intuitive menu, customizable drinks and an interactive cart.",
+  "Thực đơn lọc theo nhóm đồ uống": "Filter menu by drink category",
+  "Chọn size, đường, đá và topping": "Choose size, sugar, ice and toppings",
+  "Giỏ hàng, số lượng và tổng giá tương tác": "Interactive bag, quantities and total",
+  "Giao diện tiếng Việt và tiếng Anh": "Vietnamese and English interface",
+  "Demo đặt món, không thanh toán thật": "Order demo, no real payment",
+  "Báo giá theo phạm vi": "Custom quote",
+  "Không gian": "Visit"
 }
