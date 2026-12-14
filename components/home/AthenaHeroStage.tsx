@@ -3,20 +3,25 @@ import {useState} from "react";
 import {LocalizedTemplateImage} from "@/components/templates/LocalizedTemplateImage";
 import {useAthenaLanguage} from "@/components/i18n/AthenaLanguageProvider";
 import Link from "next/link";
-const previews=[{slug:"architecture-studio",name:"Kiến trúc"},{slug:"pet-store",name:"Cửa hàng"}] as const;
+
+const previews=[
+ {slug:"creative-studio",name:"Creative Studio",tag:"Creative Studio"},
+ {slug:"pet-store",name:"Pet Store",tag:"Pet Store"}
+] as const;
 export function AthenaHeroStage(){
  const [active,setActive]=useState(0);
  const {language}=useAthenaLanguage();
- const item=previews[active];
- return <figure className="athena-hero-portfolio dna02-preview-stage" aria-label="Website mẫu">
-  <div className="athena-hero-preview-image">
-   <LocalizedTemplateImage slug={item.slug} altVi={"Website mẫu "+item.name} altEn={"Website preview "+item.slug} fill priority sizes="(max-width:760px) 92vw, 52vw" style={{objectFit:"contain",objectPosition:"center"}}/>
+ return <div className="dna-hero-art dna02-preview-stage" aria-label="Khám phá hai mẫu website thực tế">
+
+  <div className="dna02-preview-stack">
+   {previews.map((item,i)=><button key={item.slug} type="button"
+     className={"dna-hero-window dna02-preview-window "+(active===i?"is-front":"is-back")}
+     onClick={()=>setActive(i)} aria-pressed={active===i} aria-label={"Chọn bản xem trước "+item.name}>
+     <span className="dna-hero-browser"><span><i/><i/><i/></span><small>{item.slug} / preview</small></span>
+     <span className="dna-hero-window-picture athena-hero-preview-image"><LocalizedTemplateImage slug={item.slug} altVi={"Giao diện mẫu "+item.name} altEn={"Preview of "+item.name} fill priority={i===0} sizes="(max-width:760px) 75vw, 38vw" style={{objectFit:"contain",objectPosition:"center top"}}/></span>
+     <span className="dna02-preview-tag">{item.tag}</span>
+   </button>)}
   </div>
-  <figcaption className="athena-hero-preview-caption">
-   <div className="athena-hero-preview-tabs" role="group" aria-label="Chọn mẫu website">
-    {previews.map((p,i)=><button type="button" key={p.slug} aria-pressed={active===i} onClick={()=>setActive(i)}>{p.name}</button>)}
-   </div>
-   <Link href={"/template-demos/"+item.slug+"?lang="+language}>Xem demo <span aria-hidden="true">→</span></Link>
-  </figcaption>
- </figure>;
+  <div className="dna-hero-art-bottom athena-hero-preview-caption"><span>Website mẫu</span><Link href={"/template-demos/"+previews[active].slug+"?lang="+language}>Trải nghiệm {previews[active].name} <span aria-hidden="true">→</span></Link></div>
+ </div>;
 }

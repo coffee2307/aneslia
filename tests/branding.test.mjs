@@ -26,7 +26,7 @@ test("generated favicon preserves official owl path vectors",async()=>{
 test("core UI copy and accessibility language are Vietnamese",async()=>{
  const home=await readFile(src("app/page.tsx"),"utf8");
  const layout=await readFile(src("app/layout.tsx"),"utf8");
- assert.match(home,/Website cho/);
+ assert.match(home,/Website chuyên nghiệp/);
  assert.match(layout,/html lang="vi"/);
  assert.match(home,/Website một trang từ/);
  assert.match(home,/Dịch vụ/);

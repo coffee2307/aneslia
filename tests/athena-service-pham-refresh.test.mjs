@@ -5,12 +5,12 @@ const root="components/home/AthenaHeroStage.tsx";
 const css=readFileSync("app/athena-studio-editorial.css","utf8");
 const component=readFileSync(root,"utf8");
 const projects=readFileSync("data/projects.ts","utf8");
-test("Architecture hero preview keeps the full image without mobile cropping",()=>{
+test("SORA hero preview keeps the full image without mobile cropping",()=>{
  assert.doesNotMatch(component,/creative-studio-service-mobile\.webp/);
  assert.match(component,/objectFit:"contain"/);
- assert.match(css,/\.athena-hero-preview-image\{[^}]*aspect-ratio:1.6/);
+ assert.match(css,/\.dna-hero-art\{[^}]*aspect-ratio:1.07/);
  assert.match(component,/LocalizedTemplateImage/);
- const asset="public/template-previews/architecture-studio.jpg";
+ const asset="public/template-previews/creative-studio.jpg";
  assert.ok(existsSync(asset)&&statSync(asset).size>15000);
 });
 

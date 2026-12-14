@@ -25,7 +25,7 @@ export default function HomePage(){
    <div className="container dna-home-hero-grid">
     <div className="dna-home-hero-copy">
 
-     <h1 id="hero-title">Website cho doanh nghiệp.</h1>
+     <h1 id="hero-title">Website chuyên nghiệp.<br/><em>Chi phí hợp lý.</em></h1>
      <p>Thiết kế, lập trình và bàn giao website. Không cần biết công nghệ.</p>
      <div className="athena-hero-price"><span>Website một trang từ</span><strong>{websitePackages[0].price}</strong><small>Giá thiết kế · chưa gồm tên miền và hosting</small></div><div className="dna-hero-actions"><Link className="dna-button dna-button-primary" href="/start?package=starter">Chọn gói 990.000đ</Link><Link className="dna-button dna-button-quiet" href="/services/web-development/templates">Xem mẫu website</Link></div><a className="athena-hero-contact" href={contactChannels.zalo} target="_blank" rel="noopener noreferrer">Tư vấn qua Zalo</a>
 
@@ -41,7 +41,7 @@ export default function HomePage(){
   <HomeTemplateShowcase/>
   <section id="giai-phap" className="dna-home-services" aria-labelledby="solutions-title">
    <div className="container">
-    <div className="dna-section-intro"><h2 id="solutions-title">Dịch vụ</h2></div>
+    <div className="dna-section-intro"><h2 id="solutions-title">Dịch vụ Athena</h2></div>
     <AthenaServiceShowcase/>
 
    </div>

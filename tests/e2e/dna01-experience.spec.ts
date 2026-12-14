@@ -25,7 +25,7 @@ for(const width of [320,390,428,768,1440]){
    await expect(page.locator(".dna-home-hero .dna-button-primary")).toHaveAttribute("href","/start?package=starter");
    const cards=page.locator(".dna-services-grid-home .dna-service-card");
    await expect(cards).toHaveCount(3);
-   await expect(page.locator(".athena-hero-preview-image img")).toHaveCount(1,{timeout:25000});
+   await expect(page.locator(".dna02-preview-window.is-front img")).toHaveCount(1,{timeout:25000});
    await expect(cards.nth(1)).toContainText("Chăm sóc website");
    await expect(cards.nth(2)).toContainText("Tích hợp AI");
    const destinations=await cards.locator("a.dna-service-cta").evaluateAll(els=>els.map(a=>a.getAttribute("href")));
