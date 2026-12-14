@@ -7,7 +7,7 @@ import {DRACOLoader} from "three/addons/loaders/DRACOLoader.js";
 import {RoomEnvironment} from "three/addons/environments/RoomEnvironment.js";
 import type {WorldSceneProps} from "./WorldScene";
 import {McLarenLoadingUI} from "./McLarenLoadingUI";
-import {CHAPTER_YAWS,CHAPTER_ELEVATIONS,CHAPTER_DISTANCES,narrativeOrbit,wrapOrbit,shortestOrbitDelta,nextScrollChapter,clamp01,smooth} from "@/lib/showroom-orbit";
+import {CHAPTER_ELEVATIONS,CHAPTER_DISTANCES,narrativeOrbit,wrapOrbit,shortestOrbitDelta,cinematicHandoff} from "@/lib/showroom-orbit";
 import {buildCarSilhouetteSupports,projectCarSilhouette} from "@/lib/showroom-framing";
 import {showroomZoomFactor,showroomZoomRadius} from "@/lib/showroom-camera-controls";
 
@@ -214,7 +214,7 @@ export function McLarenShowroomScene({preset,enabled=true,scrollRootId,onRequest
   let cameraYaw=.72,manualMode=false,manualRadius=0,manualHeight=0;
   // Canonical radius excludes zoom. Never capture camera.position after zoom as a base.
   let unzoomedRadius=8.2;
-  let yawTransition:{start:number;end:number;startP:number;endP:number;direction:1|-1;radius:number;height:number;startedAt:number}|null=null;
+  let yawTransition:{start:number;end:number;radius:number;height:number;startedAt:number}|null=null;
   let currentMode=modeRef.current,currentProgress=0,goalProgress=0;
   // Desktop renders on every requested RAF during active interaction, not at an
   // artificial 38 FPS ceiling. Mobile retains a 30 FPS cap and pixel budget.
@@ -284,7 +284,7 @@ export function McLarenShowroomScene({preset,enabled=true,scrollRootId,onRequest
    // camera glide. Cap idle gaps so the first frame after a wheel event cannot
    // consume the entire transition. The initial frame starts at the true pose.
    const travelStep=Math.min(Math.max(elapsed,0),48);
-   const scrollFollow=preferImmediateCamera?1:1-Math.exp(-travelStep/145);
+   const scrollFollow=preferImmediateCamera?1:1-Math.exp(-travelStep/(isMobile?135:175));
    currentMode=scrollRootId?modeRef.current:currentMode+(modeRef.current-currentMode)*lerp;
    currentProgress=scrollRootId
     ?(drawn?currentProgress+(goalProgress-currentProgress)*scrollFollow:goalProgress)
@@ -298,7 +298,7 @@ export function McLarenShowroomScene({preset,enabled=true,scrollRootId,onRequest
    const journeyDistances=CHAPTER_DISTANCES;
    const journeyX=[0,.12,-.08,-.12,0];
    const journeyZ=[0,-.08,.02,.08,0];
-   const journeyYaw=[0,-.09,.06,.11,0];
+   const journeyYaw=[0,.025,.05,.025,0];
    const position=clamp(currentProgress*4,0,4);
    const lower=Math.min(3,Math.floor(position));
    const fraction=position-lower;
@@ -340,11 +340,10 @@ export function McLarenShowroomScene({preset,enabled=true,scrollRootId,onRequest
      radius=manualRadius;height=manualHeight;
     }else if(yawTransition){
      const tx=yawTransition;
-     const phase=clamp01((currentProgress-tx.startP)/Math.max(.00001,Math.abs(tx.endP-tx.startP))*(tx.direction));
-     // Prevent an oversized wheel delta from completing an orbit in one GPU frame.
-     const fraction=smooth(Math.min(phase,clamp01((now-tx.startedAt)/420)));
-     // Angle, radius and elevation share the same bounded transition fraction.
-     cameraYaw=wrapOrbit(tx.start+shortestOrbitDelta(tx.start,tx.end)*fraction);
+     const fraction=preferImmediateCamera?1:cinematicHandoff(now-tx.startedAt);
+     // Blend the bounded offset back into the live authored track.
+     // No discontinuity when the user scrolls across multiple chapters.
+     cameraYaw=wrapOrbit(scrollOrbit+shortestOrbitDelta(tx.end,tx.start)*(1-fraction));
      radius=THREE.MathUtils.lerp(tx.radius,authoredRadius,fraction);
      height=THREE.MathUtils.lerp(tx.height,scrollHeight,fraction);
      if(fraction>=.9999)yawTransition=null;
@@ -401,7 +400,15 @@ export function McLarenShowroomScene({preset,enabled=true,scrollRootId,onRequest
    }
    // As the camera reaches the rear, dim broad studio-panel reflections so
    // black bodywork stays graphite instead of turning silver from that angle.
-   scene.environmentIntensity=scrollRootId?THREE.MathUtils.lerp(.95,.5,currentProgress):.95;
+   scene.environmentIntensity=scrollRootId?THREE.MathUtils.lerp(.95,.64,currentProgress):.95;
+   // A restrained studio lighting cue, tied to camera progress (no postprocessing).
+   if(scrollRootId){
+    const sweep=Math.sin(Math.PI*currentProgress);
+    key.intensity=2.55-.22*sweep;
+    rim.intensity=1.3+.48*sweep;
+    cool.intensity=1.15+.15*sweep;
+    renderer.toneMappingExposure=1.02-.025*sweep;
+   }
    const renderStarted=performance.now();
    renderer.render(scene,camera);
    if(!preferImmediateCamera){
@@ -449,13 +456,9 @@ export function McLarenShowroomScene({preset,enabled=true,scrollRootId,onRequest
    const previous=goalProgress;
    measureProgress();
    if(scrollRootId&&!drag&&Math.abs(goalProgress-previous)>.00015){
-    const direction:1|-1=goalProgress>previous?1:-1;
-    if(manualMode||yawTransition&&yawTransition.direction!==direction){
-     const destination=nextScrollChapter(previous,direction);
-     const endpoint=destination/4;
+    if(manualMode){
      yawTransition={
-      start:cameraYaw,end:CHAPTER_YAWS[destination],
-      startP:previous,endP:endpoint,direction,
+      start:cameraYaw,end:narrativeOrbit(currentProgress),
       radius:unzoomedRadius,
       height:camera.position.y,startedAt:performance.now()
      };
