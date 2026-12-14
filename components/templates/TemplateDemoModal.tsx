@@ -26,7 +26,7 @@ export function TemplateDemoModal({template,onClose,language="vi"}:{template:Tem
   return()=>{dialog.removeEventListener("cancel",cancel);if(template)document.body.style.overflow=originalOverflow;};
  },[template,onClose]);
  const realSite=template?.slug==="digital-creators"?"/immersive/digital-creators/index.html":template?.slug==="saas-product"?"/immersive/qrio/index.html":template?.demoPath;
- const localized=template&&!["wellness-clinic","property-showcase","education-platform","pet-store","construction-firm"].includes(template.slug);
+ const localized=Boolean(template);
  const publicSite=realSite+(localized?"?lang="+language:"");
  const embeddedSite=template?.slug==="digital-creators"?publicSite:template?.slug==="saas-product"?realSite+"?embed=1&lang="+language:realSite+"?embed=1"+(localized?"&lang="+language:"");
  const inquiry=template?"/contact?service=web-development&template="+encodeURIComponent(template.slug):"/contact";

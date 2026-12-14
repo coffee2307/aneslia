@@ -15,6 +15,7 @@ for(const file of files){
  if(file.startsWith("vendor/digital-creators/")||file.startsWith("public/immersive/digital-creators/")){selected.add("digital-creators");continue;}
  if(file.startsWith("public/immersive/qrio/")){selected.add("saas-product");continue;}
  if(file.startsWith("public/models/")||file.startsWith("components/immersive/")||file==="components/templates/WorldSite.tsx"||file==="components/templates/WorldImmersiveHome.tsx"||file==="app/auto-showroom-minimal.css"){selected.add("auto-showroom");continue;}
+ if(file==="data/template-locales.json"||file==="components/templates/TemplateLocaleBridge.tsx"||file==="scripts/capture-template-locales-prod.mjs")full=true;
  if(file==="app/template-navigation-identities.css"||file==="app/template-worlds.css")full=true;
  if(/^(?:app\/template-demos\/|components\/sovereign\/|app\/template-demo\.css$|data\/templates\.json$|data\/sovereign-site-registry\.ts$|\.github\/workflows\/template-previews-auto\.yml$)/.test(file))full=true;
 }

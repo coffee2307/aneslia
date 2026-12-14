@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 const origin=process.env.ATHENA_URL||"http://127.0.0.1:3182";
 const browser=await chromium.launch({channel:"chrome",headless:true,args:["--disable-dev-shm-usage"]});
-const excluded=new Set(["wellness-clinic","property-showcase","education-platform","pet-store","construction-firm"]);
+const excluded=new Set([]);
 const passes=[];
 async function go(page,path){
  const res=await page.goto(origin+path,{waitUntil:"domcontentloaded",timeout:55000});

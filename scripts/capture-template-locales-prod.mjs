@@ -4,7 +4,7 @@ import {chromium} from "playwright";
 import sharp from "sharp";
 const registry=JSON.parse(fs.readFileSync("data/templates.json","utf8"));
 const dictionaries=JSON.parse(fs.readFileSync("data/template-locales.json","utf8"));
-const excluded=new Set(["wellness-clinic","property-showcase","education-platform","pet-store","construction-firm"]);
+const excluded=new Set([]);
 const selection=(process.env.ONLY_SLUGS||process.env.ONLY_SLUG||"all").split(",").map(x=>x.trim()).filter(Boolean);
 const targets=registry.filter(t=>selection.includes("all")?!excluded.has(t.slug):selection.includes(t.slug));
 if(selection.some(slug=>slug!=="all"&&!registry.some(t=>t.slug===slug)))throw Error("Unknown preview slug: "+selection.join(","));

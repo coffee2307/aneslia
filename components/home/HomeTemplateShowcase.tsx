@@ -7,7 +7,7 @@ import {useAthenaLanguage} from "@/components/i18n/AthenaLanguageProvider";
 const groups=[
  {id:"featured",label:"Nổi bật",slugs:["creative-studio","modern-corporate","commerce-standard","auto-showroom"]},
  {id:"business",label:"Doanh nghiệp",slugs:["modern-corporate","construction-firm","saas-product","architecture-studio"]},
- {id:"commerce",label:"Bán hàng",slugs:["commerce-standard","fashion-archive","pet-store","hospitality-booking"]},
+ {id:"commerce",label:"Bán hàng",slugs:["commerce-standard","mellow-cafe","fashion-archive","pet-store"]},
  {id:"creative",label:"Sáng tạo",slugs:["creative-studio","campaign-landing","architecture-studio","digital-creators"]},
  {id:"lifestyle",label:"Đời sống",slugs:["hospitality-booking","wellness-clinic","property-showcase","education-platform"]}
 ] as const;
@@ -17,8 +17,6 @@ export function HomeTemplateShowcase(){
  const group=groups.find(item=>item.id===category)??groups[0];
  const items=group.slugs.map(slug=>getTemplate(slug)).filter((x):x is NonNullable<typeof x>=>Boolean(x));
  const href=(item:NonNullable<ReturnType<typeof getTemplate>>)=>{
-  const excluded=["wellness-clinic","property-showcase","education-platform","pet-store","construction-firm"];
-  if(excluded.includes(item.slug))return item.demoPath;
   const path=item.slug==="saas-product"?"/immersive/qrio/index.html":item.demoPath;
   return path+(path.includes("?")?"&":"?")+"lang="+language;
  };

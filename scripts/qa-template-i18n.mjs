@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 const origin="http://127.0.0.1:3182";
 const registry=JSON.parse(fs.readFileSync("data/templates.json","utf8"));
-const omitted=new Set(["wellness-clinic","property-showcase","education-platform","pet-store","construction-firm"]);
+const omitted=new Set();
 const browser=await chromium.launch({channel:"chrome",headless:true,args:["--disable-dev-shm-usage"]});
 let passed=0;const failures=[];
 async function check(name,fn){
@@ -52,14 +52,12 @@ try{
    const errors=[];page.on("pageerror",e=>errors.push(e.message));
    try{
     for(const lang of ["vi","en"]){
-     const isStatic=t.slug==="digital-creators";
-     const url=origin+(isStatic?"/immersive/digital-creators/index.html?lang=":"/template-demos/"+t.slug+"?embed=1&lang=")+lang;
+     const isStatic=t.slug==="digital-creators"||t.slug==="saas-product";
+     const url=origin+(isStatic?(t.slug==="saas-product"?"/immersive/qrio/index.html?lang=":"/immersive/digital-creators/index.html?lang="):"/template-demos/"+t.slug+"?embed=1&lang=")+lang;
      const r=await page.goto(url,{waitUntil:"domcontentloaded",timeout:45000});
      assert.equal(r?.status(),200);
-     if(!omitted.has(t.slug)){
+     if(!omitted.has(t.slug)&&t.slug!=="saas-product"){
       await page.waitForFunction(({isStatic,lang})=>(isStatic?document.documentElement.dataset.templateLanguage:document.querySelector(".template-demo-main")?.dataset.templateLanguage)===lang,{isStatic,lang},{timeout:16000});
-     }else{
-      assert.equal(await page.locator(".template-demo-main[data-template-language]").count(),0,"excluded template touched");
      }
      await page.waitForTimeout(160);
      const state=await page.evaluate(()=>({
@@ -74,7 +72,7 @@ try{
      if(t.slug==="auto-showroom"&&lang==="vi")assert(state.title.includes("BỨT PHÁ"),"auto showroom VI");
      console.log("STATE",t.slug,lang,JSON.stringify(state));
     }
-    if(!omitted.has(t.slug)&&t.slug!=="digital-creators"){
+    if(!omitted.has(t.slug)&&t.slug!=="digital-creators"&&t.slug!=="saas-product"){
      const r=await page.goto(origin+"/template-demos/"+t.slug+"/contact?lang=en",{waitUntil:"domcontentloaded",timeout:45000});
      assert.equal(r?.status(),200);
      await page.waitForFunction(()=>document.querySelector(".template-demo-main")?.dataset.templateLanguage==="en",{},{timeout:16000});

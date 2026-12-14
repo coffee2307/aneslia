@@ -3,7 +3,6 @@ import {useEffect,type ReactNode} from "react";
 import localeData from "@/data/template-locales.json";
 
 type Locale="vi"|"en";
-const excluded=new Set(["wellness-clinic","property-showcase","education-platform","pet-store","construction-firm"]);
 const dictionary=localeData as {vi:Record<string,string>;en:Record<string,string>};
 const storageKey="athena-studio-language";
 const attrs=["placeholder","aria-label","title","alt","aria-description"] as const;
@@ -11,7 +10,6 @@ type Saved={original:string;rendered:string};
 
 function useTemplateLocale(slug:string){
  useEffect(()=>{
-  if(excluded.has(slug))return;
   const root=document.querySelector<HTMLElement>(".template-demo-main");
   if(!root)return;
   const query=new URLSearchParams(window.location.search).get("lang");
@@ -27,7 +25,7 @@ function useTemplateLocale(slug:string){
   const text=(source:string)=>{
    const trimmed=source.trim();
    if(!trimmed)return source;
-   const target=entries[trimmed];
+   const target=entries[trimmed]??entries[trimmed.replace(/\s+/g," ")];
    if(!target||target===trimmed)return source;
    const offset=source.indexOf(trimmed);
    return source.slice(0,offset)+target+source.slice(offset+trimmed.length);
@@ -87,8 +85,21 @@ function useTemplateLocale(slug:string){
    const url=new URL(window.location.href);url.searchParams.set("lang",next);
    window.location.replace(url.toString());
   };
+  // The demo owns its navigation, but its locale and embed context must survive subpages.
+  const keepLocale=(event:MouseEvent)=>{
+   if(!(event.target instanceof Element))return;
+   const anchor=event.target.closest<HTMLAnchorElement>("a[href]");
+   if(!anchor)return;
+   const url=new URL(anchor.href,window.location.href);
+   const path="/template-demos/"+slug;
+   if(url.origin!==window.location.origin||!(url.pathname===path||url.pathname.startsWith(path+"/")))return;
+   url.searchParams.set("lang",lang);
+   if(new URLSearchParams(window.location.search).get("embed")==="1")url.searchParams.set("embed","1");
+   anchor.href=url.pathname+url.search+url.hash;
+  };
+  root.addEventListener("click",keepLocale,true);
   window.addEventListener("storage",onStorage);
-  return()=>{observer.disconnect();window.removeEventListener("storage",onStorage);if(raf)cancelAnimationFrame(raf);};
+  return()=>{root.removeEventListener("click",keepLocale,true);observer.disconnect();window.removeEventListener("storage",onStorage);if(raf)cancelAnimationFrame(raf);};
  },[slug]);
 }
 export function TemplateLocaleBridge({slug,children}:{slug:string;children:ReactNode}){
