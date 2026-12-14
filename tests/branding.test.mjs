@@ -28,7 +28,7 @@ test("core UI copy and accessibility language are Vietnamese",async()=>{
  const layout=await readFile(src("app/layout.tsx"),"utf8");
  assert.match(home,/Website chuyên nghiệp/);
  assert.match(layout,/html lang="vi"/);
- assert.match(home,/Website theo thương hiệu từ/);
+ assert.match(home,/Website theo thương hiệu · Ưu đãi mở bán/);
  assert.match(home,/Dịch vụ/);
  assert.match(home,/AthenaServiceShowcase/);
  assert.match(home,/dna-services-grid|AthenaServiceShowcase/);

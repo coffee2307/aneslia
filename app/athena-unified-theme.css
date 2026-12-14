@@ -267,3 +267,14 @@
  .athena-site-shell .package-editorial .package-hero-features{grid-template-columns:1fr 1fr;gap:4px 12px}
  .athena-site-shell .package-editorial .package-hero-features span{font-size:11px}
 }
+
+/* Starter opening offer: comparison is to the announced future standard price. */
+.package-offer-reference{display:grid;gap:4px;min-width:0}
+.package-reference-label{font-size:11px;line-height:1.4;color:inherit;opacity:.8}
+.package-reference-row{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+.package-reference-row .package-price-original{font-size:16px;line-height:1.35;font-weight:500;opacity:.85}
+.athena-site-shell .package-reference-row .package-discount{background:#a72424;color:#fff;letter-spacing:0;font-size:12px;font-weight:700;padding:4px 8px;border-radius:4px}
+.package-savings{font-size:12px;font-weight:650;color:#946b13;line-height:1.45}
+.athena-site-shell .athena-sales-package:first-child .package-savings,.athena-site-shell .package-offer-panel .package-savings{color:#f4d58b}
+.athena-site-shell .athena-hero-price .package-offer-reference{margin:4px 0 2px}
+.athena-site-shell .athena-hero-price .package-reference-label{color:#555}
