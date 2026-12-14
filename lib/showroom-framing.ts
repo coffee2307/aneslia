@@ -58,12 +58,13 @@ export function buildCarSilhouetteSupports(root:THREE.Object3D,pivot:THREE.Objec
 export function projectCarSilhouette(
  points:readonly THREE.Vector3[],pivot:THREE.Object3D,camera:THREE.Camera
 ){
- pivot.updateMatrixWorld(true);
- camera.updateMatrixWorld(true);
+ pivot.updateWorldMatrix(true,false);
+ camera.updateWorldMatrix(true,false);
+ const projection=new THREE.Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse).multiply(pivot.matrixWorld);
  const world=new THREE.Vector3();
  let left=Infinity,right=-Infinity,bottom=Infinity,top=-Infinity;
  for(const point of points){
-  world.copy(point).applyMatrix4(pivot.matrixWorld).project(camera);
+  world.copy(point).applyMatrix4(projection);
   left=Math.min(left,world.x);right=Math.max(right,world.x);
   bottom=Math.min(bottom,world.y);top=Math.max(top,world.y);
  }
