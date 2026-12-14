@@ -261,3 +261,42 @@
 html[data-athena-language="en"] .athena-site-shell .pricing-switcher button{font-size:12px;line-height:1.35;white-space:normal}
 html[data-athena-language="en"] .athena-site-shell .package-card-cta{white-space:normal;text-align:left;line-height:1.4}
 html[data-athena-language="en"] .athena-site-shell .addon-copy{min-width:0;overflow-wrap:anywhere}
+
+/* V17 — understated popup and disclosure motion throughout the studio. */
+.athena-site-shell .athena-language-options{
+ transform-origin:top right;opacity:0;visibility:hidden;pointer-events:none;
+ transform:translateY(-5px) scale(.975);
+ transition:opacity .16s ease,transform .22s cubic-bezier(.22,.75,.25,1),visibility 0s linear .22s;
+}
+.athena-site-shell .athena-language-options[data-open=true]{
+ opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0) scale(1);
+ transition-delay:0s;
+}
+.athena-site-shell .athena-language-options button{transition:background-color .16s ease,color .16s ease}
+@keyframes athena-popup-enter{from{opacity:0;translate:0 -6px;scale:.99}to{opacity:1;translate:0 0;scale:1}}
+.athena-site-shell .agency-service-menu[open]>.agency-dropdown{transform-origin:top center;animation:athena-popup-enter .22s cubic-bezier(.22,.75,.25,1) both}
+.athena-site-shell .agency-service-menu>summary svg{transition:rotate .22s ease}
+.athena-site-shell .agency-service-menu[open]>summary svg{rotate:180deg}
+@keyframes athena-menu-item-enter{from{opacity:0;translate:0 -6px}to{opacity:1;translate:0 0}}
+.athena-site-shell .agency-mobile-panel.is-open .agency-mobile-primary{animation:athena-menu-item-enter .25s ease-out both}
+.athena-site-shell .agency-mobile-panel.is-open .agency-mobile-primary:nth-child(2){animation-delay:35ms}
+.athena-site-shell .agency-mobile-panel.is-open .agency-mobile-primary:nth-child(3){animation-delay:70ms}
+.athena-site-shell .agency-mobile-panel.is-open .agency-mobile-primary:nth-child(4){animation-delay:105ms}
+.athena-site-shell .agency-mobile-panel.is-open .agency-mobile-primary:nth-child(5){animation-delay:140ms}
+.athena-site-shell .agency-mobile-panel.is-open .agency-mobile-service-group{animation:athena-menu-item-enter .28s ease-out 100ms both}
+@keyframes athena-disclosure-enter{from{opacity:0;translate:0 -4px}to{opacity:1;translate:0 0}}
+.athena-site-shell #main-content details[open]>:not(summary){animation:athena-disclosure-enter .23s ease-out both}
+.athena-site-shell #main-content details>summary>span.disclosure-plus,.athena-site-shell #main-content .detail-disclosure>summary>span{transition:rotate .2s ease}
+@supports (interpolate-size:allow-keywords) and selector(details::details-content){
+ .athena-site-shell #main-content details{interpolate-size:allow-keywords}
+ .athena-site-shell #main-content details::details-content{
+  block-size:0;overflow:clip;opacity:0;
+  transition:block-size .26s cubic-bezier(.22,.75,.25,1),opacity .2s ease,content-visibility .26s allow-discrete;
+ }
+ .athena-site-shell #main-content details[open]::details-content{block-size:auto;opacity:1}
+ .athena-site-shell #main-content details[open]>:not(summary){animation:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .athena-site-shell .athena-language-options,.athena-site-shell .athena-language-options button,.athena-site-shell .agency-service-menu>summary svg,.athena-site-shell #main-content details::details-content{transition:none!important}
+ .athena-site-shell .agency-service-menu[open]>.agency-dropdown,.athena-site-shell .agency-mobile-panel.is-open .agency-mobile-primary,.athena-site-shell .agency-mobile-panel.is-open .agency-mobile-service-group,.athena-site-shell #main-content details[open]>:not(summary){animation:none!important}
+}

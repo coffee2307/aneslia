@@ -1,5 +1,5 @@
 "use client";
-import {createContext,useContext,useEffect,useMemo,useRef,useState,type ReactNode} from "react";
+import {createContext,useContext,useEffect,useId,useMemo,useRef,useState,type ReactNode} from "react";
 import translations from "@/lib/athena-language-en.json";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {faGlobe} from "@fortawesome/free-solid-svg-icons";
@@ -126,6 +126,7 @@ export function AthenaLanguageSwitch(){
  const {language,setLanguage}=useAthenaLanguage();
  const [open,setOpen]=useState(false);
  const ref=useRef<HTMLDivElement>(null);
+ const menuId=useId();
  useEffect(()=>{
   if(!open)return;
   const close=(event:PointerEvent)=>{if(ref.current&&!ref.current.contains(event.target as Node))setOpen(false);};
@@ -135,12 +136,12 @@ export function AthenaLanguageSwitch(){
   return()=>{document.removeEventListener("pointerdown",close);document.removeEventListener("keydown",escape);};
  },[open]);
  return <div ref={ref} className="athena-language-switch" data-athena-no-translate>
-  <button type="button" className="athena-language-trigger" aria-label={language==="vi"?"Chọn ngôn ngữ":"Choose language"} aria-haspopup="menu" aria-controls="athena-language-options" aria-expanded={open} onClick={()=>setOpen(value=>!value)}>
+  <button type="button" className="athena-language-trigger" aria-label={language==="vi"?"Chọn ngôn ngữ":"Choose language"} aria-haspopup="menu" aria-controls={menuId} aria-expanded={open} onClick={()=>setOpen(value=>!value)}>
    <FontAwesomeIcon icon={faGlobe} aria-hidden="true"/><span className="athena-language-current">{language.toUpperCase()}</span>
   </button>
-  {open&&<div id="athena-language-options" className="athena-language-options" role="menu" aria-label="Language">
+  <div id={menuId} className="athena-language-options" data-open={open} inert={!open} aria-hidden={!open} role="menu" aria-label="Language">
    <button type="button" role="menuitemradio" lang="vi" aria-checked={language==="vi"} onClick={()=>{setLanguage("vi");setOpen(false);}}>Tiếng Việt <span>VI</span></button>
    <button type="button" role="menuitemradio" lang="en" aria-checked={language==="en"} onClick={()=>{setLanguage("en");setOpen(false);}}>English <span>EN</span></button>
-  </div>}
+  </div>
  </div>;
 }
