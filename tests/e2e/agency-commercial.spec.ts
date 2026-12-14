@@ -63,6 +63,13 @@ test("Footer and contact shortcuts expose phone, email, WhatsApp and Zalo links"
  await expect(page.locator(".agency-footer-contact a[href='mailto:coffee2307@gmail.com']")).toBeVisible();
  await expect(page.locator(".agency-footer-column a[href='/legal/service-policy']")).toBeVisible();
  const dock=page.getByRole("navigation",{name:"Liên hệ nhanh"});
+ if(isMobile){
+  for(const target of ["tel:+84965747147","https://zalo.me/0965747147","https://wa.me/84965747147"]){
+   const action=dock.locator("a[href=\""+target+"\"]");
+   await expect(action).toBeVisible();
+   expect((await action.boundingBox())?.height).toBeGreaterThanOrEqual(44);
+  }
+ }else{
  await dock.getByRole("button",{name:"Liên hệ",exact:true}).click();
  const dialog=page.getByRole("dialog");
  await expect(dialog).toBeVisible();
@@ -73,6 +80,7 @@ test("Footer and contact shortcuts expose phone, email, WhatsApp and Zalo links"
  await expect(dialog.getByRole("link",{name:"Mở ứng dụng gọi điện"})).toHaveAttribute("href","tel:+84965747147");
  await page.keyboard.press("Escape");
  await expect(dialog).not.toBeVisible();
+ }
  await page.goto("/contact");
  await expect(page.locator("main")).not.toContainText("Các liên kết nhắn tin chỉ hoạt động nếu tài khoản tương ứng");
 });

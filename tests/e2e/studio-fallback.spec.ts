@@ -1,5 +1,12 @@
 import {test,expect} from "@playwright/test";
 for(const width of [390,1440]){
+ test("Showroom retains a visible static poster after failed GLB at "+width,async({page})=>{
+  await page.setViewportSize({width,height:900});
+  await page.route("**/*.glb*",route=>route.abort());
+  await page.goto("/template-demos/auto-showroom",{waitUntil:"domcontentloaded"});
+  await expect(page.locator("canvas[data-renderer=fallback]").first()).toBeAttached({timeout:16000});
+  await expect(page.locator(".bv-studio-fallback").first()).toBeVisible();
+ });
  test("Fashion presents a working lookbook even when GLB is unavailable at "+width,async({page})=>{
   await page.setViewportSize({width,height:900});
   await page.route("**/*.glb*",route=>route.abort());

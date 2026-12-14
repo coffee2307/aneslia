@@ -16,6 +16,13 @@ test("CTA dẫn đến hành động khác nhau theo ngữ cảnh, không quay l
 test("Các nút liên hệ luôn là đường dẫn thật và header có số điện thoại",async({page,isMobile})=>{
  await page.goto("/");
  const dock=page.getByRole("navigation",{name:"Liên hệ nhanh"});
+ if(isMobile){
+  for(const target of ["tel:+84965747147","https://zalo.me/0965747147","https://wa.me/84965747147"]){
+   const action=dock.locator("a[href=\""+target+"\"]");
+   await expect(action).toBeVisible();
+   expect((await action.boundingBox())?.height).toBeGreaterThanOrEqual(44);
+  }
+ }else{
  const trigger=dock.getByRole("button",{name:"Liên hệ",exact:true});
  await expect(trigger).toBeVisible();
  expect((await trigger.boundingBox())?.height).toBeGreaterThanOrEqual(44);
@@ -26,6 +33,7 @@ test("Các nút liên hệ luôn là đường dẫn thật và header có số 
   await expect(dialog.getByRole("link",{name:pattern})).toHaveAttribute("href",target);
  }
  await dialog.getByRole("button",{name:"Đóng cửa sổ liên hệ"}).click();
+ }
  if(!isMobile){
   await expect(page.locator(".agency-topline-contacts a[href='tel:+84965747147']")).toBeVisible();
   await expect(page.locator(".agency-topline-contacts a[href='mailto:coffee2307@gmail.com']")).toBeVisible();

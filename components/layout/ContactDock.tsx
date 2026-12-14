@@ -55,7 +55,7 @@ export function ContactDock(){
  },[active,close]);
  function openChannel(e:React.MouseEvent<HTMLAnchorElement>,id:Channel){
   // Touchscreen/mobile: use the phone's native application when available.
-  if(window.matchMedia("(hover: none) and (pointer: coarse)").matches)return;
+  if(window.matchMedia("(max-width: 760px), (hover: none) and (pointer: coarse)").matches)return;
   e.preventDefault();
   previous.current=e.currentTarget;setCopied(false);setActive(id);
  }

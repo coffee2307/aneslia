@@ -13,8 +13,9 @@ test("DNA04 About has its own interactive desk, separate from Process",()=>{
  assert.match(process,/ProcessBlueprint/);
  assert.doesNotMatch(process,/StudioHeroScene/);
  assert.match(read("components/experience/AboutStudioDesk.tsx"),/onPointerMove/);
- assert.match(read("components/experience/ProcessBlueprint.tsx"),/IntersectionObserver/);
- assert.match(read("components/experience/ProcessBlueprint.tsx"),/requestedStage/);
+ assert.match(read("components/experience/ProcessBlueprint.tsx"),/<details><summary>/);
+ assert.match(read("components/experience/ProcessBlueprint.tsx"),/s\.deliverable/);
+ assert.match(read("components/experience/StudioScrollEffects.tsx"),/IntersectionObserver/);
 });
 test("all independent templates keep stable panels without cursor-driven tilt",()=>{
  for(const slug of slugs.filter(x=>x!=="digital-creators"&&x!=="auto-showroom")){
