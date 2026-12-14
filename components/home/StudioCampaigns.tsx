@@ -11,6 +11,10 @@ export function StudioCampaigns({inLibrary=false}:{inLibrary?:boolean}){
  const section=useRef<HTMLElement>(null);
  const [active,setActive]=useState(0),[visible,setVisible]=useState(false),[reduced,setReduced]=useState(false),[hovered,setHovered]=useState(false),[focused,setFocused]=useState(false),[documentVisible,setDocumentVisible]=useState(true);
  const [failedImages,setFailedImages]=useState<string[]>([]);
+ useEffect(()=>{
+  const failed=Array.from(section.current?.querySelectorAll<HTMLImageElement>(".campaign-full-link img")||[]).filter(img=>img.complete&&img.currentSrc.endsWith(".webp")&&!img.naturalWidth).map(img=>img.closest("article")?.getAttribute("data-campaign-id")).filter((id):id is string=>!!id);
+  if(failed.length)setFailedImages(prev=>{const next=[...new Set([...prev,...failed])];return next.length===prev.length?prev:next;});
+ },[active]);
  const lastManual=useRef(0),lastSwipe=useRef(0),touch=useRef<{x:number;y:number}|null>(null);
  const go=(index:number)=>{lastManual.current=Date.now();setActive((index+slides.length)%slides.length);};
  useEffect(()=>{
@@ -33,8 +37,8 @@ export function StudioCampaigns({inLibrary=false}:{inLibrary?:boolean}){
     {slides.map((s,i)=><article key={s.id} data-campaign-id={s.id} className={"studio-campaign-card campaign-"+s.id} aria-label={s.label} aria-hidden={i!==active} inert={i!==active}>
      <Link className="campaign-full-link" onClick={e=>{if(Date.now()-lastSwipe.current<450)e.preventDefault();}} href={inLibrary&&s.id==="commerce"?"#template-collection":s.href} aria-label={s.cta} draggable={false}>
       <picture>
-       <source media="(min-width:761px)" srcSet={"/campaigns/"+s.id+"-wide-v2."+(failedImages.includes(s.id)?"jpg":"webp")}/>
-       <img src={"/campaigns/"+s.id+"-full-v2."+(failedImages.includes(s.id)?"jpg":"webp")} alt={s.id==="opening"?"Ưu đãi khai trương: 990.000đ, giá tiêu chuẩn 1.400.000đ, giảm 29,3%, tiết kiệm 410.000đ. 1–3 trang, thanh toán sau bàn giao.":s.id==="ai"?"Gói Signature: 3 tháng miễn phí vận hành AI. Hình minh họa chatbot; phí từ tháng thứ tư theo báo giá.":s.label+". "+s.title+" "+s.text} width={1120} height={1400} loading={i===0?"eager":"lazy"} decoding="async" draggable={false} onError={()=>setFailedImages(prev=>prev.includes(s.id)?prev:[...prev,s.id])}/>
+       <source media="(min-width:761px)" srcSet={"/campaigns/"+s.id+"-wide-v3."+(failedImages.includes(s.id)?"jpg":"webp")}/>
+       <img src={"/campaigns/"+s.id+"-full-v3."+(failedImages.includes(s.id)?"jpg":"webp")} alt={s.id==="opening"?"Ưu đãi khai trương: 990.000đ, giá tiêu chuẩn 1.400.000đ, giảm 29,3%, tiết kiệm 410.000đ. 1–3 trang, thanh toán sau bàn giao.":s.id==="ai"?"Gói Signature: 3 tháng miễn phí vận hành AI. Hình minh họa chatbot; phí từ tháng thứ tư theo báo giá.":s.label+". "+s.title+" "+s.text} width={1120} height={1400} loading={i===0?"eager":"lazy"} decoding="async" draggable={false} onError={()=>setFailedImages(prev=>prev.includes(s.id)?prev:[...prev,s.id])}/>
       </picture>
      </Link>
     </article>)}

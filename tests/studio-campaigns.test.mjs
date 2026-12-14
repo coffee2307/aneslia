@@ -5,7 +5,7 @@ const read=p=>readFileSync(p,"utf8");
 test("Four complete poster images link to actual routes",()=>{
  const source=read("components/home/StudioCampaigns.tsx");
  assert.match(read("app/page.tsx"),/<StudioCampaigns\/>/);
- for(const id of ["opening","commerce","experience","ai"])for(const layout of ["full","wide"])for(const ext of ["webp","jpg"])assert.ok(existsSync("public/campaigns/"+id+"-"+layout+"-v2."+ext));
+ for(const id of ["opening","commerce","experience","ai"])for(const layout of ["full","wide"])for(const ext of ["webp","jpg"])assert.ok(existsSync("public/campaigns/"+id+"-"+layout+"-v3."+ext));
  for(const path of ["/pricing/starter","/pricing/signature","/projects/pham","/services/web-development/templates"])assert.ok(source.includes(path));
  assert.match(source,/prefers-reduced-motion/);assert.match(source,/IntersectionObserver/);assert.match(source,/clearInterval/);
  assert.match(source,/onTouchEnd=/);assert.match(source,/setFailedImages/);
