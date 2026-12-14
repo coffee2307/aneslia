@@ -18,6 +18,8 @@ for(const width of [390,1440]){
   await page.goto("/");
   await expect(page.locator(".athena-hero-price strong")).toHaveText("990.000đ");
   await page.getByRole("link",{name:"Chọn gói 990.000đ",exact:true}).click();
+  await expect(page.locator(".package-doc-header h1")).toHaveText("Starter");
+  await page.getByRole("link",{name:"Gửi yêu cầu tư vấn",exact:true}).click();
   await expect(page.locator(".athena-selected-package")).toContainText("Starter");
   await page.goto("/process");
   await expect(page.locator(".athena-process-step")).toHaveCount(6);

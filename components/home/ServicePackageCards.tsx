@@ -6,8 +6,8 @@ export function ServicePackageCards({service}:{service:"website-care"|"ai-integr
  <h2 className="agency-faq-title">{care?"Bảng giá bảo trì website":"Bảng giá tích hợp AI"}</h2>
  <div className="athena-sales-packages athena-service-price-grid">{packages.map(p=><article key={p.id} className="athena-sales-package">
  <h3>{p.name}</h3><strong>{p.price}</strong><ul className="athena-package-features">{p.features.map(f=><li key={f}>{f}</li>)}</ul>
- <Link className="dna-button dna-button-secondary" href={"/start?package="+p.id}>Chọn gói {p.name}</Link>
- </article>)}</div><p className="athena-sales-note">{care?careNote:aiNote}</p>
+ <Link className="dna-button dna-button-secondary" href={"/pricing/"+p.id}>Chọn gói {p.name}</Link>
+ </article>)}</div><p className="athena-sales-note">{care?"Thanh toán sau khi hoàn thành kỳ dịch vụ.":"Không đặt cọc phí triển khai. Thanh toán sau nghiệm thu và bàn giao."} {care?careNote:aiNote}</p>
  <p className="athena-sales-note">{care?"Athena cần quyền cộng tác phù hợp, sao lưu và kiểm thử trước khi cập nhật website chính.":"Có thể tích hợp qua ứng dụng, plugin, mã nhúng hoặc API với quyền truy cập được khách hàng cấp."}</p>
  </div></section>;
 }

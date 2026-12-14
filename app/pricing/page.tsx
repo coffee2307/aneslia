@@ -16,7 +16,7 @@ export default function Pricing(){
   <section className="page-hero"><div className="container">
 
    <h1>Bảng giá website</h1>
-   <div className="page-hero-lede"><p>Giá theo số trang và chức năng. Tổng chi phí được xác nhận trước khi làm.</p><Link href="/start" className="pill-link pill-dark">Nhận tư vấn báo giá <Icon name="arrow-right" size={18}/></Link></div>
+   <div className="page-hero-lede"><p>Không đặt cọc phí dịch vụ. Thanh toán sau nghiệm thu và bàn giao; phí định kỳ thanh toán sau kỳ dịch vụ.</p><Link href="/start" className="pill-link pill-dark">Nhận tư vấn báo giá <Icon name="arrow-right" size={18}/></Link></div>
   </div></section>
   <section className="page-section" aria-labelledby="website-packages"><div className="container">
 

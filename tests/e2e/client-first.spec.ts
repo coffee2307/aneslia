@@ -8,7 +8,7 @@ test("A customer can identify a need and explore three authentic services withou
  await expect(cards.nth(0)).toContainText("Thiết kế website");
  await expect(cards.nth(1)).toContainText("Chăm sóc website");
  await expect(cards.nth(2)).toContainText("Tích hợp AI");
- await expect(page.locator(".dna-home-hero a[href='/start?package=starter']")).toBeVisible();
+ await expect(page.locator(".dna-home-hero a[href='/pricing/starter']")).toBeVisible();
  await expect(page.locator(".dna-product-lab")).toContainText("chưa mở bán");
  await expect(page.locator("#website-mau")).toContainText("Website mẫu");
  await expect(page.locator("#website-mau .home-demo-card")).toHaveCount(4);

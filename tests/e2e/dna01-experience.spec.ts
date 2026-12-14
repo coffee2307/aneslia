@@ -22,7 +22,7 @@ for(const width of [320,390,428,768,1440]){
   test("home is visual-first and service actions are distinct and functional",async({page})=>{
    await page.goto("/");
    await expect(page.locator(".dna-home-hero h1")).toBeVisible();
-   await expect(page.locator(".dna-home-hero .dna-button-primary")).toHaveAttribute("href","/start?package=starter");
+   await expect(page.locator(".dna-home-hero .dna-button-primary")).toHaveAttribute("href","/pricing/starter");
    const cards=page.locator(".dna-services-grid-home .dna-service-card");
    await expect(cards).toHaveCount(3);
    await expect(page.locator(".dna02-preview-window.is-front img")).toHaveCount(1,{timeout:25000});

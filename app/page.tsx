@@ -27,7 +27,7 @@ export default function HomePage(){
 
      <h1 id="hero-title">Website chuyên nghiệp.<br/><em>Chi phí hợp lý.</em></h1>
      <p>Thiết kế, lập trình và bàn giao website. Không cần biết công nghệ.</p>
-     <div className="athena-hero-price"><span>Website theo thương hiệu từ</span><strong>{websitePackages[0].price}</strong><small>1–3 trang · chưa gồm tên miền và hosting</small></div><div className="dna-hero-actions"><Link className="dna-button dna-button-primary" href="/start?package=starter">Chọn gói 990.000đ</Link><Link className="dna-button dna-button-quiet" href="/services/web-development/templates">Xem mẫu website</Link></div><a className="athena-hero-contact" href={contactChannels.zalo} target="_blank" rel="noopener noreferrer">Tư vấn qua Zalo</a>
+     <div className="athena-hero-price"><span>Website theo thương hiệu từ</span><strong>{websitePackages[0].price}</strong><small>1–3 trang · chưa gồm tên miền và hosting</small><p className="athena-pay-after">Không đặt cọc. Thanh toán sau bàn giao.</p></div><div className="dna-hero-actions"><Link className="dna-button dna-button-primary" href="/pricing/starter">Chọn gói 990.000đ</Link><Link className="dna-button dna-button-quiet" href="/services/web-development/templates">Xem mẫu website</Link></div><a className="athena-hero-contact" href={contactChannels.zalo} target="_blank" rel="noopener noreferrer">Tư vấn qua Zalo</a>
 
     </div>
     <AthenaHeroStage/>
