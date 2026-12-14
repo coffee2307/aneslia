@@ -14,17 +14,17 @@ export function SiteChrome({children}:{children:ReactNode}){
  const pathname=usePathname();
  const isAuthenticationPage=pathname==="/login"||pathname==="/signup"||pathname==="/forgot-password";
  if(pathname.startsWith("/template-demos/")){
-  return <TemplateLocaleBridge slug={pathname.split("/")[2]}><main id="main-content" className="template-demo-main">{children}<TemplateExperienceInfo slug={pathname.split("/")[2]}/></main></TemplateLocaleBridge>;
+  return <TemplateLocaleBridge slug={pathname.split("/")[2]}><main key={pathname} id="main-content" className="template-demo-main athena-route-enter">{children}<TemplateExperienceInfo slug={pathname.split("/")[2]}/></main></TemplateLocaleBridge>;
  }
  if(isAuthenticationPage){
   return <AthenaLanguageProvider><AuthSessionProvider>
    <div className="athena-site-shell"><Navbar/>
-   <main id="main-content" className="athena-auth-main">{children}</main></div>
+   <main key={pathname} id="main-content" className="athena-auth-main athena-route-enter">{children}</main></div>
   </AuthSessionProvider></AthenaLanguageProvider>;
  }
  return <AthenaLanguageProvider><AuthSessionProvider>
   <div className="athena-site-shell"><Navbar/>
-  <main id="main-content">{children}</main>
+  <main key={pathname} id="main-content" className="athena-route-enter">{children}</main>
   <ContactDock/>
   <Footer/>
   <StudioScrollEffects/>

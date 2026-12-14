@@ -12,9 +12,10 @@ export function PackageOffer({id,price}:{id:string;price:string}){
  if(!promotion)return null;
  return <div className="package-offer-reference"><span className="package-reference-label">{promotion.monthly?"Giá tiêu chuẩn từ kỳ tiếp theo":"Giá tiêu chuẩn sau ưu đãi"}</span><div className="package-reference-row"><del className="package-price-original">{promotion.standardPrice}</del><span className="package-discount">−{promotion.percent}%</span></div></div>;
 }
-export function PackagePrice({id,price}:{id:string;price:string}){
+export function PackagePrice({id,price,compact=false}:{id:string;price:string;compact?:boolean}){
  const from=price.startsWith("Từ "),monthly=price.endsWith("/tháng"),promotion=getPackagePromotion(id,price);
  const amount=price.replace(/^Từ /,"").replace(/\/tháng$/,"");
+ if(compact)return <div className="package-price-block package-price-compact"><strong className="package-price-amount">{from&&<span className="package-price-prefix">Từ </span>}{amount}{monthly&&<span className="package-price-unit">/tháng</span>}</strong>{promotion&&<><div className="package-compact-reference"><span>{promotion.monthly?"Từ kỳ sau":"Giá sau ưu đãi"}</span><del>{promotion.standardPrice}</del></div><span className="package-savings">Tiết kiệm {promotion.savings}{monthly?" kỳ đầu":from?" ở mức khởi điểm":""}</span></>}</div>;
  return <div className="package-price-block">
   <span className="package-price-caption">{promotion?(monthly?"Ưu đãi kỳ đầu":from?"Giá ưu đãi từ":"Giá ưu đãi khai trương"):from?"Phí triển khai từ":monthly?"Phí bảo trì":"Phí triển khai"}</span>
   {promotion&&<PackageOffer id={id} price={price}/>}
