@@ -49,17 +49,15 @@
 @media(max-width:760px){.athena-site-shell .athena-hero-price>strong{font-size:clamp(49px,14vw,67px)}.athena-site-shell .page-section{padding-block:32px}.athena-site-shell .dna03-service-hero h1,.athena-site-shell .dna-services-hero h1,.athena-site-shell .dna04-process-intro h1,.athena-site-shell .dna04-about-copy h1,.athena-site-shell .dna-work-heading h1{font-size:clamp(32px,8.8vw,48px)}.athena-site-shell .detail-tile{padding:17px}.athena-site-shell .package-doc-toc nav{padding:12px}.athena-site-shell .package-doc-facts{padding:0 10px}}
 @media(prefers-reduced-motion:reduce){.athena-site-shell .athena-scroll-enter{animation:none!important}}
 
-/* Mobile contact strip: direct native links, reserved space and safe areas. */
+/* Restore three separate floating contact buttons on mobile. */
 @media(max-width:760px){
- .athena-site-shell:has(.agency-contact-dock){padding-bottom:calc(62px + env(safe-area-inset-bottom,0px))}
- html:has(.athena-site-shell .agency-contact-dock){scroll-padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
- .athena-site-shell .agency-contact-dock{position:fixed;inset:auto 0 0;z-index:69;width:100%;max-width:none;display:block;padding:0 12px env(safe-area-inset-bottom,0px);margin:0;background:#fff;border-top:1px solid #d4d4d4;box-shadow:0 -3px 16px #0000000d;visibility:visible!important;opacity:1!important;transform:none!important;pointer-events:auto!important}
+ .athena-site-shell .agency-contact-dock{position:fixed;inset:auto max(12px,env(safe-area-inset-right,0px)) max(14px,env(safe-area-inset-bottom,0px)) auto;z-index:95;width:auto;max-width:none;display:flex;flex-direction:column;align-items:flex-end;padding:0;margin:0;background:transparent;border:0;box-shadow:none;visibility:visible!important;opacity:1!important;transform:none!important;pointer-events:auto!important}
  .athena-site-shell .agency-contact-dock .athena-contact-single{display:none}
- .athena-site-shell .agency-contact-dock .agency-contact-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;align-items:stretch}
- .athena-site-shell .agency-contact-dock .agency-contact-action{display:flex;align-items:center;justify-content:center;gap:7px;width:auto;min-width:0;height:61px;min-height:44px;padding:8px 4px;margin:0;background:#fff;color:#171717;border:0;border-radius:0;box-shadow:none;transform:none;font-size:12px;font-weight:600;text-decoration:none}
- .athena-site-shell .agency-contact-dock .agency-contact-action+.agency-contact-action{border-left:1px solid #e3e3e3}
- .athena-site-shell .agency-contact-dock .agency-contact-action img{width:23px;height:23px;object-fit:contain}
- .athena-site-shell .agency-contact-dock .agency-contact-action>span{display:block;color:#171717;white-space:nowrap}
- .athena-site-shell:has(.agency-menu-backdrop.is-open) .agency-contact-dock,.athena-site-shell:has(.athena-contact-overlay) .agency-contact-dock{visibility:hidden!important;pointer-events:none!important}
+ .athena-site-shell .agency-contact-dock .agency-contact-shortcuts{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+ .athena-site-shell .agency-contact-dock .agency-contact-action{display:flex;align-items:center;justify-content:center;position:relative;width:48px;min-width:48px;height:48px;min-height:48px;padding:0;margin:0;border:1px solid #dedede;border-radius:14px;background:#fff;color:#171717;box-shadow:0 4px 12px #0000001a;touch-action:manipulation}
+ .athena-site-shell .agency-contact-dock .agency-contact-action-phone{background:#171717;color:#fff;border-color:#171717}
+ .athena-site-shell .agency-contact-dock .agency-contact-action img{display:block;width:30px;height:30px;object-fit:contain}
+ .athena-site-shell .agency-contact-dock .agency-contact-action>span{display:none}
+ .athena-site-shell:has(.agency-mobile-panel.is-open) .agency-contact-dock,.athena-site-shell:has(.athena-contact-overlay) .agency-contact-dock{visibility:hidden!important;pointer-events:none!important}
+ .athena-site-shell:has(.agency-mobile-panel.is-open) .agency-contact-dock .agency-contact-action,.athena-site-shell:has(.athena-contact-overlay) .agency-contact-dock .agency-contact-action{visibility:hidden!important;pointer-events:none!important}
 }
-@media(max-width:360px){.athena-site-shell .agency-contact-dock .agency-contact-action{font-size:11px;gap:4px}.athena-site-shell .agency-contact-dock .agency-contact-action img{width:20px;height:20px}}

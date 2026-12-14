@@ -9,9 +9,10 @@ test("Contact dialog retains all original contact destinations",()=>{
  assert.match(component,/aria-modal="true"/);
  assert.match(component,/previous.current\?\.focus\(\)/);
 });
-test("Mobile contact strip has direct links, safe area and reserved scroll space",()=>{
- assert.match(css,/padding-bottom:calc\(62px \+ env/);
- assert.match(css,/\.agency-contact-dock\{position:fixed;inset:auto 0 0/);
- assert.match(css,/\.agency-contact-action\{[^}]*min-height:44px/);
+test("Mobile contact buttons float independently on the right",()=>{
+ assert.match(css,/\.agency-contact-dock\{position:fixed;inset:auto max\(12px/);
+ assert.match(css,/\.agency-contact-shortcuts\{display:flex;flex-direction:column/);
+ assert.match(css,/\.agency-contact-action\{[^}]*width:48px;min-width:48px;height:48px/);
  assert.match(component,/max-width: 760px/);
+ assert.doesNotMatch(css,/grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
 });
