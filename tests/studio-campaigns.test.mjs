@@ -51,3 +51,14 @@ test("Campaign artwork uses existing project and product imagery rather than fab
  assert.match(css,/campaign-billboard/);
  assert.match(source,/closest\("\.campaign-chat-preview"\)/);
 });
+
+test("Approved poster images have responsive art, accessible links and an error fallback",()=>{
+ const source=read("components/home/StudioCampaigns.tsx");
+ for(const id of ["opening","experience","commerce"])for(const suffix of ["poster","art"])assert.ok(existsSync("public/campaigns/"+id+"-"+suffix+".webp"));
+ assert.match(source,/language==="vi"/);
+ assert.match(source,/offerAmount===990000/);
+ assert.match(source,/setFailedPosters/);
+ assert.match(source,/ResizeObserver/);
+ assert.match(source,/campaign-picture-link/);
+ assert.match(source,/Hình minh họa quảng cáo/);
+});

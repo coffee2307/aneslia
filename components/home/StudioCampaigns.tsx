@@ -1,6 +1,7 @@
 "use client";
 import {useEffect,useRef,useState} from "react";
 import Link from "next/link";
+import {useAthenaLanguage} from "@/components/i18n/AthenaLanguageProvider";
 import {CampaignChatPreview} from "./CampaignChatPreview";
 import {LocalizedTemplateImage} from "@/components/templates/LocalizedTemplateImage";
 import {PreviewImage} from "@/components/templates/PreviewImage";
@@ -35,8 +36,18 @@ function CampaignArt({id}:{id:typeof slides[number]["id"]}){
  </div>;
 }
 export function StudioCampaigns({inLibrary=false}:{inLibrary?:boolean}){
+ const {language}=useAthenaLanguage();
+ const track=useRef<HTMLDivElement>(null);
+ const [height,setHeight]=useState(0),[failedPosters,setFailedPosters]=useState<string[]>([]);
+ const posterAllowed=(id:string)=>language==="vi"&&id!=="ai"&&!failedPosters.includes(id)&&(id!=="opening"||(offer?.offerAmount===990000&&offer.standardAmount===1400000));
  const section=useRef<HTMLElement>(null);
  const [active,setActive]=useState(0),[visible,setVisible]=useState(false),[reduced,setReduced]=useState(false),[hovered,setHovered]=useState(false),[focused,setFocused]=useState(false),[documentVisible,setDocumentVisible]=useState(true);
+ useEffect(()=>{
+  const el=track.current?.children[active] as HTMLElement|undefined;if(!el)return;
+  const update=()=>setHeight(Math.ceil(el.getBoundingClientRect().height));update();
+  if(typeof ResizeObserver === "undefined"){window.addEventListener("resize",update);return()=>window.removeEventListener("resize",update)}
+  const observer=new ResizeObserver(update);observer.observe(el);return()=>observer.disconnect();
+ },[active,language,failedPosters]);
  const lastManual=useRef(0),touch=useRef<{x:number;y:number}|null>(null);
  const go=(index:number)=>{lastManual.current=Date.now();setActive((index+slides.length)%slides.length);};
  useEffect(()=>{
@@ -52,17 +63,17 @@ export function StudioCampaigns({inLibrary=false}:{inLibrary?:boolean}){
   const timer=window.setInterval(()=>{if(Date.now()-lastManual.current>=6500)setActive(i=>(i+1)%slides.length);},7000);
   return()=>window.clearInterval(timer);
  },[visible,reduced,hovered,focused,documentVisible]);
- return <section ref={section} className={"studio-campaigns campaign-editorial campaign-poster"+(inLibrary?" campaign-billboard":"")} aria-label="Ưu đãi và trải nghiệm nổi bật" onMouseEnter={()=>setHovered(true)} onMouseLeave={()=>setHovered(false)} onFocusCapture={()=>setFocused(true)} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget as Node))setFocused(false);}}>
+ return <section ref={section} className={"studio-campaigns campaign-editorial campaign-poster campaign-image-edition"+(inLibrary?" campaign-billboard":"")} aria-label="Ưu đãi và trải nghiệm nổi bật" onMouseEnter={()=>setHovered(true)} onMouseLeave={()=>setHovered(false)} onFocusCapture={()=>setFocused(true)} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget as Node))setFocused(false);}}>
   <div className={inLibrary?"campaign-billboard-inner":"container"}>
    <div className="studio-campaign-viewport" tabIndex={0} aria-label="Các banner có thể vuốt ngang" onKeyDown={e=>{if(e.target!==e.currentTarget)return;if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();go(active+(e.key==="ArrowRight"?1:-1));}}} onTouchStart={e=>{if((e.target as HTMLElement).closest(".campaign-chat-preview")){touch.current=null;lastManual.current=Date.now();return;}const t=e.touches[0];touch.current=t?{x:t.clientX,y:t.clientY}:null;lastManual.current=Date.now();}} onTouchCancel={()=>{touch.current=null;}} onTouchEnd={e=>{const start=touch.current,t=e.changedTouches[0];touch.current=null;if(!start||!t)return;const dx=t.clientX-start.x,dy=t.clientY-start.y;if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.2)go(active+(dx<0?1:-1));}}>
-    <div className="studio-campaign-track" data-active={active} style={{transform:"translate3d(-"+active*100+"%,0,0)"}}>
-    {slides.map((s,i)=><article key={s.id} className={"studio-campaign-card campaign-"+s.id} aria-label={s.label} aria-hidden={i!==active} inert={i!==active}>
+    <div ref={track} className="studio-campaign-track" data-active={active} style={{transform:"translate3d(-"+active*100+"%,0,0)",height:height||undefined}}>
+    {slides.map((s,i)=><article key={s.id} className={"studio-campaign-card campaign-"+s.id+(posterAllowed(s.id)?" campaign-has-poster":"")} aria-label={s.label} aria-hidden={i!==active} inert={i!==active}>
      <div className="studio-campaign-copy"><p className="studio-campaign-label">{s.label}</p><h2>{s.title}</h2>
       {s.id==="ai"&&<div className="campaign-ai-offer"><strong>3</strong><div><b>tháng</b><span>miễn phí vận hành AI</span></div></div>}
       {s.id==="opening"&&<div className="campaign-price"><div><del>{offer?.standardPrice}</del><span>−{offer?.percent}%</span></div><strong>{starter.price}</strong><small>Tiết kiệm {offer?.savings} · giá tiêu chuẩn sau ưu đãi</small></div>}
       <p>{s.text}</p><Link href={inLibrary&&s.id==="commerce"?"#template-collection":s.href} className="studio-campaign-cta">{s.cta}<span aria-hidden="true">→</span></Link>
      </div>
-     <CampaignArt id={s.id}/>
+     {posterAllowed(s.id)?<div className="campaign-picture-art"><Link className="campaign-picture-link" href={inLibrary&&s.id==="commerce"?"#template-collection":s.href} aria-label={s.id==="opening"?"Chọn gói Starter, 990.000đ, 1–3 trang, thanh toán sau bàn giao":s.cta}><picture><source media="(max-width:760px)" srcSet={"/campaigns/"+s.id+"-poster.webp"}/><img src={"/campaigns/"+s.id+"-art.webp"} alt={s.id==="opening"?"Ưu đãi khai trương: 990.000đ, giá tiêu chuẩn 1.400.000đ, giảm 29,3%, tiết kiệm 410.000đ. Thiết kế 1–3 trang, thanh toán sau bàn giao.":s.title+" "+s.text} width={960} height={1200} loading={i===0?"eager":"lazy"} decoding="async" onError={()=>setFailedPosters(prev=>prev.includes(s.id)?prev:[...prev,s.id])}/></picture></Link><span className="campaign-picture-caption">Hình minh họa quảng cáo</span></div>:<CampaignArt id={s.id}/> }
     </article>)}
     </div>
    </div>
