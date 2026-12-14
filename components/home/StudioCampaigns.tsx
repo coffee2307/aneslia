@@ -1,6 +1,7 @@
 "use client";
 import {useEffect,useRef,useState} from "react";
 import Link from "next/link";
+import {CampaignChatPreview} from "./CampaignChatPreview";
 import {LocalizedTemplateImage} from "@/components/templates/LocalizedTemplateImage";
 import {PreviewImage} from "@/components/templates/PreviewImage";
 import {websitePackages} from "@/lib/website-packages";
@@ -8,9 +9,9 @@ import {getPackagePromotion} from "@/lib/package-merchandising";
 
 const slides=[
  {id:"opening",label:"Ưu đãi khai trương",title:"Website riêng cho thương hiệu",text:"1–3 trang theo yêu cầu. Thanh toán sau bàn giao.",cta:"Chọn gói Starter",href:"/pricing/starter"},
- {id:"commerce",label:"Website bán hàng",title:"Đưa cửa hàng lên online.",text:"Giao diện sản phẩm rõ ràng, mua sắm thuận tiện trên mọi thiết bị.",cta:"Xem website mẫu",href:"/services/web-development/templates"},
- {id:"experience",label:"Dự án PHAM",title:"Một thương hiệu. Một bản sắc riêng.",text:"Khám phá thiết kế website thời trang với trải nghiệm sản phẩm và nhận diện đồng nhất.",cta:"Xem dự án PHAM",href:"/projects/pham"},
- {id:"ai",label:"Gói Signature",title:"Tư vấn khách hàng ngay trên website.",text:"Chatbot theo nhu cầu, trả lời từ nội dung được duyệt. Phí từ tháng thứ tư theo báo giá.",cta:"Xem gói Signature",href:"/pricing/signature"}
+ {id:"commerce",label:"Website bán hàng",title:"Cửa hàng của bạn. Ở mọi nơi.",text:"Website bán hàng riêng, tối ưu mọi thiết bị.",cta:"Xem website mẫu",href:"/services/web-development/templates"},
+ {id:"experience",label:"Dự án PHAM",title:"PHAM. Bản sắc không hòa lẫn.",text:"Khám phá website thời trang được thiết kế theo nhận diện riêng.",cta:"Xem dự án PHAM",href:"/projects/pham"},
+ {id:"ai",label:"Gói Signature",title:"Tư vấn ngay. Trên website.",text:"Chatbot theo dữ liệu được duyệt. Phí AI từ tháng thứ tư theo báo giá.",cta:"Xem gói Signature",href:"/pricing/signature"}
 ] as const;
 const starter=websitePackages[0];
 const offer=getPackagePromotion(starter.id,starter.price);
@@ -34,12 +35,7 @@ function CampaignArt({id}:{id:typeof slides[number]["id"]}){
  </div>;
  return <div className="campaign-art campaign-ai-art campaign-ai-new">
   <div className="campaign-ai-offer"><strong>3</strong><div><b>tháng</b><span>miễn phí vận hành AI</span></div></div>
-  <div className="campaign-ai-dialog" aria-label="Minh họa cuộc hội thoại chatbot">
-   <small>Minh họa chatbot</small>
-   <p className="campaign-ai-question">Tôi cần website cho cửa hàng.</p>
-   <p className="campaign-ai-answer">Bạn có thể xem các mẫu cửa hàng và chọn gói phù hợp với nhu cầu.</p>
-   <span className="campaign-ai-human">Hỗ trợ chuyển tiếp nhân viên</span>
-  </div>
+  <CampaignChatPreview/>
  </div>;
 }
 export function StudioCampaigns({inLibrary=false}:{inLibrary?:boolean}){

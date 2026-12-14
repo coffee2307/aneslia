@@ -238,3 +238,65 @@
  .campaign-billboard .campaign-ai-dialog small,.campaign-billboard .campaign-ai-human{font-size:9px}
  .campaign-billboard .campaign-ai-dialog p{padding:5px}
 }
+
+/* Billboard art direction: bold copy, purposeful imagery, functional sample chat. */
+.campaign-editorial .studio-campaign-card{min-height:clamp(390px,33vw,520px)}
+.campaign-editorial .studio-campaign-copy h2{font-size:clamp(34px,4.1vw,65px);line-height:1.04;letter-spacing:-.055em}
+.campaign-editorial .studio-campaign-copy{gap:16px}
+.campaign-editorial .campaign-commerce{background:#e9dfcf;color:#211d18}
+.campaign-editorial .campaign-commerce .studio-campaign-label{color:#65523b}
+.campaign-editorial .campaign-store-new{background:#d6c2a7;padding:28px 24px 32px;align-items:center}
+.campaign-editorial .campaign-store-photo{width:110%;max-width:none;flex:none;aspect-ratio:1.6;transform:translateX(-7%);box-shadow:0 14px 32px #241b1826}
+.campaign-editorial .campaign-store-phone{position:absolute;right:6%;bottom:9%;width:23%;aspect-ratio:.49;overflow:hidden;border:4px solid #25221e;border-radius:12px;background:#fff}
+.campaign-editorial .campaign-experience,.campaign-editorial .campaign-pham-art{background:#101010}
+.campaign-editorial .campaign-pham-desktop{width:110%;flex:none;transform:translateX(-5%);aspect-ratio:1.6}
+.campaign-editorial .campaign-pham-phone{width:25%;right:7%;bottom:9%;border:3px solid #aaa;box-shadow:none}
+.campaign-editorial .campaign-ai{background:#25211e;color:#fff;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+.campaign-editorial .campaign-ai-new{background:#e9dfca;display:flex;justify-content:center;align-items:center;padding:24px 34px;gap:14px}
+.campaign-editorial .campaign-ai-offer{display:flex;align-items:center;gap:14px;width:100%;max-width:410px}
+.campaign-editorial .campaign-ai-offer>strong{font-size:clamp(76px,8vw,118px);line-height:.82}
+.campaign-editorial .campaign-ai-offer b{font-size:clamp(25px,3vw,40px)}
+.campaign-editorial .campaign-ai-offer span{font-size:clamp(14px,1.6vw,22px);line-height:1.15}
+.campaign-chat-preview{width:100%;max-width:410px;background:#fff;border:1px solid #c6c0b5;border-radius:16px;overflow:hidden;color:#171717;box-shadow:0 10px 24px #251d151a;display:flex;flex-direction:column;text-align:left;touch-action:pan-y}
+.campaign-chat-head{display:flex;gap:10px;align-items:center;padding:12px 14px;border-bottom:1px solid #e5e5e5}
+.campaign-chat-head>div{flex:1;min-width:0;display:grid;gap:3px}
+.campaign-chat-head strong{font-size:13px;line-height:1.2}
+.campaign-chat-head small{font-size:10px;color:#626262;line-height:1.3}
+.campaign-chat-avatar,.campaign-chat-mini-avatar{background:#171717;color:#fff;display:grid;place-items:center;font-weight:700;flex:none;border-radius:50%;width:32px;height:32px;font-size:14px}
+.campaign-chat-mini-avatar{width:21px;height:21px;font-size:10px;margin-top:3px}
+.campaign-chat-body{display:grid;gap:10px;padding:12px 14px;min-height:108px;align-content:start}
+.campaign-chat-body p{margin:0;font-size:12px;line-height:1.45;overflow-wrap:anywhere}
+.campaign-chat-customer{justify-self:end;max-width:90%;background:#171717;color:#fff;padding:9px 12px;border-radius:12px 12px 3px 12px}
+.campaign-chat-reply{display:flex;align-items:flex-start;gap:7px}
+.campaign-chat-reply p{background:#f3f3f3;color:#272727;border-radius:3px 12px 12px 12px;padding:9px 12px;max-width:90%}
+.campaign-chat-options{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 9px}
+.campaign-chat-options button{min-height:36px;border:1px solid #d6d6d6;border-radius:20px;padding:5px 11px;font-size:11px;font-weight:600;color:#222;background:#fff;cursor:pointer}
+.campaign-chat-options button[aria-pressed=true]{background:#eee9df;border-color:#b3a48a}
+.campaign-chat-compose{display:flex;align-items:center;margin:0 12px 12px;border:1px solid #ddd;border-radius:24px;padding:3px 4px 3px 11px;gap:5px}
+.campaign-chat-compose input{min-width:0;flex:1;border:0;background:transparent;color:#171717;padding:5px 0;font-size:12px;outline-offset:3px}
+.campaign-chat-compose button{display:grid;place-items:center;flex:none;width:34px;height:34px;border:0;border-radius:50%;background:#171717;color:#fff;cursor:pointer}
+.campaign-chat-compose button:disabled{opacity:.45;cursor:default}
+.campaign-billboard .studio-campaign-copy h2{font-size:clamp(34px,3.9vw,61px)}
+@media(max-width:760px){
+ .campaign-editorial .studio-campaign-card{min-height:0}
+ .campaign-editorial .studio-campaign-copy{gap:10px}
+ .campaign-editorial .studio-campaign-copy h2{font-size:clamp(26px,7.5vw,36px)}
+ .campaign-editorial .campaign-store-new,.campaign-editorial .campaign-pham-art{padding:12px 12px 27px}
+ .campaign-editorial .campaign-ai-new{height:auto;padding:16px 20px;gap:12px}
+ .campaign-editorial .campaign-ai-offer>strong{font-size:72px}
+ .campaign-chat-preview{max-width:400px}
+ .campaign-chat-compose input{font-size:16px}
+ .campaign-billboard .studio-campaign-card{min-height:0}
+ .campaign-billboard .studio-campaign-copy h2{font-size:clamp(21px,5.7vw,32px)}
+ .campaign-billboard .campaign-ai{display:flex;flex-direction:column;background:#25211e}
+ .campaign-billboard .campaign-ai .studio-campaign-copy{padding:20px 18px 14px;gap:9px;flex:none}
+ .campaign-billboard .campaign-ai .studio-campaign-copy h2{font-size:clamp(24px,7vw,36px);max-width:20ch}
+ .campaign-billboard .campaign-ai .studio-campaign-copy>p:not(.studio-campaign-label){font-size:13px}
+ .campaign-billboard .campaign-ai .campaign-ai-new{order:0;align-items:center;padding:16px 18px 20px;gap:12px}
+ .campaign-billboard .campaign-ai-offer{flex-wrap:nowrap;gap:12px}
+ .campaign-billboard .campaign-ai-offer>strong{font-size:68px}
+ .campaign-billboard .campaign-ai-offer b{font-size:24px}
+ .campaign-billboard .campaign-ai-offer span{font-size:14px}
+ .campaign-billboard .campaign-store-photo,.campaign-billboard .campaign-pham-desktop{width:125%;aspect-ratio:1.6}
+ .campaign-billboard .campaign-pham-phone{width:34%}
+}

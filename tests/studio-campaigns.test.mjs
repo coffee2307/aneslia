@@ -8,7 +8,7 @@ test("Homepage campaigns use actual screenshots and link to real routes",()=>{
  for(const slug of ["modern-corporate","pet-store","auto-showroom","creative-studio","commerce-standard"])assert.ok(existsSync("public/template-previews/"+slug+".jpg"));
  for(const path of ["/pricing/starter","/pricing/signature","/projects/pham","/services/web-development/templates"])assert.ok(source.includes(path));
  assert.match(source,/prefers-reduced-motion/);assert.match(source,/IntersectionObserver/);assert.match(source,/clearInterval/);
- assert.doesNotMatch(source,/Tạm dừng chuyển banner|setPaused/);assert.match(read("app/services/web-development/templates/page.tsx"),/<StudioCampaigns inLibrary\/>/);assert.doesNotMatch(source,/mclaren-poster.webp/);assert.match(source,/pham-product-hires.webp/);assert.match(source,/Minh họa chatbot/);assert.match(source,/setActive\(\(index\+slides.length\)%slides.length\)/);assert.match(source,/onTouchEnd=/);assert.match(source,/getPackagePromotion/);assert.ok(existsSync("public/portfolio/pham-product-hires.webp"));assert.ok(existsSync("public/portfolio/pham-product-mobile-hires.webp"));
+ assert.doesNotMatch(source,/Tạm dừng chuyển banner|setPaused/);assert.match(read("app/services/web-development/templates/page.tsx"),/<StudioCampaigns inLibrary\/>/);assert.doesNotMatch(source,/mclaren-poster.webp/);assert.match(source,/pham-product-hires.webp/);assert.match(source,/<CampaignChatPreview\/>/);assert.match(source,/setActive\(\(index\+slides.length\)%slides.length\)/);assert.match(source,/onTouchEnd=/);assert.match(source,/getPackagePromotion/);assert.ok(existsSync("public/portfolio/pham-product-hires.webp"));assert.ok(existsSync("public/portfolio/pham-product-mobile-hires.webp"));
 });
 test("Public service pages no longer use numbered decorative labels",()=>{
  assert.doesNotMatch(read("app/services/[slug]/page.tsx"),/DỊCH VỤ ATHENA \/|index-circle|\/ ATHENA/);
@@ -24,4 +24,12 @@ test("Library billboard removes arrow controls only in the library and spans the
  assert.equal((source.match(/!inLibrary&&<button type="button" aria-label="Banner /g)||[]).length,2);
  assert.match(css,/\.campaign-billboard>\.campaign-billboard-inner\{width:100%;max-width:none;margin:0;padding:0/);
  assert.match(css,/\.campaign-billboard \.studio-campaign-viewport\{border-radius:0/);
+});
+
+test("Campaign chatbot is an interactive, clearly labelled local sample",()=>{
+ const chat=read("components/home/CampaignChatPreview.tsx");
+ assert.match(chat,/Bản demo · Phản hồi mẫu/);
+ assert.match(chat,/onSubmit=/);
+ assert.match(chat,/onClick=\{\(\)=>setSample\(item\)\}/);
+ assert.doesNotMatch(chat,/fetch\(|localStorage|sessionStorage/);
 });
