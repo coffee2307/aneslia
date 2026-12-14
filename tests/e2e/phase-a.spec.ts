@@ -16,21 +16,16 @@ test("CTA dẫn đến hành động khác nhau theo ngữ cảnh, không quay l
 test("Các nút liên hệ luôn là đường dẫn thật và header có số điện thoại",async({page,isMobile})=>{
  await page.goto("/");
  const dock=page.getByRole("navigation",{name:"Liên hệ nhanh"});
- await expect(dock.locator("a")).toHaveCount(3);
- if(isMobile){
-  const toggle=dock.locator(".agency-contact-toggle");
-  await expect(toggle).toHaveAttribute("aria-expanded","false");
-  await toggle.click();
-  await expect(toggle).toHaveAttribute("aria-expanded","true");
+ const trigger=dock.getByRole("button",{name:"Liên hệ",exact:true});
+ await expect(trigger).toBeVisible();
+ expect((await trigger.boundingBox())?.height).toBeGreaterThanOrEqual(44);
+ await trigger.click();
+ const dialog=page.getByRole("dialog");
+ for(const [channel,pattern,target] of [["Gọi điện",/Mở ứng dụng gọi điện/,"tel:+84965747147"],["WhatsApp",/Mở WhatsApp/,"https://wa.me/84965747147"],["Zalo",/Mở Zalo/,"https://zalo.me/0965747147"]] as const){
+  await dialog.getByRole("button",{name:channel,exact:true}).click();
+  await expect(dialog.getByRole("link",{name:pattern})).toHaveAttribute("href",target);
  }
- for(const [pattern,target] of [[/Gọi điện/,"tel:+84965747147"],[/WhatsApp/,"https://wa.me/84965747147"],[/Zalo/,"https://zalo.me/0965747147"]] as const){
-  const link=dock.getByRole("link",{name:pattern});
-  await expect(link).toBeVisible();
-  await expect(link).toHaveAttribute("href",target);
-  const geometry=await link.boundingBox();
-  expect(geometry?.width).toBeGreaterThanOrEqual(44);
-  expect(geometry?.height).toBeGreaterThanOrEqual(44);
- }
+ await dialog.getByRole("button",{name:"Đóng cửa sổ liên hệ"}).click();
  if(!isMobile){
   await expect(page.locator(".agency-topline-contacts a[href='tel:+84965747147']")).toBeVisible();
   await expect(page.locator(".agency-topline-contacts a[href='mailto:coffee2307@gmail.com']")).toBeVisible();

@@ -12,6 +12,7 @@ const channels:{id:Channel;label:string;href:string;qr?:string;icon?:string}[]=[
 ];
 export function ContactDock(){
  const [active,setActive]=useState<Channel|null>(null);
+ const trigger=useRef<HTMLButtonElement>(null);
  const [copied,setCopied]=useState(false);
  const [footerVisible,setFooterVisible]=useState(false);
  useEffect(()=>{
@@ -65,6 +66,7 @@ export function ContactDock(){
  const choice=channels.find(c=>c.id===active);
  return <>
   <nav className={footerVisible?"agency-contact-dock is-footer-visible":"agency-contact-dock"} aria-label="Liên hệ nhanh">
+   <button className="athena-contact-single" ref={trigger} type="button" onClick={()=>{previous.current=trigger.current;setCopied(false);setActive("zalo");}}><Icon name="message" size={17}/> Liên hệ</button>
    <div className="agency-contact-shortcuts">
     {channels.filter(c=>c.id!=="email").map(c=><a key={c.id} href={c.href}
       className={"agency-contact-action agency-contact-action-"+c.id}

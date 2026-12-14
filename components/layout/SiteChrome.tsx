@@ -5,9 +5,6 @@ import {Navbar} from "@/components/layout/Navbar";
 import {AuthSessionProvider} from "@/components/auth/AuthSessionProvider";
 import {Footer} from "@/components/layout/Footer";
 import {ContactDock} from "@/components/layout/ContactDock";
-import {ExperienceEffects} from "@/components/experience/ExperienceEffects";
-import {PageTransition} from "@/components/experience/PageTransition";
-import {AthenaPointerResponse} from "@/components/experience/AthenaPointerResponse";
 import {TemplateLocaleBridge} from "@/components/templates/TemplateLocaleBridge";
 import {TemplateExperienceInfo} from "@/components/templates/TemplateExperienceInfo";
 import {AthenaLanguageProvider} from "@/components/i18n/AthenaLanguageProvider";
@@ -26,10 +23,9 @@ export function SiteChrome({children}:{children:ReactNode}){
  }
  return <AthenaLanguageProvider><AuthSessionProvider>
   <Navbar/>
-  <main id="main-content"><PageTransition>{children}</PageTransition></main>
-  <Footer/>
+  <main id="main-content">{children}</main>
   <ContactDock/>
-  <ExperienceEffects/>
-  <AthenaPointerResponse/>
+  <Footer/>
+
  </AuthSessionProvider></AthenaLanguageProvider>;
 }

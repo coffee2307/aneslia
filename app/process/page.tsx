@@ -1,7 +1,5 @@
 import {ProcessBlueprint} from "@/components/experience/ProcessBlueprint";
-import {ProcessJourney} from "@/components/experience/ProcessJourney";
 import Link from "next/link";
-import {Icon} from "@/components/ui/Icon";
 import {createMetadata} from "@/lib/metadata";
 
 export const metadata=createMetadata(
@@ -27,12 +25,12 @@ const faqs=[
 ];
 export default function WorkflowPage(){
  return <main className="dna04-process">
-  <section className="dna04-process-intro"><div className="container"><div className="dna04-process-index"><span>ATHENA / THE WORKING METHOD</span><span>EST. BY PROBLEM, NOT BY TEMPLATE</span></div>
-   <div className="dna04-process-intro-grid"><div><p>THE MAKING OF AN IDEA</p><h1>Từ một<br/><em>câu hỏi.</em><br/>Đến sản phẩm.</h1></div><div className="dna04-process-intro-aside"><div className="dna04-process-track" aria-hidden="true"><i/><i/><i/><i/><i/><i/></div><p>Chúng tôi không mở đầu bằng một mẫu giao diện. Trước tiên cần hiểu vấn đề, thống nhất đầu ra, rồi từng bước xây dựng và kiểm chứng.</p><a href="#journey">Khám phá sáu bước <span aria-hidden="true">↓</span></a></div></div>
+  <section className="dna04-process-intro"><div className="container">
+   <div className="dna04-process-intro-grid"><div><h1>Quy trình làm website</h1></div><div className="dna04-process-intro-aside"><p>Sáu bước từ tư vấn đến bàn giao. Mỗi bước ghi rõ việc cần làm và kết quả bạn nhận được.</p></div></div>
   </div></section>
   <section id="journey" className="dna04-process-journey"><div className="container"><ProcessBlueprint stages={stages}/></div></section>
-  <section className="dna04-process-commercial"><div className="container"><span>BEFORE WE START / A CLEAR AGREEMENT</span><div><h2>Không có<br/><em>chi phí mơ hồ.</em></h2><p>Mỗi báo giá dựa trên phạm vi, mức độ phức tạp, tích hợp, nội dung, tiêu chí nghiệm thu và phương án hỗ trợ. Không tự phát sinh công việc có phí khi chưa được xác nhận.</p><Link href="/pricing">Cách Athena xây dựng báo giá →</Link></div></div></section>
-  <section className="dna04-process-questions"><div className="container"><div className="dna04-section-heading"><span>THE QUESTIONS / 06</span><h2>Trước khi hợp tác,<br/><em>bạn nên biết.</em></h2></div><div className="dna04-process-accordion">{faqs.map(([q,a],i)=><details key={q}><summary><span>{String(i+1).padStart(2,"0")}</span>{q}<b aria-hidden="true">+</b></summary><p>{a}</p></details>)}</div></div></section>
-  <section className="dna04-process-ending"><div className="container"><span>THE NEXT STEP IS YOURS</span><h2>Hãy gửi vấn đề.<br/><em>Chúng tôi giúp làm rõ hướng đi.</em></h2><Link href="/contact">Bắt đầu bằng cuộc trao đổi →</Link></div></section>
+  <section className="dna04-process-commercial"><div className="container"><div><h2>Chi phí và thanh toán</h2><p>Mỗi báo giá dựa trên phạm vi, mức độ phức tạp, tích hợp, nội dung, tiêu chí nghiệm thu và phương án hỗ trợ. Không tự phát sinh công việc có phí khi chưa được xác nhận.</p><Link href="/pricing">Cách Athena xây dựng báo giá →</Link></div></div></section>
+  <section className="dna04-process-questions"><div className="container"><div className="dna04-section-heading"><h2>Câu hỏi thường gặp</h2></div><div className="dna04-process-accordion">{faqs.map(([q,a],i)=><details key={q}><summary><span>{String(i+1).padStart(2,"0")}</span>{q}<b aria-hidden="true">+</b></summary><p>{a}</p></details>)}</div></div></section>
+  <section className="dna04-process-ending"><div className="container"><h2>Gửi yêu cầu làm website</h2><Link href="/contact">Bắt đầu bằng cuộc trao đổi →</Link></div></section>
  </main>;
 }

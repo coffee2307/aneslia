@@ -119,8 +119,9 @@ export function McLarenShowroomScene({preset,enabled=true,scrollRootId,onRequest
  useEffect(()=>{
   const canvas=canvasRef.current;
   if(!canvas||!enabled)return;
-  const slowTimer=window.setTimeout(()=>setSlow(true),8500);
-  const finishLoading=()=>window.clearTimeout(slowTimer);
+  const slowTimer=window.setTimeout(()=>setSlow(true),5500);
+  const deadline=window.setTimeout(()=>setStatus("fallback"),12000);
+  const finishLoading=()=>{window.clearTimeout(slowTimer);window.clearTimeout(deadline);};
   const motion=window.matchMedia("(prefers-reduced-motion: reduce)");
   if(motion.matches){setStatus("fallback");finishLoading();return;}
   const mobileQuery=window.matchMedia("(max-width:760px)");

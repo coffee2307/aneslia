@@ -8,7 +8,7 @@ test("A customer can identify a need and explore three authentic services withou
  await expect(cards.nth(0)).toContainText("Thiết kế website");
  await expect(cards.nth(1)).toContainText("Chăm sóc website");
  await expect(cards.nth(2)).toContainText("Tích hợp AI");
- await expect(page.locator(".dna-home-hero a[href='/pricing']")).toBeVisible();
+ await expect(page.locator(".dna-home-hero a[href='/start?package=starter']")).toBeVisible();
  await expect(page.locator(".dna-product-lab")).toContainText("chưa mở bán");
  await expect(page.locator("#website-mau")).toContainText("Website mẫu");
  await expect(page.locator("#website-mau .home-demo-card")).toHaveCount(4);
@@ -36,7 +36,7 @@ test("Vietnamese display typography uses a single locally bundled family without
  await page.evaluate(()=>document.fonts.ready);
  const metrics=await page.evaluate(async()=>{
   await document.fonts.load('italic 400 36px "Be Vietnam Pro"','Đặng Nguyễn ễ ệ ứ ự');
-  const footer=document.querySelector(".agency-footer-cta h2 span");
+  const footer=document.querySelector(".agency-footer-cta h2");
   const italics=document.querySelector(".page-hero h1 em");
   const h1=document.querySelector(".dna-home-hero-copy h1");
   const footerStyle=footer?getComputedStyle(footer):null;

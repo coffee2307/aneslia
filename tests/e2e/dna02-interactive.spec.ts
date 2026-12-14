@@ -24,11 +24,11 @@ for(const width of [320,390,428,768,1440]){
   });
   test("process stages are selected and readable on mobile",async({page})=>{
    await page.goto("/process");
-   const steps=page.locator(".dna02-journey-stop");
+   const steps=page.locator(".athena-process-step");
    await expect(steps).toHaveCount(6);
-   await steps.nth(4).click();
-   await expect(page.locator(".dna02-journey-scene h3")).toContainText("Kiểm thử");
-   await expect(page.locator(".dna02-journey-deliverable")).toContainText("nghiệm thu");
+   await steps.nth(4).locator("summary").click();
+   await expect(steps.nth(4).locator("h2")).toContainText("Kiểm thử");
+   await expect(steps.nth(4).locator(".athena-step-output")).toContainText("nghiệm thu");
    expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(2);
   });
   test("about principles switch without hiding the next action",async({page})=>{

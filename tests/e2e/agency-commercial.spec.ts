@@ -63,26 +63,26 @@ test("Footer and contact shortcuts expose phone, email, WhatsApp and Zalo links"
  await expect(page.locator(".agency-footer-contact a[href='mailto:coffee2307@gmail.com']")).toBeVisible();
  await expect(page.locator(".agency-footer-column a[href='/legal/service-policy']")).toBeVisible();
  const dock=page.getByRole("navigation",{name:"Liên hệ nhanh"});
- if(isMobile){
-  // Three independent contact actions remain directly visible on mobile.
-  await expect(dock.locator(".agency-contact-toggle")).toHaveCount(0);
-  await expect(dock.getByRole("link")).toHaveCount(3);
-  await expect(dock.getByRole("link").first()).toBeVisible();
- }
- await expect(dock.getByRole("link",{name:/Gọi điện/})).toHaveAttribute("href","tel:+84965747147");
- await expect(dock.getByRole("link",{name:/WhatsApp/})).toHaveAttribute("href","https://wa.me/84965747147");
- await expect(dock.getByRole("link",{name:/Zalo/})).toHaveAttribute("href","https://zalo.me/0965747147");
- await expect(dock.getByRole("link")).toHaveCount(3);
+ await dock.getByRole("button",{name:"Liên hệ",exact:true}).click();
+ const dialog=page.getByRole("dialog");
+ await expect(dialog).toBeVisible();
+ await expect(dialog.getByRole("link",{name:"Mở Zalo"})).toHaveAttribute("href","https://zalo.me/0965747147");
+ await dialog.getByRole("button",{name:"WhatsApp",exact:true}).click();
+ await expect(dialog.getByRole("link",{name:"Mở WhatsApp"})).toHaveAttribute("href","https://wa.me/84965747147");
+ await dialog.getByRole("button",{name:"Gọi điện",exact:true}).click();
+ await expect(dialog.getByRole("link",{name:"Mở ứng dụng gọi điện"})).toHaveAttribute("href","tel:+84965747147");
+ await page.keyboard.press("Escape");
+ await expect(dialog).not.toBeVisible();
  await page.goto("/contact");
  await expect(page.locator("main")).not.toContainText("Các liên kết nhắn tin chỉ hoạt động nếu tài khoản tương ứng");
 });
 
 test("Business process and pricing pages explain deliverables, customer responsibilities and cost scope",async({page})=>{
  await page.goto("/process");
- await expect(page.getByRole("heading",{level:1})).toContainText("Từ một");
- await expect(page.locator(".dna04-blueprint-steps button")).toHaveCount(6);
- await expect(page.locator(".dna04-blueprint-chapter")).toHaveCount(6);
- await expect(page.locator(".dna04-process-commercial")).toContainText("chi phí mơ hồ");
+ await expect(page.getByRole("heading",{level:1})).toContainText("Quy trình làm website");
+ await expect(page.locator(".athena-process-step summary")).toHaveCount(6);
+ await expect(page.locator(".athena-process-step")).toHaveCount(6);
+ await expect(page.locator(".dna04-process-commercial")).toContainText("Chi phí và thanh toán");
  await page.locator(".dna04-process-commercial a[href='/pricing']").click();
  await expect(page).toHaveURL(/\/pricing$/);
  await expect(page.locator(".agency-price-card")).toHaveCount(3);

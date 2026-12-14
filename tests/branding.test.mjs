@@ -28,11 +28,11 @@ test("core UI copy and accessibility language are Vietnamese",async()=>{
  const layout=await readFile(src("app/layout.tsx"),"utf8");
  assert.match(home,/Website cho/);
  assert.match(layout,/html lang="vi"/);
- assert.match(home,/THIẾT KẾ WEBSITE/);
+ assert.match(home,/Website một trang từ/);
  assert.match(home,/Dịch vụ/);
  assert.match(home,/AthenaServiceShowcase/);
  assert.match(home,/dna-services-grid|AthenaServiceShowcase/);
- assert.match(home,/Xem bảng giá/);
+ assert.match(home,/Chọn gói 990.000đ/);
  assert.match(home,/Product Lab và SitePulse hiện ở giai đoạn nghiên cứu, chưa mở bán/);
  assert.match(home,/HomeTemplateShowcase/);
  assert.doesNotMatch(home,/không phải danh sách hợp đồng khách hàng Athena/);

@@ -5,7 +5,7 @@ import {getTemplate,templates} from "@/lib/templates";
 import {LocalizedTemplateImage} from "@/components/templates/LocalizedTemplateImage";
 import {useAthenaLanguage} from "@/components/i18n/AthenaLanguageProvider";
 const groups=[
- {id:"featured",label:"Nổi bật",slugs:["creative-studio","modern-corporate","commerce-standard","auto-showroom"]},
+ {id:"featured",label:"Nổi bật",slugs:["architecture-studio","commerce-standard","auto-showroom","modern-corporate"]},
  {id:"business",label:"Doanh nghiệp",slugs:["modern-corporate","construction-firm","saas-product","architecture-studio"]},
  {id:"commerce",label:"Bán hàng",slugs:["commerce-standard","fashion-archive","pet-store","hospitality-booking"]},
  {id:"creative",label:"Sáng tạo",slugs:["creative-studio","campaign-landing","architecture-studio","digital-creators"]},

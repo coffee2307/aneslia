@@ -14,17 +14,17 @@ export default function Pricing(){
   <section className="page-hero"><div className="container">
 
    <h1>Bảng giá website</h1>
-   <div className="page-hero-lede"><p>Chọn theo số trang, nhu cầu và ngân sách. Athena xác nhận tổng chi phí, thời gian và nội dung bàn giao trước khi bắt đầu.</p><Link href="/start" className="pill-link pill-dark">Nhận tư vấn báo giá <Icon name="arrow-right" size={18}/></Link></div>
+   <div className="page-hero-lede"><p>Giá theo số trang và chức năng. Tổng chi phí được xác nhận trước khi làm.</p><Link href="/start" className="pill-link pill-dark">Nhận tư vấn báo giá <Icon name="arrow-right" size={18}/></Link></div>
   </div></section>
   <section className="page-section" aria-labelledby="website-packages"><div className="container">
 
-   <h2 id="website-packages" className="agency-faq-title">Các gói thiết kế</h2>
+   <h2 id="website-packages" className="sr-only">Các gói thiết kế</h2>
    <WebsitePackageCards/>
   </div></section>
   <section className="page-section athena-price-details"><div className="container"><h2 className="agency-faq-title">Chi phí ngoài thiết kế</h2><div className="athena-cost-list"><div><strong>Tên miền</strong><p>Phí mua và gia hạn theo đuôi tên miền bạn chọn.</p></div><div><strong>Hosting</strong><p>Phí máy chủ tùy dung lượng và lượt truy cập; có thể dùng gói miễn phí nếu phù hợp.</p></div><div><strong>Chỉnh sửa và bảo trì</strong><p>Số vòng chỉnh sửa, quyền sở hữu, thông tin bàn giao và thời hạn hỗ trợ được ghi trong báo giá.</p></div></div><p className="athena-sales-note">Không có khoản phí ngoài báo giá được tự động thu. Tổng chi phí năm đầu và chi phí gia hạn sẽ được xác nhận riêng.</p></div></section>
   <section className="page-section"><div className="container">
-   <p className="section-index"><span className="index-circle">01</span> NHỮNG YẾU TỐ CẦN BIẾT</p>
-   <h2 className="agency-faq-title">Mỗi bài toán cần<br/><span>một phạm vi riêng.</span></h2>
+
+   <h2 className="agency-faq-title">Cách tính giá theo dịch vụ</h2>
    <div className="agency-price-grid">{groups.map((g,i)=><article key={g.name} className="agency-price-card">
     <span>{String(i+1).padStart(2,"0")} / DỊCH VỤ</span><h3>{g.name}</h3>
     <strong>Thông tin cần khảo sát</strong><p>{g.need}</p>
@@ -32,10 +32,10 @@ export default function Pricing(){
    </article>)}</div>
   </div></section>
   <section className="page-section agency-section-muted"><div className="container">
-   <p className="section-index"><span className="index-circle">02</span> MỘT BẢN ĐỀ XUẤT NÊN GỒM</p>
+   <h2 className="agency-faq-title">Nội dung báo giá</h2>
    <div className="agency-pricing-inclusions">{["Mục tiêu và phạm vi công việc","Danh sách màn hình/tính năng/hạng mục","Mốc thời gian và đầu mối xác nhận","Cách kiểm thử, nghiệm thu, bàn giao","Số vòng chỉnh sửa và điều kiện thay đổi phạm vi","Chi phí dịch vụ, chi phí bên thứ ba và điều khoản hỗ trợ"].map((item,i)=><div key={item}><span>{String(i+1).padStart(2,"0")}</span><p>{item}</p><Icon name="check" size={19}/></div>)}</div>
    <p className="agency-pricing-caveat">Tên miền, hosting, dịch vụ email, API và các phần mềm thứ ba không mặc nhiên được bao gồm trong báo giá. Mỗi khoản phát sinh phải được thể hiện rõ trước khi bạn đồng ý.</p>
   </div></section>
-  <section className="agency-final-cta"><div className="container"><p>KHÔNG CẦN TÀI LIỆU PHỨC TẠP</p><h2>Chỉ cần nói rõ<br/>điều bạn muốn giải quyết.</h2><Link href="/contact">Gửi tình trạng và mục tiêu <Icon name="arrow-right" size={18}/></Link></div></section>
+  <section className="agency-final-cta"><div className="container"><h2>Nhận báo giá</h2><Link href="/contact">Gửi tình trạng và mục tiêu <Icon name="arrow-right" size={18}/></Link></div></section>
  </div>;
 }

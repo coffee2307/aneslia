@@ -3,7 +3,7 @@ import {useState} from "react";
 import {LocalizedTemplateImage} from "@/components/templates/LocalizedTemplateImage";
 import {useAthenaLanguage} from "@/components/i18n/AthenaLanguageProvider";
 import Link from "next/link";
-const previews=[{slug:"creative-studio",name:"Studio sáng tạo"},{slug:"pet-store",name:"Cửa hàng"}] as const;
+const previews=[{slug:"architecture-studio",name:"Kiến trúc"},{slug:"pet-store",name:"Cửa hàng"}] as const;
 export function AthenaHeroStage(){
  const [active,setActive]=useState(0);
  const {language}=useAthenaLanguage();
