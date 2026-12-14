@@ -15,6 +15,16 @@ export function ContactDock(){
  const trigger=useRef<HTMLButtonElement>(null);
  const [copied,setCopied]=useState(false);
  const [footerVisible,setFooterVisible]=useState(false);
+ const [attention,setAttention]=useState(false);
+ useEffect(()=>{
+  let reset:number|undefined;
+  const timer=window.setInterval(()=>{
+   if(document.hidden||active||window.matchMedia("(prefers-reduced-motion: reduce)").matches||document.querySelector(".agency-mobile-panel.is-open"))return;
+   setAttention(true);
+   reset=window.setTimeout(()=>setAttention(false),2800);
+  },300000);
+  return()=>{window.clearInterval(timer);if(reset!==undefined)window.clearTimeout(reset);setAttention(false)};
+ },[active]);
  useEffect(()=>{
   const footer=document.querySelector(".agency-footer");
   if(!footer||typeof IntersectionObserver==="undefined")return;
@@ -67,7 +77,7 @@ export function ContactDock(){
  return <>
   <nav className={footerVisible?"agency-contact-dock is-footer-visible":"agency-contact-dock"} aria-label="Liên hệ nhanh">
    <button className="athena-contact-single" ref={trigger} type="button" onClick={()=>{previous.current=trigger.current;setCopied(false);setActive("zalo");}}><Icon name="message" size={17}/> Liên hệ</button>
-   <div className="agency-contact-shortcuts">
+   <div className="agency-contact-shortcuts" data-contact-attention={attention?"true":undefined}>
     {channels.filter(c=>c.id!=="email").map(c=><a key={c.id} href={c.href}
       className={"agency-contact-action agency-contact-action-"+c.id}
       aria-label={c.id==="phone"?"Gọi điện trực tiếp cho Athena":"Mở "+c.label+" với số liên hệ Athena"}

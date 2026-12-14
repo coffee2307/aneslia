@@ -6,7 +6,7 @@ import {publicProjects} from "@/data/projects";
 export const metadata={title:"Dự án đã xây dựng | Athena Studio",description:"Khám phá PHAM, ECONITH và Digital Creators: các dự án do người sáng lập Athena Studio phát triển. Hình ảnh công khai và hồ sơ từng dự án."};
 
 export default function ProjectsPage(){
- return <div className="ae-projects dna-work-page">
+ return <div className="ae-projects dna-work-page athena-projects-refined">
   <header className="dna-work-hero">
    <div className="container dna-work-hero-grid">
     <div className="dna-work-heading">

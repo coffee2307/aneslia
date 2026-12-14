@@ -28,7 +28,7 @@ export default async function ProjectArticle({params}:Props){
  if(!p)notFound();
  const others=publicProjects.filter(item=>item.slug!==p.slug);
  const hasScreenshots=p.gallery.some(item=>item.rightsVerified);
- return <div className="ae-article">
+ return <div className="ae-article athena-project-detail-refined">
   <div className="ae-article-shell">
    <aside className="ae-article-navigation" aria-label="Mục lục hồ sơ dự án">
     <div className="ae-article-sticky">

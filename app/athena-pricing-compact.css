@@ -139,3 +139,82 @@
 @keyframes pricing-group-rise{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
 .pricing-group-enter{animation:pricing-group-rise .38s cubic-bezier(.22,.75,.3,1) both}
 @media(prefers-reduced-motion:reduce){.pricing-switcher-animated .pricing-tab-indicator,.pricing-switcher-animated button{transition:none!important}.pricing-group-enter{animation:none!important}}
+
+
+/* V12 — consistent disclosures, native carousel and editorial portfolio. */
+.athena-site-shell #main-content .package-detail-compact :is(.pricing-terms,.detail-disclosure)>summary{font-size:16px;font-weight:650;line-height:1.45;min-height:56px;padding:12px 0;gap:12px}
+.athena-site-shell #main-content .package-detail-compact :is(.pricing-terms,.detail-disclosure)>summary>span{font-size:20px;font-weight:500}
+.package-rail-progress{display:none}
+@media(max-width:760px){
+ .athena-site-shell #main-content .package-detail-compact :is(.pricing-terms,.detail-disclosure)>summary{font-size:16px;min-height:56px}
+ .athena-site-shell .athena-package-rail .athena-package-swipe-hint{font-weight:600;color:#414141;margin-bottom:9px}
+ .athena-site-shell .athena-package-rail .athena-package-swipe-hint span{font-size:13px;color:inherit}
+ .package-rail-progress{display:block;position:relative;height:3px;border-radius:5px;background:#e6e6e6;margin:0 0 12px;overflow:hidden}
+ .package-rail-progress>span{position:absolute;left:0;top:0;height:100%;width:25%;border-radius:5px;background:#777}
+ .athena-site-shell .athena-package-rail .athena-sales-packages{gap:10px;scroll-snap-type:x proximity;scroll-behavior:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;align-items:stretch}
+ .athena-site-shell .athena-package-rail .athena-sales-packages::before,.athena-site-shell .athena-package-rail .athena-sales-packages::after{flex:0 0 calc((100% - min(100% - 68px,360px))/2 - 10px)}
+ .athena-site-shell .athena-package-rail .athena-sales-package{flex:0 0 min(calc(100% - 68px),360px);scroll-snap-align:center;scroll-snap-stop:normal;align-self:stretch;transition:none!important;animation:none!important;transform:none!important;translate:none!important}
+}
+@keyframes athena-contact-wiggle{0%,100%{rotate:0deg}16%{rotate:-10deg}32%{rotate:10deg}48%{rotate:-7deg}64%{rotate:7deg}80%{rotate:-3deg}}
+.athena-site-shell .agency-contact-shortcuts[data-contact-attention=true] .agency-contact-action{animation:athena-contact-wiggle .78s ease-in-out both;transform-origin:center}
+.athena-site-shell .agency-contact-shortcuts[data-contact-attention=true] .agency-contact-action-zalo{animation-delay:.9s}
+.athena-site-shell .agency-contact-shortcuts[data-contact-attention=true] .agency-contact-action-whatsapp{animation-delay:1.8s}
+@media(prefers-reduced-motion:reduce){.athena-site-shell .agency-contact-shortcuts[data-contact-attention=true] .agency-contact-action{animation:none!important}}
+/* Portfolio: real previews, direct paths to each case, reduced empty space. */
+.athena-site-shell #main-content .athena-about-refined .dna04-about-layout{min-height:0;padding-block:clamp(28px,5vw,76px);gap:clamp(22px,4vw,64px)}
+.athena-site-shell #main-content .athena-about-refined .dna04-about-intro::before{display:none}
+.athena-site-shell .athena-about-refined .dna04-desk{min-width:0;border:1px solid #d6d6d6;border-radius:16px;box-shadow:0 12px 34px #0000000a;overflow:hidden}
+.athena-site-shell .athena-about-refined .dna04-desk-visual{min-height:0;aspect-ratio:1.65}
+.athena-site-shell .athena-about-refined .dna04-desk-paper.dna04-desk-main{width:87%;height:80%;min-height:0}
+.athena-site-shell .athena-about-refined .dna04-desk-description{min-height:0;gap:12px;padding-top:14px}
+.athena-site-shell .athena-about-refined .dna04-principles-nav button{min-height:72px;padding:14px 16px}
+.athena-site-shell .athena-about-refined .dna04-principles-feature{border-radius:12px}
+.athena-site-shell .athena-about-refined .dna04-principles-line{margin-top:8px}
+.athena-site-shell .athena-about-refined .dna04-about-proof-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.athena-site-shell #main-content .athena-about-refined .about-project-preview{display:flex;flex-direction:column;padding:0;min-height:0;overflow:hidden;background:#fff;transform:none;box-shadow:none}
+.athena-site-shell .athena-about-refined .about-project-preview::before{display:none}
+.about-project-art{aspect-ratio:16/10;overflow:hidden;background:#e8e8e8;position:relative}
+.about-project-art>*{width:100%;height:100%;min-height:0!important;aspect-ratio:auto!important}
+.about-project-copy{display:flex;flex-direction:column;gap:8px;padding:16px;flex:1}
+.athena-site-shell .about-project-copy>span{font-size:11px;color:#666;letter-spacing:0;text-transform:none}
+.athena-site-shell .about-project-copy>strong{font-size:25px;line-height:1.15;letter-spacing:-.035em}
+.athena-site-shell .about-project-copy>p{font-size:13px;line-height:1.55;max-width:none;margin:0;color:#555}
+.athena-site-shell .about-project-copy>i{font-style:normal;font-size:12px;font-weight:650;margin-top:auto;padding-top:6px}
+.about-proof-disclosure{grid-column:1/-1;font-size:12px;color:#666;margin:0;line-height:1.65}
+.athena-site-shell .athena-projects-refined .dna-work-hero-grid{padding-block:clamp(28px,5vw,72px);gap:clamp(20px,4vw,52px)}
+.athena-site-shell .athena-projects-refined .dna-work-art-card{box-shadow:0 8px 22px #0000001a}
+.athena-site-shell .athena-projects-refined .ae-project-tile{overflow:hidden;background:#fff}
+.athena-site-shell .athena-projects-refined .ae-project-tile-foot{min-height:0;padding:16px}
+.athena-site-shell .athena-projects-refined .ae-project-tile-copy p{min-height:0}
+.athena-site-shell .athena-projects-refined .ae-project-tile-actions a{background:#171717;color:#fff;border-radius:7px}
+.athena-site-shell .athena-projects-refined .ae-directory-toolbar{gap:12px;align-items:center;flex-wrap:wrap}
+.athena-site-shell .athena-projects-refined .ae-directory-filters{display:flex;flex-wrap:wrap;gap:6px}
+.athena-site-shell .athena-project-detail-refined .ae-article-section{scroll-margin-top:105px}
+.athena-site-shell .athena-project-detail-refined .ae-article-section p{line-height:1.7}
+@keyframes athena-editorial-enter{from{opacity:.45;translate:0 6px}to{opacity:1;translate:0 0}}
+.athena-projects-refined .ae-project-grid,.athena-about-refined .dna04-principles-feature,.athena-about-refined .dna04-desk-description{animation:athena-editorial-enter .3s ease-out both}
+@media(max-width:1000px){.athena-site-shell .athena-about-refined .dna04-about-proof-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+ .athena-site-shell .athena-about-refined .dna04-about-layout{gap:22px}
+ .athena-site-shell .athena-about-refined .dna04-desk{padding:12px}
+ .athena-site-shell .athena-about-refined .dna04-about-cta{display:flex;gap:8px;flex-wrap:wrap}
+ .athena-site-shell .athena-about-refined .dna04-about-cta a{min-height:44px;padding:10px 14px;font-size:12px}
+ .athena-site-shell .athena-about-refined .dna04-about-proof-grid{grid-template-columns:1fr}
+ .athena-site-shell .athena-about-refined .dna04-principles-feature{padding:18px;min-height:0}
+ .athena-site-shell .athena-about-refined .dna04-principles-feature h3{font-size:22px;margin:12px 0 8px}
+ .athena-site-shell .athena-about-refined .dna04-principles-nav button{min-height:60px;padding:12px}
+ .athena-site-shell .athena-projects-refined .dna-work-hero-grid{padding-block:26px;gap:18px}
+ .athena-site-shell .athena-projects-refined .dna-work-art{aspect-ratio:1.6}
+ .athena-site-shell .athena-projects-refined .ae-project-grid{gap:14px}
+ .athena-site-shell .athena-projects-refined .ae-project-tile-foot{padding:14px}
+ .athena-site-shell .athena-projects-refined .ae-project-tile-copy h3{font-size:25px}
+ .athena-site-shell .athena-projects-refined .ae-directory-filters button{padding:8px 10px;font-size:12px;min-height:40px}
+ .athena-site-shell .athena-project-detail-refined .ae-article-shell{padding:16px 16px 50px}
+ .athena-site-shell .athena-project-detail-refined .ae-article-body{padding:0 12px 18px}
+ .athena-site-shell .athena-project-detail-refined .ae-article-header{padding:20px 0 18px}
+ .athena-site-shell .athena-project-detail-refined .ae-article-section{padding:22px 0}
+ .athena-site-shell .athena-project-detail-refined .ae-article-section h2{font-size:23px;line-height:1.25;margin-bottom:10px}
+ .athena-site-shell .athena-project-detail-refined .ae-article-summary,.athena-site-shell .athena-project-detail-refined .ae-article-section p{font-size:14px;line-height:1.65}
+ .athena-site-shell .athena-project-detail-refined .ae-article-meta{flex-wrap:wrap;gap:6px}
+}
+@media(prefers-reduced-motion:reduce){.athena-projects-refined .ae-project-grid,.athena-about-refined .dna04-principles-feature,.athena-about-refined .dna04-desk-description{animation:none!important}}

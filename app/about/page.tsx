@@ -2,7 +2,8 @@ import {AboutStudioDesk} from "@/components/experience/AboutStudioDesk";
 import {AboutPrinciples} from "@/components/experience/AboutPrinciples";
 import Link from "next/link";
 import {createMetadata} from "@/lib/metadata";
-import {Icon} from "@/components/ui/Icon";
+import {ProjectArtwork} from "@/components/portfolio/ProjectArtwork";
+import {publicProjects} from "@/data/projects";
 export const metadata=createMetadata("Về Athena","Athena Studio là studio thiết kế và công nghệ độc lập, tập trung vào website, cải thiện hệ thống hiện có và ứng dụng AI với phạm vi minh bạch.","/about");
 const principles=[
  {title:"Hiểu vấn đề trước khi chọn công nghệ",text:"Không mặc định mọi bài toán đều cần website mới hay AI. Athena bắt đầu từ hiện trạng, người sử dụng và mục tiêu có thể xác minh."},
@@ -11,7 +12,7 @@ const principles=[
  {title:"Giữ riêng dữ liệu và mã nguồn cần bảo vệ",text:"Portfolio công khai những gì đã được phép giới thiệu. Dữ liệu khách hàng, quyền truy cập quản trị và repository không được mở chỉ để làm minh chứng năng lực."}
 ];
 export default function StudioPage(){
- return <main className="dna04-about">
+ return <div className="dna04-about athena-about-refined">
   <section className="dna04-about-intro"><div className="container dna04-about-layout">
    <div className="dna04-about-copy"><h1>Về Athena Studio</h1><p>Athena kết hợp thiết kế có bản sắc và kỹ thuật có thể kiểm chứng. Từ ý tưởng ban đầu đến sản phẩm thực sự sử dụng được.</p><div className="dna04-about-cta"><Link href="/projects">Xem dự án thực tế <span aria-hidden="true">→</span></Link><Link href="/contact">Bắt đầu trao đổi</Link></div></div>
    <AboutStudioDesk/>
@@ -21,10 +22,9 @@ export default function StudioPage(){
    <AboutPrinciples principles={principles}/>
   </div></section>
   <section className="dna04-about-proof"><div className="container"><div className="dna04-about-proof-head"><h2>Dự án đã xây dựng</h2></div><div className="dna04-about-proof-grid">
-   <Link href="/projects" className="dna04-about-proof-card"><strong>PHAM</strong><p>Website và trải nghiệm thương hiệu thời trang do founder phát triển. Không phải hợp đồng khách hàng.</p><i>Khám phá dự án →</i></Link>
-   <Link href="/projects" className="dna04-about-proof-card"><strong>ECONITH</strong><p>Dự án nghiên cứu định lượng đang kiểm thử; minh họa cách Athena tiếp cận hệ thống dữ liệu và độ tin cậy.</p><i>Khám phá dự án →</i></Link>
-   <div className="dna04-about-proof-note"><h3>Không số liệu tưởng tượng.<br/>Không portfolio giả.</h3><p>Các dự án founder được ghi đúng nguồn gốc. Mọi công bố về khách hàng phải có quyền sử dụng nội dung.</p></div>
+   {publicProjects.map(project=><Link key={project.slug} href={"/projects/"+project.slug} className="dna04-about-proof-card about-project-preview"><div className="about-project-art"><ProjectArtwork project={project} compact/></div><div className="about-project-copy"><span>{project.category}</span><strong>{project.title}</strong><p>{project.summary}</p><i>Khám phá dự án →</i></div></Link>)}
+   <p className="about-proof-disclosure">Các dự án do người sáng lập thực hiện, không phải hợp đồng khách hàng. Chỉ công bố hình ảnh và nội dung được phép sử dụng.</p>
   </div></div></section>
   <section className="dna04-about-ending"><div className="container"><h2>Có một vấn đề cần giải quyết?<br/><em>Chúng ta bắt đầu từ đó.</em></h2><Link href="/contact">Trao đổi với Athena <span aria-hidden="true">→</span></Link></div></section>
- </main>;
+ </div>;
 }

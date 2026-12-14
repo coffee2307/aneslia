@@ -14,7 +14,7 @@ export function PortfolioDirectory({items}:{items:Project[]}){
   <div className="ae-directory-toolbar"><div className="ae-directory-filters" role="group" aria-label="Lọc các dự án">
    {options.map(([value,label])=><button key={value} type="button" aria-pressed={active===value} onClick={()=>setActive(value)}>{label}</button>)}
   </div><span className="ae-directory-counter" aria-live="polite">{visible.length} dự án</span></div>
-  <div className="ae-project-grid">
+  <div className="ae-project-grid" key={active}>
    {visible.map(project=><article key={project.slug} className={"ae-project-tile ae-project-"+project.slug}>
     <div className="ae-project-poster"><Link href={"/projects/"+project.slug} className="ae-project-visual-action" aria-label={"Đọc hồ sơ dự án "+project.title}>
      <ProjectArtwork project={project} compact/>

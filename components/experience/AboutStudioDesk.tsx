@@ -31,6 +31,6 @@ export function AboutStudioDesk(){
   <div className="dna04-desk-tabs" role="group" aria-label="Khám phá ba lĩnh vực của Athena">
    {disciplines.map((item,i)=><button type="button" key={item.name} aria-pressed={i===active} onClick={()=>setActive(i)}>{item.name}</button>)}
   </div>
-  <div className="dna04-desk-description" aria-live="polite"><div><small>{current.type}</small><h2>{current.headline}</h2><p>{current.description}</p></div><Link href={current.href}>Xem cách thực hiện <span aria-hidden="true">→</span></Link></div>
+  <div className="dna04-desk-description" aria-live="polite" key={current.name}><div><small>{current.type}</small><h2>{current.headline}</h2><p>{current.description}</p></div><Link href={current.href}>Xem cách thực hiện <span aria-hidden="true">→</span></Link></div>
  </div>;
 }
