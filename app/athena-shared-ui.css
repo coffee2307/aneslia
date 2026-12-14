@@ -300,3 +300,95 @@
  .campaign-billboard .campaign-store-photo,.campaign-billboard .campaign-pham-desktop{width:125%;aspect-ratio:1.6}
  .campaign-billboard .campaign-pham-phone{width:34%}
 }
+
+/* Campaign posters: final composition, isolated to the four advertisements. */
+.campaign-editorial.campaign-poster .studio-campaign-card{min-height:clamp(420px,34vw,530px);grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+.campaign-poster .studio-campaign-copy{padding:clamp(32px,4.8vw,76px);gap:14px;justify-content:center}
+.campaign-poster .studio-campaign-copy h2{font-size:clamp(35px,4.5vw,68px);line-height:1.08;letter-spacing:-.052em;max-width:13ch;font-weight:750}
+.campaign-poster .studio-campaign-copy .studio-campaign-label{font-size:13px;font-weight:650;letter-spacing:.025em}
+.campaign-poster .studio-campaign-copy>p:not(.studio-campaign-label){font-size:15px;line-height:1.55;max-width:35ch}
+.campaign-poster .studio-campaign-cta{border-radius:5px;font-size:13px;min-height:46px;padding:12px 17px;gap:24px}
+.campaign-poster .campaign-art-caption{font-size:11px;font-weight:500;letter-spacing:0;bottom:16px}
+.campaign-poster .campaign-opening{background:#771e28}
+.campaign-poster .campaign-opening .studio-campaign-copy h2{font-size:clamp(30px,3.7vw,54px)}
+.campaign-poster .campaign-opening .campaign-price{gap:7px}
+.campaign-poster .campaign-opening .campaign-price strong{font-size:clamp(48px,6.7vw,100px);font-variant-numeric:tabular-nums;letter-spacing:-.065em;color:#ffe5a1}
+.campaign-poster .campaign-price>div span{border-radius:2px;background:#ffe5a1;color:#681d24}
+.campaign-poster .campaign-price small{font-size:12px}
+.campaign-poster .campaign-opening-art{background:#b34440;padding:0;display:block}
+.campaign-poster .campaign-opening-art .campaign-shot-main{width:91%;top:12%;left:7%;transform:none;border:5px solid #f9f6ed;border-radius:4px;box-shadow:0 18px 40px #4b131c55}
+.campaign-poster .campaign-opening-art .campaign-shot-secondary{width:52%;bottom:10%;right:-5%;transform:none;border:4px solid #f9f6ed;border-radius:4px;box-shadow:0 12px 25px #4b131c55}
+.campaign-poster .campaign-opening-art .campaign-art-caption{left:7%;right:auto;text-align:left}
+.campaign-poster .campaign-commerce{background:#f5f1e8;color:#191917;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.campaign-poster .campaign-commerce .studio-campaign-copy{grid-column:2;grid-row:1}
+.campaign-poster .campaign-commerce .studio-campaign-label{color:#5d4d36}
+.campaign-poster .campaign-commerce .studio-campaign-copy h2{max-width:10ch}
+.campaign-poster .campaign-retail-art{grid-column:1;grid-row:1;display:block;padding:0;background:#e9c34e}
+.campaign-retail-photo{position:absolute;inset:0}
+.campaign-poster .campaign-retail-screen{position:absolute;left:7%;bottom:12%;width:70%;aspect-ratio:1.6;border:5px solid #fff;border-radius:4px;background:#fff;box-shadow:0 10px 26px #402d2140}
+.campaign-poster .campaign-retail-art .campaign-art-caption{color:#252015;text-align:left;left:7%}
+.campaign-poster .campaign-experience{background:#0b0b0b;color:#fff;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)}
+.campaign-poster .campaign-experience .studio-campaign-copy h2{font-weight:550;max-width:11ch}
+.campaign-poster .campaign-pham-art{background:#090909;display:block;padding:0;min-height:100%}
+.campaign-poster .campaign-pham-desktop{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;transform:none;max-height:none}
+.campaign-poster .campaign-pham-phone{width:22%;max-height:78%;right:7%;bottom:11%;border:2px solid #737373;background:#0c0c0c;border-radius:7px;box-shadow:0 10px 24px #0009}
+.campaign-poster .campaign-pham-art .campaign-art-caption{background:#0b0b0be6;padding:5px 8px;left:5%;right:auto;color:#dedede}
+.campaign-poster .campaign-ai{background:#141414;grid-template-columns:minmax(0,.98fr) minmax(0,1.02fr)}
+.campaign-poster .campaign-ai .studio-campaign-copy h2{max-width:12ch}
+.campaign-poster .campaign-ai .studio-campaign-label{color:#f2d495}
+.campaign-poster .campaign-ai-new{background:#e6d7b9;padding:24px clamp(24px,4.2vw,66px);gap:15px}
+.campaign-poster .campaign-ai-offer{max-width:440px;gap:15px;align-items:center}
+.campaign-poster .campaign-ai-offer>strong{font-size:clamp(86px,10vw,144px);line-height:.8;letter-spacing:-.075em;font-weight:800}
+.campaign-poster .campaign-ai-offer b{font-size:clamp(27px,3.6vw,49px);letter-spacing:-.04em;line-height:1}
+.campaign-poster .campaign-ai-offer span{font-size:clamp(14px,1.8vw,23px);max-width:16ch}
+.campaign-poster .campaign-chat-preview{max-width:440px;border-radius:12px;box-shadow:0 14px 35px #55412520;border:1px solid #d2c6ae}
+.campaign-poster .campaign-chat-head{background:#171717;color:#fff;padding:11px 14px}
+.campaign-poster .campaign-chat-head small{color:#c9c9c9}
+.campaign-poster .campaign-chat-avatar{background:#fff;width:34px;height:34px}
+.campaign-chat-avatar img,.campaign-chat-mini-avatar img{width:65%;height:65%;object-fit:contain}
+.campaign-poster .campaign-chat-body{padding:15px;min-height:120px}
+.campaign-poster .campaign-chat-customer{background:#272727}
+.campaign-poster .campaign-chat-reply p{background:#f3f0e9}
+.campaign-poster .campaign-chat-options button{border-radius:5px;min-height:36px}
+.campaign-poster .campaign-chat-compose{border-radius:8px}
+.campaign-poster .campaign-chat-compose button{border-radius:5px}
+@media(max-width:760px){
+ .campaign-editorial.campaign-poster .studio-campaign-card{min-height:0}
+ .campaign-poster .studio-campaign-copy{padding:22px 20px;gap:10px}
+ .campaign-poster .studio-campaign-copy h2{font-size:clamp(27px,8vw,38px);max-width:17ch}
+ .campaign-poster .studio-campaign-copy>p:not(.studio-campaign-label){font-size:13px}
+ .campaign-poster .studio-campaign-copy .studio-campaign-label{font-size:11px}
+ .campaign-poster .studio-campaign-copy .studio-campaign-cta{font-size:12px;padding:10px 12px;min-height:44px}
+ .campaign-poster .campaign-art{height:clamp(180px,55vw,245px);min-height:0}
+ .campaign-poster .campaign-opening .studio-campaign-copy h2{font-size:clamp(24px,7.5vw,34px)}
+ .campaign-poster .campaign-opening .campaign-price strong{font-size:clamp(44px,13vw,65px)}
+ .campaign-poster .campaign-price small{font-size:10px}
+ .campaign-poster .campaign-opening-art .campaign-shot-main{width:77%;left:7%;top:7%}
+ .campaign-poster .campaign-opening-art .campaign-shot-secondary{width:46%;right:0;bottom:12%}
+ .campaign-poster .campaign-art-caption{bottom:8px;font-size:9px}
+ .campaign-poster .campaign-retail-screen{width:57%;bottom:11%;left:7%;border-width:3px}
+ .campaign-poster .campaign-pham-desktop{max-height:none}
+ .campaign-poster .campaign-pham-phone{width:22%;right:6%;bottom:9%}
+ .campaign-poster .campaign-ai-new{height:auto;min-height:0;padding:16px 20px 20px;gap:12px}
+ .campaign-poster .campaign-ai-offer>strong{font-size:80px}
+ .campaign-poster .campaign-ai-offer b{font-size:29px}
+ .campaign-poster .campaign-ai-offer span{font-size:15px}
+ .campaign-poster .campaign-chat-body{min-height:105px;padding:11px}
+ .campaign-poster .campaign-chat-options{padding-inline:11px}
+ .campaign-poster .campaign-chat-compose input{font-size:16px}
+ .campaign-poster.campaign-billboard .studio-campaign-card:not(.campaign-ai){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);grid-template-rows:1fr}
+ .campaign-poster.campaign-billboard .studio-campaign-card:not(.campaign-ai) .studio-campaign-copy{grid-column:1;grid-row:1;padding:23px 9px 23px 17px}
+ .campaign-poster.campaign-billboard .studio-campaign-card:not(.campaign-ai) .campaign-art{grid-column:2;grid-row:1;order:0;height:auto;min-height:0}
+ .campaign-poster.campaign-billboard .studio-campaign-copy h2{font-size:clamp(22px,6vw,32px);max-width:12ch}
+ .campaign-poster.campaign-billboard .campaign-opening .studio-campaign-copy h2{font-size:clamp(19px,5.7vw,29px)}
+ .campaign-poster.campaign-billboard .campaign-opening .campaign-price strong{font-size:clamp(25px,7.3vw,41px)}
+ .campaign-poster.campaign-billboard .campaign-price small{font-size:9px}
+ .campaign-poster.campaign-billboard .campaign-opening-art .campaign-shot-main{width:112%;left:5%;top:22%;border-width:3px}
+ .campaign-poster.campaign-billboard .campaign-opening-art .campaign-shot-secondary{width:95%;right:0;bottom:20%;border-width:3px}
+ .campaign-poster.campaign-billboard .campaign-retail-screen{width:105%;left:9%;bottom:17%;border-width:3px}
+ .campaign-poster.campaign-billboard .campaign-pham-phone{width:32%;right:7%;bottom:10%}
+ .campaign-poster.campaign-billboard .campaign-ai .studio-campaign-copy{padding:22px 20px 17px}
+ .campaign-poster.campaign-billboard .campaign-ai-new{padding:16px 18px 20px}
+}
+/* Keep art, headline and controls stable on devices with reduced motion. */
+@media(prefers-reduced-motion:reduce){.campaign-poster .studio-campaign-track{transition:none!important}}

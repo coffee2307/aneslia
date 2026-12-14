@@ -33,3 +33,11 @@ test("Campaign chatbot is an interactive, clearly labelled local sample",()=>{
  assert.match(chat,/onClick=\{\(\)=>setSample\(item\)\}/);
  assert.doesNotMatch(chat,/fetch\(|localStorage|sessionStorage/);
 });
+
+test("Campaign posters use actual art and consistent Athena branding",()=>{
+ const source=read("components/home/StudioCampaigns.tsx"),chat=read("components/home/CampaignChatPreview.tsx");
+ assert.match(source,/campaign-poster/);
+ assert.match(source,/campaign-retail-photo/);
+ for(const asset of ["public/template-demos/commerce-standard/image-1.jpg","public/portfolio/pham-home-hires.webp","public/branding/logo-symbol-black.svg","public/branding/logo-symbol-white.svg"])assert.ok(existsSync(asset),asset);
+ assert.match(chat,/logo-symbol-black.svg/);
+});
