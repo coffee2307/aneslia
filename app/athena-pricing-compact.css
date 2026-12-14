@@ -257,3 +257,7 @@
  .athena-site-shell #main-content .addon-total a{min-height:48px}
  .athena-site-shell #main-content .pricing-visible-cost-note{font-size:12px}
 }
+
+html[data-athena-language="en"] .athena-site-shell .pricing-switcher button{font-size:12px;line-height:1.35;white-space:normal}
+html[data-athena-language="en"] .athena-site-shell .package-card-cta{white-space:normal;text-align:left;line-height:1.4}
+html[data-athena-language="en"] .athena-site-shell .addon-copy{min-width:0;overflow-wrap:anywhere}

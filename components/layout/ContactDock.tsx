@@ -16,15 +16,19 @@ export function ContactDock(){
  const [copied,setCopied]=useState(false);
  const [footerVisible,setFooterVisible]=useState(false);
  const [attention,setAttention]=useState(false);
+ const activeRef=useRef(active);
+ activeRef.current=active;
  useEffect(()=>{
   let reset:number|undefined;
-  const timer=window.setInterval(()=>{
-   if(document.hidden||active||window.matchMedia("(prefers-reduced-motion: reduce)").matches||document.querySelector(".agency-mobile-panel.is-open"))return;
+  let repeat:number|undefined;
+  const shake=()=>{
+   if(document.hidden||activeRef.current||window.matchMedia("(prefers-reduced-motion: reduce)").matches||document.querySelector(".agency-mobile-panel.is-open"))return;
    setAttention(true);
    reset=window.setTimeout(()=>setAttention(false),2800);
-  },300000);
-  return()=>{window.clearInterval(timer);if(reset!==undefined)window.clearTimeout(reset);setAttention(false)};
- },[active]);
+  };
+  const first=window.setTimeout(()=>{shake();repeat=window.setInterval(shake,300000)},60000);
+  return()=>{window.clearTimeout(first);if(repeat!==undefined)window.clearInterval(repeat);if(reset!==undefined)window.clearTimeout(reset)};
+ },[]);
  useEffect(()=>{
   const footer=document.querySelector(".agency-footer");
   if(!footer||typeof IntersectionObserver==="undefined")return;

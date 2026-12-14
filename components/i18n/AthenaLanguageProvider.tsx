@@ -20,6 +20,14 @@ const textMemo=new WeakMap<Text,Memo>();
 const attrMemo=new WeakMap<Element,Map<string,Memo>>();
 function translateDynamicLabel(key:string):string|undefined{
  let match:RegExpExecArray|null;
+ if((match=/^(\d+) tính năng đã chọn$/.exec(key)))return match[1]+(match[1]==="1"?" feature selected":" features selected");
+ if((match=/^(\d+) mẫu phù hợp$/.exec(key)))return match[1]+(match[1]==="1"?" matching template":" matching templates");
+ if((match=/^Chọn gói (.+)$/.exec(key)))return "Choose "+(en[match[1]]??match[1]);
+ if((match=/^Xem gói (.+)$/.exec(key)))return "View "+(en[match[1]]??match[1]);
+ if((match=/^Xem banner (.+)$/.exec(key)))return "View banner: "+(en[match[1]]??match[1]);
+ if((match=/^Giảm (.+) phần trăm$/.exec(key)))return "Save "+match[1].replace(",",".")+" percent";
+ if((match=/^Tiết kiệm (.+)$/.exec(key)))return "Save "+match[1].replace(" kỳ đầu"," in the first cycle").replace(" ở mức khởi điểm"," at the starting price");
+
  if((match=/^Có thể thử lại sau (\d+)s$/.exec(key)))return "Try again in "+match[1]+"s";
  if((match=/^Tham gia ngày (.+)$/.exec(key)))return "Member since "+match[1];
  if((match=/^Xem trước website (.+)$/.exec(key)))return "Website preview: "+(en[match[1]]??match[1]);
