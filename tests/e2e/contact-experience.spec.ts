@@ -20,7 +20,8 @@ test("Ticker animates left-to-right and stops on reduced motion",async({page})=>
  await page.goto("/");
  const ticker=page.locator(".athena-ticker-track");
  await expect(ticker).toBeVisible();
- await expect(ticker).toContainText("TÍCH HỢP AI");
+ await expect(ticker).toContainText("Kiểm thử trước bàn giao");
+ await page.emulateMedia({reducedMotion:"no-preference"});
  const a=await ticker.evaluate(e=>getComputedStyle(e).animationName);
  expect(a).toBe("athena-marquee-forward");
  await page.emulateMedia({reducedMotion:"reduce"});

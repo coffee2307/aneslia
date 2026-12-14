@@ -1,3 +1,4 @@
+import {ServiceTicker} from "@/components/experience/ServiceTicker";
 import {HomeTemplateShowcase} from "@/components/home/HomeTemplateShowcase";
 import {AthenaHeroStage} from "@/components/home/AthenaHeroStage";
 import {AthenaServiceShowcase} from "@/components/home/AthenaServiceShowcase";
@@ -33,7 +34,7 @@ export default function HomePage(){
    </div>
   </section>
 
-  <div className="athena-editorial-seam" aria-label="Nguyên tắc thực hiện"><div className="container athena-editorial-seam-inner"><span>Hiển thị tốt trên điện thoại</span><span>Kiểm thử trước bàn giao</span><span>Hỗ trợ theo thỏa thuận</span></div></div>
+  <ServiceTicker/>
 
 
   <section className="athena-home-pricing" aria-labelledby="home-price-title"><div className="container"><h2 id="home-price-title">Bảng giá website</h2><WebsitePackageCards/><Link href="/pricing" className="athena-hero-contact">Xem chi tiết chi phí và bàn giao</Link></div></section>
