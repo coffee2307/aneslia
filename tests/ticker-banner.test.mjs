@@ -10,5 +10,6 @@ test("Homepage restores the original ticker with all three promises",()=>{
  assert.match(ticker,/\[0,1\]\.map/);
  assert.match(css,/animation:athena-marquee-forward 36s linear infinite/);
  assert.match(css,/animation-play-state:paused/);
+ assert.doesNotMatch(ticker,/athena-ticker-toggle|setPaused/);
  assert.match(css,/prefers-reduced-motion:reduce/);
 });

@@ -1,3 +1,4 @@
+import {StudioCampaigns} from "@/components/home/StudioCampaigns";
 import Image from "next/image";
 import Link from "next/link";
 import {TemplateGallery} from "@/components/templates/TemplateGallery";
@@ -25,6 +26,7 @@ export default function TemplatesPage(){
 
     </div>
   </div></section>
+  <StudioCampaigns inLibrary/>
   <TemplateGallery templates={templates} industries={templateIndustries} styles={templateStyles}/>
  </div>;
 }

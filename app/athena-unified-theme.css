@@ -107,9 +107,7 @@
 .athena-site-shell .athena-ticker-track{animation:athena-marquee-forward 36s linear infinite}
 .athena-site-shell .athena-ticker-group>span{font-size:14px;line-height:1.5;letter-spacing:0;font-weight:600;color:#fff;gap:12px;margin-right:40px;padding-block:12px;white-space:nowrap}
 .athena-site-shell .athena-ticker-symbol{font-size:8px;color:#aaa}
-.athena-ticker-track[data-paused=true]{animation-play-state:paused}
-.athena-ticker-toggle{display:grid;place-items:center;flex:0 0 44px;align-self:stretch;min-height:44px;background:#171717;color:#ddd;border:0;border-left:1px solid #444;cursor:pointer}
-.athena-ticker-toggle:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+.athena-ticker:hover .athena-ticker-track,.athena-ticker:focus-within .athena-ticker-track{animation-play-state:paused}
 @media(max-width:760px){
  .athena-site-shell .athena-ticker-group>span{font-size:12px;gap:10px;margin-right:26px;padding-block:12px}
  .athena-site-shell .athena-ticker-track{animation-duration:32s}
@@ -117,7 +115,7 @@
 @media(prefers-reduced-motion:reduce){
  .athena-site-shell .athena-ticker-track{animation:none!important;width:max-content;transform:none}
  .athena-site-shell .athena-ticker-window{overflow-x:auto;scrollbar-width:thin}
- .athena-site-shell .athena-ticker-group[aria-hidden=true],.athena-site-shell .athena-ticker-repeat,.athena-ticker-toggle{display:none}
+ .athena-site-shell .athena-ticker-group[aria-hidden=true],.athena-site-shell .athena-ticker-repeat{display:none}
 }
 
 /* Package service documents: shared Athena editorial composition. */

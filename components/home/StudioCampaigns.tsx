@@ -34,9 +34,9 @@ function CampaignArt({id}:{id:typeof slides[number]["id"]}){
   <div className="campaign-ai-rules">{["Trả lời câu hỏi thường gặp","Tra cứu nội dung được duyệt","Chuyển tiếp cho nhân viên khi cần"].map(t=><span key={t}><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="m3 8 3 3 7-7"/></svg>{t}</span>)}</div>
  </div>;
 }
-export function StudioCampaigns(){
+export function StudioCampaigns({inLibrary=false}:{inLibrary?:boolean}){
  const section=useRef<HTMLElement>(null);
- const [active,setActive]=useState(0),[paused,setPaused]=useState(false),[visible,setVisible]=useState(false),[reduced,setReduced]=useState(false),[hovered,setHovered]=useState(false),[focused,setFocused]=useState(false),[documentVisible,setDocumentVisible]=useState(true);
+ const [active,setActive]=useState(0),[visible,setVisible]=useState(false),[reduced,setReduced]=useState(false),[hovered,setHovered]=useState(false),[focused,setFocused]=useState(false),[documentVisible,setDocumentVisible]=useState(true);
  const lastManual=useRef(0),touch=useRef<{x:number;y:number}|null>(null);
  const go=(index:number)=>{lastManual.current=Date.now();setActive((index+slides.length)%slides.length);};
  useEffect(()=>{
@@ -48,10 +48,10 @@ export function StudioCampaigns(){
   return()=>{observer?.disconnect();mq.removeEventListener("change",update);document.removeEventListener("visibilitychange",visibility)};
  },[]);
  useEffect(()=>{
-  if(paused||!visible||reduced||hovered||focused||!documentVisible)return;
+  if(!visible||reduced||hovered||focused||!documentVisible)return;
   const timer=window.setInterval(()=>{if(Date.now()-lastManual.current>=6500)setActive(i=>(i+1)%slides.length);},7000);
   return()=>window.clearInterval(timer);
- },[paused,visible,reduced,hovered,focused,documentVisible]);
+ },[visible,reduced,hovered,focused,documentVisible]);
  return <section ref={section} className="studio-campaigns campaign-editorial" aria-label="Ưu đãi và trải nghiệm nổi bật" onMouseEnter={()=>setHovered(true)} onMouseLeave={()=>setHovered(false)} onFocusCapture={()=>setFocused(true)} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget as Node))setFocused(false);}}>
   <div className="container">
    <div className="studio-campaign-viewport" tabIndex={0} aria-label="Các banner có thể vuốt ngang" onKeyDown={e=>{if(e.target!==e.currentTarget)return;if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();go(active+(e.key==="ArrowRight"?1:-1));}}} onTouchStart={e=>{const t=e.touches[0];touch.current=t?{x:t.clientX,y:t.clientY}:null;lastManual.current=Date.now();}} onTouchCancel={()=>{touch.current=null;}} onTouchEnd={e=>{const start=touch.current,t=e.changedTouches[0];touch.current=null;if(!start||!t)return;const dx=t.clientX-start.x,dy=t.clientY-start.y;if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.2)go(active+(dx<0?1:-1));}}>
@@ -59,7 +59,7 @@ export function StudioCampaigns(){
     {slides.map((s,i)=><article key={s.id} className={"studio-campaign-card campaign-"+s.id} aria-label={s.label} aria-hidden={i!==active} inert={i!==active}>
      <div className="studio-campaign-copy"><p className="studio-campaign-label">{s.label}</p><h2>{s.title}</h2>
       {s.id==="opening"&&<div className="campaign-price"><div><del>{offer?.standardPrice}</del><span>−{offer?.percent}%</span></div><strong>{starter.price}</strong><small>Tiết kiệm {offer?.savings} · giá tiêu chuẩn sau ưu đãi</small></div>}
-      <p>{s.text}</p><Link href={s.href} className="studio-campaign-cta">{s.cta}<span aria-hidden="true">→</span></Link>
+      <p>{s.text}</p><Link href={inLibrary&&s.id==="commerce"?"#template-collection":s.href} className="studio-campaign-cta">{s.cta}<span aria-hidden="true">→</span></Link>
      </div>
      <CampaignArt id={s.id}/>
     </article>)}
@@ -69,7 +69,6 @@ export function StudioCampaigns(){
     <button type="button" aria-label="Banner trước" onClick={()=>go(active-1)}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
     <div className="studio-campaign-dots">{slides.map((s,i)=><button key={s.id} type="button" aria-label={"Xem banner "+s.label} aria-pressed={active===i} onClick={()=>go(i)}><span/></button>)}</div>
     <button type="button" aria-label="Banner tiếp theo" onClick={()=>go(active+1)}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
-    {!reduced&&<button type="button" aria-label={paused?"Tiếp tục chuyển banner":"Tạm dừng chuyển banner"} onClick={()=>{lastManual.current=Date.now();setPaused(v=>!v)}}><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">{paused?<path d="m8 5 12 7-12 7Z"/>:<><rect x="7" y="5" width="3" height="14" rx="1"/><rect x="14" y="5" width="3" height="14" rx="1"/></>}</svg></button>}
    </div>
   </div>
  </section>
