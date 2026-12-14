@@ -1,6 +1,7 @@
 "use client";
 import {useEffect,useRef,useState} from "react";
 import Link from "next/link";
+import {useAthenaLanguage} from "@/components/i18n/AthenaLanguageProvider";
 const slides=[
  {id:"opening",label:"Ưu đãi khai trương",title:"Website riêng. Giá dễ bắt đầu.",text:"1–3 trang theo yêu cầu. Thanh toán sau bàn giao.",cta:"Chọn gói Starter",href:"/pricing/starter"},
  {id:"commerce",label:"Website bán hàng",title:"Mở cửa hàng. Mở rộng cơ hội.",text:"Website bán hàng riêng, tối ưu điện thoại.",cta:"Xem website mẫu",href:"/services/web-development/templates"},
@@ -10,15 +11,16 @@ const slides=[
 const loopSlides=[slides[slides.length-1],...slides,slides[0]];
 const logicalIndex=(position:number)=>(position+slides.length-1)%slides.length;
 export function StudioCampaigns({inLibrary=false}:{inLibrary?:boolean}){
+ const {language}=useAthenaLanguage();
  const section=useRef<HTMLElement>(null);
  const [motion,setMotion]=useState({position:1,animate:false});
  const active=logicalIndex(motion.position);
  const [visible,setVisible]=useState(false),[reduced,setReduced]=useState(false),[hovered,setHovered]=useState(false),[focused,setFocused]=useState(false),[documentVisible,setDocumentVisible]=useState(true);
  const [failedImages,setFailedImages]=useState<string[]>([]);
  useEffect(()=>{
-  const failed=Array.from(section.current?.querySelectorAll<HTMLImageElement>(".campaign-full-link img")||[]).filter(img=>img.complete&&img.currentSrc.endsWith(".webp")&&!img.naturalWidth).map(img=>img.closest("article")?.getAttribute("data-campaign-id")).filter((id):id is string=>!!id);
+  const failed=Array.from(section.current?.querySelectorAll<HTMLImageElement>(".campaign-full-link img")||[]).filter(img=>img.complete&&img.currentSrc.endsWith(".webp")&&!img.naturalWidth).map(img=>img.closest("article")?.getAttribute("data-campaign-id")).filter((id):id is string=>!!id).map(id=>language+":"+id);
   if(failed.length)setFailedImages(prev=>{const next=[...new Set([...prev,...failed])];return next.length===prev.length?prev:next;});
- },[active]);
+ },[active,language]);
  const lastManual=useRef(0),lastSwipe=useRef(0),touch=useRef<{x:number;y:number}|null>(null);
  const move=(delta:number)=>setMotion(m=>{
   if(m.position===0||m.position===slides.length+1)return m;
@@ -57,9 +59,9 @@ export function StudioCampaigns({inLibrary=false}:{inLibrary?:boolean}){
     <div className="studio-campaign-track" data-active={active} data-loop-position={motion.position} style={{transform:"translate3d(-"+motion.position*100+"%,0,0)",transition:motion.animate?undefined:"none"}} onTransitionEnd={e=>{if(e.target===e.currentTarget&&e.propertyName==="transform")settle()}}>
     {loopSlides.map((s,i)=><article key={s.id+"-"+i} data-campaign-id={s.id} data-loop-clone={i===0||i===loopSlides.length-1?true:undefined} className={"studio-campaign-card campaign-"+s.id} aria-label={s.label} aria-hidden={i!==motion.position} inert={i!==motion.position}>
      <Link className="campaign-full-link" onClick={e=>{if(Date.now()-lastSwipe.current<450)e.preventDefault();}} href={inLibrary&&s.id==="commerce"?"#template-collection":s.href} aria-label={s.cta} draggable={false}>
-      <picture>
-       <source media="(min-width:761px)" srcSet={"/campaigns/"+s.id+"-wide-"+(s.id==="experience"?"v6":s.id==="ai"?"v10":"v7")+"."+(failedImages.includes(s.id)?"jpg":"webp")}/>
-       <img src={"/campaigns/"+s.id+"-full-"+(s.id==="experience"?"v6":s.id==="ai"?"v10":"v3")+"."+(failedImages.includes(s.id)?"jpg":"webp")} alt={s.id==="opening"?"Ưu đãi khai trương: 990.000đ, giá tiêu chuẩn 1.400.000đ, giảm 29,3%, tiết kiệm 410.000đ. 1–3 trang, thanh toán sau bàn giao.":s.id==="ai"?"Business: 3 tháng miễn phí vận hành AI. Signature: 6 tháng miễn phí vận hành AI. Sau ưu đãi tính theo lượt gọi AI. Hình minh họa chatbot.":s.id==="experience"?"Dự án PHAM. PHAM-001. Bản sắc riêng. Giới hạn 50. Cropped bomber jacket.":s.label+". "+s.title+" "+s.text} width={1120} height={1400} loading={i<=1||i===loopSlides.length-1?"eager":"lazy"} decoding="async" draggable={false} onError={()=>setFailedImages(prev=>prev.includes(s.id)?prev:[...prev,s.id])}/>
+      <picture key={language}>
+       <source media="(min-width:761px)" srcSet={"/campaigns/"+s.id+"-wide-"+(language==="en"?"en-v1":s.id==="experience"?"v6":s.id==="ai"?"v10":"v7")+"."+(failedImages.includes(language+":"+s.id)?"jpg":"webp")}/>
+       <img src={"/campaigns/"+s.id+"-full-"+(language==="en"?"en-v1":s.id==="experience"?"v6":s.id==="ai"?"v10":"v3")+"."+(failedImages.includes(language+":"+s.id)?"jpg":"webp")} alt={s.id==="opening"?"Ưu đãi khai trương: 990.000đ, giá tiêu chuẩn 1.400.000đ, giảm 29,3%, tiết kiệm 410.000đ. 1–3 trang, thanh toán sau bàn giao.":s.id==="ai"?"Business: 3 tháng miễn phí vận hành AI. Signature: 6 tháng miễn phí vận hành AI. Sau ưu đãi tính theo lượt gọi AI. Hình minh họa chatbot.":s.id==="experience"?"Dự án PHAM. PHAM-001. Bản sắc riêng. Giới hạn 50. Cropped bomber jacket.":s.label+". "+s.title+" "+s.text} width={1120} height={1400} loading={i<=1||i===loopSlides.length-1?"eager":"lazy"} decoding="async" draggable={false} onError={()=>setFailedImages(prev=>prev.includes(language+":"+s.id)?prev:[...prev,language+":"+s.id])}/>
       </picture>
      </Link>
     </article>)}
