@@ -1,5 +1,5 @@
 import Link from "next/link";
-import {openingOfferNote} from "@/lib/package-merchandising";
+import {openingOfferNote,careOpeningNote,aiOpeningNote} from "@/lib/package-merchandising";
 import {PackagePrice,PackageMerit,PackageTime,PackageCheck,OpeningOfferBanner} from "@/components/home/PackageValue";
 import {notFound} from "next/navigation";
 import {createMetadata} from "@/lib/metadata";
@@ -31,7 +31,7 @@ export default async function PackagePage({params}:Props){
  <section id="workflow"><h2>Quy trình thực hiện</h2><ol className="package-doc-steps package-timeline">{p.steps.map(([title,desc],i)=><li key={title}><span className="package-step-index" aria-hidden="true">{String(i+1).padStart(2,"0")}</span><div><strong>{title}</strong><p>{desc}</p></div></li>)}</ol></section>
  <section id="acceptance"><h2>Nghiệm thu và bàn giao</h2><div className="package-delivery-grid"><div><h3>Tiêu chí nghiệm thu</h3><Checks items={p.accept}/></div><div><h3>Hạng mục bàn giao</h3><Checks items={p.handover}/></div></div></section>
  <section id="payment"><h2>Thanh toán</h2><div className="package-payment-band"><span aria-hidden="true" className="package-payment-mark">0đ</span><div><h3>{care?"Không thu phí trước kỳ dịch vụ":"Không đặt cọc phí dịch vụ"}</h3><p className="package-payment-promise">{p.payment}</p></div></div>{(ai||signature)&&<p>{recurringPayment}</p>}<p>{externalCosts}</p><p>Không tự động thu tiền. Mọi công việc ngoài phạm vi cần được đồng ý trước.</p></section>
- <section id="limits"><h2>Giới hạn và chi phí khác</h2><p>{p.limit}</p><p>{openingOfferNote}</p><p>Giá và phạm vi cuối cùng được xác nhận trước khi triển khai. Xem <Link href="/legal/service-policy">chính sách dịch vụ</Link>.</p></section>
+ <section id="limits"><h2>Giới hạn và chi phí khác</h2><p>{p.limit}</p><p>{openingOfferNote} {p.id.startsWith("care-")?careOpeningNote:p.id.startsWith("ai-")?aiOpeningNote:null}</p><p>Giá và phạm vi cuối cùng được xác nhận trước khi triển khai. Xem <Link href="/legal/service-policy">chính sách dịch vụ</Link>.</p></section>
  <div className="package-doc-end"><Link href={"/start?package="+p.id} className="dna-button dna-button-primary">Gửi yêu cầu gói {p.name}</Link><Link href="/pricing">So sánh các gói</Link></div>
  <section className="package-related"><h2>Các gói cùng dịch vụ</h2><div className="package-related-list">{siblings.map(x=>x&&<Link key={x.id} href={"/pricing/"+x.id}><span><strong>{x.name}</strong><small>{x.price}</small></span><span aria-hidden="true">→</span></Link>)}</div></section>
  </article></div></div></div>;

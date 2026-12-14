@@ -8,9 +8,9 @@ import {getPackagePromotion} from "@/lib/package-merchandising";
 
 const slides=[
  {id:"opening",label:"Ưu đãi khai trương",title:"Website riêng cho thương hiệu",text:"1–3 trang theo yêu cầu. Thanh toán sau bàn giao.",cta:"Chọn gói Starter",href:"/pricing/starter"},
- {id:"commerce",label:"Website bán hàng",title:"Cửa hàng của bạn. Dấu ấn của bạn.",text:"Thiết kế riêng từ giao diện sản phẩm đến trải nghiệm mua sắm.",cta:"Khám phá website mẫu",href:"/services/web-development/templates"},
- {id:"experience",label:"Showroom 3D",title:"Không chỉ là hình ảnh.",text:"Xoay, khám phá và quan sát McLaren P1 qua chuyển động theo cuộn.",cta:"Trải nghiệm McLaren",href:"/template-demos/auto-showroom"},
- {id:"ai",label:"Gói Signature",title:"Website có thêm trợ lý AI.",text:"Chatbot tích hợp theo nhu cầu. Chi phí vận hành từ tháng thứ tư được thống nhất trước.",cta:"Khám phá Signature",href:"/pricing/signature"}
+ {id:"commerce",label:"Website bán hàng",title:"Đưa cửa hàng lên online.",text:"Giao diện sản phẩm rõ ràng, mua sắm thuận tiện trên mọi thiết bị.",cta:"Xem website mẫu",href:"/services/web-development/templates"},
+ {id:"experience",label:"Dự án PHAM",title:"Một thương hiệu. Một bản sắc riêng.",text:"Khám phá thiết kế website thời trang với trải nghiệm sản phẩm và nhận diện đồng nhất.",cta:"Xem dự án PHAM",href:"/projects/pham"},
+ {id:"ai",label:"Gói Signature",title:"Tư vấn khách hàng ngay trên website.",text:"Chatbot theo nhu cầu, trả lời từ nội dung được duyệt. Phí từ tháng thứ tư theo báo giá.",cta:"Xem gói Signature",href:"/pricing/signature"}
 ] as const;
 const starter=websitePackages[0];
 const offer=getPackagePromotion(starter.id,starter.price);
@@ -23,15 +23,23 @@ function CampaignArt({id}:{id:typeof slides[number]["id"]}){
   <Shot slug="creative-studio" alt="Website studio sáng tạo mẫu" className="campaign-shot-secondary"/>
   <span className="campaign-art-caption">Thiết kế theo nhận diện riêng</span>
  </div>;
- if(id==="commerce")return <div className="campaign-art campaign-commerce-art">
-  <Shot slug="commerce-standard" alt="Website cửa hàng Mộc" className="campaign-shop-main"/>
-  <Shot slug="pet-store" alt="Website cửa hàng Poppy & Co." className="campaign-shop-secondary"/>
-  <span className="campaign-art-caption">Hai hướng thiết kế cửa hàng mẫu</span>
+ if(id==="commerce")return <div className="campaign-art campaign-commerce-art campaign-store-new">
+  <div className="campaign-store-photo"><LocalizedTemplateImage slug="commerce-standard" altVi="Giao diện cửa hàng Mộc" altEn="Moc storefront preview" fill loading="eager" sizes="(max-width:760px) 90vw, 50vw" style={{objectFit:"contain"}}/></div>
+  <span className="campaign-art-caption">Mộc · Website mẫu</span>
  </div>;
- if(id==="experience")return <div className="campaign-art campaign-car-art"><div className="campaign-car-image"><PreviewImage src="/models/mclaren-poster.webp" fallbackSrc="/template-previews/auto-showroom.jpg" alt="McLaren P1 trong showroom 3D mẫu" fill loading="lazy" sizes="(max-width:760px) 90vw, 55vw" style={{objectFit:"contain"}}/></div><span className="campaign-art-caption">BLACK VELOCITY · Website mẫu</span></div>;
- return <div className="campaign-art campaign-ai-art">
-  <div className="campaign-ai-number"><strong>3</strong><div><span>tháng</span><b>miễn phí vận hành AI</b></div></div>
-  <div className="campaign-ai-rules">{["Trả lời câu hỏi thường gặp","Tra cứu nội dung được duyệt","Chuyển tiếp cho nhân viên khi cần"].map(t=><span key={t}><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="m3 8 3 3 7-7"/></svg>{t}</span>)}</div>
+ if(id==="experience")return <div className="campaign-art campaign-pham-art">
+  <div className="campaign-pham-desktop"><PreviewImage src="/portfolio/pham-product-hires.webp" fallbackSrc="/portfolio/pham-product.webp" alt="Trang sản phẩm PHAM trên máy tính" fill loading="eager" sizes="(max-width:760px) 80vw, 50vw" style={{objectFit:"contain"}}/></div>
+  <div className="campaign-pham-phone"><PreviewImage src="/portfolio/pham-product-mobile-hires.webp" fallbackSrc="/portfolio/pham-product-mobile.webp" alt="Trang sản phẩm PHAM trên điện thoại" fill loading="eager" sizes="(max-width:760px) 28vw, 13vw" style={{objectFit:"contain"}}/></div>
+  <span className="campaign-art-caption">PHAM · Giao diện dự án</span>
+ </div>;
+ return <div className="campaign-art campaign-ai-art campaign-ai-new">
+  <div className="campaign-ai-offer"><strong>3</strong><div><b>tháng</b><span>miễn phí vận hành AI</span></div></div>
+  <div className="campaign-ai-dialog" aria-label="Minh họa cuộc hội thoại chatbot">
+   <small>Minh họa chatbot</small>
+   <p className="campaign-ai-question">Tôi cần website cho cửa hàng.</p>
+   <p className="campaign-ai-answer">Bạn có thể xem các mẫu cửa hàng và chọn gói phù hợp với nhu cầu.</p>
+   <span className="campaign-ai-human">Hỗ trợ chuyển tiếp nhân viên</span>
+  </div>
  </div>;
 }
 export function StudioCampaigns({inLibrary=false}:{inLibrary?:boolean}){

@@ -191,3 +191,50 @@
  .campaign-billboard .campaign-ai-rules span{font-size:10px;gap:5px}
  .campaign-billboard .campaign-ai-rules svg{width:12px;height:12px}
 }
+
+/* Refined campaign artwork: straight product imagery and actual project screens. */
+.campaign-editorial .campaign-commerce{background:#f3eee6;color:#29251f}
+.campaign-editorial .campaign-store-new{background:#ded1bf;padding:30px 30px 43px}
+.campaign-editorial .campaign-store-photo{position:relative;width:100%;aspect-ratio:1.6;max-width:740px;box-shadow:0 10px 26px #241b181a}
+.campaign-editorial .campaign-experience{background:#101010;color:#fff}
+.campaign-editorial .campaign-experience .studio-campaign-label{color:#d1d1d1}
+.campaign-editorial .campaign-experience .studio-campaign-cta{background:#fff;border-color:#fff;color:#171717!important}
+.campaign-editorial .campaign-pham-art{background:#181818;padding:26px 30px 43px}
+.campaign-editorial .campaign-pham-desktop{position:relative;width:94%;aspect-ratio:1.6;background:#121212}
+.campaign-editorial .campaign-pham-phone{position:absolute;right:5%;bottom:12%;width:23%;aspect-ratio:.48;max-height:74%;border:3px solid #333;border-radius:9px;background:#121212;box-shadow:0 7px 18px #0006}
+.campaign-editorial .campaign-pham-art .campaign-art-caption{color:#ccc}
+.campaign-editorial .campaign-ai{background:#202020;color:#fff}
+.campaign-editorial .campaign-ai-new{background:#ece5d6;color:#26221c;padding:clamp(22px,3.8vw,48px);gap:18px;align-items:stretch}
+.campaign-editorial .campaign-ai-offer{display:flex;align-items:center;gap:15px}
+.campaign-editorial .campaign-ai-offer>strong{font-size:clamp(80px,10vw,150px);line-height:.85;letter-spacing:-.07em}
+.campaign-editorial .campaign-ai-offer>div{display:flex;flex-direction:column;gap:5px}
+.campaign-editorial .campaign-ai-offer b{font-size:clamp(26px,3vw,44px);line-height:1.15}
+.campaign-editorial .campaign-ai-offer span{font-size:clamp(13px,1.5vw,21px);font-weight:650;line-height:1.3}
+.campaign-editorial .campaign-ai-dialog{background:#fff;color:#242424;border:1px solid #d4cdbf;border-radius:10px;padding:14px;display:grid;gap:9px;font-size:13px;line-height:1.5}
+.campaign-editorial .campaign-ai-dialog small{font-size:10px;color:#68635c;font-weight:600}
+.campaign-editorial .campaign-ai-dialog p{margin:0;padding:9px 12px;border-radius:6px}
+.campaign-editorial .campaign-ai-question{background:#e8e8e8;justify-self:end;max-width:95%}
+.campaign-editorial .campaign-ai-answer{background:#f6f3ed;border:1px solid #e7e0d4}
+.campaign-editorial .campaign-ai-human{font-size:11px;color:#625b4e;border-top:1px solid #e1ded7;padding-top:8px}
+@media(max-width:760px){
+ .campaign-editorial .campaign-store-new,.campaign-editorial .campaign-pham-art{padding:12px 16px 28px}
+ .campaign-editorial .campaign-store-photo{max-width:100%;max-height:100%}
+ .campaign-editorial .campaign-pham-desktop{width:88%;max-height:100%}
+ .campaign-editorial .campaign-pham-phone{max-height:77%;width:20%;bottom:12%;right:7%}
+ .campaign-editorial .campaign-ai-new{height:auto;min-height:0;padding:20px;gap:12px}
+ .campaign-editorial .campaign-ai-offer>strong{font-size:76px}
+ .campaign-editorial .campaign-ai-dialog{font-size:11px;padding:10px;gap:6px}
+ .campaign-editorial .campaign-ai-dialog p{padding:6px 8px}
+ .campaign-billboard .campaign-store-new,.campaign-billboard .campaign-pham-art{padding:8px 4px 24px;height:auto}
+ .campaign-billboard .campaign-store-photo{width:100%;aspect-ratio:1.05}
+ .campaign-billboard .campaign-pham-desktop{width:100%;aspect-ratio:1.1}
+ .campaign-billboard .campaign-pham-phone{width:30%;right:3%;bottom:12%}
+ .campaign-billboard .campaign-ai-new{height:auto;padding:13px 8px;gap:10px;justify-content:center}
+ .campaign-billboard .campaign-ai-offer{gap:8px;flex-wrap:wrap}
+ .campaign-billboard .campaign-ai-offer>strong{font-size:58px}
+ .campaign-billboard .campaign-ai-offer b{font-size:22px}
+ .campaign-billboard .campaign-ai-offer span{font-size:11px}
+ .campaign-billboard .campaign-ai-dialog{font-size:10px;padding:7px;gap:5px}
+ .campaign-billboard .campaign-ai-dialog small,.campaign-billboard .campaign-ai-human{font-size:9px}
+ .campaign-billboard .campaign-ai-dialog p{padding:5px}
+}

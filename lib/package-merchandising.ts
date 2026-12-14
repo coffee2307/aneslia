@@ -24,4 +24,6 @@ export function getPackagePromotion(id:string,price:string){
  const money=(n:number)=>n.toLocaleString("vi-VN")+"đ";
  return {standardPrice:(from?"Từ ":"")+money(offer.standardPrice)+(monthly?"/tháng":""),percent:(savings/offer.standardPrice*100).toLocaleString("vi-VN",{minimumFractionDigits:1,maximumFractionDigits:1}),savings:money(savings),monthly,from,standardAmount:offer.standardPrice,offerAmount:current};
 }
-export const openingOfferNote="Ưu đãi khai trương áp dụng theo phạm vi tương ứng với giá công bố; giá tiêu chuẩn là mức áp dụng sau ưu đãi, không phải giá bán trước đây. Gói bảo trì ưu đãi kỳ đầu, các kỳ tiếp theo theo giá tiêu chuẩn đã thống nhất. Gói AI có giá từ; mức cuối cùng và ưu đãi được xác nhận trong báo giá. Không tự động thu tiền.";
+export const openingOfferNote="Giá gạch ngang là giá tiêu chuẩn sau khai trương, không phải giá đã bán trước đây. Ưu đãi theo phạm vi từng gói; chốt báo giá trước khi làm. Không tự động thu tiền.";
+export const careOpeningNote="Ưu đãi kỳ đầu; các kỳ sau theo giá tiêu chuẩn đã thống nhất.";
+export const aiOpeningNote="Giá AI là mức khởi điểm; giá cuối cùng và ưu đãi theo báo giá.";
