@@ -16,3 +16,12 @@ test("Mobile contact buttons float independently on the right",()=>{
  assert.match(component,/max-width: 760px/);
  assert.doesNotMatch(css,/grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
 });
+
+test("Menu transitions stagger separate buttons, suppress interaction, and respect reduced motion",()=>{
+ assert.match(css,/--dock-delay:120ms/);
+ assert.match(css,/--dock-delay:60ms/);
+ assert.match(css,/--dock-exit-delay:90ms/);
+ assert.match(css,/visibility 0s calc\(220ms \+ var\(--dock-exit-delay\)\)/);
+ assert.match(css,/\.agency-mobile-panel\.is-open\) \.agency-contact-dock\{pointer-events:none!important\}/);
+ assert.match(css,/prefers-reduced-motion:reduce/);
+});

@@ -58,8 +58,22 @@
  .athena-site-shell .agency-contact-dock .agency-contact-action-phone{background:#171717;color:#fff;border-color:#171717}
  .athena-site-shell .agency-contact-dock .agency-contact-action img{display:block;width:30px;height:30px;object-fit:contain}
  .athena-site-shell .agency-contact-dock .agency-contact-action>span{display:none}
- .athena-site-shell:has(.agency-mobile-panel.is-open) .agency-contact-dock,.athena-site-shell:has(.athena-contact-overlay) .agency-contact-dock{visibility:hidden!important;pointer-events:none!important}
- .athena-site-shell:has(.agency-mobile-panel.is-open) .agency-contact-dock .agency-contact-action,.athena-site-shell:has(.athena-contact-overlay) .agency-contact-dock .agency-contact-action{visibility:hidden!important;pointer-events:none!important}
+ /* Staggered, interruptible menu choreography. Only composite properties animate. */
+ .athena-site-shell .agency-contact-dock .agency-contact-action{
+  --dock-delay:0ms;--dock-exit-delay:0ms;opacity:1;visibility:visible;transform:translate3d(0,0,0) scale(1);transform-origin:right center;
+  transition:transform 380ms cubic-bezier(.2,.8,.25,1.12) var(--dock-delay),opacity 220ms ease var(--dock-delay),visibility 0s;
+ }
+ .athena-site-shell .agency-contact-dock .agency-contact-action:nth-child(1){--dock-delay:120ms;--dock-exit-delay:0ms}
+ .athena-site-shell .agency-contact-dock .agency-contact-action:nth-child(2){--dock-delay:60ms;--dock-exit-delay:45ms}
+ .athena-site-shell .agency-contact-dock .agency-contact-action:nth-child(3){--dock-delay:0ms;--dock-exit-delay:90ms}
+ .athena-site-shell:has(.agency-mobile-panel.is-open) .agency-contact-dock{pointer-events:none!important}
+ .athena-site-shell:has(.agency-mobile-panel.is-open) .agency-contact-dock .agency-contact-action{
+  opacity:0;visibility:hidden;pointer-events:none!important;transform:translate3d(34px,0,0) scale(.78);
+  transition:transform 220ms cubic-bezier(.4,0,1,1) var(--dock-exit-delay),opacity 160ms ease var(--dock-exit-delay),visibility 0s calc(220ms + var(--dock-exit-delay));
+ }
+ .athena-site-shell:not(:has(.agency-mobile-panel.is-open,.athena-contact-overlay)) .agency-contact-dock .agency-contact-action:active{transform:scale(.9);transition:transform 100ms ease}
+ .athena-site-shell:has(.athena-contact-overlay) .agency-contact-dock,
+ .athena-site-shell:has(.athena-contact-overlay) .agency-contact-dock .agency-contact-action{visibility:hidden!important;pointer-events:none!important;transition:none!important}
 }
 
 /* Direct screenshot fallback and native touch scrolling for service packages. */
@@ -80,3 +94,8 @@
  .athena-site-shell .athena-package-rail .athena-sales-package a{margin-top:auto;min-height:44px;white-space:normal;text-align:center}
 }
 @media(max-width:350px){.athena-site-shell .athena-package-rail .athena-sales-package{padding:13px}}
+
+@media(max-width:760px) and (prefers-reduced-motion:reduce){
+ .athena-site-shell .agency-contact-dock .agency-contact-action,
+ .athena-site-shell:has(.agency-mobile-panel.is-open) .agency-contact-dock .agency-contact-action{transition:none!important;transform:none!important}
+}
