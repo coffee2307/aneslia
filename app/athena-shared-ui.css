@@ -151,3 +151,43 @@
  .campaign-editorial .studio-campaign-cta{margin-top:auto}
 }
 @media(prefers-reduced-motion:reduce){.campaign-editorial .studio-campaign-track{transition:none!important}}
+
+/* Template-library billboard: edge-to-edge canvas, not an inset carousel card. */
+.athena-site-shell #main-content .studio-campaigns.campaign-billboard{padding:0;margin:0;width:100%;max-width:none;background:#fff}
+.campaign-billboard>.campaign-billboard-inner{width:100%;max-width:none;margin:0;padding:0;min-width:0}
+.campaign-billboard .studio-campaign-viewport{border-radius:0;overflow:hidden}
+.campaign-billboard .studio-campaign-card{min-height:clamp(310px,28vw,440px);grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.campaign-billboard .studio-campaign-copy{padding:clamp(24px,4vw,64px) clamp(20px,6vw,100px)}
+.campaign-billboard .studio-campaign-copy h2{font-size:clamp(28px,3.1vw,46px)}
+.campaign-billboard .studio-campaign-controls{padding:7px 0;gap:0}
+.campaign-billboard .campaign-art{border-radius:0}
+.campaign-billboard .campaign-shot{border-width:0;border-radius:3px;box-shadow:none}
+.campaign-billboard .campaign-opening-art{background:#751e22}
+.campaign-billboard .campaign-commerce-art{background:#e5d9c7}
+.campaign-billboard .campaign-opening-art .campaign-shot-main,.campaign-billboard .campaign-commerce-art .campaign-shop-main{width:78%;left:4%;top:7%;transform:rotate(-3deg)}
+.campaign-billboard .campaign-opening-art .campaign-shot-secondary,.campaign-billboard .campaign-commerce-art .campaign-shop-secondary{width:56%;right:3%;bottom:7%;transform:rotate(3deg)}
+@media(max-width:760px){
+ .campaign-billboard .studio-campaign-card,.campaign-billboard .campaign-commerce{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.82fr);grid-template-rows:1fr;min-height:300px;align-items:stretch}
+ .campaign-billboard .studio-campaign-copy,.campaign-billboard .campaign-commerce .studio-campaign-copy{grid-column:1;grid-row:1;padding:20px 6px 20px 16px;gap:9px;justify-content:center}
+ .campaign-billboard .campaign-art,.campaign-billboard .campaign-commerce-art{grid-column:2;grid-row:1;order:0;height:auto;min-height:0;padding:8px}
+ .campaign-billboard .studio-campaign-copy h2{font-size:clamp(19px,5.3vw,29px);line-height:1.14}
+ .campaign-billboard .studio-campaign-copy .studio-campaign-label{font-size:11px}
+ .campaign-billboard .studio-campaign-copy>p:not(.studio-campaign-label){font-size:11px;line-height:1.5}
+ .campaign-billboard .studio-campaign-copy .studio-campaign-cta{font-size:11px;line-height:1.35;gap:8px;padding:9px 10px;margin-top:4px;min-height:44px}
+ .campaign-billboard .campaign-price strong{font-size:clamp(27px,7.8vw,43px)}
+ .campaign-billboard .campaign-price del{font-size:12px}
+ .campaign-billboard .campaign-price>div{gap:4px;flex-wrap:wrap}
+ .campaign-billboard .campaign-price>div span{font-size:10px;padding:3px 4px}
+ .campaign-billboard .campaign-price small{font-size:10px}
+ .campaign-billboard .campaign-opening-art .campaign-shot-main,.campaign-billboard .campaign-commerce-art .campaign-shop-main{width:108%;left:4%;top:20%;transform:rotate(-6deg)}
+ .campaign-billboard .campaign-opening-art .campaign-shot-secondary,.campaign-billboard .campaign-commerce-art .campaign-shop-secondary{width:96%;right:2%;bottom:22%;transform:rotate(5deg)}
+ .campaign-billboard .campaign-art-caption{font-size:9px;left:8px;right:8px;bottom:10px}
+ .campaign-billboard .campaign-car-image{width:140%;max-width:none;flex:none}
+ .campaign-billboard .campaign-ai-art{gap:10px;padding:13px;justify-content:center}
+ .campaign-billboard .campaign-ai-number{gap:5px;flex-wrap:wrap}
+ .campaign-billboard .campaign-ai-number>strong{font-size:clamp(64px,21vw,96px)}
+ .campaign-billboard .campaign-ai-number span{font-size:21px}
+ .campaign-billboard .campaign-ai-number b{font-size:12px}
+ .campaign-billboard .campaign-ai-rules span{font-size:10px;gap:5px}
+ .campaign-billboard .campaign-ai-rules svg{width:12px;height:12px}
+}

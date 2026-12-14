@@ -16,3 +16,12 @@ test("Public service pages no longer use numbered decorative labels",()=>{
  assert.doesNotMatch(read("app/about/page.tsx"),/PROJECT \/ 00|01 \/ THE WAY/);
  assert.match(read("app/layout.tsx"),/athena-shared-ui.css/);
 });
+
+test("Library billboard removes arrow controls only in the library and spans the available viewport",()=>{
+ const source=read("components/home/StudioCampaigns.tsx"),css=read("app/athena-shared-ui.css");
+ assert.match(source,/inLibrary\?" campaign-billboard":""/);
+ assert.match(source,/inLibrary\?"campaign-billboard-inner":"container"/);
+ assert.equal((source.match(/!inLibrary&&<button type="button" aria-label="Banner /g)||[]).length,2);
+ assert.match(css,/\.campaign-billboard>\.campaign-billboard-inner\{width:100%;max-width:none;margin:0;padding:0/);
+ assert.match(css,/\.campaign-billboard \.studio-campaign-viewport\{border-radius:0/);
+});
