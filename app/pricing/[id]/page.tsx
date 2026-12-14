@@ -1,6 +1,7 @@
 import Link from "next/link";
+import {getPackageTier} from "@/lib/package-tiers";
 import {openingOfferNote,careOpeningNote,aiOpeningNote} from "@/lib/package-merchandising";
-import {PackagePrice,PackageMerit,PackageTime,PackageCheck,OpeningOfferBanner} from "@/components/home/PackageValue";
+import {PackagePrice,PackageMerit,PackageTime,PackageCheck,OpeningOfferBanner,PackagePremiumMark} from "@/components/home/PackageValue";
 import {notFound} from "next/navigation";
 import {createMetadata} from "@/lib/metadata";
 import {getPackageDetail,packageIds,recurringPayment,externalCosts} from "@/lib/package-details";
@@ -20,7 +21,7 @@ export default async function PackagePage({params}:Props){
  <header className="package-doc-header package-editorial-hero">
  <div className="package-hero-copy"><p className="package-family">{family}</p><h1>{p.name}</h1>{p.title!==family&&<p className="package-hero-title">{p.title}</p>}<p className="package-hero-description">{p.scope}</p>
  <div className="package-hero-features">{p.features.map(f=><span key={f}><PackageCheck/>{f}</span>)}</div></div>
- <div className="package-offer-panel"><OpeningOfferBanner id={p.id} price={p.price}/><PackageMerit id={p.id}/><PackagePrice id={p.id} price={p.price}/><div className="package-offer-divider"/><PackageTime time={p.time}/><p className="package-offer-payment">{care?"Thanh toán sau kỳ dịch vụ":"Không đặt cọc. Thanh toán sau bàn giao."}</p><Link href={"/start?package="+p.id} className="dna-button dna-button-primary">Gửi yêu cầu tư vấn <span aria-hidden="true">→</span></Link><p className="package-next-step">Gửi yêu cầu tư vấn chưa phải đặt hàng.</p><a className="package-offer-more" href="#scope">Xem phạm vi công việc</a></div>
+ <div className="package-offer-panel" data-package-tier={getPackageTier(p.id)}>{signature&&<PackagePremiumMark/>}<OpeningOfferBanner id={p.id} price={p.price}/><PackageMerit id={p.id}/><PackagePrice id={p.id} price={p.price}/><div className="package-offer-divider"/><PackageTime time={p.time}/><p className="package-offer-payment">{care?"Thanh toán sau kỳ dịch vụ":"Không đặt cọc. Thanh toán sau bàn giao."}</p><Link href={"/start?package="+p.id} className="dna-button dna-button-primary">Gửi yêu cầu tư vấn <span aria-hidden="true">→</span></Link><p className="package-next-step">Gửi yêu cầu tư vấn chưa phải đặt hàng.</p><a className="package-offer-more" href="#scope">Xem phạm vi công việc</a></div>
  </header>
  <div className="package-doc-layout">
  <aside className="package-doc-toc"><div className="package-toc-desktop"><h2>Mục lục</h2><Contents/></div><details className="package-toc-mobile"><summary>Mục lục <span aria-hidden="true">+</span></summary><Contents/></details></aside>

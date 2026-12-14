@@ -63,3 +63,5 @@ test("All campaigns share a square-corner canvas with live text and the original
  assert.match(css,/border-radius:0!important/);
  assert.match(source,/fallbackSrc=/);
 });
+
+test("Approved artwork is shown without using baked-in text or replacing the authentic PHAM logo",()=>{const source=read("components/home/StudioCampaigns.tsx");for(const id of ["opening","commerce"]){assert.ok(existsSync("public/campaigns/"+id+"-art.webp"));assert.ok(source.includes("/campaigns/"+id+"-art.webp"));}assert.match(source,/campaign-pham-logo/);assert.match(source,/<CampaignChatPreview\/>/);});

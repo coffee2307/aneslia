@@ -121,3 +121,39 @@
  .studio-campaigns.campaign-real-edition .campaign-chat-options{padding-inline:10px}
  .studio-campaigns.campaign-real-edition .campaign-chat-compose{margin-inline:10px}
 }
+
+/* Poster photography and actual interface: no baked-in advertising copy or invented logos. */
+.studio-campaigns.campaign-real-edition .campaign-artwork-image{position:absolute;inset:0;overflow:hidden}
+.studio-campaigns.campaign-real-edition .campaign-opening-art .campaign-artwork-image{inset:0}
+.studio-campaigns.campaign-real-edition .campaign-store-new .campaign-artwork-image{inset:0}
+.studio-campaigns.campaign-real-edition .campaign-artwork-image img{object-fit:cover}
+.studio-campaigns.campaign-real-edition .campaign-pham-object{inset:0 3% 5%}
+.studio-campaigns.campaign-real-edition .campaign-pham-logo{width:clamp(140px,17vw,240px);height:auto;max-width:80%;margin-bottom:4px}
+.studio-campaigns.campaign-real-edition .campaign-ai-new{background:#e6e6e3;padding:20px}
+.studio-campaigns.campaign-real-edition .campaign-chat-preview{max-width:440px;border-radius:9px;border-color:#d3d3d0;background:#fff;box-shadow:0 8px 22px #0000000b}
+.studio-campaigns.campaign-real-edition .campaign-chat-head{background:#fff;color:#222;border-bottom:1px solid #e5e5e2;padding:11px 14px}
+.studio-campaigns.campaign-real-edition .campaign-chat-head strong{color:#171717;font-size:14px}
+.studio-campaigns.campaign-real-edition .campaign-chat-head small{color:#656565;font-size:10px}
+.studio-campaigns.campaign-real-edition .campaign-chat-avatar{background:#f0f0ed;border:1px solid #e0e0dc}
+.studio-campaigns.campaign-real-edition .campaign-chat-body{background:#fff;padding:12px 14px;gap:9px;max-height:164px}
+.studio-campaigns.campaign-real-edition .campaign-chat-customer{background:#262626;color:#fff;border-radius:10px 10px 2px 10px}
+.studio-campaigns.campaign-real-edition .campaign-chat-reply p{background:#f1f1ef;color:#252525;border:1px solid #e8e8e5;border-radius:2px 10px 10px 10px}
+.studio-campaigns.campaign-real-edition .campaign-chat-options{padding:4px 12px 9px;gap:6px}
+.studio-campaigns.campaign-real-edition .campaign-chat-options button{border-radius:5px;background:white;font-size:11px}
+.studio-campaigns.campaign-real-edition .campaign-chat-options button[aria-pressed="true"]{background:#ededeb;border-color:#aaa}
+.studio-campaigns.campaign-real-edition .campaign-chat-compose{background:#fafafa;border-color:#dededb;margin:0 12px 12px;border-radius:6px}
+.studio-campaigns.campaign-real-edition .campaign-chat-compose button{border-radius:5px}
+@media(max-width:760px){
+ .studio-campaigns.campaign-real-edition .campaign-artwork-image img{object-fit:cover}
+ .studio-campaigns.campaign-real-edition .campaign-pham-logo{width:145px}
+ .studio-campaigns.campaign-real-edition .campaign-ai-new{padding:10px 13px 12px}
+ .studio-campaigns.campaign-real-edition .campaign-chat-head{padding:7px 10px}
+ .studio-campaigns.campaign-real-edition .campaign-chat-body{padding:7px 10px;max-height:none}
+ .studio-campaigns.campaign-real-edition .campaign-chat-options{padding:2px 10px 6px}
+ .studio-campaigns.campaign-real-edition .campaign-chat-compose{margin:0 10px 7px}
+}
+
+.studio-campaigns.campaign-real-edition .campaign-opening-art .campaign-artwork-image img{object-fit:contain;object-position:center bottom}
+.studio-campaigns.campaign-real-edition .campaign-opening-art{background:#550c13}
+.studio-campaigns.campaign-real-edition .campaign-opening{background:#550c13}
+@media(max-width:760px){.studio-campaigns.campaign-real-edition .campaign-opening-art .campaign-artwork-image img{object-position:center bottom}}

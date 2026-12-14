@@ -3,7 +3,6 @@ import {useEffect,useRef,useState} from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {CampaignChatPreview} from "./CampaignChatPreview";
-import {LocalizedTemplateImage} from "@/components/templates/LocalizedTemplateImage";
 import {PreviewImage} from "@/components/templates/PreviewImage";
 import {websitePackages} from "@/lib/website-packages";
 import {getPackagePromotion} from "@/lib/package-merchandising";
@@ -18,14 +17,10 @@ const starter=websitePackages[0];
 const offer=getPackagePromotion(starter.id,starter.price);
 function CampaignArt({id}:{id:typeof slides[number]["id"]}){
  if(id==="opening")return <div className="campaign-art campaign-opening-art">
-  <div className="campaign-launch-screen"><LocalizedTemplateImage slug="modern-corporate" altVi="Giao diện website doanh nghiệp mẫu" altEn="Business website preview" fill loading="eager" sizes="(max-width:760px) 48vw, 55vw" style={{objectFit:"contain"}}/></div>
-  <div className="campaign-launch-phone"><PreviewImage src="/template-previews/creative-studio-service-mobile.webp" fallbackSrc="/template-previews/creative-studio.jpg" alt="Mẫu giao diện trên điện thoại" fill loading="lazy" sizes="(max-width:760px) 26vw, 13vw" style={{objectFit:"contain"}}/></div>
-  <span className="campaign-art-caption">Giao diện mẫu · Thiết kế riêng theo yêu cầu</span>
+  <div className="campaign-artwork-image"><PreviewImage src="/campaigns/opening-art.webp" fallbackSrc="/template-previews/modern-corporate.jpg" alt="Minh họa giao diện máy tính và điện thoại" fill loading="eager" sizes="(max-width:760px) 100vw, 55vw" style={{objectFit:"contain"}}/></div>
  </div>;
  if(id==="commerce")return <div className="campaign-art campaign-commerce-art campaign-store-new">
-  <div className="campaign-retail-photo"><PreviewImage src="/template-demos/commerce-standard/image-2.jpg" fallbackSrc="/template-previews/commerce-standard.jpg" alt="Ảnh sản phẩm trong website mẫu" fill loading="lazy" sizes="(max-width:760px) 55vw, 60vw" style={{objectFit:"cover"}}/></div>
-  <div className="campaign-store-photo"><LocalizedTemplateImage slug="commerce-standard" altVi="Giao diện cửa hàng mẫu" altEn="Storefront preview" fill loading="lazy" sizes="(max-width:760px) 45vw, 42vw" style={{objectFit:"contain"}}/></div>
-  <span className="campaign-art-caption">Website bán hàng mẫu</span>
+  <div className="campaign-retail-photo campaign-artwork-image"><PreviewImage src="/campaigns/commerce-art.webp" fallbackSrc="/template-demos/commerce-standard/image-2.jpg" alt="Minh họa website bán hàng" fill loading="lazy" sizes="(max-width:760px) 100vw, 55vw" style={{objectFit:"cover"}}/></div>
  </div>;
  if(id==="experience")return <div className="campaign-art campaign-pham-art">
   <div className="campaign-pham-object"><PreviewImage src="/portfolio/pham-campaign-object.webp" fallbackSrc="/portfolio/pham-product-hires.webp" alt="Hình ảnh mô hình áo PHAM-001 từ dự án website PHAM" fill loading="lazy" sizes="(max-width:760px) 55vw, 60vw" style={{objectFit:"contain"}}/></div>

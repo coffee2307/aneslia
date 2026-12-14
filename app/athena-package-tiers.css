@@ -1,0 +1,23 @@
+
+/* Tier identity: one shared palette for the cards and the corresponding detail panels. */
+.athena-site-shell [data-package-tier="starter"]{--tier-bg:#f8f8f5;--tier-fg:#222;--tier-muted:#555;--tier-border:#dcdcd5;--tier-accent:#8b2723;--tier-merit:#eeeee7;--tier-cta:#202020;--tier-cta-fg:#fff;--tier-check:#6e6250}
+.athena-site-shell [data-package-tier="essential"]{--tier-bg:#e9e1d4;--tier-fg:#29241e;--tier-muted:#65594b;--tier-border:#cfc0a9;--tier-accent:#8c3024;--tier-merit:#f4eee4;--tier-cta:#30271f;--tier-cta-fg:#fff;--tier-check:#795b30}
+.athena-site-shell [data-package-tier="business"]{--tier-bg:#393a3c;--tier-fg:#fff;--tier-muted:#d9d9d9;--tier-border:#646568;--tier-accent:#fff;--tier-merit:#494a4c;--tier-cta:#f2f2f0;--tier-cta-fg:#222;--tier-check:#ded0b5}
+.athena-site-shell [data-package-tier="signature"]{--tier-bg:#141414;--tier-fg:#faf8f3;--tier-muted:#ded8cb;--tier-border:#a38a58;--tier-accent:#f4d58b;--tier-merit:#352e22;--tier-cta:#f4d58b;--tier-cta-fg:#1c1810;--tier-check:#f4d58b}
+.athena-site-shell .athena-sales-package[data-package-tier],.athena-site-shell .package-editorial .package-offer-panel[data-package-tier]{background:var(--tier-bg);color:var(--tier-fg);border:1px solid var(--tier-border)}
+.athena-site-shell .athena-sales-package[data-package-tier] :is(h3,p,small,.athena-package-fit,.package-time-line,.package-card-pay,.package-included-heading,.athena-package-features),.athena-site-shell .package-editorial .package-offer-panel[data-package-tier] :is(p,small,.package-time-line,.package-offer-more){color:var(--tier-fg)}
+.athena-site-shell .athena-sales-package[data-package-tier] :is(.athena-package-fit,.package-card-pay),.athena-site-shell .package-editorial .package-offer-panel[data-package-tier] .package-next-step{color:var(--tier-muted)}
+.athena-site-shell .athena-sales-package[data-package-tier] .athena-package-name{color:var(--tier-fg)}
+.athena-site-shell .athena-sales-package[data-package-tier] :is(.package-price-amount,.package-savings),.athena-site-shell .package-editorial .package-offer-panel[data-package-tier] :is(.package-price-amount,.package-savings){color:var(--tier-accent)}
+.athena-site-shell .athena-sales-package[data-package-tier] .package-merit,.athena-site-shell .package-editorial .package-offer-panel[data-package-tier] .package-merit{color:var(--tier-fg);background:var(--tier-merit);border-color:var(--tier-border)}
+.athena-site-shell .athena-sales-package[data-package-tier] .athena-package-features{border-color:var(--tier-border)}
+.athena-site-shell .athena-sales-package[data-package-tier] .athena-package-features svg{color:var(--tier-check)}
+.athena-site-shell .athena-sales-package[data-package-tier] a.package-card-cta,.athena-site-shell .package-editorial .package-offer-panel[data-package-tier] .dna-button{background:var(--tier-cta)!important;color:var(--tier-cta-fg)!important;border-color:var(--tier-cta)}
+.athena-site-shell .athena-sales-package[data-package-tier] .athena-ai-terms{background:var(--tier-merit);color:var(--tier-fg);border-color:var(--tier-border)}
+.athena-site-shell .athena-sales-package[data-package-tier="signature"]{border-width:2px}
+.athena-site-shell .athena-sales-package[data-package-tier="signature"] .athena-package-name{color:#f4d58b}
+.package-name-row{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;min-height:38px}
+.package-premium-mark{display:inline-flex;align-items:center;gap:5px;color:#f4d58b;border:1px solid #9d854e;padding:4px 7px;border-radius:4px;font-size:10px;font-weight:650;line-height:1.3;white-space:nowrap}
+.package-premium-mark svg{flex:none;width:16px;height:16px}
+.athena-site-shell .package-offer-panel .package-premium-mark{align-self:flex-start}
+@media(max-width:760px){.package-name-row{min-height:35px}.package-premium-mark{font-size:10px}}

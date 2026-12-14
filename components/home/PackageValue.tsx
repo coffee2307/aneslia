@@ -22,3 +22,5 @@ export function PackagePrice({id,price}:{id:string;price:string}){
   {promotion&&<span className="package-savings">Tiết kiệm {promotion.savings}{monthly?" kỳ đầu":from?" ở mức giá khởi điểm":""}</span>}
  </div>;
 }
+
+export function PackagePremiumMark(){return <span className="package-premium-mark"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="m3 7 5 4 4-7 4 7 5-4-2 12H5L3 7Z"/><path d="M6 16h12"/></svg>Premium</span>}

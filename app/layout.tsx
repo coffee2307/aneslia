@@ -70,6 +70,7 @@ import "@/app/athena-shared-ui.css";
 import "@/app/athena-campaigns.css";
 import "@/app/athena-decision-support.css";
 import "@/app/athena-interaction-feedback.css";
+import "@/app/athena-package-tiers.css";
 
 fontAwesomeConfig.autoAddCss = false;
 
