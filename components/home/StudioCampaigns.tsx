@@ -48,6 +48,11 @@ export function StudioCampaigns({inLibrary=false}:{inLibrary?:boolean}){
   if(typeof ResizeObserver === "undefined"){window.addEventListener("resize",update);return()=>window.removeEventListener("resize",update)}
   const observer=new ResizeObserver(update);observer.observe(el);return()=>observer.disconnect();
  },[active,language,failedPosters]);
+ useEffect(()=>{
+  const imgs=track.current?.querySelectorAll<HTMLImageElement>(".campaign-picture-link img");
+  const failed=Array.from(imgs||[]).filter(im=>im.complete&&!!im.currentSrc&&im.naturalWidth===0).map(im=>im.closest("article")?.getAttribute("data-campaign-id")).filter((id):id is string=>!!id);
+  if(failed.length)setFailedPosters(prev=>{const next=[...new Set([...prev,...failed])];return next.length===prev.length?prev:next;});
+ },[active,language]);
  const lastManual=useRef(0),touch=useRef<{x:number;y:number}|null>(null);
  const go=(index:number)=>{lastManual.current=Date.now();setActive((index+slides.length)%slides.length);};
  useEffect(()=>{
@@ -67,7 +72,7 @@ export function StudioCampaigns({inLibrary=false}:{inLibrary?:boolean}){
   <div className={inLibrary?"campaign-billboard-inner":"container"}>
    <div className="studio-campaign-viewport" tabIndex={0} aria-label="Các banner có thể vuốt ngang" onKeyDown={e=>{if(e.target!==e.currentTarget)return;if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();go(active+(e.key==="ArrowRight"?1:-1));}}} onTouchStart={e=>{if((e.target as HTMLElement).closest(".campaign-chat-preview")){touch.current=null;lastManual.current=Date.now();return;}const t=e.touches[0];touch.current=t?{x:t.clientX,y:t.clientY}:null;lastManual.current=Date.now();}} onTouchCancel={()=>{touch.current=null;}} onTouchEnd={e=>{const start=touch.current,t=e.changedTouches[0];touch.current=null;if(!start||!t)return;const dx=t.clientX-start.x,dy=t.clientY-start.y;if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.2)go(active+(dx<0?1:-1));}}>
     <div ref={track} className="studio-campaign-track" data-active={active} style={{transform:"translate3d(-"+active*100+"%,0,0)",height:height||undefined}}>
-    {slides.map((s,i)=><article key={s.id} className={"studio-campaign-card campaign-"+s.id+(posterAllowed(s.id)?" campaign-has-poster":"")} aria-label={s.label} aria-hidden={i!==active} inert={i!==active}>
+    {slides.map((s,i)=><article key={s.id} data-campaign-id={s.id} className={"studio-campaign-card campaign-"+s.id+(posterAllowed(s.id)?" campaign-has-poster":"")} aria-label={s.label} aria-hidden={i!==active} inert={i!==active}>
      <div className="studio-campaign-copy"><p className="studio-campaign-label">{s.label}</p><h2>{s.title}</h2>
       {s.id==="ai"&&<div className="campaign-ai-offer"><strong>3</strong><div><b>tháng</b><span>miễn phí vận hành AI</span></div></div>}
       {s.id==="opening"&&<div className="campaign-price"><div><del>{offer?.standardPrice}</del><span>−{offer?.percent}%</span></div><strong>{starter.price}</strong><small>Tiết kiệm {offer?.savings} · giá tiêu chuẩn sau ưu đãi</small></div>}

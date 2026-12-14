@@ -114,3 +114,9 @@
  .studio-campaigns.campaign-image-edition.campaign-billboard .studio-campaign-viewport{border-radius:0}
 }
 @media(prefers-reduced-motion:reduce){.studio-campaigns.campaign-image-edition .studio-campaign-track{transition:none!important}}
+
+@media(max-width:760px){
+ .studio-campaigns.campaign-editorial.campaign-image-edition.campaign-billboard .studio-campaign-card.campaign-has-poster{display:block;grid-template-columns:none;grid-template-rows:none;min-height:0;height:auto}
+ .studio-campaigns.campaign-editorial.campaign-image-edition.campaign-billboard .campaign-has-poster .campaign-picture-art{display:block;width:100%;padding:0;grid-column:auto;grid-row:auto}
+ .studio-campaigns.campaign-editorial.campaign-image-edition.campaign-billboard .campaign-has-poster .campaign-picture-link img{width:100%;max-height:none}
+}
