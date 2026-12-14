@@ -39,7 +39,7 @@ export default function HomePage(){
   <ServiceTicker/>
 
 
-  <section className="athena-home-pricing" aria-labelledby="home-price-title"><div className="container"><h2 id="home-price-title">Bảng giá website</h2><WebsitePackageCards/><Link href="/pricing#so-sanh-goi" className="athena-hero-contact">So sánh các gói và chi phí →</Link></div></section>
+  <section className="athena-home-pricing" aria-labelledby="home-price-title"><div className="container"><div className="home-pricing-heading"><h2 id="home-price-title">Bảng giá website</h2><p>Chọn theo nhu cầu. Thanh toán sau bàn giao.</p></div><WebsitePackageCards/><Link href="/pricing#so-sanh-goi" className="athena-hero-contact">So sánh các gói và chi phí →</Link></div></section>
   <StudioCampaigns/>
   <HomeTemplateShowcase/>
   <section id="giai-phap" className="dna-home-services" aria-labelledby="solutions-title">

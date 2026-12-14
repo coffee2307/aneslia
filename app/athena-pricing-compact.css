@@ -218,3 +218,42 @@
  .athena-site-shell .athena-project-detail-refined .ae-article-meta{flex-wrap:wrap;gap:6px}
 }
 @media(prefers-reduced-motion:reduce){.athena-projects-refined .ae-project-grid,.athena-about-refined .dna04-principles-feature,.athena-about-refined .dna04-desk-description{animation:none!important}}
+
+/* V13: restrained visual hierarchy, proximity, readable pricing and keyboard focus. */
+.athena-site-shell #main-content :is(.home-pricing-heading,.pricing-section-head){margin-bottom:18px}
+.athena-site-shell #main-content .home-pricing-heading h2{margin-bottom:6px}
+.home-pricing-heading p,.pricing-visible-cost-note{font-size:13px;line-height:1.6;color:#555;margin:0}
+.athena-site-shell #main-content .pricing-visible-cost-note{margin-top:12px;max-width:65ch}
+.pricing-visible-cost-note a{text-decoration:underline;text-underline-offset:3px;color:inherit}
+#pricing-other-costs{scroll-margin-top:108px}
+.athena-site-shell #main-content .dna-home-hero-copy .dna-hero-actions{gap:10px;align-items:center;margin-top:18px}
+.athena-site-shell #main-content .dna-home-hero-copy .dna-button-quiet{background:transparent;box-shadow:none}
+.athena-site-shell #main-content .athena-hero-price{margin-top:18px}
+.athena-site-shell #main-content .athena-hero-price>strong{font-variant-numeric:tabular-nums;line-height:1.08}
+.athena-site-shell #main-content .athena-sales-package[data-package-tier]{row-gap:12px}
+.athena-site-shell #main-content .athena-sales-package[data-package-tier] .package-opening-banner{font-size:12px;padding:10px 12px;min-height:0;letter-spacing:0}
+.athena-site-shell #main-content .athena-sales-package[data-package-tier] .package-price-amount{font-variant-numeric:tabular-nums;line-height:1.14;word-break:normal}
+.athena-site-shell #main-content .athena-sales-package[data-package-tier] .package-price-compact{gap:5px;margin-block:5px}
+.athena-site-shell #main-content .athena-sales-package[data-package-tier] .package-compact-reference{opacity:1}
+.athena-site-shell #main-content .athena-sales-package[data-package-tier] .package-feature-summary{margin-top:5px;gap:10px}
+.athena-site-shell #main-content .athena-sales-package[data-package-tier] .athena-package-features{line-height:1.55;gap:8px}
+.athena-site-shell #main-content .athena-sales-package[data-package-tier] .package-card-cta{min-height:48px;margin-top:2px}
+.athena-site-shell #main-content .addon-item{row-gap:7px;padding:15px}
+.athena-site-shell #main-content .addon-copy small{line-height:1.55}
+.athena-site-shell #main-content .addon-total strong{font-variant-numeric:tabular-nums}
+.athena-site-shell #main-content :is(.dna-home-hero,.agency-pricing-page,.athena-home-pricing,.package-detail-compact) :is(a,button,input,summary,[tabindex]):focus-visible{outline:2px solid #88692f;outline-offset:3px}
+.athena-site-shell #main-content .athena-sales-package[data-package-tier="signature"] :is(a,button,summary):focus-visible{outline-color:#f4d58b}
+@media(max-width:760px){
+ .athena-site-shell #main-content .dna-home-hero-copy .dna-hero-actions{align-items:stretch}
+ .athena-site-shell #main-content .dna-home-hero-copy .dna-hero-actions a{min-height:44px}
+ .athena-site-shell #main-content .athena-sales-package[data-package-tier]{row-gap:10px}
+ .athena-site-shell #main-content .athena-sales-package[data-package-tier] .package-opening-banner{padding:9px 10px}
+ .athena-site-shell #main-content .athena-sales-package[data-package-tier] .package-price-amount{font-size:clamp(27px,7.3vw,38px)}
+ .athena-site-shell #main-content .athena-sales-package[data-package-tier] .athena-package-features{font-size:13px;gap:7px}
+ .athena-site-shell #main-content .athena-sales-package[data-package-tier] .package-card-cta{min-height:48px}
+ .athena-site-shell #main-content .pricing-section-head{align-items:flex-start}
+ .athena-site-shell #main-content .pricing-section-head a{min-height:44px;display:inline-flex;align-items:center}
+ .athena-site-shell #main-content .addon-item{padding:13px}
+ .athena-site-shell #main-content .addon-total a{min-height:48px}
+ .athena-site-shell #main-content .pricing-visible-cost-note{font-size:12px}
+}

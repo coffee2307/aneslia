@@ -5,7 +5,7 @@ export function PackageTime({time}:{time:string}){return <div className="package
 export function OpeningOfferBanner({id,price}:{id:string;price:string}){
  const promotion=getPackagePromotion(id,price);
  if(!promotion)return null;
- return <div className="package-opening-banner"><span>Ưu đãi khai trương</span><span>−{promotion.percent}%</span></div>;
+ return <div className="package-opening-banner"><span>Ưu đãi khai trương</span><span aria-label={"Giảm "+promotion.percent+" phần trăm"}>−{promotion.percent}%</span></div>;
 }
 export function PackageOffer({id,price}:{id:string;price:string}){
  const promotion=getPackagePromotion(id,price);
