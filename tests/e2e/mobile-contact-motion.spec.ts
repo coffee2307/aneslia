@@ -6,7 +6,7 @@ test("Floating contact buttons stagger out and return when mobile menu closes",a
  const links=page.locator(".agency-contact-dock .agency-contact-action");
  await expect(links).toHaveCount(3);
  const delays=await links.evaluateAll(els=>els.map(el=>getComputedStyle(el).getPropertyValue("--dock-delay").trim()));
- expect(delays).toEqual(["120ms","60ms","0ms"]);
+ expect(delays).toEqual(["260ms","180ms","100ms"]);
  for(const link of await links.all())await expect(link).toBeVisible();
  await page.getByRole("button",{name:"Mở menu",exact:true}).click();
  await expect(links.first()).toBeHidden();

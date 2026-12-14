@@ -18,10 +18,12 @@ test("Mobile contact buttons float independently on the right",()=>{
 });
 
 test("Menu transitions stagger separate buttons, suppress interaction, and respect reduced motion",()=>{
- assert.match(css,/--dock-delay:120ms/);
- assert.match(css,/--dock-delay:60ms/);
- assert.match(css,/--dock-exit-delay:90ms/);
- assert.match(css,/visibility 0s calc\(220ms \+ var\(--dock-exit-delay\)\)/);
+ assert.match(css,/--dock-delay:260ms/);
+ assert.match(css,/--dock-delay:180ms/);
+ assert.match(css,/--dock-exit-delay:150ms/);
+ assert.match(css,/visibility 0s calc\(320ms \+ var\(--dock-exit-delay\)\)/);
  assert.match(css,/\.agency-mobile-panel\.is-open\) \.agency-contact-dock\{pointer-events:none!important\}/);
  assert.match(css,/prefers-reduced-motion:reduce/);
 });
+
+test("Dock is above the menu stacking context while animating",()=>{assert.match(css,/auto;z-index:140;width:auto/);assert.match(css,/translate3d\(64px,8px,0\) scale\(\.62\)/);});

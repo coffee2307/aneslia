@@ -51,7 +51,7 @@
 
 /* Restore three separate floating contact buttons on mobile. */
 @media(max-width:760px){
- .athena-site-shell .agency-contact-dock{position:fixed;inset:auto max(12px,env(safe-area-inset-right,0px)) max(14px,env(safe-area-inset-bottom,0px)) auto;z-index:95;width:auto;max-width:none;display:flex;flex-direction:column;align-items:flex-end;padding:0;margin:0;background:transparent;border:0;box-shadow:none;visibility:visible!important;opacity:1!important;transform:none!important;pointer-events:auto!important}
+ .athena-site-shell .agency-contact-dock{position:fixed;inset:auto max(12px,env(safe-area-inset-right,0px)) max(14px,env(safe-area-inset-bottom,0px)) auto;z-index:140;width:auto;max-width:none;display:flex;flex-direction:column;align-items:flex-end;padding:0;margin:0;background:transparent;border:0;box-shadow:none;visibility:visible!important;opacity:1!important;transform:none!important;pointer-events:auto!important}
  .athena-site-shell .agency-contact-dock .athena-contact-single{display:none}
  .athena-site-shell .agency-contact-dock .agency-contact-shortcuts{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
  .athena-site-shell .agency-contact-dock .agency-contact-action{display:flex;align-items:center;justify-content:center;position:relative;width:48px;min-width:48px;height:48px;min-height:48px;padding:0;margin:0;border:1px solid #dedede;border-radius:14px;background:#fff;color:#171717;box-shadow:0 4px 12px #0000001a;touch-action:manipulation}
@@ -61,15 +61,15 @@
  /* Staggered, interruptible menu choreography. Only composite properties animate. */
  .athena-site-shell .agency-contact-dock .agency-contact-action{
   --dock-delay:0ms;--dock-exit-delay:0ms;opacity:1;visibility:visible;transform:translate3d(0,0,0) scale(1);transform-origin:right center;
-  transition:transform 380ms cubic-bezier(.2,.8,.25,1.12) var(--dock-delay),opacity 220ms ease var(--dock-delay),visibility 0s;
+  transition:transform 520ms cubic-bezier(.18,.85,.25,1.18) var(--dock-delay),opacity 340ms ease var(--dock-delay),visibility 0s;
  }
- .athena-site-shell .agency-contact-dock .agency-contact-action:nth-child(1){--dock-delay:120ms;--dock-exit-delay:0ms}
- .athena-site-shell .agency-contact-dock .agency-contact-action:nth-child(2){--dock-delay:60ms;--dock-exit-delay:45ms}
- .athena-site-shell .agency-contact-dock .agency-contact-action:nth-child(3){--dock-delay:0ms;--dock-exit-delay:90ms}
+ .athena-site-shell .agency-contact-dock .agency-contact-action:nth-child(1){--dock-delay:260ms;--dock-exit-delay:0ms}
+ .athena-site-shell .agency-contact-dock .agency-contact-action:nth-child(2){--dock-delay:180ms;--dock-exit-delay:75ms}
+ .athena-site-shell .agency-contact-dock .agency-contact-action:nth-child(3){--dock-delay:100ms;--dock-exit-delay:150ms}
  .athena-site-shell:has(.agency-mobile-panel.is-open) .agency-contact-dock{pointer-events:none!important}
  .athena-site-shell:has(.agency-mobile-panel.is-open) .agency-contact-dock .agency-contact-action{
-  opacity:0;visibility:hidden;pointer-events:none!important;transform:translate3d(34px,0,0) scale(.78);
-  transition:transform 220ms cubic-bezier(.4,0,1,1) var(--dock-exit-delay),opacity 160ms ease var(--dock-exit-delay),visibility 0s calc(220ms + var(--dock-exit-delay));
+  opacity:0;visibility:hidden;pointer-events:none!important;transform:translate3d(64px,8px,0) scale(.62);
+  transition:transform 320ms cubic-bezier(.4,0,.9,.6) var(--dock-exit-delay),opacity 280ms ease var(--dock-exit-delay),visibility 0s calc(320ms + var(--dock-exit-delay));
  }
  .athena-site-shell:not(:has(.agency-mobile-panel.is-open,.athena-contact-overlay)) .agency-contact-dock .agency-contact-action:active{transform:scale(.9);transition:transform 100ms ease}
  .athena-site-shell:has(.athena-contact-overlay) .agency-contact-dock,
