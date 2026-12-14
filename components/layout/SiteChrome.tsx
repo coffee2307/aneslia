@@ -1,6 +1,7 @@
 "use client";
 import type {ReactNode} from "react";
 import {usePathname} from "next/navigation";
+import {StudioScrollEffects} from "@/components/experience/StudioScrollEffects";
 import {Navbar} from "@/components/layout/Navbar";
 import {AuthSessionProvider} from "@/components/auth/AuthSessionProvider";
 import {Footer} from "@/components/layout/Footer";
@@ -17,15 +18,16 @@ export function SiteChrome({children}:{children:ReactNode}){
  }
  if(isAuthenticationPage){
   return <AthenaLanguageProvider><AuthSessionProvider>
-   <Navbar/>
-   <main id="main-content" className="athena-auth-main">{children}</main>
+   <div className="athena-site-shell"><Navbar/>
+   <main id="main-content" className="athena-auth-main">{children}</main></div>
   </AuthSessionProvider></AthenaLanguageProvider>;
  }
  return <AthenaLanguageProvider><AuthSessionProvider>
-  <Navbar/>
+  <div className="athena-site-shell"><Navbar/>
   <main id="main-content">{children}</main>
   <ContactDock/>
   <Footer/>
-
+  <StudioScrollEffects/>
+  </div>
  </AuthSessionProvider></AthenaLanguageProvider>;
 }
