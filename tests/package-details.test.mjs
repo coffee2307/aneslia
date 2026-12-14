@@ -31,8 +31,9 @@ test("One-time services disclose payment only after delivery",()=>{
  assert.match(completionPayment,/Không đặt cọc/);
  assert.match(completionPayment,/nghiệm thu và bàn giao/);
  assert.match(recurringPayment,/sau khi kết thúc kỳ dịch vụ/);
- assert.match(getPackageDetail("signature").limit,/3 tháng đầu/);
- assert.match(getPackageDetail("signature").limit,/tháng thứ 4/);
+ assert.match(getPackageDetail("signature").limit,/6 tháng đầu/);
+ assert.match(getPackageDetail("signature").limit,/tháng thứ 7/);
+ assert.match(getPackageDetail("business").limit,/3 tháng đầu/);
 });
 test("All package cards route to detail pages before inquiry",()=>{
  for(const path of ["components/home/WebsitePackageCards.tsx","components/home/ServicePackageCards.tsx"]){

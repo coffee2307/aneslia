@@ -9,4 +9,10 @@ export const aiPackages=[
 {id:"ai-custom",name:"AI Advanced",price:"Từ 6.990.000đ",scope:"Thiết kế trợ lý riêng, tích hợp API và quy trình được cấp quyền, có kiểm duyệt.",features:["Thiết kế trợ lý AI theo yêu cầu","Khảo sát và phân quyền dữ liệu","Kết nối API theo phạm vi","Tích hợp quy trình được cấp quyền","Kiểm duyệt hành động quan trọng","Kiểm thử lỗi API và giới hạn sử dụng","Kiểm thử trước bàn giao","Phương án dừng và phục hồi","Hướng dẫn vận hành AI"]}
 ] as const;
 export const careNote="Áp dụng cho một website đủ điều kiện sau khảo sát. Giờ hỗ trợ không cộng dồn. Không gồm thiết kế lại, tính năng mới, xử lý sự cố lớn hoặc phí bên thứ ba. Công việc ngoài gói được báo giá riêng.";
-export const aiNote="Giá tích hợp một lần. Phí quản lý AI tham khảo từ 290.000đ/tháng, cộng chi phí nền tảng và API theo sử dụng, được báo giá riêng. Ưu đãi 3 tháng vận hành miễn phí áp dụng riêng cho gói website Signature.";
+export const aiMonthlyPlans=[
+ {name:"AI Basic",price:"99.000đ/tháng",budget:"30.000đ",description:"Chatbot hỏi đáp cơ bản, theo dõi mức sử dụng."},
+ {name:"AI Knowledge",price:"199.000đ/tháng",budget:"70.000đ",description:"Chatbot tra cứu kho kiến thức và theo dõi vận hành."},
+ {name:"AI Advanced",price:"399.000đ/tháng",budget:"150.000đ",description:"Trợ lý AI nâng cao, theo dõi kết nối và hạn mức."}
+] as const;
+export const aiMonthlyNote="Mỗi gói đã bao gồm ngân sách API AI theo tháng ghi trong bảng; số lượt thực tế tùy mô hình và độ dài hội thoại. Không cộng dồn ngân sách. Khi hết hạn mức, tạm dừng AI hoặc chỉ mua thêm khi khách hàng đồng ý. Phí hosting, giấy phép và kết nối bên thứ ba ngoài phạm vi được báo giá riêng. Không tự động gia hạn hoặc thu phí vượt hạn mức.";
+export const aiNote="Phí thiết kế và tích hợp chỉ thanh toán một lần, tách biệt với phí vận hành từ 99.000đ/tháng. Business được tặng 3 tháng AI Basic; Signature được tặng 6 tháng AI Knowledge. "+aiMonthlyNote;

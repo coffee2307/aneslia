@@ -49,7 +49,7 @@ export const offerings: Offering[] = [
     details: "Chúng tôi khảo sát bài toán trước khi lựa chọn mô hình AI và công cụ phù hợp. Giải pháp có thể là trợ lý kiến thức, xử lý tài liệu, tổng hợp báo cáo và quy trình tự động có điểm kiểm soát của con người.",
     features: ["Trả lời câu hỏi thường gặp", "Tìm thông tin trong tài liệu", "Kết nối phần mềm khi cần", "Nhân viên kiểm tra trước khi gửi"],
     deliverables: ["Phân tích bài toán và dữ liệu", "Thiết kế luồng xử lý", "Thử nghiệm trước khi triển khai", "Hướng dẫn vận hành và giám sát"],
-    startingAt: "Từ 1.490.000đ", cadence: "Triển khai và duy trì",
+    startingAt: "Từ 99.000đ/tháng", cadence: "Vận hành; phí tích hợp từ 1.490.000đ riêng",
   },
   {
     slug: "micro-saas", index: "04", eyebrow: "SẢN PHẨM / NGHIÊN CỨU",

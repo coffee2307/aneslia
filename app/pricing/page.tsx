@@ -18,7 +18,7 @@ export default function Pricing(){
 
    <h1>Bảng giá dịch vụ</h1>
    <div className="page-hero-lede"><p>Không đặt cọc phí dịch vụ. Thanh toán sau nghiệm thu và bàn giao; phí định kỳ thanh toán sau kỳ dịch vụ.</p><Link href="/start" className="pill-link pill-dark">Nhận tư vấn báo giá <Icon name="arrow-right" size={18}/></Link></div>
-   <nav className="athena-price-navigation" aria-label="Nhóm dịch vụ"><a href="#website-packages">Thiết kế website</a><a href="#so-sanh-goi">So sánh gói</a><a href="#maintenance-pricing">Bảo trì website</a><a href="#ai-pricing">Tích hợp AI</a></nav>
+   <nav className="athena-price-navigation" aria-label="Nhóm dịch vụ"><a href="#website-packages">Thiết kế website</a><a href="#so-sanh-goi">So sánh gói</a><a href="#maintenance-pricing">Bảo trì website</a><a href="#ai-pricing">Thiết kế & tích hợp AI</a><a href="#ai-monthly-pricing">Vận hành AI hằng tháng</a></nav>
   </div></section>
   <section className="page-section" id="website-packages" aria-labelledby="website-packages-title"><div className="container">
 
@@ -41,7 +41,7 @@ export default function Pricing(){
   <section className="page-section agency-section-muted"><div className="container">
    <h2 className="agency-faq-title">Nội dung báo giá</h2>
    <div className="agency-pricing-inclusions">{["Mục tiêu và phạm vi công việc","Danh sách màn hình/tính năng/hạng mục","Mốc thời gian và đầu mối xác nhận","Cách kiểm thử, nghiệm thu, bàn giao","Số vòng chỉnh sửa và điều kiện thay đổi phạm vi","Chi phí dịch vụ, chi phí bên thứ ba và điều khoản hỗ trợ"].map(item=><div key={item}><p>{item}</p><Icon name="check" size={19}/></div>)}</div>
-   <p className="agency-pricing-caveat">Tên miền, hosting, email và dịch vụ bên thứ ba được báo giá riêng. Gói Signature bao gồm 3 tháng vận hành chatbot AI miễn phí. Các khoản phí sau thời gian này được thống nhất trước khi tiếp tục sử dụng.</p>
+   <p className="agency-pricing-caveat">Tên miền, hosting, email và dịch vụ bên thứ ba được báo giá riêng. Business miễn phí vận hành AI 3 tháng, Signature miễn phí 6 tháng trong hạn mức. Phí vận hành sau ưu đãi từ 99.000đ/tháng, tách riêng với phí triển khai một lần.</p>
   </div></section>
   <section className="agency-final-cta"><div className="container"><h2>Nhận báo giá</h2><Link href="/contact">Gửi tình trạng và mục tiêu <Icon name="arrow-right" size={18}/></Link></div></section>
  </div>;

@@ -10,7 +10,7 @@ const rows=[
  {label:"Bảo mật nâng cao",values:["Báo giá riêng","Báo giá riêng","Theo phạm vi gói","Theo phạm vi"]},
  {label:"Hiệu ứng nâng cao",values:["Báo giá riêng","Báo giá riêng","Theo phạm vi gói","Theo phạm vi gói"]},
  {label:"Mô hình 3D",values:["Báo giá riêng","Báo giá riêng","Tích hợp nếu chọn","Thiết kế và tích hợp nếu chọn"]},
- {label:"Chatbot AI",values:["Báo giá riêng","Báo giá riêng","Báo giá riêng","Bao gồm; miễn phí vận hành 3 tháng đầu"]},
+ {label:"Chatbot AI",values:["Báo giá riêng","Báo giá riêng","AI Basic; miễn phí vận hành 3 tháng đầu","AI Knowledge; miễn phí vận hành 6 tháng đầu"]},
  {label:"Tiến độ dự kiến",values:["3–5 ngày","5–7 ngày","10–15 ngày","15–30 ngày"]}
 ] as const;
 const questions=[

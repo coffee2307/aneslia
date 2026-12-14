@@ -1,4 +1,4 @@
-export const packageMerits:Record<string,string>={"starter":"Khởi đầu với 1–3 trang","essential":"Mở rộng đến 5 trang","business":"Bảo mật & trải nghiệm 3D","signature":"Tặng 3 tháng vận hành AI","care-basic":"1 giờ hỗ trợ mỗi tháng","care-plus":"2 giờ hỗ trợ mỗi tháng","care-pro":"4 giờ hỗ trợ mỗi tháng","ai-widget":"Chatbot hỏi đáp cơ bản","ai-knowledge":"Chatbot có kho kiến thức","ai-custom":"Trợ lý AI theo quy trình"};
+export const packageMerits:Record<string,string>={"starter":"Khởi đầu với 1–3 trang","essential":"Mở rộng đến 5 trang","business":"Tặng 3 tháng vận hành AI","signature":"Tặng 6 tháng vận hành AI","care-basic":"1 giờ hỗ trợ mỗi tháng","care-plus":"2 giờ hỗ trợ mỗi tháng","care-pro":"4 giờ hỗ trợ mỗi tháng","ai-widget":"Chatbot hỏi đáp cơ bản","ai-knowledge":"Chatbot có kho kiến thức","ai-custom":"Trợ lý AI theo quy trình"};
 /** Owner-authorized opening rates, compared with the future standard rates
  * for identical scope. These are not historical selling prices. */
 type Promotion={standardPrice:number;offerPrice:number};

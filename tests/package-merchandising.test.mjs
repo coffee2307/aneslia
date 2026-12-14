@@ -27,7 +27,8 @@ test("Matching benefits share identical wording and order across website package
  }
  assert.ok(websitePackages[2].features.includes("Bảo mật nâng cao theo phạm vi"));
  assert.ok(!websitePackages[0].features.includes("Tích hợp chatbot AI"));
- assert.ok(websitePackages[3].features.includes("Miễn phí vận hành AI 3 tháng đầu"));
+ assert.ok(websitePackages[3].features.includes("Miễn phí vận hành AI 6 tháng đầu"));
+ assert.ok(websitePackages[2].features.includes("Miễn phí vận hành AI 3 tháng đầu"));
  for(const p of maintenancePackages){assert.equal(p.features[1],"Kiểm tra khả năng truy cập");assert.ok(p.features.includes("Báo cáo công việc cuối kỳ"));}
  for(const p of aiPackages){assert.ok(p.features.includes("Kiểm thử trước bàn giao"));assert.ok(p.features.includes("Hướng dẫn vận hành AI"));}
 });

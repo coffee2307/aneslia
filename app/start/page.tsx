@@ -1,7 +1,7 @@
 import Link from "next/link";
 import {LaunchIntake} from "@/components/forms/LaunchIntake";
 import {maintenancePackages,aiPackages,aiNote} from "@/lib/service-packages";
-import {websitePackages,aiOperationNote} from "@/lib/website-packages";
+import {websitePackages,businessAiNote,signatureAiNote} from "@/lib/website-packages";
 import {Icon} from "@/components/ui/Icon";
 import {createMetadata} from "@/lib/metadata";
 export const metadata=createMetadata("Bắt đầu dự án","Chọn hướng dịch vụ, mô tả nhu cầu và chuẩn bị email tư vấn với Athena Studio. Không cần tạo tài khoản hoặc gửi dữ liệu lên máy chủ.","/start");
@@ -17,7 +17,7 @@ export default async function StartProjectPage({searchParams}:{searchParams:Prom
    <div className="launch-hero-side"><strong>3 bước</strong><p>Trước khi báo giá, Athena sẽ khảo sát công việc và làm rõ những điều có thể bàn giao. Đây không phải đơn đặt hàng.</p></div>
   </div></section>
   <section className="launch-workspace"><div className="container launch-workspace-grid">
-   <LaunchIntake key={selected?.id||"default"} initialPackage={selected?{name:selected.name,price:selected.price,scope:selected.scope,service:care?"website-care":ai?"ai-integration":"web-development",aiNote:selected.id==="signature"?aiOperationNote:ai?aiNote:undefined}:undefined}/>
+   <LaunchIntake key={selected?.id||"default"} initialPackage={selected?{name:selected.name,price:selected.price,scope:selected.scope,service:care?"website-care":ai?"ai-integration":"web-development",aiNote:selected.id==="business"?businessAiNote:selected.id==="signature"?signatureAiNote:ai?aiNote:undefined}:undefined}/>
    <aside className="launch-aside">
     <div className="launch-aside-sticky"><span className="launch-aside-kicker">TRƯỚC KHI BẮT ĐẦU</span><h2>Minh bạch từ đầu.</h2>
      <div className="launch-assurance"><span>01</span><div><h3>Khảo sát trước khi báo giá</h3><p>Không cam kết thời hạn hoặc kết quả khi chưa thống nhất phạm vi.</p></div></div>
