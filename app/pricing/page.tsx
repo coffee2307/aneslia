@@ -12,13 +12,13 @@ const groups=[
 export default function Pricing(){
  return <div className="page-shell agency-pricing-page">
   <section className="page-hero"><div className="container">
-   <p className="page-kicker"><span className="eyebrow-dot"/> BÁO GIÁ THEO PHẠM VI THỰC TẾ</p>
-   <h1>Bảng giá làm website.<br/><em>Rõ ràng từ đầu.</em></h1>
+
+   <h1>Bảng giá website</h1>
    <div className="page-hero-lede"><p>Chọn theo số trang, nhu cầu và ngân sách. Athena xác nhận tổng chi phí, thời gian và nội dung bàn giao trước khi bắt đầu.</p><Link href="/start" className="pill-link pill-dark">Nhận tư vấn báo giá <Icon name="arrow-right" size={18}/></Link></div>
   </div></section>
   <section className="page-section" aria-labelledby="website-packages"><div className="container">
-   <p className="page-kicker">GÓI WEBSITE / GIÁ THAM KHẢO</p>
-   <h2 id="website-packages" className="agency-faq-title">Chọn phạm vi phù hợp.</h2>
+
+   <h2 id="website-packages" className="agency-faq-title">Các gói thiết kế</h2>
    <WebsitePackageCards/>
   </div></section>
   <section className="page-section athena-price-details"><div className="container"><h2 className="agency-faq-title">Chi phí ngoài thiết kế</h2><div className="athena-cost-list"><div><strong>Tên miền</strong><p>Phí mua và gia hạn theo đuôi tên miền bạn chọn.</p></div><div><strong>Hosting</strong><p>Phí máy chủ tùy dung lượng và lượt truy cập; có thể dùng gói miễn phí nếu phù hợp.</p></div><div><strong>Chỉnh sửa và bảo trì</strong><p>Số vòng chỉnh sửa, quyền sở hữu, thông tin bàn giao và thời hạn hỗ trợ được ghi trong báo giá.</p></div></div><p className="athena-sales-note">Không có khoản phí ngoài báo giá được tự động thu. Tổng chi phí năm đầu và chi phí gia hạn sẽ được xác nhận riêng.</p></div></section>

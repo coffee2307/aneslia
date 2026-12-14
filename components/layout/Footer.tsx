@@ -12,9 +12,9 @@ export function Footer(){
  return <footer className="athena-footer agency-footer">
   <div className="container">
    <div className="agency-footer-cta">
-    <div><p className="eyebrow"><span className="eyebrow-dot"/> TRAO ĐỔI NHU CẦU WEBSITE HOẶC TỰ ĐỘNG HÓA</p>
-     <h2>Cần một giải pháp<br/><span>phù hợp với bạn?</span></h2>
-     <p>Gửi vấn đề đang gặp, website hiện tại nếu có và kết quả mong muốn. Athena sẽ trao đổi khả năng thực hiện và phạm vi trước khi chốt báo giá.</p></div>
+    <div>
+     <h2>Liên hệ Athena</h2>
+     <p>Trao đổi nhu cầu và nhận báo giá trước khi bắt đầu.</p></div>
     <ConsultationCTA className="agency-footer-cta-button" label="Gửi yêu cầu tư vấn" contactLabel="Soạn email tư vấn" iconSize={20}/>
    </div>
    <div className="agency-footer-main">
@@ -23,7 +23,7 @@ export function Footer(){
       <Image src="/branding/logo-symbol-black.svg" width={52} height={52} alt=""/>
       <span>ATHENA <small>STUDIO</small></span>
      </Link>
-     <p>Thiết kế website, chăm sóc vận hành và thử nghiệm ứng dụng AI cho quy trình doanh nghiệp. Một đầu mối để trao đổi từ khảo sát đến bàn giao.</p>
+     <p>Studio thiết kế website và hỗ trợ vận hành doanh nghiệp.</p>
      <div className="agency-footer-contact">
       <a href={contactChannels.phone}><Icon name="phone" size={18}/>{siteConfig.phone}</a>
       <a href={contactChannels.email}><Icon name="mail" size={18}/>{siteConfig.email}</a>

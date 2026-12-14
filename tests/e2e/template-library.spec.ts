@@ -2,13 +2,13 @@ import {test,expect} from "@playwright/test";
 
 test("homepage advertises the same complete library as the template index",async({page})=>{
  await page.goto("/");
- await expect(page.locator(".home-demo-facts")).toContainText("21");
- await expect(page.getByRole("link",{name:"Xem toàn bộ 21 mẫu"})).toBeVisible();
+ await expect(page.locator(".home-demo-facts")).toContainText("15");
+ await expect(page.getByRole("link",{name:"Xem toàn bộ 15 mẫu"})).toBeVisible();
 });
 
-test("template library presents 21 concepts, search and industry filters",async({page})=>{
+test("template library presents 15 concepts, search and industry filters",async({page})=>{
  await page.goto("/services/web-development/templates");
- await expect(page.locator(".template-card")).toHaveCount(21);
+ await expect(page.locator(".template-card")).toHaveCount(15);
  await expect(page.getByRole("heading",{name:/Chọn cảm hứng/})).toBeVisible();
  await page.getByLabel("Ngành nghề").selectOption({label:"Thời trang"});
  await expect(page.locator(".template-card")).toHaveCount(1);

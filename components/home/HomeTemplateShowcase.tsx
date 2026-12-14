@@ -25,27 +25,27 @@ export function HomeTemplateShowcase(){
  return <section className="home-demo-section section-space" id="website-mau" aria-labelledby="home-demo-title">
   <div className="container home-demo-layout">
    <div className="home-demo-intro reveal">
-    <p className="section-index"><span className="index-circle">03</span> THƯ VIỆN WEBSITE MẪU</p>
-    <h2 id="home-demo-title">Một thương hiệu.<br/><span>Một phong cách riêng.</span></h2>
-    <p className="home-demo-lede">Từ nhà hàng ấm cúng đến showroom ô tô cá tính, mỗi website được xây dựng theo một cách trình bày riêng. Xem trực tiếp trang chủ, dịch vụ, dự án và trải nghiệm trên điện thoại.</p>
-    <div className="home-demo-facts"><div><strong>{templates.length}</strong><span>Mẫu đa ngành</span></div><div><strong>{String(groups.length).padStart(2,"0")}</strong><span>Nhóm phong cách</span></div><div><strong>01</strong><span>Định hướng của bạn</span></div></div>
+
+    <h2 id="home-demo-title">Website mẫu</h2>
+    <p className="home-demo-lede">Chọn theo ngành nghề, xem demo và ngân sách tham khảo.</p>
+    <p className="home-demo-facts">{templates.length} mẫu · {groups.length} nhóm ngành</p>
     <Link href="/services/web-development/templates" className="home-demo-all">Xem toàn bộ {templates.length} mẫu <span aria-hidden="true">→</span></Link>
    </div>
    <div className="home-demo-content">
     <div className="home-demo-filters" role="group" aria-label="Lọc mẫu website">
      {groups.map(g=><button type="button" key={g.id} aria-pressed={category===g.id} onClick={()=>setCategory(g.id)}>{g.label}</button>)}
     </div>
-    <div className="home-demo-cards" aria-live="polite">{items.map((item,i)=><article className="home-demo-card" key={item.slug}>
+    <div className="home-demo-cards" aria-live="polite">{items.map(item=><article className="home-demo-card" key={item.slug}>
       <Link href={href(item)} className="home-demo-picture" aria-label={"Xem demo "+item.title}>
        <LocalizedTemplateImage slug={item.slug} altVi={"Xem trước website "+item.title} altEn={"Website preview: "+item.title} fill sizes="(max-width:600px) 100vw, (max-width:1100px) 50vw, 33vw" />
-       <span className="home-demo-open" aria-hidden="true">Mở website <span></span></span>
+
       </Link>
-      <div className="home-demo-meta"><span>{String(i+1).padStart(2,"0")} / {item.industry}</span><span>{item.style}</span></div>
+      <div className="home-demo-meta"><span>{item.industry}</span></div>
       <h3><Link href={href(item)}>{item.title}</Link></h3>
-      <p>{item.description}</p><p className="athena-demo-estimate">Ngân sách mẫu: {item.estimatedPrice} · <Link href={"/templates/"+item.slug}>Chi tiết &amp; báo giá</Link></p>
-      <Link className="home-demo-visit" href={href(item)}>Trải nghiệm website <span aria-hidden="true">→</span></Link>
+      <p className="athena-demo-estimate">{item.estimatedPrice} · <Link href={"/templates/"+item.slug}>Chi tiết</Link></p>
+      <Link className="home-demo-visit" href={href(item)}>Xem demo <span aria-hidden="true">→</span></Link>
      </article>)}</div>
-    <div className="home-demo-footer"><span>Muốn tạo một thiết kế riêng theo thương hiệu?</span><Link href="/contact">Thiết kế cho thương hiệu của bạn</Link></div>
+    <div className="home-demo-footer"><span>Cần thiết kế riêng?</span><Link href="/contact">Trao đổi với Athena</Link></div>
    </div>
   </div>
  </section>;

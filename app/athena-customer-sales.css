@@ -1,46 +1,46 @@
 
 /* Customer-facing sales and editorial AI illustrations. */
 .athena-hero-price{display:flex;flex-direction:column;align-items:flex-start;gap:3px;margin-top:22px}
-.athena-hero-price>span,.athena-hero-price>small{font-size:12px;color:#505b52}
-.athena-hero-price>strong{font-size:clamp(29px,4vw,48px);letter-spacing:-.045em;line-height:1.15;font-weight:700;color:#202923}
-.athena-hero-contact{display:inline-block;font-size:13px;color:#24382b;font-weight:600;text-underline-offset:4px;margin-bottom:12px}
+.athena-hero-price>span,.athena-hero-price>small{font-size:12px;color:#585858}
+.athena-hero-price>strong{font-size:clamp(29px,4vw,48px);letter-spacing:-.045em;line-height:1.15;font-weight:700;color:#272727}
+.athena-hero-contact{display:inline-block;font-size:13px;color:#333333;font-weight:600;text-underline-offset:4px;margin-bottom:12px}
 .dna-home-hero-copy .dna-hero-footnote{display:block}
-.athena-home-pricing{padding:clamp(40px,6vw,84px) 0;background:#f5f4ef}
+.athena-home-pricing{padding:clamp(40px,6vw,84px) 0;background:#f4f4f4}
 .athena-home-pricing h2{font-size:clamp(30px,4vw,58px);letter-spacing:-.045em;margin:12px 0}
-.athena-sales-intro{max-width:55ch;color:#505950;line-height:1.65;margin-bottom:24px}
+.athena-sales-intro{max-width:55ch;color:#565656;line-height:1.65;margin-bottom:24px}
 .athena-sales-packages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.athena-sales-package{display:flex;flex-direction:column;min-width:0;padding:clamp(16px,2vw,26px);background:#fff;border:1px solid #d7d9d1;border-radius:8px;gap:12px}
+.athena-sales-package{display:flex;flex-direction:column;min-width:0;padding:clamp(16px,2vw,26px);background:#ffffff;border:1px solid #d8d8d8;border-radius:8px;gap:12px}
 .athena-sales-package h3{font-size:clamp(19px,2vw,26px);line-height:1.2;letter-spacing:-.04em;margin:0}
-.athena-sales-package p{font-size:13px;line-height:1.65;color:#455046;margin:0}
-.athena-sales-package .athena-package-fit,.athena-package-name{font-size:11px;color:#555f55}
+.athena-sales-package p{font-size:13px;line-height:1.65;color:#4d4d4d;margin:0}
+.athena-sales-package .athena-package-fit,.athena-package-name{font-size:11px;color:#5c5c5c}
 .athena-sales-package strong{font-size:clamp(21px,2.1vw,32px);letter-spacing:-.045em;line-height:1.2}
-.athena-sales-package small{font-size:11px;color:#4c574d;margin-top:auto}
+.athena-sales-package small{font-size:11px;color:#545454;margin-top:auto}
 .athena-sales-package a{margin-top:5px;min-width:0;padding-inline:8px}
-.athena-sales-note{font-size:12px;line-height:1.7;color:#4c574d;margin:16px 0}
+.athena-sales-note{font-size:12px;line-height:1.7;color:#545454;margin:16px 0}
 .athena-cost-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:25px}
-.athena-cost-list>div{border-top:1px solid #a8afa4;padding:18px 0}
-.athena-cost-list p{font-size:14px;line-height:1.65;color:#4b554d}
-.athena-selected-package{padding:15px 18px;background:#f3f3ec;color:#28372d;border-left:2px solid #4f6653;font-size:13px}
-.dna-product-lab:has(.athena-lab-inline){padding:22px 0;background:#f0f1eb;color:#25342a}
+.athena-cost-list>div{border-top:1px solid #adadad;padding:18px 0}
+.athena-cost-list p{font-size:14px;line-height:1.65;color:#525252}
+.athena-selected-package{padding:15px 18px;background:#f2f2f2;color:#333333;border-left:2px solid #606060;font-size:13px}
+.dna-product-lab:has(.athena-lab-inline){padding:22px 0;background:#f0f0f0;color:#303030}
 .athena-lab-inline{display:flex;align-items:center;justify-content:space-between;gap:22px}
-.athena-lab-inline h2{font-size:20px;letter-spacing:-.03em;margin:6px 0;color:#25342a}
-.athena-lab-inline p{font-size:12px;color:#465347;line-height:1.6;margin:0}
-.dna-scene-ai{background:#e4dfd3}
-.athena-ai-paper{width:86%;background:#f8f5ed;padding:clamp(12px,2vw,25px);border:1px solid #c8c2b5;color:#252923;display:flex;flex-direction:column;gap:10px}
-.athena-ai-paper>p,.athena-ai-example-kicker{font-size:9px;font-weight:700;letter-spacing:.09em;color:#515a50;margin:0}
+.athena-lab-inline h2{font-size:20px;letter-spacing:-.03em;margin:6px 0;color:#303030}
+.athena-lab-inline p{font-size:12px;color:#4f4f4f;line-height:1.6;margin:0}
+.dna-scene-ai{background:#dfdfdf}
+.athena-ai-paper{width:86%;background:#f5f5f5;padding:clamp(12px,2vw,25px);border:1px solid #c2c2c2;color:#282828;display:flex;flex-direction:column;gap:10px}
+.athena-ai-paper>p,.athena-ai-example-kicker{font-size:9px;font-weight:700;letter-spacing:.09em;color:#575757;margin:0}
 .athena-ai-paper h4{font-size:clamp(17px,2.1vw,28px);line-height:1.22;font-weight:600;letter-spacing:-.045em;margin:0}
-.athena-ai-paper>div{border-top:1px solid #d6d1c4;padding-top:7px}
-.athena-ai-paper>div span{font-size:9px;font-weight:700;color:#536150}
+.athena-ai-paper>div{border-top:1px solid #d1d1d1;padding-top:7px}
+.athena-ai-paper>div span{font-size:9px;font-weight:700;color:#5d5d5d}
 .athena-ai-paper>div p{font-size:12px;line-height:1.45;margin:3px 0 0}
-.athena-ai-paper small{font-size:8px;line-height:1.4;color:#575b52}
-.dna03-stage-ai-integration{background:#e5e0d5;box-shadow:none;border-radius:9px}
-.athena-ai-example{background:#f9f6ee;border:1px solid #c9c3b7;padding:clamp(16px,2.5vw,30px);flex:1;min-width:0;color:#252923}
+.athena-ai-paper small{font-size:8px;line-height:1.4;color:#595959}
+.dna03-stage-ai-integration{background:#e0e0e0;box-shadow:none;border-radius:9px}
+.athena-ai-example{background:#f6f6f6;border:1px solid #c3c3c3;padding:clamp(16px,2.5vw,30px);flex:1;min-width:0;color:#282828}
 .athena-ai-example h3{font-size:clamp(22px,3vw,39px);line-height:1.2;letter-spacing:-.04em;margin:12px 0 20px}
-.athena-ai-example dl{margin:0}.athena-ai-example dl>div{border-top:1px solid #d4d0c5;padding:12px 0}
-.athena-ai-example dt{font-size:11px;font-weight:700;color:#4b5b4a}
+.athena-ai-example dl{margin:0}.athena-ai-example dl>div{border-top:1px solid #d0d0d0;padding:12px 0}
+.athena-ai-example dt{font-size:11px;font-weight:700;color:#565656}
 .athena-ai-example dd{margin:5px 0 0;font-size:14px;line-height:1.55}
-.athena-ai-example small{font-size:10px;color:#545b52}
+.athena-ai-example small{font-size:10px;color:#595959}
 @media(max-width:1050px){.athena-sales-packages{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.athena-hero-price{margin-top:16px}.athena-sales-packages,.athena-cost-list{grid-template-columns:1fr}.athena-lab-inline{align-items:flex-start;flex-direction:column}.athena-ai-paper{width:92%;padding:10px;gap:7px}.athena-ai-paper h4{font-size:clamp(14px,4vw,21px)}.athena-ai-paper>div p{font-size:10px}.athena-ai-paper>div span,.athena-ai-paper>p{font-size:8px}}
 
-.athena-demo-estimate{font-size:12px!important;line-height:1.5!important;color:#455046!important}.athena-demo-estimate a{color:inherit;font-weight:600;text-underline-offset:3px}
+.athena-demo-estimate{font-size:12px!important;line-height:1.5!important;color:#4d4d4d!important}.athena-demo-estimate a{color:inherit;font-weight:600;text-underline-offset:3px}

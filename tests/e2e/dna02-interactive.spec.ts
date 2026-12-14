@@ -6,11 +6,11 @@ for(const width of [320,390,428,768,1440]){
   test.setTimeout(120000);
   test("hero previews switch and expose correct functional demo",async({page})=>{
    await page.goto("/");
-   const previews=page.locator(".dna02-preview-window");
+   const previews=page.locator(".athena-hero-preview-tabs button");
    await expect(previews).toHaveCount(2);
    await previews.nth(1).click();
    await expect(previews.nth(1)).toHaveAttribute("aria-pressed","true");
-   await expect(page.locator(".dna02-preview-stage .dna-hero-art-bottom a")).toHaveAttribute("href","/template-demos/fashion-archive");
+   await expect(page.locator(".athena-hero-preview-caption a")).toHaveAttribute("href",/\/template-demos\/pet-store/);
    expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(2);
   });
   test("projects can be selected and navigated",async({page})=>{
