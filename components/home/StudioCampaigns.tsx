@@ -8,34 +8,29 @@ import {websitePackages} from "@/lib/website-packages";
 import {getPackagePromotion} from "@/lib/package-merchandising";
 
 const slides=[
- {id:"opening",label:"Ưu đãi khai trương",title:"Website riêng. Giá khai trương.",text:"1–3 trang theo yêu cầu. Thanh toán sau bàn giao.",cta:"Chọn gói Starter",href:"/pricing/starter"},
- {id:"commerce",label:"Website bán hàng",title:"Bán hàng. Ở mọi nơi.",text:"Website riêng, trưng bày sản phẩm rõ ràng và tối ưu điện thoại.",cta:"Xem website mẫu",href:"/services/web-development/templates"},
- {id:"experience",label:"Dự án PHAM",title:"PHAM. Bản sắc riêng.",text:"Website thời trang thiết kế theo nhận diện thương hiệu.",cta:"Xem dự án PHAM",href:"/projects/pham"},
+ {id:"opening",label:"Ưu đãi khai trương",title:"Website riêng. Giá dễ bắt đầu.",text:"1–3 trang theo yêu cầu. Thanh toán sau bàn giao.",cta:"Chọn gói Starter",href:"/pricing/starter"},
+ {id:"commerce",label:"Website bán hàng",title:"Mở cửa hàng. Mở rộng cơ hội.",text:"Website bán hàng riêng, tối ưu điện thoại.",cta:"Xem website mẫu",href:"/services/web-development/templates"},
+ {id:"experience",label:"Dự án PHAM",title:"PHAM. Bản sắc riêng.",text:"Website thời trang và trải nghiệm sản phẩm 3D.",cta:"Xem dự án PHAM",href:"/projects/pham"},
  {id:"ai",label:"Gói Signature",title:"Tư vấn ngay trên website.",text:"Chatbot theo dữ liệu được duyệt. Phí AI từ tháng thứ tư theo báo giá.",cta:"Xem gói Signature",href:"/pricing/signature"}
 ] as const;
 const starter=websitePackages[0];
 const offer=getPackagePromotion(starter.id,starter.price);
-function Shot({slug,alt,className=""}:{slug:string;alt:string;className?:string}){
- return <div className={"campaign-shot "+className}><LocalizedTemplateImage slug={slug} altVi={alt} altEn={alt} fill loading="lazy" sizes="(max-width:760px) 80vw, 45vw" style={{objectFit:"contain"}}/></div>;
-}
 function CampaignArt({id}:{id:typeof slides[number]["id"]}){
  if(id==="opening")return <div className="campaign-art campaign-opening-art">
-  <Shot slug="modern-corporate" alt="Website doanh nghiệp mẫu" className="campaign-shot-main"/>
-  <Shot slug="creative-studio" alt="Website studio sáng tạo mẫu" className="campaign-shot-secondary"/>
-  <span className="campaign-art-caption">Thiết kế theo nhận diện riêng</span>
+  <div className="campaign-launch-screen"><LocalizedTemplateImage slug="modern-corporate" altVi="Giao diện website doanh nghiệp mẫu" altEn="Business website preview" fill loading="eager" sizes="(max-width:760px) 48vw, 55vw" style={{objectFit:"contain"}}/></div>
+  <div className="campaign-launch-phone"><PreviewImage src="/template-previews/creative-studio-service-mobile.webp" fallbackSrc="/template-previews/creative-studio.jpg" alt="Mẫu giao diện trên điện thoại" fill loading="lazy" sizes="(max-width:760px) 26vw, 13vw" style={{objectFit:"contain"}}/></div>
+  <span className="campaign-art-caption">Giao diện mẫu · Thiết kế riêng theo yêu cầu</span>
  </div>;
- if(id==="commerce")return <div className="campaign-art campaign-commerce-art campaign-retail-art">
-  <div className="campaign-retail-photo"><PreviewImage src="/template-demos/commerce-standard/image-1.jpg" fallbackSrc="/template-previews/commerce-standard.jpg" alt="Ảnh sản phẩm của website mẫu" fill loading="lazy" sizes="(max-width:760px) 90vw, 55vw" style={{objectFit:"cover",objectPosition:"65% center"}}/></div>
-  <div className="campaign-retail-screen"><LocalizedTemplateImage slug="commerce-standard" altVi="Giao diện cửa hàng Mộc" altEn="Moc storefront preview" fill loading="lazy" sizes="(max-width:760px) 60vw, 40vw" style={{objectFit:"contain"}}/></div>
-  <span className="campaign-art-caption">Mộc · Website mẫu</span>
+ if(id==="commerce")return <div className="campaign-art campaign-commerce-art campaign-store-new">
+  <div className="campaign-retail-photo"><PreviewImage src="/template-demos/commerce-standard/image-2.jpg" fallbackSrc="/template-previews/commerce-standard.jpg" alt="Ảnh sản phẩm trong website mẫu" fill loading="lazy" sizes="(max-width:760px) 55vw, 60vw" style={{objectFit:"cover"}}/></div>
+  <div className="campaign-store-photo"><LocalizedTemplateImage slug="commerce-standard" altVi="Giao diện cửa hàng mẫu" altEn="Storefront preview" fill loading="lazy" sizes="(max-width:760px) 45vw, 42vw" style={{objectFit:"contain"}}/></div>
+  <span className="campaign-art-caption">Website bán hàng mẫu</span>
  </div>;
  if(id==="experience")return <div className="campaign-art campaign-pham-art">
-  <div className="campaign-pham-desktop"><PreviewImage src="/portfolio/pham-home-hires.webp" fallbackSrc="/portfolio/pham-product-hires.webp" alt="Trang chủ PHAM trên máy tính" fill loading="eager" sizes="(max-width:760px) 80vw, 50vw" style={{objectFit:"cover",objectPosition:"center"}}/></div>
-  <div className="campaign-pham-phone"><PreviewImage src="/portfolio/pham-product-mobile-hires.webp" fallbackSrc="/portfolio/pham-product-mobile.webp" alt="Trang sản phẩm PHAM trên điện thoại" fill loading="eager" sizes="(max-width:760px) 28vw, 13vw" style={{objectFit:"contain"}}/></div>
-  <span className="campaign-art-caption">PHAM · Giao diện dự án</span>
+  <div className="campaign-pham-object"><PreviewImage src="/portfolio/pham-campaign-object.webp" fallbackSrc="/portfolio/pham-product-hires.webp" alt="Hình ảnh mô hình áo PHAM-001 từ dự án website PHAM" fill loading="lazy" sizes="(max-width:760px) 55vw, 60vw" style={{objectFit:"contain"}}/></div>
+  <span className="campaign-art-caption">PHAM-001 · Hình ảnh từ giao diện dự án</span>
  </div>;
  return <div className="campaign-art campaign-ai-art campaign-ai-new">
-  <div className="campaign-ai-offer"><strong>3</strong><div><b>tháng</b><span>miễn phí vận hành AI</span></div></div>
   <CampaignChatPreview/>
  </div>;
 }
@@ -59,10 +54,11 @@ export function StudioCampaigns({inLibrary=false}:{inLibrary?:boolean}){
  },[visible,reduced,hovered,focused,documentVisible]);
  return <section ref={section} className={"studio-campaigns campaign-editorial campaign-poster"+(inLibrary?" campaign-billboard":"")} aria-label="Ưu đãi và trải nghiệm nổi bật" onMouseEnter={()=>setHovered(true)} onMouseLeave={()=>setHovered(false)} onFocusCapture={()=>setFocused(true)} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget as Node))setFocused(false);}}>
   <div className={inLibrary?"campaign-billboard-inner":"container"}>
-   <div className="studio-campaign-viewport" tabIndex={0} aria-label="Các banner có thể vuốt ngang" onKeyDown={e=>{if(e.target!==e.currentTarget)return;if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();go(active+(e.key==="ArrowRight"?1:-1));}}} onTouchStart={e=>{const t=e.touches[0];touch.current=t?{x:t.clientX,y:t.clientY}:null;lastManual.current=Date.now();}} onTouchCancel={()=>{touch.current=null;}} onTouchEnd={e=>{const start=touch.current,t=e.changedTouches[0];touch.current=null;if(!start||!t)return;const dx=t.clientX-start.x,dy=t.clientY-start.y;if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.2)go(active+(dx<0?1:-1));}}>
+   <div className="studio-campaign-viewport" tabIndex={0} aria-label="Các banner có thể vuốt ngang" onKeyDown={e=>{if(e.target!==e.currentTarget)return;if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();go(active+(e.key==="ArrowRight"?1:-1));}}} onTouchStart={e=>{if((e.target as HTMLElement).closest(".campaign-chat-preview")){touch.current=null;lastManual.current=Date.now();return;}const t=e.touches[0];touch.current=t?{x:t.clientX,y:t.clientY}:null;lastManual.current=Date.now();}} onTouchCancel={()=>{touch.current=null;}} onTouchEnd={e=>{const start=touch.current,t=e.changedTouches[0];touch.current=null;if(!start||!t)return;const dx=t.clientX-start.x,dy=t.clientY-start.y;if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.2)go(active+(dx<0?1:-1));}}>
     <div className="studio-campaign-track" data-active={active} style={{transform:"translate3d(-"+active*100+"%,0,0)"}}>
     {slides.map((s,i)=><article key={s.id} className={"studio-campaign-card campaign-"+s.id} aria-label={s.label} aria-hidden={i!==active} inert={i!==active}>
      <div className="studio-campaign-copy"><p className="studio-campaign-label">{s.label}</p><h2>{s.title}</h2>
+      {s.id==="ai"&&<div className="campaign-ai-offer"><strong>3</strong><div><b>tháng</b><span>miễn phí vận hành AI</span></div></div>}
       {s.id==="opening"&&<div className="campaign-price"><div><del>{offer?.standardPrice}</del><span>−{offer?.percent}%</span></div><strong>{starter.price}</strong><small>Tiết kiệm {offer?.savings} · giá tiêu chuẩn sau ưu đãi</small></div>}
       <p>{s.text}</p><Link href={inLibrary&&s.id==="commerce"?"#template-collection":s.href} className="studio-campaign-cta">{s.cta}<span aria-hidden="true">→</span></Link>
      </div>

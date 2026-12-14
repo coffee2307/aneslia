@@ -1,0 +1,87 @@
+
+/* Campaign system: four distinct ad compositions, shared type and rhythm. */
+.studio-campaigns.campaign-editorial .studio-campaign-card{isolation:isolate;min-height:clamp(390px,32vw,510px);grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr)}
+.studio-campaigns.campaign-editorial .studio-campaign-copy{padding:clamp(28px,4.5vw,72px);gap:14px;justify-content:center}
+.studio-campaigns.campaign-editorial .studio-campaign-label{font-size:12px;font-weight:650;letter-spacing:.035em}
+.studio-campaigns.campaign-editorial .studio-campaign-copy h2{font-size:clamp(34px,4.35vw,66px);line-height:1.06;letter-spacing:-.055em;text-wrap:balance}
+.studio-campaigns.campaign-editorial .studio-campaign-copy>p:not(.studio-campaign-label){font-size:clamp(13px,1.15vw,16px);max-width:38ch;line-height:1.55}
+.studio-campaigns.campaign-editorial .studio-campaign-cta{border-radius:5px;min-height:46px;padding:12px 18px;gap:20px;font-size:13px}
+.studio-campaigns.campaign-editorial .campaign-art-caption{font-size:11px;font-weight:500;bottom:14px}
+.studio-campaigns.campaign-editorial .campaign-opening{background:#841f25;color:#fff}
+.studio-campaigns.campaign-editorial .campaign-opening .studio-campaign-copy{gap:11px}
+.studio-campaigns.campaign-editorial .campaign-opening .studio-campaign-copy h2{font-size:clamp(29px,3.2vw,50px);max-width:15ch}
+.studio-campaigns.campaign-editorial .campaign-opening .studio-campaign-label{color:#ffdc9b}
+.studio-campaigns.campaign-editorial .campaign-price strong{font-size:clamp(52px,6.8vw,104px);letter-spacing:-.075em;line-height:1.05;font-variant-numeric:tabular-nums}
+.studio-campaigns.campaign-editorial .campaign-price>div span{background:#f8dfab;color:#68181c}
+.studio-campaigns.campaign-editorial .campaign-opening-art{background:#841f25;padding:0;display:block}
+.campaign-launch-screen{position:absolute;width:97%;aspect-ratio:1.6;left:3%;top:50%;transform:translateY(-50%);overflow:hidden;border:3px solid #d8bdab;border-radius:6px;background:#efece6;box-shadow:0 12px 28px #390b1238}
+.campaign-launch-phone{position:absolute;right:7%;bottom:8%;width:24%;aspect-ratio:.48;overflow:hidden;border:4px solid #191919;border-radius:12px;background:#fff;box-shadow:0 10px 22px #390b1240}
+.studio-campaigns.campaign-editorial .campaign-commerce{grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);background:#f1efea;color:#171717}
+.studio-campaigns.campaign-editorial .campaign-commerce .studio-campaign-copy{grid-column:1;grid-row:1}
+.studio-campaigns.campaign-editorial .campaign-commerce .studio-campaign-label{color:#62625e}
+.studio-campaigns.campaign-editorial .campaign-commerce .studio-campaign-copy>p:not(.studio-campaign-label){color:#3f3f3b}
+.studio-campaigns.campaign-editorial .campaign-commerce .studio-campaign-cta{background:#171717;border-color:#171717;color:#fff!important}
+.studio-campaigns.campaign-editorial .campaign-store-new{grid-column:2;grid-row:1;background:#d9d9d9;padding:0;display:block}
+.campaign-retail-photo{position:absolute;inset:0}
+.studio-campaigns.campaign-editorial .campaign-store-photo{position:absolute;left:7%;bottom:10%;width:70%;max-width:none;aspect-ratio:1.6;transform:none;border:2px solid #fff;border-radius:4px;background:#fff;overflow:hidden;box-shadow:0 12px 30px #0002}
+.studio-campaigns.campaign-editorial .campaign-store-new .campaign-art-caption{left:auto;right:14px;color:#171717;background:#f5f5f2;padding:5px 9px}
+.studio-campaigns.campaign-editorial .campaign-experience{background:#0b0b0b;color:#fff}
+.studio-campaigns.campaign-editorial .campaign-experience .studio-campaign-copy h2{font-size:clamp(36px,5vw,80px);max-width:12ch}
+.studio-campaigns.campaign-editorial .campaign-experience .studio-campaign-label{color:#bdbdbd}
+.studio-campaigns.campaign-editorial .campaign-pham-art{background:#0b0b0b;padding:0}
+.campaign-pham-object{position:absolute;inset:1% 3% 5%;overflow:hidden}
+.studio-campaigns.campaign-editorial .campaign-pham-art .campaign-art-caption{color:#bdbdbd}
+.studio-campaigns.campaign-editorial .campaign-ai{background:#191919;color:#fff;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.studio-campaigns.campaign-editorial .campaign-ai .studio-campaign-copy h2{font-size:clamp(30px,3.5vw,52px)}
+.studio-campaigns.campaign-editorial .campaign-ai .campaign-ai-offer{width:auto;max-width:none;gap:14px;color:#f5dfb2;align-items:center}
+.studio-campaigns.campaign-editorial .campaign-ai .campaign-ai-offer>strong{font-size:clamp(90px,10vw,150px);line-height:.8;letter-spacing:-.07em}
+.studio-campaigns.campaign-editorial .campaign-ai .campaign-ai-offer b{font-size:clamp(30px,3.6vw,52px)}
+.studio-campaigns.campaign-editorial .campaign-ai .campaign-ai-offer span{font-size:clamp(14px,1.6vw,21px)}
+.studio-campaigns.campaign-editorial .campaign-ai-new{background:#e9e7e2;padding:34px;align-items:center;justify-content:center}
+.campaign-editorial .campaign-chat-preview{max-width:430px;border:1px solid #bcbcb8;border-radius:13px;box-shadow:0 14px 32px #00000014}
+.campaign-editorial .campaign-chat-head{padding:14px 16px}
+.campaign-editorial .campaign-chat-body{padding:16px;min-height:124px}
+.campaign-editorial .campaign-chat-body p{font-size:13px;line-height:1.5}
+.campaign-editorial .campaign-chat-options button{min-height:40px}
+.campaign-editorial .campaign-chat-compose button{width:40px;height:40px}
+.campaign-editorial .campaign-chat-avatar img,.campaign-editorial .campaign-chat-mini-avatar img{object-fit:contain}
+.studio-campaigns.campaign-editorial.campaign-billboard .studio-campaign-copy{padding-left:clamp(20px,6vw,100px)}
+@media(max-width:760px){
+ .studio-campaigns.campaign-editorial .studio-campaign-card{display:flex;flex-direction:column;min-height:0}
+ .studio-campaigns.campaign-editorial .studio-campaign-copy{padding:22px;gap:10px;flex:1}
+ .studio-campaigns.campaign-editorial .studio-campaign-copy h2,.studio-campaigns.campaign-editorial .campaign-experience .studio-campaign-copy h2{font-size:clamp(28px,8vw,38px);max-width:unset}
+ .studio-campaigns.campaign-editorial .campaign-opening .studio-campaign-copy h2{font-size:27px}
+ .studio-campaigns.campaign-editorial .campaign-price strong{font-size:clamp(46px,12.8vw,64px)}
+ .studio-campaigns.campaign-editorial .campaign-art{height:clamp(180px,53vw,260px);order:-1}
+ .studio-campaigns.campaign-editorial .campaign-opening .campaign-art{order:0}
+ .campaign-launch-screen{width:74%;left:5%}
+ .campaign-launch-phone{width:22%;right:10%;bottom:8%}
+ .studio-campaigns.campaign-editorial .campaign-store-photo{width:65%;left:5%;bottom:10%}
+ .studio-campaigns.campaign-editorial .campaign-art-caption{font-size:10px;bottom:9px}
+ .studio-campaigns.campaign-editorial .campaign-ai .studio-campaign-copy h2{font-size:28px}
+ .studio-campaigns.campaign-editorial .campaign-ai .campaign-ai-offer>strong{font-size:78px}
+ .studio-campaigns.campaign-editorial .campaign-ai .campaign-ai-offer b{font-size:29px}
+ .studio-campaigns.campaign-editorial .campaign-ai .campaign-ai-offer span{font-size:14px}
+ .studio-campaigns.campaign-editorial .campaign-ai-new{height:auto;order:0;padding:18px;min-height:0}
+ .campaign-editorial .campaign-chat-body{min-height:0;padding:12px}
+ .campaign-editorial .campaign-chat-body p{font-size:12px}
+ .campaign-editorial .campaign-chat-compose input{font-size:16px}
+ /* Edge-to-edge library variant keeps an advertising-strip silhouette. */
+ .studio-campaigns.campaign-editorial.campaign-billboard .studio-campaign-card:not(.campaign-ai){display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-rows:1fr;min-height:350px}
+ .studio-campaigns.campaign-editorial.campaign-billboard .studio-campaign-copy{padding:22px 8px 22px 16px;gap:10px}
+ .studio-campaigns.campaign-editorial.campaign-billboard .studio-campaign-card:not(.campaign-ai) .campaign-art{grid-column:2;grid-row:1;height:auto;order:0;align-self:stretch}
+ .studio-campaigns.campaign-editorial.campaign-billboard .studio-campaign-card:not(.campaign-ai) .studio-campaign-copy{grid-column:1;grid-row:1;align-self:center}
+ .studio-campaigns.campaign-editorial.campaign-billboard .studio-campaign-copy h2,.studio-campaigns.campaign-editorial.campaign-billboard .campaign-experience .studio-campaign-copy h2{font-size:clamp(23px,6.4vw,35px);text-wrap:balance}
+ .studio-campaigns.campaign-editorial.campaign-billboard .campaign-opening .studio-campaign-copy h2{font-size:clamp(21px,5.8vw,29px)}
+ .studio-campaigns.campaign-editorial.campaign-billboard .campaign-price strong{font-size:clamp(27px,8.1vw,44px)}
+ .studio-campaigns.campaign-editorial.campaign-billboard .studio-campaign-copy>p:not(.studio-campaign-label){font-size:12px}
+ .studio-campaigns.campaign-editorial.campaign-billboard .studio-campaign-cta{font-size:11px;padding:9px 10px;gap:8px}
+ .studio-campaigns.campaign-editorial.campaign-billboard .campaign-launch-screen{width:110%;left:4%}
+ .studio-campaigns.campaign-editorial.campaign-billboard .campaign-launch-phone{width:43%;right:6%;bottom:15%}
+ .studio-campaigns.campaign-editorial.campaign-billboard .campaign-store-photo{width:95%;left:5%;bottom:16%}
+ .studio-campaigns.campaign-editorial.campaign-billboard .campaign-retail-photo img{object-position:59% center}
+ .studio-campaigns.campaign-editorial.campaign-billboard .campaign-pham-object{inset:4% 0 6%}
+ .studio-campaigns.campaign-editorial.campaign-billboard .campaign-ai .studio-campaign-copy{padding:22px 18px 18px;flex:none}
+ .studio-campaigns.campaign-editorial.campaign-billboard .campaign-ai .studio-campaign-copy h2{font-size:28px}
+ .studio-campaigns.campaign-editorial.campaign-billboard .campaign-ai-new{padding:16px 18px 20px;order:0}
+}

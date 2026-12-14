@@ -8,7 +8,7 @@ test("Homepage campaigns use actual screenshots and link to real routes",()=>{
  for(const slug of ["modern-corporate","pet-store","auto-showroom","creative-studio","commerce-standard"])assert.ok(existsSync("public/template-previews/"+slug+".jpg"));
  for(const path of ["/pricing/starter","/pricing/signature","/projects/pham","/services/web-development/templates"])assert.ok(source.includes(path));
  assert.match(source,/prefers-reduced-motion/);assert.match(source,/IntersectionObserver/);assert.match(source,/clearInterval/);
- assert.doesNotMatch(source,/Tạm dừng chuyển banner|setPaused/);assert.match(read("app/services/web-development/templates/page.tsx"),/<StudioCampaigns inLibrary\/>/);assert.doesNotMatch(source,/mclaren-poster.webp/);assert.match(source,/pham-product-hires.webp/);assert.match(source,/<CampaignChatPreview\/>/);assert.match(source,/setActive\(\(index\+slides.length\)%slides.length\)/);assert.match(source,/onTouchEnd=/);assert.match(source,/getPackagePromotion/);assert.ok(existsSync("public/portfolio/pham-product-hires.webp"));assert.ok(existsSync("public/portfolio/pham-product-mobile-hires.webp"));
+ assert.doesNotMatch(source,/Tạm dừng chuyển banner|setPaused/);assert.match(read("app/services/web-development/templates/page.tsx"),/<StudioCampaigns inLibrary\/>/);assert.doesNotMatch(source,/mclaren-poster.webp/);assert.match(source,/pham-product-hires.webp/);assert.match(source,/<CampaignChatPreview\/>/);assert.match(source,/setActive\(\(index\+slides.length\)%slides.length\)/);assert.match(source,/onTouchEnd=/);assert.match(source,/getPackagePromotion/);assert.ok(existsSync("public/portfolio/pham-product-hires.webp"));assert.ok(existsSync("public/portfolio/pham-campaign-object.webp"));
 });
 test("Public service pages no longer use numbered decorative labels",()=>{
  assert.doesNotMatch(read("app/services/[slug]/page.tsx"),/DỊCH VỤ ATHENA \/|index-circle|\/ ATHENA/);
@@ -40,4 +40,14 @@ test("Campaign posters use actual art and consistent Athena branding",()=>{
  assert.match(source,/campaign-retail-photo/);
  for(const asset of ["public/template-demos/commerce-standard/image-1.jpg","public/portfolio/pham-home-hires.webp","public/branding/logo-symbol-black.svg","public/branding/logo-symbol-white.svg"])assert.ok(existsSync(asset),asset);
  assert.match(chat,/logo-symbol-black.svg/);
+});
+
+test("Campaign artwork uses existing project and product imagery rather than fabricated proof",()=>{
+ const source=read("components/home/StudioCampaigns.tsx"),css=read("app/athena-campaigns.css");
+ assert.match(source,/pham-campaign-object.webp/);
+ assert.match(source,/template-demos\/commerce-standard\/image-2.jpg/);
+ assert.match(read("app/layout.tsx"),/athena-campaigns.css/);
+ assert.match(read("components/home/CampaignChatPreview.tsx"),/logo-symbol-white.svg/);
+ assert.match(css,/campaign-billboard/);
+ assert.match(source,/closest\("\.campaign-chat-preview"\)/);
 });
