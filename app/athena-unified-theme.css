@@ -60,6 +60,6 @@
  .athena-site-shell .agency-contact-dock .agency-contact-action+.agency-contact-action{border-left:1px solid #e3e3e3}
  .athena-site-shell .agency-contact-dock .agency-contact-action img{width:23px;height:23px;object-fit:contain}
  .athena-site-shell .agency-contact-dock .agency-contact-action>span{display:block;color:#171717;white-space:nowrap}
- .athena-site-shell:has(.agency-menu-backdrop) .agency-contact-dock,.athena-site-shell:has(.athena-contact-overlay) .agency-contact-dock{visibility:hidden!important;pointer-events:none!important}
+ .athena-site-shell:has(.agency-menu-backdrop.is-open) .agency-contact-dock,.athena-site-shell:has(.athena-contact-overlay) .agency-contact-dock{visibility:hidden!important;pointer-events:none!important}
 }
 @media(max-width:360px){.athena-site-shell .agency-contact-dock .agency-contact-action{font-size:11px;gap:4px}.athena-site-shell .agency-contact-dock .agency-contact-action img{width:20px;height:20px}}
