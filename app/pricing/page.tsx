@@ -2,6 +2,7 @@ import Link from "next/link";
 import {createMetadata} from "@/lib/metadata";
 import {Icon} from "@/components/ui/Icon";
 import {WebsitePackageCards} from "@/components/home/WebsitePackageCards";
+import {aiOperationNote} from "@/lib/website-packages";
 
 export const metadata=createMetadata("Báo giá dịch vụ","Cách Athena Studio xác định phạm vi và báo giá website, bảo trì và AI; các yếu tố ảnh hưởng chi phí, hạng mục bàn giao và cách gửi yêu cầu.","/pricing");
 const groups=[
@@ -21,7 +22,7 @@ export default function Pricing(){
    <h2 id="website-packages" className="sr-only">Các gói thiết kế</h2>
    <WebsitePackageCards/>
   </div></section>
-  <section className="page-section athena-price-details"><div className="container"><h2 className="agency-faq-title">Chi phí ngoài thiết kế</h2><div className="athena-cost-list"><div><strong>Tên miền</strong><p>Phí mua và gia hạn theo đuôi tên miền bạn chọn.</p></div><div><strong>Hosting</strong><p>Phí máy chủ tùy dung lượng và lượt truy cập; có thể dùng gói miễn phí nếu phù hợp.</p></div><div><strong>Chỉnh sửa và bảo trì</strong><p>Số vòng chỉnh sửa, quyền sở hữu, thông tin bàn giao và thời hạn hỗ trợ được ghi trong báo giá.</p></div></div><p className="athena-sales-note">Không có khoản phí ngoài báo giá được tự động thu. Tổng chi phí năm đầu và chi phí gia hạn sẽ được xác nhận riêng.</p></div></section>
+  <section className="page-section athena-price-details"><div className="container"><h2 className="agency-faq-title">Chi phí khác</h2><div className="athena-cost-list"><div><strong>Tên miền</strong><p>Phí mua và gia hạn theo đuôi tên miền bạn chọn.</p></div><div><strong>Hosting</strong><p>Phí máy chủ tùy dung lượng và lượt truy cập; có thể dùng gói miễn phí nếu phù hợp.</p></div><div><strong>Chỉnh sửa và bảo trì</strong><p>Số vòng chỉnh sửa, quyền sở hữu, thông tin bàn giao và thời hạn hỗ trợ được ghi trong báo giá.</p></div><div><strong>Vận hành chatbot AI</strong><p>{aiOperationNote} Mức phí cụ thể được thông báo và thống nhất trước khi bắt đầu tính phí.</p></div></div><p className="athena-sales-note">Không có khoản phí ngoài báo giá được tự động thu. Tổng chi phí năm đầu và chi phí gia hạn sẽ được xác nhận riêng.</p></div></section>
   <section className="page-section"><div className="container">
 
    <h2 className="agency-faq-title">Cách tính giá theo dịch vụ</h2>
@@ -34,7 +35,7 @@ export default function Pricing(){
   <section className="page-section agency-section-muted"><div className="container">
    <h2 className="agency-faq-title">Nội dung báo giá</h2>
    <div className="agency-pricing-inclusions">{["Mục tiêu và phạm vi công việc","Danh sách màn hình/tính năng/hạng mục","Mốc thời gian và đầu mối xác nhận","Cách kiểm thử, nghiệm thu, bàn giao","Số vòng chỉnh sửa và điều kiện thay đổi phạm vi","Chi phí dịch vụ, chi phí bên thứ ba và điều khoản hỗ trợ"].map((item,i)=><div key={item}><span>{String(i+1).padStart(2,"0")}</span><p>{item}</p><Icon name="check" size={19}/></div>)}</div>
-   <p className="agency-pricing-caveat">Tên miền, hosting, dịch vụ email, API và các phần mềm thứ ba không mặc nhiên được bao gồm trong báo giá. Mỗi khoản phát sinh phải được thể hiện rõ trước khi bạn đồng ý.</p>
+   <p className="agency-pricing-caveat">Tên miền, hosting, email và dịch vụ bên thứ ba được báo giá riêng. Gói Signature bao gồm 3 tháng vận hành chatbot AI miễn phí. Các khoản phí sau thời gian này được thống nhất trước khi tiếp tục sử dụng.</p>
   </div></section>
   <section className="agency-final-cta"><div className="container"><h2>Nhận báo giá</h2><Link href="/contact">Gửi tình trạng và mục tiêu <Icon name="arrow-right" size={18}/></Link></div></section>
  </div>;

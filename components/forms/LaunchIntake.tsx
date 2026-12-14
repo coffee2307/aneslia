@@ -14,10 +14,10 @@ const services=[
 ] as const;
 const stages=["Dịch vụ","Phạm vi","Thông tin liên hệ"] as const;
 
-export function LaunchIntake({initialPackage}:{initialPackage?:{name:string;price:string}}={}){
+export function LaunchIntake({initialPackage}:{initialPackage?:{name:string;price:string;scope:string;aiNote?:string}}={}){
  const [step,setStep]=useState(0);
  const [service,setService]=useState(initialPackage?"web-development":"");
- const [goal,setGoal]=useState(initialPackage?"Quan tâm gói "+initialPackage.name+" ("+initialPackage.price+")":"");
+ const [goal,setGoal]=useState(initialPackage?"Quan tâm gói "+initialPackage.name+" ("+initialPackage.price+"). "+initialPackage.scope+(initialPackage.aiNote?" "+initialPackage.aiNote:""):"");
  const [details,setDetails]=useState("");
  const [budget,setBudget]=useState("");
  const [timeline,setTimeline]=useState("");
@@ -43,7 +43,7 @@ export function LaunchIntake({initialPackage}:{initialPackage?:{name:string;pric
   catch{setError("Không thể sao chép tự động. Hãy chọn phần nội dung bên dưới để sao chép.");}
  }
  return <div className="launch-flow">
-  {initialPackage&&<p className="athena-selected-package">Gói bạn đang xem: <strong>{initialPackage.name} · {initialPackage.price}</strong> (giá tham khảo)</p>}
+  {initialPackage&&<div className="athena-selected-package"><p>Gói bạn đang xem: <strong>{initialPackage.name} · {initialPackage.price}</strong> (giá tham khảo)</p><p>{initialPackage.scope}</p>{initialPackage.aiNote&&<p>{initialPackage.aiNote}</p>}</div>}
   <div className="launch-flow-progress" aria-label="Tiến độ chuẩn bị yêu cầu">
    {stages.map((label,i)=><div key={label} className={step===i?"is-active":i<step?"is-complete":""}><span>0{i+1}</span><strong>{label}</strong></div>)}
   </div>

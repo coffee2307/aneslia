@@ -125,3 +125,12 @@
  .athena-process-step p,.athena-process-step dd{font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){.dna02-preview-window,.dna-service-card,.home-demo-card{transition:none!important}}
+
+.athena-package-features{list-style:none;display:grid;gap:9px;margin:0;padding:12px 0;border-top:1px solid #d3ddea;color:inherit;font-size:12px;line-height:1.5}
+.athena-package-features li{display:flex;gap:8px;align-items:baseline}
+.athena-package-features li::before{content:"";flex:0 0 5px;width:5px;height:5px;border-radius:50%;background:currentColor;transform:translateY(-2px)}
+.athena-sales-package:first-child .athena-package-features{border-color:#526b89}
+.athena-sales-package .athena-ai-terms{font-size:12px;background:#edf2f8;padding:12px;border-radius:6px;color:#17263b}
+.athena-cost-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+.athena-selected-package p{margin:0 0 6px}.athena-selected-package p:last-child{margin-bottom:0}
+@media(max-width:760px){.athena-cost-list{grid-template-columns:1fr}}
