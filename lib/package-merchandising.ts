@@ -1,4 +1,4 @@
-export const packageMerits:Record<string,string>={"starter":"Khởi đầu với 1–3 trang","essential":"Mở rộng đến 5 trang","business":"Tặng 3 tháng vận hành AI","signature":"Tặng 6 tháng vận hành AI","care-basic":"1 giờ hỗ trợ mỗi tháng","care-plus":"2 giờ hỗ trợ mỗi tháng","care-pro":"4 giờ hỗ trợ mỗi tháng","ai-widget":"Chatbot hỏi đáp cơ bản","ai-knowledge":"Chatbot có kho kiến thức","ai-custom":"Trợ lý AI theo quy trình"};
+export const packageMerits:Record<string,string>={"starter":"Khởi đầu với 1–3 trang","essential":"Mở rộng đến 5 trang","business":"Tặng 3 tháng vận hành AI","signature":"Tặng 6 tháng vận hành AI","care-basic":"Kiểm tra & sửa lỗi cơ bản","care-plus":"Kiểm thử & nâng cấp mở rộng","care-pro":"Bảo mật & nâng cấp chuyên sâu","ai-widget":"Chatbot hỏi đáp cơ bản","ai-knowledge":"Chatbot có kho kiến thức","ai-custom":"Trợ lý AI theo quy trình"};
 /** Owner-authorized opening rates, compared with the future standard rates
  * for identical scope. These are not historical selling prices. */
 type Promotion={standardPrice:number;offerPrice:number};
@@ -25,5 +25,5 @@ export function getPackagePromotion(id:string,price:string){
  return {standardPrice:(from?"Từ ":"")+money(offer.standardPrice)+(monthly?"/tháng":""),percent:(savings/offer.standardPrice*100).toLocaleString("vi-VN",{minimumFractionDigits:1,maximumFractionDigits:1}),savings:money(savings),monthly,from,standardAmount:offer.standardPrice,offerAmount:current};
 }
 export const openingOfferNote="Giá gạch ngang là giá tiêu chuẩn sau khai trương, không phải giá đã bán trước đây. Ưu đãi theo phạm vi từng gói; chốt báo giá trước khi làm. Không tự động thu tiền.";
-export const careOpeningNote="Ưu đãi kỳ đầu; các kỳ sau theo giá tiêu chuẩn đã thống nhất.";
+export const careOpeningNote="Ưu đãi khai trương áp dụng cho một đợt bảo trì và nâng cấp theo phạm vi đã chốt.";
 export const aiOpeningNote="Giá AI là mức khởi điểm; giá cuối cùng và ưu đãi theo báo giá.";

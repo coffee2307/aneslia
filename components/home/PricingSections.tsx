@@ -1,6 +1,6 @@
 "use client";
 import {useEffect,useState,type ReactNode} from "react";
-const sections=[{id:"website",label:"Website",hash:"#website-packages"},{id:"care",label:"Bảo trì",hash:"#maintenance-pricing"},{id:"ai",label:"AI",hash:"#ai-pricing"}] as const;
+const sections=[{id:"website",label:"Website",hash:"#website-packages"},{id:"care",label:"Nâng cấp",hash:"#maintenance-pricing"},{id:"ai",label:"AI",hash:"#ai-pricing"}] as const;
 type Group=typeof sections[number]["id"];
 function groupForHash(hash:string):Group{return hash==="#maintenance-pricing"?"care":hash==="#ai-pricing"||hash==="#ai-monthly-pricing"?"ai":"website"}
 export function PricingSections({website,care,ai}:{website:ReactNode;care:ReactNode;ai:ReactNode}){

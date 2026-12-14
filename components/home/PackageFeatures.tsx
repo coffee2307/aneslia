@@ -4,9 +4,9 @@ const priority:Record<string,readonly string[]>={
  essential:["1–5 trang theo yêu cầu","Thiết lập SEO cơ bản","Hướng dẫn cập nhật nội dung"],
  business:["Bảo mật nâng cao theo phạm vi","Hiệu ứng tương tác nâng cao","Tùy chọn tích hợp mô hình 3D","Tích hợp chatbot AI cơ bản"],
  signature:["Thiết kế và tích hợp mô hình 3D theo nhu cầu","Tích hợp chatbot AI","Chatbot sử dụng dữ liệu được duyệt"],
- "care-basic":["1 giờ hỗ trợ kỹ thuật/tháng","Kiểm tra website hàng tháng","Chỉnh sửa nhỏ trong giờ hỗ trợ"],
- "care-plus":["2 giờ hỗ trợ kỹ thuật/tháng","Kiểm tra website hàng tuần","Cập nhật tương thích"],
- "care-pro":["4 giờ hỗ trợ kỹ thuật/tháng","Rà soát bảo mật","Kiểm tra tốc độ"],
+ "care-basic":["Kiểm tra giao diện desktop và mobile","Sửa lỗi nhỏ và cập nhật nội dung đã chốt","Báo cáo và kiểm thử sau cập nhật"],
+ "care-plus":["Toàn bộ phạm vi Care Basic","Nâng cấp giao diện hoặc chức năng đã chốt","Kiểm thử chức năng trên thiết bị mục tiêu"],
+ "care-pro":["Toàn bộ phạm vi Care Plus","Rà soát bảo mật và quyền truy cập","Nâng cấp chức năng nâng cao đã chốt","Kiểm thử hồi quy các luồng quan trọng"],
  "ai-widget":["Tùy chỉnh giao diện theo thương hiệu","Thiết lập câu hỏi thường gặp","Tích hợp chatbot AI"],
  "ai-knowledge":["Kho kiến thức doanh nghiệp","Tra cứu tài liệu được duyệt","Chuyển tiếp nhân viên khi cần"],
  "ai-custom":["Thiết kế trợ lý AI theo yêu cầu","Kết nối API theo phạm vi","Tích hợp quy trình được cấp quyền"]

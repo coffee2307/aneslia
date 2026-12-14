@@ -4,7 +4,7 @@ import Image from "next/image";
 const examples=[
  {label:"Chi phí",question:"Website có giá bao nhiêu?",answer:"Gói Starter từ 990.000đ, thiết kế riêng 1–3 trang. Thanh toán sau bàn giao."},
  {label:"Tiến độ",question:"Bao lâu có website?",answer:"Starter dự kiến 3–5 ngày làm việc, sau khi chốt phạm vi."},
- {label:"AI",question:"Chatbot dùng được bao lâu?",answer:"Business miễn phí AI 3 tháng; Signature miễn phí 6 tháng. Sau ưu đãi từ 99.000đ/tháng tùy gói."}
+ {label:"AI",question:"Chatbot dùng được bao lâu?",answer:"Business miễn phí AI 3 tháng; Signature miễn phí 6 tháng. Sau ưu đãi tính theo lượt gọi AI thực tế cuối tháng."}
 ];
 export function CampaignChatPreview(){
  const [sample,setSample]=useState(examples[0]);

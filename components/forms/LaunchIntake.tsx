@@ -9,17 +9,17 @@ import Link from "next/link";
 
 const services=[
  {id:"web-development",title:"Website mới",detail:"Website giới thiệu cửa hàng, doanh nghiệp hoặc bán hàng"},
- {id:"website-care",title:"Chăm sóc website",detail:"Sửa lỗi, cải thiện giao diện, tốc độ và bảo trì"},
+ {id:"website-care",title:"Bảo trì & nâng cấp",detail:"Sửa lỗi, thêm tính năng, nâng cấp giao diện"},
  {id:"ai-integration",title:"Tích hợp AI",detail:"Hỗ trợ trả lời câu hỏi, xử lý tài liệu và việc lặp lại"},
  {id:"other",title:"Cần tư vấn",detail:"Chưa chắc đâu là giải pháp phù hợp"}
 ] as const;
 const stages=["Dịch vụ","Phạm vi","Thông tin liên hệ"] as const;
 
-export function LaunchIntake({initialPackage}:{initialPackage?:{name:string;price:string;scope:string;service?:"website-care"|"ai-integration"|"web-development";aiNote?:string}}={}){
- const [step,setStep]=useState(initialPackage?1:0);
- const [service,setService]=useState(initialPackage?(initialPackage.service||"web-development"):"");
- const [goal,setGoal]=useState(initialPackage?"Quan tâm gói "+initialPackage.name+" ("+initialPackage.price+"). "+initialPackage.scope+(initialPackage.aiNote?" "+initialPackage.aiNote:""):"");
- const [details,setDetails]=useState("");
+export function LaunchIntake({initialPackage,initialService,addonSummary}:{initialService?:"website-care"|"ai-integration"|"web-development";addonSummary?:string;initialPackage?:{name:string;price:string;scope:string;service?:"website-care"|"ai-integration"|"web-development";aiNote?:string}}={}){
+ const [step,setStep]=useState(initialPackage?1:initialService?1:0);
+ const [service,setService]=useState(initialPackage?(initialPackage.service||"web-development"):initialService||"");
+ const [goal,setGoal]=useState(initialPackage?"Quan tâm gói "+initialPackage.name+" ("+initialPackage.price+"). "+initialPackage.scope:"");
+ const [details,setDetails]=useState(addonSummary?"Tính năng muốn bổ sung: "+addonSummary:"");
  const [budget,setBudget]=useState("");
  const [timeline,setTimeline]=useState("");
  const [name,setName]=useState("");
@@ -44,6 +44,7 @@ export function LaunchIntake({initialPackage}:{initialPackage?:{name:string;pric
   catch{setError("Không thể sao chép tự động. Hãy chọn phần nội dung bên dưới để sao chép.");}
  }
  return <div className="launch-flow">
+  {addonSummary&&<div className="athena-selected-package"><strong>Tính năng bổ sung đã chọn</strong><p>{addonSummary}</p><small>Giá tham khảo, chốt trước khi thực hiện.</small></div>}
   {initialPackage&&service===(initialPackage.service||"web-development")&&<div className="athena-selected-package"><p>Gói bạn đang xem: <strong>{initialPackage.name} · {initialPackage.price}</strong> (giá tham khảo)</p><p>{initialPackage.scope}</p>{initialPackage.aiNote&&<p>{initialPackage.aiNote}</p>}{step===1&&<p className="package-selected-help">Đã chọn gói. Bạn có thể quay lại để đổi dịch vụ.</p>}</div>}
   <div className="launch-flow-progress" aria-label="Tiến độ chuẩn bị yêu cầu">
    {stages.map((label,i)=><div key={label} className={step===i?"is-active":i<step?"is-complete":""}><span>0{i+1}</span><strong>{label}</strong></div>)}

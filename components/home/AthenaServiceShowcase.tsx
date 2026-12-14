@@ -12,7 +12,7 @@ function ServiceScene({slug}:{slug:string}){
 
  </div>;
  if(slug==="website-care")return <div className="dna-scene dna-scene-care" aria-label="Quy trình chăm sóc website: kiểm tra, xác định ưu tiên, khắc phục">
-  <div className="dna-care-board"><div className="dna-care-top"><span>Chăm sóc website</span></div>
+  <div className="dna-care-board"><div className="dna-care-top"><span>Bảo trì & nâng cấp</span></div>
    <div className="dna-care-lines"><div><span className="dna-care-index">01</span><strong>Kiểm tra</strong><span className="dna-care-mark">✓</span></div><div><span className="dna-care-index">02</span><strong>Ưu tiên</strong><span className="dna-care-mark">✓</span></div><div><span className="dna-care-index">03</span><strong>Khắc phục</strong><span className="dna-care-mark dna-care-pending">→</span></div></div>
 
   </div>

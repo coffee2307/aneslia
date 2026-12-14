@@ -52,7 +52,7 @@ export function ContactEmailBrief({template,defaultService=""}:{template?:Pick<T
     <select name="service" required value={template?"web-development":service} onChange={event=>setService(event.target.value)}>
      <option value="" disabled>Chọn dịch vụ</option>
      <option value="web-development">Thiết kế website</option>
-     <option value="website-care">Chăm sóc website</option>
+     <option value="website-care">Bảo trì & nâng cấp</option>
      <option value="ai-integration">Tích hợp AI</option>
      <option value="micro-saas">Công cụ Micro-SaaS</option>
      <option value="other">Chưa xác định</option>

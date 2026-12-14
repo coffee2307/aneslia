@@ -13,7 +13,7 @@ test("All ten pricing cards show distinct value and at least seven actual servic
   assert.equal(promotion.offerAmount,Number(p.price.replace(/[^0-9]/g,"")));
   if(p.id==="starter"){assert.equal(promotion.standardPrice,"1.400.000đ");assert.equal(promotion.percent,"29,3");assert.equal(promotion.savings,"410.000đ");}
   if(p.id==="signature"){assert.equal(promotion.standardPrice,"17.000.000đ");assert.equal(promotion.percent,"29,5");assert.equal(promotion.savings,"5.010.000đ");}
-  if(p.id.startsWith("care-"))assert.equal(promotion.monthly,true);
+  if(p.id.startsWith("care-"))assert.equal(promotion.monthly,false);
   if(p.id.startsWith("ai-"))assert.equal(promotion.from,true);
  }
 });
@@ -29,6 +29,6 @@ test("Matching benefits share identical wording and order across website package
  assert.ok(!websitePackages[0].features.includes("Tích hợp chatbot AI"));
  assert.ok(websitePackages[3].features.includes("Miễn phí vận hành AI 6 tháng đầu"));
  assert.ok(websitePackages[2].features.includes("Miễn phí vận hành AI 3 tháng đầu"));
- for(const p of maintenancePackages){assert.equal(p.features[1],"Kiểm tra khả năng truy cập");assert.ok(p.features.includes("Báo cáo công việc cuối kỳ"));}
+ assert.ok(maintenancePackages[0].features.includes("Kiểm tra khả năng truy cập"));assert.ok(maintenancePackages[1].features.includes("Toàn bộ phạm vi Care Basic"));assert.ok(maintenancePackages[2].features.includes("Toàn bộ phạm vi Care Plus"));for(const p of maintenancePackages){assert.ok(!p.price.includes("/tháng"));assert.ok(!p.features.some(f=>f.includes("giờ công")));}
  for(const p of aiPackages){assert.ok(p.features.includes("Kiểm thử trước bàn giao"));assert.ok(p.features.includes("Hướng dẫn vận hành AI"));}
 });

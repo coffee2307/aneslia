@@ -16,7 +16,7 @@ test("Decision support uses current package pricing and real project routes",()=
 });
 test("Preselected service skips the unnecessary first step without changing validation",()=>{
  const c=read("components/forms/LaunchIntake.tsx");
- assert.match(c,/useState\(initialPackage\?1:0\)/);
+ assert.match(c,/useState\(initialPackage\?1:initialService\?1:0\)/);
  assert.match(c,/setStep\(step-1\)/);
  assert.match(c,/createInquiryEmailDraft/);
  assert.match(c,/chưa gửi/);

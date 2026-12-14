@@ -23,7 +23,7 @@ test("Every catalog package has a complete separate detail record",()=>{
   assert.equal(p.id,id);
   assert.ok(p.price&&p.scope&&p.limit,id);
   for(const field of ["work","accept","access","steps","handover"])assert.ok(p[field].length>0,id+" "+field);
-  assert.equal(p.payment,p.service==="website-care"?recurringPayment:completionPayment);
+  assert.equal(p.payment,completionPayment);
  }
  assert.equal(getPackageDetail("nonexistent"),null);
 });

@@ -5,7 +5,7 @@ const slides=[
  {id:"opening",label:"Ưu đãi khai trương",title:"Website riêng. Giá dễ bắt đầu.",text:"1–3 trang theo yêu cầu. Thanh toán sau bàn giao.",cta:"Chọn gói Starter",href:"/pricing/starter"},
  {id:"commerce",label:"Website bán hàng",title:"Mở cửa hàng. Mở rộng cơ hội.",text:"Website bán hàng riêng, tối ưu điện thoại.",cta:"Xem website mẫu",href:"/services/web-development/templates"},
  {id:"experience",label:"Dự án PHAM",title:"Bản sắc riêng.",text:"Website thời trang và trải nghiệm sản phẩm 3D.",cta:"Xem dự án PHAM",href:"/projects/pham"},
- {id:"ai",label:"Gói Signature",title:"Tư vấn ngay trên website.",text:"Business miễn phí AI 3 tháng; Signature miễn phí 6 tháng. Vận hành từ 99.000đ/tháng.",cta:"Xem gói Signature",href:"/pricing/signature"}
+ {id:"ai",label:"Gói Signature",title:"Tư vấn ngay trên website.",text:"Business miễn phí AI 3 tháng; Signature miễn phí 6 tháng. Vận hành theo lượt gọi AI.",cta:"Xem gói Signature",href:"/pricing/signature"}
 ] as const;
 export function StudioCampaigns({inLibrary=false}:{inLibrary?:boolean}){
  const section=useRef<HTMLElement>(null);
@@ -37,8 +37,8 @@ export function StudioCampaigns({inLibrary=false}:{inLibrary?:boolean}){
     {slides.map((s,i)=><article key={s.id} data-campaign-id={s.id} className={"studio-campaign-card campaign-"+s.id} aria-label={s.label} aria-hidden={i!==active} inert={i!==active}>
      <Link className="campaign-full-link" onClick={e=>{if(Date.now()-lastSwipe.current<450)e.preventDefault();}} href={inLibrary&&s.id==="commerce"?"#template-collection":s.href} aria-label={s.cta} draggable={false}>
       <picture>
-       <source media="(min-width:761px)" srcSet={"/campaigns/"+s.id+"-wide-"+(s.id==="experience"?"v6":s.id==="ai"?"v8":"v7")+"."+(failedImages.includes(s.id)?"jpg":"webp")}/>
-       <img src={"/campaigns/"+s.id+"-full-"+(s.id==="experience"?"v6":s.id==="ai"?"v8":"v3")+"."+(failedImages.includes(s.id)?"jpg":"webp")} alt={s.id==="opening"?"Ưu đãi khai trương: 990.000đ, giá tiêu chuẩn 1.400.000đ, giảm 29,3%, tiết kiệm 410.000đ. 1–3 trang, thanh toán sau bàn giao.":s.id==="ai"?"Business: 3 tháng miễn phí vận hành AI. Signature: 6 tháng miễn phí vận hành AI. Sau ưu đãi từ 99.000đ/tháng. Hình minh họa chatbot.":s.id==="experience"?"Dự án PHAM. PHAM-001. Bản sắc riêng. Giới hạn 50. Cropped bomber jacket.":s.label+". "+s.title+" "+s.text} width={1120} height={1400} loading={i===0?"eager":"lazy"} decoding="async" draggable={false} onError={()=>setFailedImages(prev=>prev.includes(s.id)?prev:[...prev,s.id])}/>
+       <source media="(min-width:761px)" srcSet={"/campaigns/"+s.id+"-wide-"+(s.id==="experience"?"v6":s.id==="ai"?"v10":"v7")+"."+(failedImages.includes(s.id)?"jpg":"webp")}/>
+       <img src={"/campaigns/"+s.id+"-full-"+(s.id==="experience"?"v6":s.id==="ai"?"v10":"v3")+"."+(failedImages.includes(s.id)?"jpg":"webp")} alt={s.id==="opening"?"Ưu đãi khai trương: 990.000đ, giá tiêu chuẩn 1.400.000đ, giảm 29,3%, tiết kiệm 410.000đ. 1–3 trang, thanh toán sau bàn giao.":s.id==="ai"?"Business: 3 tháng miễn phí vận hành AI. Signature: 6 tháng miễn phí vận hành AI. Sau ưu đãi tính theo lượt gọi AI. Hình minh họa chatbot.":s.id==="experience"?"Dự án PHAM. PHAM-001. Bản sắc riêng. Giới hạn 50. Cropped bomber jacket.":s.label+". "+s.title+" "+s.text} width={1120} height={1400} loading={i===0?"eager":"lazy"} decoding="async" draggable={false} onError={()=>setFailedImages(prev=>prev.includes(s.id)?prev:[...prev,s.id])}/>
       </picture>
      </Link>
     </article>)}
