@@ -9,7 +9,7 @@ test("All ten pricing cards show distinct value and at least seven actual servic
   assert.ok(p.features.length>=7,p.id);
   assert.equal(new Set(p.features).size,p.features.length,p.id);
   const promotion=getPackagePromotion(p.id,p.price);
-  if(p.id==="starter"){assert.equal(promotion.standardPrice,"1.300.000đ");assert.equal(promotion.percent,"23,85");assert.equal(promotion.savings,"310.000đ");}
+  if(p.id==="starter"){assert.equal(promotion.standardPrice,"1.400.000đ");assert.equal(promotion.percent,"29,3");assert.equal(promotion.savings,"410.000đ");}
   else assert.equal(promotion,null,"No additional promotions");
  }
 });
