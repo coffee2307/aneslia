@@ -278,3 +278,12 @@
 .athena-site-shell .athena-sales-package:first-child .package-savings,.athena-site-shell .package-offer-panel .package-savings{color:#f4d58b}
 .athena-site-shell .athena-hero-price .package-offer-reference{margin:4px 0 2px}
 .athena-site-shell .athena-hero-price .package-reference-label{color:#555}
+
+/* Opening offer strip, integrated into each card rather than overlaying content. */
+.athena-site-shell .athena-sales-package.package-opening-card{overflow:hidden}
+.athena-site-shell .package-opening-banner{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:10px 13px;background:#a72424;color:#fff;font-size:11px;font-weight:750;line-height:1.4;letter-spacing:.015em;border-radius:6px}
+.athena-site-shell .package-opening-banner span:last-child{font-variant-numeric:tabular-nums;font-size:13px;white-space:nowrap;color:#fff}
+.athena-site-shell .athena-sales-package .package-opening-banner{margin-bottom:3px}
+.athena-site-shell .package-offer-panel .package-opening-banner{margin-bottom:4px}
+.athena-site-shell .package-opening-card .package-reference-row .package-discount,.athena-site-shell .package-offer-panel .package-reference-row .package-discount{display:none}
+@media(max-width:760px){.athena-site-shell .package-opening-banner{padding:9px 10px;font-size:11px}}

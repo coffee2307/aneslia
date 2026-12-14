@@ -1,14 +1,15 @@
 import Link from "next/link";
+import {openingOfferNote} from "@/lib/package-merchandising";
 import {PackageRail} from "./PackageRail";
-import {PackagePrice,PackageMerit,PackageTime,PackageCheck} from "./PackageValue";
+import {PackagePrice,PackageMerit,PackageTime,PackageCheck,OpeningOfferBanner} from "./PackageValue";
 import {maintenancePackages,aiPackages,careNote,aiNote} from "@/lib/service-packages";
 export function ServicePackageCards({service}:{service:"website-care"|"ai-integration"}){
  const care=service==="website-care";const packages=care?maintenancePackages:aiPackages;
  return <section className="page-section athena-service-pricing" id={service==="website-care"?"maintenance-pricing":"ai-pricing"}><div className="container">
  <h2 className="agency-faq-title">{care?"Bảng giá bảo trì website":"Bảng giá tích hợp AI"}</h2>
- <PackageRail service label={care?"Các gói bảo trì website":"Các gói tích hợp AI"}>{packages.map(p=><article key={p.id} className="athena-sales-package">
+ <PackageRail service label={care?"Các gói bảo trì website":"Các gói tích hợp AI"}>{packages.map(p=><article key={p.id} className="athena-sales-package package-opening-card"><OpeningOfferBanner id={p.id} price={p.price}/>
  <span className="athena-package-name">{p.name}</span><h3>{care?"Bảo trì website":"Tích hợp AI"}</h3><PackageMerit id={p.id}/><PackagePrice id={p.id} price={p.price}/><PackageTime time={care?"Theo chu kỳ tháng":"Tiến độ sau khảo sát"}/><p className="package-card-pay">{care?"Thanh toán sau kỳ dịch vụ":"0đ đặt cọc phí dịch vụ · Thanh toán sau bàn giao"}</p><Link className="dna-button dna-button-secondary package-card-cta" href={"/pricing/"+p.id}>Chọn gói {p.name}<span aria-hidden="true">→</span></Link><span className="package-included-heading">Quyền lợi bao gồm</span><ul className="athena-package-features">{p.features.map(f=><li key={f}><PackageCheck/><span>{f}</span></li>)}</ul>
- </article>)}</PackageRail><p className="athena-sales-note">{care?"Thanh toán sau khi hoàn thành kỳ dịch vụ.":"Không đặt cọc phí triển khai. Thanh toán sau nghiệm thu và bàn giao."} {care?careNote:aiNote}</p>
+ </article>)}</PackageRail><p className="athena-sales-note">{care?"Thanh toán sau khi hoàn thành kỳ dịch vụ.":"Không đặt cọc phí triển khai. Thanh toán sau nghiệm thu và bàn giao."} {care?careNote:aiNote}</p><p className="athena-sales-note">{openingOfferNote}</p>
  <p className="athena-sales-note">{care?"Athena cần quyền cộng tác phù hợp, sao lưu và kiểm thử trước khi cập nhật website chính.":"Có thể tích hợp qua ứng dụng, plugin, mã nhúng hoặc API với quyền truy cập được khách hàng cấp."}</p>
  </div></section>;
 }
