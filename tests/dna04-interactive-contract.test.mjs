@@ -4,15 +4,15 @@ import {readFileSync,existsSync,readdirSync} from "node:fs";
 const read=path=>readFileSync(path,"utf8");
 const list=JSON.parse(read("data/templates.json"));
 const slugs=list.map(x=>x.slug);
-test("DNA04 About has its own interactive desk, separate from Process",()=>{
+test("About presents studio services, direction and values, separate from Process",()=>{
  const about=read("app/about/page.tsx");
  const process=read("app/process/page.tsx");
- assert.match(about,/AboutStudioDesk/);
- assert.match(about,/AboutPrinciples/);
+ assert.match(about,/about-v22-services/);
+ assert.match(about,/about-v22-vision/);assert.match(about,/about-v22-values/);assert.doesNotMatch(about,/publicProjects|ProjectArtwork/);
  assert.doesNotMatch(about,/StudioHeroScene/);
  assert.match(process,/ProcessBlueprint/);
  assert.doesNotMatch(process,/StudioHeroScene/);
- assert.match(read("components/experience/AboutStudioDesk.tsx"),/onPointerMove/);
+
  assert.match(read("components/experience/ProcessBlueprint.tsx"),/<details><summary>/);
  assert.match(read("components/experience/ProcessBlueprint.tsx"),/s\.deliverable/);
  assert.match(read("components/experience/StudioScrollEffects.tsx"),/IntersectionObserver/);

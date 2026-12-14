@@ -9,7 +9,7 @@ import {maintenancePackages,aiPackages,careNote,aiNote,aiMonthlyNote} from "@/li
 export function ServicePackageCards({service}:{service:"website-care"|"ai-integration"}){
  const care=service==="website-care";const packages=care?maintenancePackages:aiPackages;
  return <section className="page-section athena-service-pricing" id={service==="website-care"?"maintenance-pricing":"ai-pricing"}><div className="container">
- <h2 className="agency-faq-title">{care?"Bảo trì & nâng cấp website":"Bảng giá thiết kế & tích hợp AI (một lần)"}</h2>
+ <h2 className="agency-faq-title">{care?"Bảo trì & nâng cấp website":"Bảng giá thiết kế & tích hợp AI"}</h2>
  <p className="pricing-section-caption">{care?"Một đợt trọn phạm vi · Không tính giờ, không thuê bao.":"Thanh toán một lần · Thiết kế, cài đặt, kiểm thử."}</p>
  <PackageRail service label={care?"Các gói bảo trì và nâng cấp":"Các gói tích hợp AI"}>{packages.map(p=><article key={p.id} className="athena-sales-package package-opening-card" data-package-tier={getPackageTier(p.id)}><OpeningOfferBanner id={p.id} price={p.price}/>
  <div className="package-name-row"><span className="athena-package-name">{p.name}</span></div><h3>{care?"Bảo trì & nâng cấp":"Tích hợp AI"}</h3><PackageMerit id={p.id}/><PackagePrice id={p.id} price={p.price} compact/><PackageTime time={care?"Theo phạm vi đã chốt":"Tiến độ sau khảo sát"}/><p className="package-card-pay">{care?"Trả sau bàn giao":"0đ đặt cọc · Trả sau bàn giao"}</p><Link className="dna-button dna-button-secondary package-card-cta" href={"/pricing/"+p.id}>Chọn gói {p.name}<span aria-hidden="true">→</span></Link><PackageFeatures id={p.id} features={p.features}/>
