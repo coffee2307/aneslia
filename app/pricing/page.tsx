@@ -29,15 +29,15 @@ export default function Pricing(){
   <section className="page-section"><div className="container">
 
    <h2 className="agency-faq-title">Cách tính giá theo dịch vụ</h2>
-   <div className="agency-price-grid">{groups.map((g,i)=><article key={g.name} className="agency-price-card">
-    <span>{String(i+1).padStart(2,"0")} / DỊCH VỤ</span><h3>{g.name}</h3>
+   <div className="agency-price-grid">{groups.map(g=><article key={g.name} className="agency-price-card">
+    <h3>{g.name}</h3>
     <strong>Thông tin cần khảo sát</strong><p>{g.need}</p>
     <strong>Đầu ra cần được làm rõ</strong><p>{g.scope}</p>
    </article>)}</div>
   </div></section>
   <section className="page-section agency-section-muted"><div className="container">
    <h2 className="agency-faq-title">Nội dung báo giá</h2>
-   <div className="agency-pricing-inclusions">{["Mục tiêu và phạm vi công việc","Danh sách màn hình/tính năng/hạng mục","Mốc thời gian và đầu mối xác nhận","Cách kiểm thử, nghiệm thu, bàn giao","Số vòng chỉnh sửa và điều kiện thay đổi phạm vi","Chi phí dịch vụ, chi phí bên thứ ba và điều khoản hỗ trợ"].map((item,i)=><div key={item}><span>{String(i+1).padStart(2,"0")}</span><p>{item}</p><Icon name="check" size={19}/></div>)}</div>
+   <div className="agency-pricing-inclusions">{["Mục tiêu và phạm vi công việc","Danh sách màn hình/tính năng/hạng mục","Mốc thời gian và đầu mối xác nhận","Cách kiểm thử, nghiệm thu, bàn giao","Số vòng chỉnh sửa và điều kiện thay đổi phạm vi","Chi phí dịch vụ, chi phí bên thứ ba và điều khoản hỗ trợ"].map(item=><div key={item}><p>{item}</p><Icon name="check" size={19}/></div>)}</div>
    <p className="agency-pricing-caveat">Tên miền, hosting, email và dịch vụ bên thứ ba được báo giá riêng. Gói Signature bao gồm 3 tháng vận hành chatbot AI miễn phí. Các khoản phí sau thời gian này được thống nhất trước khi tiếp tục sử dụng.</p>
   </div></section>
   <section className="agency-final-cta"><div className="container"><h2>Nhận báo giá</h2><Link href="/contact">Gửi tình trạng và mục tiêu <Icon name="arrow-right" size={18}/></Link></div></section>

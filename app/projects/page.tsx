@@ -9,8 +9,8 @@ export default function ProjectsPage(){
  return <div className="ae-projects dna-work-page">
   <header className="dna-work-hero">
    <div className="container dna-work-hero-grid">
-    <div className="dna-work-heading"><p className="dna-eyebrow">SELECTED PROJECTS / 2026</p>
-     <h1>Ý tưởng thật.<br/><em>Thế giới riêng.</em></h1>
+    <div className="dna-work-heading">
+     <h1>Dự án đã xây dựng</h1>
      <p>Ba dự án, ba hướng sáng tạo — từ thời trang đến công nghệ và trải nghiệm tương tác. Mỗi dự án đều có câu chuyện riêng.</p>
      <a className="dna-button dna-button-primary" href="#selected-projects">Khám phá dự án</a>
     </div>
@@ -19,13 +19,13 @@ export default function ProjectsPage(){
   </header>
   <section id="selected-projects" className="ae-projects-work dna-work-list">
    <div className="container">
-    <div className="dna-section-intro"><div><p className="dna-eyebrow">THỰC HIỆN BỞI NGƯỜI SÁNG LẬP ATHENA</p><h2>Chọn một dự án.<br/><em>Đi sâu vào câu chuyện.</em></h2></div>
+    <div className="dna-section-intro"><div><h2>Khám phá dự án</h2></div>
      <p>Hình ảnh và nội dung được phép công bố, kèm phạm vi công việc và tình trạng triển khai.</p></div>
     <PortfolioDirectory items={publicProjects}/>
    </div>
   </section>
   <section className="dna-work-closer"><div className="container">
-   <div><p className="dna-eyebrow">THƯ VIỆN WEBSITE</p><h2>Cảm hứng mới<br/>bắt đầu từ một bản demo.</h2></div>
+   <div><h2>Cảm hứng mới<br/>bắt đầu từ một bản demo.</h2></div>
    <Link className="dna-button dna-button-secondary" href="/services/web-development/templates">Khám phá các template</Link>
   </div></section>
   <footer className="ae-projects-disclosure">PHAM, ECONITH và Digital Creators là các dự án do người sáng lập thực hiện, không phải hợp đồng khách hàng. Mã nguồn riêng tư và dữ liệu nghiên cứu không được công bố.</footer>

@@ -48,7 +48,7 @@ export default async function ProjectArticle({params}:Props){
     </header>
     <figure className="ae-article-feature">
      <ProjectArtwork project={p}/>
-     <figcaption>{hasScreenshots?"Hình đại diện: giao diện dự án đã được phép công bố.":"Đồ họa nhận diện dự án; không phải ảnh chụp sản phẩm."}<span>ATHENA / {p.slug.toUpperCase()}</span></figcaption>
+     <figcaption>{hasScreenshots?"Hình đại diện: giao diện dự án đã được phép công bố.":"Đồ họa nhận diện dự án; không phải ảnh chụp sản phẩm."}</figcaption>
     </figure>
     <details className="ae-article-mobile-toc"><summary>Mục lục bài viết <span aria-hidden="true">⌄</span></summary><nav aria-label="Mục lục trên điện thoại">{sections.map((s,i)=><a key={s.id} href={"#"+s.id}>{String(i+1).padStart(2,"0")} — {s.label}</a>)}</nav></details>
     <section id="tong-quan" className="ae-article-section">

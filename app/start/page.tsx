@@ -13,8 +13,8 @@ export default async function StartProjectPage({searchParams}:{searchParams:Prom
  const selected=website||care||ai;
  return <div className="page-shell launch-page">
   <section className="launch-hero"><div className="container launch-hero-grid">
-   <div><p className="section-index"><span className="index-circle">01</span> KHỞI ĐẦU MỘT DỰ ÁN</p><h1>Cho chúng tôi biết<br/><em>điều bạn cần.</em></h1><p>Không cần bản mô tả kỹ thuật. Chỉ cần ba bước để xác định lĩnh vực, phạm vi và chuẩn bị một email tư vấn rõ ràng.</p></div>
-   <div className="launch-hero-side"><span>ATHENA / NEW INQUIRY</span><strong>01—03</strong><p>Trước khi báo giá, Athena sẽ khảo sát công việc và làm rõ những điều có thể bàn giao. Đây không phải đơn đặt hàng.</p></div>
+   <div><h1>Cho chúng tôi biết<br/><em>điều bạn cần.</em></h1><p>Không cần bản mô tả kỹ thuật. Chỉ cần ba bước để xác định lĩnh vực, phạm vi và chuẩn bị một email tư vấn rõ ràng.</p></div>
+   <div className="launch-hero-side"><strong>3 bước</strong><p>Trước khi báo giá, Athena sẽ khảo sát công việc và làm rõ những điều có thể bàn giao. Đây không phải đơn đặt hàng.</p></div>
   </div></section>
   <section className="launch-workspace"><div className="container launch-workspace-grid">
    <LaunchIntake key={selected?.id||"default"} initialPackage={selected?{name:selected.name,price:selected.price,scope:selected.scope,service:care?"website-care":ai?"ai-integration":"web-development",aiNote:selected.id==="signature"?aiOperationNote:ai?aiNote:undefined}:undefined}/>

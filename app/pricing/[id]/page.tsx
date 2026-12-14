@@ -8,7 +8,7 @@ type Props={params:Promise<{id:string}>};
 export function generateStaticParams(){return packageIds.map(id=>({id}));}
 export async function generateMetadata({params}:Props){const p=getPackageDetail((await params).id);return p?createMetadata(p.name+" — "+p.title,p.scope,"/pricing/"+p.id):createMetadata("Gói dịch vụ");}
 const sections=[["overview","Tổng quan"],["scope","Phạm vi công việc"],["access","Điều kiện hợp tác"],["workflow","Quy trình thực hiện"],["acceptance","Nghiệm thu và bàn giao"],["payment","Thanh toán"],["limits","Giới hạn và chi phí khác"]];
-function Contents(){return <nav aria-label="Mục lục gói dịch vụ">{sections.map(([id,label],i)=><a key={id} href={"#"+id}><span aria-hidden="true">{String(i+1).padStart(2,"0")}</span>{label}</a>)}</nav>}
+function Contents(){return <nav aria-label="Mục lục gói dịch vụ">{sections.map(([id,label])=><a key={id} href={"#"+id}>{label}</a>)}</nav>}
 function Checks({items}:{items:readonly string[]}){return <ul className="package-checklist">{items.map(item=><li key={item}><svg aria-hidden="true" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="m4 10 4 4 8-8"/></svg><span>{item}</span></li>)}</ul>}
 export default async function PackagePage({params}:Props){
  const p=getPackageDetail((await params).id);if(!p)notFound();

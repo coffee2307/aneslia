@@ -28,19 +28,19 @@ export function HomeTemplateShowcase(){
 
     <h2 id="home-demo-title">Website mẫu</h2>
     <p className="home-demo-lede">Chọn theo ngành nghề, xem demo và ngân sách tham khảo.</p>
-    <div className="home-demo-facts"><div><strong>{templates.length}</strong><span>Mẫu đa ngành</span></div><div><strong>{String(groups.length).padStart(2,"0")}</strong><span>Nhóm phong cách</span></div></div>
+    <div className="home-demo-facts"><div><strong>{templates.length}</strong><span>Mẫu đa ngành</span></div><div><strong>{groups.length}</strong><span>Nhóm phong cách</span></div></div>
     <Link href="/services/web-development/templates" className="home-demo-all">Xem toàn bộ {templates.length} mẫu <span aria-hidden="true">→</span></Link>
    </div>
    <div className="home-demo-content">
     <div className="home-demo-filters" role="group" aria-label="Lọc mẫu website">
      {groups.map(g=><button type="button" key={g.id} aria-pressed={category===g.id} onClick={()=>setCategory(g.id)}>{g.label}</button>)}
     </div>
-    <div className="home-demo-cards" aria-live="polite">{items.map((item,i)=><article className="home-demo-card" key={item.slug}>
+    <div className="home-demo-cards" aria-live="polite">{items.map(item=><article className="home-demo-card" key={item.slug}>
       <Link href={href(item)} className="home-demo-picture" aria-label={"Xem demo "+item.title}>
        <LocalizedTemplateImage slug={item.slug} altVi={"Xem trước website "+item.title} altEn={"Website preview: "+item.title} fill loading="eager" sizes="(max-width:600px) 100vw, (max-width:1100px) 50vw, 33vw" />
 
       </Link>
-      <div className="home-demo-meta"><span>{String(i+1).padStart(2,"0")} / {item.industry}</span><span>{item.style}</span></div>
+      <div className="home-demo-meta"><span>{item.industry}</span><span>{item.style}</span></div>
       <h3><Link href={href(item)}>{item.title}</Link></h3>
       <p className="athena-demo-estimate">{item.estimatedPrice} · <Link href={"/templates/"+item.slug}>Chi tiết</Link></p>
       <Link className="home-demo-visit" href={href(item)}>Trải nghiệm website <span aria-hidden="true">→</span></Link>

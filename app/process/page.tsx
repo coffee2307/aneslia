@@ -30,7 +30,7 @@ export default function WorkflowPage(){
   </div></section>
   <section id="journey" className="dna04-process-journey"><div className="container"><ProcessBlueprint stages={stages}/></div></section>
   <section className="dna04-process-commercial"><div className="container"><div><h2>Chi phí và thanh toán</h2><p>Mỗi báo giá dựa trên phạm vi, mức độ phức tạp, tích hợp, nội dung, tiêu chí nghiệm thu và phương án hỗ trợ. Không tự phát sinh công việc có phí khi chưa được xác nhận. Không đặt cọc phí dịch vụ Athena; thanh toán sau nghiệm thu và bàn giao. Phí định kỳ thanh toán sau khi hoàn thành kỳ dịch vụ.</p><Link href="/pricing">Cách Athena xây dựng báo giá →</Link></div></div></section>
-  <section className="dna04-process-questions"><div className="container"><div className="dna04-section-heading"><h2>Câu hỏi thường gặp</h2></div><div className="dna04-process-accordion">{faqs.map(([q,a],i)=><details key={q}><summary><span>{String(i+1).padStart(2,"0")}</span>{q}<b aria-hidden="true">+</b></summary><p>{a}</p></details>)}</div></div></section>
+  <section className="dna04-process-questions"><div className="container"><div className="dna04-section-heading"><h2>Câu hỏi thường gặp</h2></div><div className="dna04-process-accordion">{faqs.map(([q,a])=><details key={q}><summary>{q}<b aria-hidden="true">+</b></summary><p>{a}</p></details>)}</div></div></section>
   <section className="dna04-process-ending"><div className="container"><h2>Gửi yêu cầu làm website</h2><Link href="/contact">Bắt đầu bằng cuộc trao đổi →</Link></div></section>
  </main>;
 }

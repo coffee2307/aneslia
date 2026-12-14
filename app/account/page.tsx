@@ -26,7 +26,7 @@ export default async function Account({searchParams}:Props){
   read:"Đã đánh dấu thông báo là đã đọc."
  };
  return <div className="page-shell account-page"><div className="container">
-  <div className="account-top"><span className="page-kicker">ATHENA / TÀI KHOẢN ĐÃ XÁC MINH</span><form action={signOut}><button type="submit" className="auth-signout">Đăng xuất </button></form></div>
+  <div className="account-top"><span className="page-kicker">Tài khoản đã xác minh</span><form action={signOut}><button type="submit" className="auth-signout">Đăng xuất </button></form></div>
   <h1>Không gian<br/><em>của bạn.</em></h1>
   <p className="account-lede">Hồ sơ cá nhân, dự án và trao đổi hỗ trợ được giới hạn theo quyền truy cập thực tế của tài khoản.</p>
   {notice&&state[notice]&&<p className="auth-notice" role="status">{state[notice]}</p>}

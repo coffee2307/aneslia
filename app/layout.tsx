@@ -66,6 +66,7 @@ import "@/app/athena-customer-sales.css";
 import "@/app/athena-studio-editorial.css";
 import "@/app/athena-unified-palette.css";
 import "@/app/athena-unified-theme.css";
+import "@/app/athena-shared-ui.css";
 
 fontAwesomeConfig.autoAddCss = false;
 

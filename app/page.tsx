@@ -1,3 +1,4 @@
+import {StudioCampaigns} from "@/components/home/StudioCampaigns";
 import {ServiceTicker} from "@/components/experience/ServiceTicker";
 import {HomeTemplateShowcase} from "@/components/home/HomeTemplateShowcase";
 import {AthenaHeroStage} from "@/components/home/AthenaHeroStage";
@@ -39,6 +40,7 @@ export default function HomePage(){
 
 
   <section className="athena-home-pricing" aria-labelledby="home-price-title"><div className="container"><h2 id="home-price-title">Bảng giá website</h2><WebsitePackageCards/><Link href="/pricing" className="athena-hero-contact">Xem chi tiết chi phí và bàn giao</Link></div></section>
+  <StudioCampaigns/>
   <HomeTemplateShowcase/>
   <section id="giai-phap" className="dna-home-services" aria-labelledby="solutions-title">
    <div className="container">
@@ -53,7 +55,7 @@ export default function HomePage(){
      <h2 id="method-title">Quy trình hợp tác</h2></div>
 
    </div>
-   <div className="method-grid">{steps.map(step=><div className="method-item reveal" key={step.number}><span>{step.number} / 03</span><div className="method-line"/><h3>{step.title}</h3><p>{step.detail}</p></div>)}</div>
+   <div className="method-grid">{steps.map(step=><div className="method-item reveal" key={step.number}><div className="method-line"/><h3>{step.title}</h3><p>{step.detail}</p></div>)}</div>
    <div className="client-process-cta">
     <Link href="/process" className="athena-hero-contact">Xem chi tiết quy trình bàn giao →</Link>
    </div>
