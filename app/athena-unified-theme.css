@@ -221,3 +221,49 @@
  .package-related-list{grid-template-columns:1fr}
  .package-editorial .package-doc-end{align-items:flex-start;flex-direction:column}
 }
+
+/* Pricing merchandising: restrained warm accent within the monochrome identity. */
+.athena-site-shell .athena-sales-package{position:relative;padding:clamp(18px,2.1vw,27px);gap:12px;border-radius:12px}
+.athena-site-shell .athena-sales-package .athena-package-name{font-size:clamp(23px,2.4vw,33px);font-weight:750;letter-spacing:-.045em;line-height:1.15}
+.athena-site-shell .athena-sales-package h3{font-size:15px;font-weight:550;letter-spacing:-.02em;min-height:2.4em;line-height:1.4}
+.athena-site-shell .athena-sales-package .athena-package-fit{font-size:12px;line-height:1.5;min-height:2.8em}
+.package-price-block{display:flex;flex-direction:column;gap:4px;min-width:0;max-width:100%;align-items:flex-start}
+.package-price-caption{font-size:11px;line-height:1.4;color:inherit;opacity:.8}
+.athena-site-shell .athena-sales-package .package-price-amount,.athena-site-shell .package-editorial .package-offer-panel .package-price-amount{font-size:clamp(27px,3.05vw,43px);font-weight:750;line-height:1.12;letter-spacing:-.055em;color:#9d2220;white-space:normal;overflow-wrap:anywhere}
+.athena-site-shell .athena-sales-package:first-child .package-price-amount,.athena-site-shell .package-editorial .package-offer-panel .package-price-amount{color:#f4d58b}
+.package-price-unit{font-size:12px;font-weight:500;letter-spacing:0}
+.package-price-original{font-size:14px;opacity:.75}
+.package-discount{display:inline-block;background:#ffe5e1;color:#9d2220;border-radius:4px;padding:4px 7px;font-size:12px;font-weight:650}
+.package-merit{display:flex;align-items:center;gap:7px;min-height:36px;padding:8px 10px;background:#fcf4e0;border:1px solid #ead8a9;color:#684b11;font-size:12px;font-weight:650;line-height:1.4;border-radius:6px}
+.athena-site-shell .athena-sales-package:first-child .package-merit,.athena-site-shell .package-offer-panel .package-merit{background:#3b3424;border-color:#74623a;color:#f4d58b}
+.package-time-line{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;line-height:1.4}
+.package-time-line svg{flex:none}
+.athena-site-shell .athena-sales-package .athena-package-features{border-top:1px solid #ddd;padding:13px 0 0;display:grid;align-content:start;gap:9px;font-size:12px;line-height:1.45;flex:1}
+.athena-site-shell .athena-sales-package:first-child .athena-package-features{border-color:#555}
+.athena-site-shell .athena-sales-package .athena-package-features li{align-items:flex-start;gap:7px}
+.athena-site-shell .athena-sales-package .athena-package-features li::before{display:none}
+.athena-package-features svg{flex:0 0 14px;margin-top:2px;color:#84631b}
+.athena-sales-package:first-child .athena-package-features svg{color:#f4d58b}
+.package-included-heading{font-size:12px;font-weight:650;margin-top:2px}
+.athena-site-shell .athena-sales-package .package-card-pay{font-size:11px;color:inherit;line-height:1.5;opacity:.9}
+.athena-site-shell .athena-sales-package .package-card-cta{margin-top:0;display:flex;align-items:center;justify-content:space-between;padding:10px 12px;min-height:44px}
+.athena-site-shell .athena-sales-package .athena-ai-terms{font-size:11px;padding:9px;line-height:1.5}
+.athena-site-shell .package-editorial .package-offer-panel .package-price-amount{font-size:clamp(35px,4vw,56px)}
+.athena-site-shell .package-editorial .package-offer-panel .package-time-line{color:#fff}
+.athena-site-shell .package-editorial .package-hero-features{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px}
+.athena-site-shell .package-editorial .package-hero-features span{border:0;border-bottom:1px solid #e4e4e4;border-radius:0;padding:7px 0;font-size:13px;display:flex;gap:8px;align-items:flex-start}
+.package-hero-features svg{flex:none;color:#84631b;margin-top:2px}
+.athena-site-shell .package-editorial .package-doc-header .package-family{color:#8a6317}
+.athena-site-shell .package-editorial .package-payment-mark{color:#f4d58b}
+@media(max-width:760px){
+ .athena-site-shell .athena-package-rail .athena-sales-package{padding:17px;gap:10px}
+ .athena-site-shell .athena-package-rail .athena-sales-package .athena-package-name{font-size:29px}
+ .athena-site-shell .athena-package-rail .athena-sales-package h3{font-size:14px;min-height:0}
+ .athena-site-shell .athena-sales-package .athena-package-fit{min-height:0;font-size:11px}
+ .athena-site-shell .athena-package-rail .athena-sales-package .package-price-amount{font-size:clamp(29px,8vw,38px)}
+ .athena-site-shell .athena-package-rail .athena-sales-package .package-card-cta{margin-top:0}
+ .athena-site-shell .athena-sales-package .athena-package-features{gap:8px;font-size:12px}
+ .athena-site-shell .package-editorial .package-offer-panel .package-price-amount{font-size:clamp(31px,9vw,44px)}
+ .athena-site-shell .package-editorial .package-hero-features{grid-template-columns:1fr 1fr;gap:4px 12px}
+ .athena-site-shell .package-editorial .package-hero-features span{font-size:11px}
+}
