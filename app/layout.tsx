@@ -69,6 +69,7 @@ import "@/app/athena-unified-theme.css";
 import "@/app/athena-shared-ui.css";
 import "@/app/athena-campaigns.css";
 import "@/app/athena-decision-support.css";
+import "@/app/athena-interaction-feedback.css";
 
 fontAwesomeConfig.autoAddCss = false;
 

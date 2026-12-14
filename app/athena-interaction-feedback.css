@@ -1,0 +1,42 @@
+
+/* Touch feedback and motion for the studio UI; standalone demos keep their own identity. */
+.athena-site-shell :is(a,button,summary,[role="button"],[role="tab"],label,select,input,textarea){-webkit-tap-highlight-color:transparent}
+.athena-site-shell :is(button,summary,[role="button"],[role="tab"],a[href]){touch-action:manipulation}
+.athena-site-shell :is(button,summary,[role="button"],[role="tab"]){user-select:none;-webkit-user-select:none}
+.athena-site-shell :is(button,summary,a[href],[role="button"],[role="tab"],select):focus:not(:focus-visible){outline:none}
+.athena-site-shell :is(button,summary,a[href],[role="button"],[role="tab"],select):focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.athena-site-shell :is(button,summary,a[href],[role="button"],[role="tab"])::selection{background:#424242;color:#fff}
+
+/* Independent scale preserves existing translate/rotate animations in menus and carousels. */
+.athena-site-shell :is(.dna-button,.pill-link,.package-card-cta,.studio-campaign-cta,.launch-flow-primary,.launch-flow-secondary,.launch-flow-back,.athena-contact-primary,.athena-contact-single,.agency-menu-toggle,.agency-mobile-primary,.plan-help-link,.plan-proof a,.plan-compare-table tfoot a,.athena-price-navigation a,.studio-campaign-controls button,.campaign-chat-options button,.campaign-chat-compose button,.launch-service-grid button,.athena-contact-tabs button){transition:scale 160ms cubic-bezier(.2,.7,.3,1),background-color 180ms ease,color 180ms ease,border-color 180ms ease,box-shadow 180ms ease,opacity 180ms ease}
+.athena-site-shell :is(button:not(:disabled),a[href], [role="button"]:not([aria-disabled="true"])):is(.dna-button,.pill-link,.package-card-cta,.studio-campaign-cta,.launch-flow-primary,.launch-flow-secondary,.launch-flow-back,.athena-contact-primary,.athena-contact-single,.agency-menu-toggle,.agency-mobile-primary,.plan-help-link,.plan-proof a,.plan-compare-table tfoot a,.athena-price-navigation a,.studio-campaign-controls button,.campaign-chat-options button,.campaign-chat-compose button,.launch-service-grid button,.athena-contact-tabs button):active{scale:.975;opacity:.85}
+@media(hover:hover) and (pointer:fine){
+ .athena-site-shell :is(.dna-button,.pill-link,.package-card-cta,.studio-campaign-cta,.launch-flow-primary,.athena-contact-primary):hover{box-shadow:0 4px 12px #00000016}
+ .athena-site-shell :is(.plan-help-link,.plan-proof a,.plan-compare-table tfoot a,.athena-price-navigation a):hover{text-decoration-thickness:2px;text-underline-offset:5px}
+ .athena-site-shell :is(.studio-campaign-controls button,.campaign-chat-options button,.athena-contact-tabs button):not(:disabled):hover{border-color:#888}
+}
+/* Native disclosure remains usable without JavaScript. */
+.athena-site-shell :is(.plan-faq,.dna04-process-accordion,.package-toc-mobile,.athena-process-step) summary{transition:background-color 180ms ease,color 180ms ease,opacity 120ms ease;border-radius:3px}
+.athena-site-shell :is(.plan-faq,.dna04-process-accordion,.package-toc-mobile,.athena-process-step) summary:active{background-color:#80808018;opacity:.8}
+.athena-site-shell :is(.plan-faq,.dna04-process-accordion,.package-toc-mobile) summary>span:last-child,.athena-site-shell .dna04-process-accordion summary>b:last-child{transition:transform 220ms cubic-bezier(.2,.7,.3,1)}
+.athena-site-shell .plan-faq details[open] summary>span:last-child{transform:rotate(45deg)}
+@media(hover:hover) and (pointer:fine){
+ .athena-site-shell :is(.plan-faq,.dna04-process-accordion,.package-toc-mobile,.athena-process-step) summary:hover{background-color:#8080800c}
+}
+@supports selector(details::details-content){
+ @supports (interpolate-size:allow-keywords){
+  .athena-site-shell :is(.plan-faq details,.dna04-process-accordion details,.package-toc-mobile,details.athena-process-step){interpolate-size:allow-keywords}
+  .athena-site-shell :is(.plan-faq details,.dna04-process-accordion details,.package-toc-mobile,details.athena-process-step)::details-content{block-size:0;opacity:0;overflow:clip;transition:block-size 240ms cubic-bezier(.2,.7,.3,1),opacity 180ms ease,content-visibility 240ms allow-discrete}
+  .athena-site-shell :is(.plan-faq details,.dna04-process-accordion details,.package-toc-mobile,details.athena-process-step)[open]::details-content{block-size:auto;opacity:1}
+ }
+}
+@supports not (interpolate-size:allow-keywords){
+ .athena-site-shell :is(.plan-faq,.dna04-process-accordion) details[open]>p{animation:athena-disclosure-in 200ms ease-out}
+}
+@keyframes athena-disclosure-in{from{opacity:0;translate:0 -3px}to{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:reduce){
+ .athena-site-shell :is(button,a,summary,[role="button"],[role="tab"]){transition-duration:0ms!important}
+ .athena-site-shell :is(button,a,summary,[role="button"],[role="tab"]):active{scale:none!important}
+ .athena-site-shell :is(.plan-faq details,.dna04-process-accordion details,.package-toc-mobile,details.athena-process-step)::details-content{transition:none!important}
+ .athena-site-shell :is(.plan-faq,.dna04-process-accordion) details[open]>p{animation:none}
+}
