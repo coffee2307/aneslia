@@ -36,7 +36,7 @@ test("Campaign chatbot is an interactive, clearly labelled local sample",()=>{
 
 test("Campaign posters use actual art and consistent Athena branding",()=>{
  const source=read("components/home/StudioCampaigns.tsx"),chat=read("components/home/CampaignChatPreview.tsx");
- assert.match(source,/campaign-poster/);
+ assert.match(source,/campaign-real-edition/);
  assert.match(source,/campaign-retail-photo/);
  for(const asset of ["public/template-demos/commerce-standard/image-1.jpg","public/portfolio/pham-home-hires.webp","public/branding/logo-symbol-black.svg","public/branding/logo-symbol-white.svg"])assert.ok(existsSync(asset),asset);
  assert.match(chat,/logo-symbol-black.svg/);
@@ -52,13 +52,14 @@ test("Campaign artwork uses existing project and product imagery rather than fab
  assert.match(source,/closest\("\.campaign-chat-preview"\)/);
 });
 
-test("Approved poster images have responsive art, accessible links and an error fallback",()=>{
- const source=read("components/home/StudioCampaigns.tsx");
- for(const id of ["opening","experience","commerce"])for(const suffix of ["poster","art"])assert.ok(existsSync("public/campaigns/"+id+"-"+suffix+".webp"));
- assert.match(source,/language==="vi"/);
- assert.match(source,/offerAmount===990000/);
- assert.match(source,/setFailedPosters/);
- assert.match(source,/ResizeObserver/);
- assert.match(source,/campaign-picture-link/);
- assert.match(source,/Hình minh họa quảng cáo/);
+test("All campaigns share a square-corner canvas with live text and the original PHAM logo",()=>{
+ const source=read("components/home/StudioCampaigns.tsx"),css=read("app/athena-campaigns.css");
+ assert.ok(existsSync("public/campaigns/pham-logo.svg"));
+ assert.match(source,/campaign-pham-logo/);
+ assert.match(source,/campaign-real-edition/);
+ assert.match(source,/<CampaignArt id=\{s.id\}\/>/);
+ assert.doesNotMatch(source,/posterAllowed|setHeight\(/);
+ assert.match(css,/height:var\(--campaign-height\)/);
+ assert.match(css,/border-radius:0!important/);
+ assert.match(source,/fallbackSrc=/);
 });
