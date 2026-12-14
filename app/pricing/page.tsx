@@ -1,6 +1,7 @@
 import Link from "next/link";
 import {createMetadata} from "@/lib/metadata";
 import {Icon} from "@/components/ui/Icon";
+import {WebsitePlanCompare} from "@/components/home/WebsitePlanCompare";
 import {WebsitePackageCards} from "@/components/home/WebsitePackageCards";
 import {ServicePackageCards} from "@/components/home/ServicePackageCards";
 import {aiOperationNote} from "@/lib/website-packages";
@@ -15,14 +16,16 @@ export default function Pricing(){
  return <div className="page-shell agency-pricing-page">
   <section className="page-hero"><div className="container">
 
-   <h1>Bảng giá website</h1>
+   <h1>Bảng giá dịch vụ</h1>
    <div className="page-hero-lede"><p>Không đặt cọc phí dịch vụ. Thanh toán sau nghiệm thu và bàn giao; phí định kỳ thanh toán sau kỳ dịch vụ.</p><Link href="/start" className="pill-link pill-dark">Nhận tư vấn báo giá <Icon name="arrow-right" size={18}/></Link></div>
+   <nav className="athena-price-navigation" aria-label="Nhóm dịch vụ"><a href="#website-packages">Thiết kế website</a><a href="#so-sanh-goi">So sánh gói</a><a href="#maintenance-pricing">Bảo trì website</a><a href="#ai-pricing">Tích hợp AI</a></nav>
   </div></section>
-  <section className="page-section" aria-labelledby="website-packages"><div className="container">
+  <section className="page-section" id="website-packages" aria-labelledby="website-packages-title"><div className="container">
 
-   <h2 id="website-packages" className="sr-only">Các gói thiết kế</h2>
+   <h2 id="website-packages-title" className="sr-only">Các gói thiết kế</h2>
    <WebsitePackageCards/>
   </div></section>
+  <WebsitePlanCompare/>
   <ServicePackageCards service="website-care"/>
   <ServicePackageCards service="ai-integration"/>
   <section className="page-section athena-price-details"><div className="container"><h2 className="agency-faq-title">Chi phí khác</h2><div className="athena-cost-list"><div><strong>Tên miền</strong><p>Phí mua và gia hạn theo đuôi tên miền bạn chọn.</p></div><div><strong>Hosting</strong><p>Phí máy chủ tùy dung lượng và lượt truy cập; có thể dùng gói miễn phí nếu phù hợp.</p></div><div><strong>Chỉnh sửa và bảo trì</strong><p>Số vòng chỉnh sửa, quyền sở hữu, thông tin bàn giao và thời hạn hỗ trợ được ghi trong báo giá.</p></div><div><strong>Vận hành chatbot AI</strong><p>{aiOperationNote} Mức phí cụ thể được thông báo và thống nhất trước khi bắt đầu tính phí.</p></div></div><p className="athena-sales-note">Không có khoản phí ngoài báo giá được tự động thu. Tổng chi phí năm đầu và chi phí gia hạn sẽ được xác nhận riêng.</p></div></section>

@@ -16,7 +16,7 @@ const services=[
 const stages=["Dịch vụ","Phạm vi","Thông tin liên hệ"] as const;
 
 export function LaunchIntake({initialPackage}:{initialPackage?:{name:string;price:string;scope:string;service?:"website-care"|"ai-integration"|"web-development";aiNote?:string}}={}){
- const [step,setStep]=useState(0);
+ const [step,setStep]=useState(initialPackage?1:0);
  const [service,setService]=useState(initialPackage?(initialPackage.service||"web-development"):"");
  const [goal,setGoal]=useState(initialPackage?"Quan tâm gói "+initialPackage.name+" ("+initialPackage.price+"). "+initialPackage.scope+(initialPackage.aiNote?" "+initialPackage.aiNote:""):"");
  const [details,setDetails]=useState("");
@@ -44,12 +44,12 @@ export function LaunchIntake({initialPackage}:{initialPackage?:{name:string;pric
   catch{setError("Không thể sao chép tự động. Hãy chọn phần nội dung bên dưới để sao chép.");}
  }
  return <div className="launch-flow">
-  {initialPackage&&<div className="athena-selected-package"><p>Gói bạn đang xem: <strong>{initialPackage.name} · {initialPackage.price}</strong> (giá tham khảo)</p><p>{initialPackage.scope}</p>{initialPackage.aiNote&&<p>{initialPackage.aiNote}</p>}</div>}
+  {initialPackage&&service===(initialPackage.service||"web-development")&&<div className="athena-selected-package"><p>Gói bạn đang xem: <strong>{initialPackage.name} · {initialPackage.price}</strong> (giá tham khảo)</p><p>{initialPackage.scope}</p>{initialPackage.aiNote&&<p>{initialPackage.aiNote}</p>}{step===1&&<p className="package-selected-help">Đã chọn gói. Bạn có thể quay lại để đổi dịch vụ.</p>}</div>}
   <div className="launch-flow-progress" aria-label="Tiến độ chuẩn bị yêu cầu">
    {stages.map((label,i)=><div key={label} className={step===i?"is-active":i<step?"is-complete":""}><span>0{i+1}</span><strong>{label}</strong></div>)}
   </div>
   <div className="launch-flow-body">
-   {step===0&&<fieldset className="launch-flow-fieldset"><legend>Bạn muốn làm gì?</legend><p>Chọn hướng gần nhất. Athena sẽ trao đổi lại phạm vi trước khi báo giá.</p><div className="launch-service-grid">{services.map((s,i)=><button key={s.id} type="button" aria-pressed={service===s.id} onClick={()=>{setService(s.id);invalidate();}}><span>0{i+1}</span><strong>{s.title}</strong><small>{s.detail}</small><Icon name={service===s.id?"check":"arrow-right"} size={19}/></button>)}</div></fieldset>}
+   {step===0&&<fieldset className="launch-flow-fieldset"><legend>Bạn muốn làm gì?</legend><p>Chọn hướng gần nhất. Athena sẽ trao đổi lại phạm vi trước khi báo giá.</p><div className="launch-service-grid">{services.map((s,i)=><button key={s.id} type="button" aria-pressed={service===s.id} onClick={()=>{if(initialPackage&&s.id!==(initialPackage.service||"web-development")&&goal.startsWith("Quan tâm gói "+initialPackage.name+" ("))setGoal("");setService(s.id);invalidate();}}><span>0{i+1}</span><strong>{s.title}</strong><small>{s.detail}</small><Icon name={service===s.id?"check":"arrow-right"} size={19}/></button>)}</div></fieldset>}
    {step===1&&<fieldset className="launch-flow-fieldset"><legend>Bạn cần hỗ trợ điều gì?</legend><p>Không gửi tài khoản đăng nhập, API key, mật khẩu hoặc thông tin nhạy cảm.</p>
     <label>Mục tiêu chính <span>(không bắt buộc)</span><input value={goal} onChange={e=>{setGoal(e.target.value);invalidate();}} maxLength={600} placeholder="Ví dụ: có website giới thiệu dịch vụ và nhận liên hệ"/></label>
     <label>Nhu cầu của bạn <span>*</span><textarea value={details} onChange={e=>{setDetails(e.target.value);invalidate();}} required minLength={20} maxLength={3500} rows={6} placeholder="Ví dụ: Tôi có tiệm tóc, muốn giới thiệu bảng giá và nhận đặt lịch qua Zalo." /></label>
