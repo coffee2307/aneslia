@@ -1,3 +1,4 @@
+import {ServicePackageCards} from "@/components/home/ServicePackageCards";
 import {ServiceVisualStage} from "@/components/experience/ServiceVisualStage";
 import Link from "next/link";
 import {notFound} from "next/navigation";
@@ -38,6 +39,7 @@ export default async function ServiceDetail({params}:PageProps){
 
   {item.slug==="web-development"&&<section className="page-section template-service-band"><div className="container template-personalize-note"><div><strong>Muốn xem các hướng giao diện trước?</strong><span>Khám phá thư viện mẫu theo ngành và phong cách, rồi chọn mẫu làm định hướng ban đầu.</span></div><Link className="pill-link pill-dark" href="/services/web-development/templates">Khám phá mẫu website</Link></div></section>}
 
+  {(slug==="website-care"||slug==="ai-integration")&&<ServicePackageCards service={slug}/>}
   <section className="page-section detail-dark"><div className="container">
    <p className="section-index"><span className="index-circle">02</span> {research?"TRẠNG THÁI NGHIÊN CỨU":"PHẠM VI CÔNG VIỆC"}</p>
    <div className="detail-intro" style={{marginTop:40}}>

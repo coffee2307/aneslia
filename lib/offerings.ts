@@ -37,7 +37,7 @@ export const offerings: Offering[] = [
     details: "Tùy theo nền tảng và quy mô website, Athena đánh giá những điểm cần theo dõi, lên lịch sao lưu, cập nhật và hỗ trợ xử lý sự cố trong phạm vi thỏa thuận.",
     features: ["Theo dõi khả năng truy cập", "Lập kế hoạch sao lưu và cập nhật", "Kiểm tra an toàn hệ thống", "Báo cáo tình trạng định kỳ"],
     deliverables: ["Đánh giá website ban đầu", "Kế hoạch chăm sóc phù hợp", "Theo dõi các hạng mục theo thỏa thuận", "Báo cáo và hỗ trợ kỹ thuật"],
-    startingAt: "Theo gói chăm sóc", cadence: "Dịch vụ định kỳ",
+    startingAt: "Từ 290.000đ/tháng", cadence: "Dịch vụ định kỳ",
   },
   {
     slug: "ai-integration", index: "03", eyebrow: "HỖ TRỢ CÔNG VIỆC",
@@ -49,7 +49,7 @@ export const offerings: Offering[] = [
     details: "Chúng tôi khảo sát bài toán trước khi lựa chọn mô hình AI và công cụ phù hợp. Giải pháp có thể là trợ lý kiến thức, xử lý tài liệu, tổng hợp báo cáo và quy trình tự động có điểm kiểm soát của con người.",
     features: ["Trả lời câu hỏi thường gặp", "Tìm thông tin trong tài liệu", "Kết nối phần mềm khi cần", "Nhân viên kiểm tra trước khi gửi"],
     deliverables: ["Phân tích bài toán và dữ liệu", "Thiết kế luồng xử lý", "Thử nghiệm trước khi triển khai", "Hướng dẫn vận hành và giám sát"],
-    startingAt: "Báo giá theo yêu cầu", cadence: "Triển khai và duy trì",
+    startingAt: "Từ 1.490.000đ", cadence: "Triển khai và duy trì",
   },
   {
     slug: "micro-saas", index: "04", eyebrow: "SẢN PHẨM / NGHIÊN CỨU",

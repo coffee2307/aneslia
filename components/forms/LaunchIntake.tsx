@@ -14,9 +14,9 @@ const services=[
 ] as const;
 const stages=["Dịch vụ","Phạm vi","Thông tin liên hệ"] as const;
 
-export function LaunchIntake({initialPackage}:{initialPackage?:{name:string;price:string;scope:string;aiNote?:string}}={}){
+export function LaunchIntake({initialPackage}:{initialPackage?:{name:string;price:string;scope:string;service?:"website-care"|"ai-integration"|"web-development";aiNote?:string}}={}){
  const [step,setStep]=useState(0);
- const [service,setService]=useState(initialPackage?"web-development":"");
+ const [service,setService]=useState(initialPackage?(initialPackage.service||"web-development"):"");
  const [goal,setGoal]=useState(initialPackage?"Quan tâm gói "+initialPackage.name+" ("+initialPackage.price+"). "+initialPackage.scope+(initialPackage.aiNote?" "+initialPackage.aiNote:""):"");
  const [details,setDetails]=useState("");
  const [budget,setBudget]=useState("");
