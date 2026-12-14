@@ -19,3 +19,7 @@
 
 /* V18 independent refinement */
 .root{--charcoal:#29352e;--paper:#f2f0e7;--orange:#c35d31}.header{background:#f2f0e7;border-bottom-color:#c9ccc0}.brand{color:#29352e}.headline h1{line-height:1.12;letter-spacing:-.045em}.logDetail p,.detail p{line-height:1.7}
+
+/* V20: independent composition and interaction polish. */
+.headline{line-height:1.09}.timeline{gap:clamp(16px,3vw,34px)}.logDetail{line-height:1.7}.image{overflow:hidden}.image img{transition:scale .4s ease}@media(hover:hover){.log:hover .image img{scale:1.02}}
+@media(prefers-reduced-motion:reduce){ .root :is(img,button,a){transition:none!important}}

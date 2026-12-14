@@ -444,3 +444,7 @@
 
 /* V18 independent refinement */
 .root{--night:#1d211b;--paper:#f6f3e6;--acid:#e4ed8c;--signal:#ce5632;--line:#30362b}.posterHeadline{line-height:.98;letter-spacing:-.045em}.posterIntro{line-height:1.65}.posterPrimary{min-height:46px}.posterChapter{min-height:44px}.sectionHeading h2{line-height:1.08}
+
+/* V20: independent composition and interaction polish. */
+.posterContent{gap:clamp(10px,1.5vw,22px)}.posterChapter{transition:background .2s,color .2s,border-color .2s}.posterChapter:focus-visible{outline-offset:3px}.programPhoto{overflow:hidden}.programPhoto img{transition:scale .4s ease}@media(hover:hover){.programCard:hover .programPhoto img{scale:1.03}}
+@media(prefers-reduced-motion:reduce){ .root :is(img,button,a){transition:none!important}}

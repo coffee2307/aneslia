@@ -309,3 +309,7 @@
 
 /* V18 independent refinement */
 .root{--paper:#f5f2ec;--ink:#201e1c;--copper:#996342;--muted:#655e56}.lookFrame{background:#e9e5df;overflow:hidden}.lookMeta{gap:12px}.sectionIntro h2,.materialHeading h2{line-height:1.12;letter-spacing:-.045em}.detailCopy p{line-height:1.7}
+
+/* V20: independent composition and interaction polish. */
+.lookFrame{overflow:hidden}.lookFrame img{transition:scale .5s cubic-bezier(.2,.7,.3,1)}.lookMeta{padding-block:12px}.filters button{min-height:44px}.detailThumbs button{transition:border-color .2s,opacity .2s}@media(hover:hover){.lookFrameLink:hover .lookFrame img{scale:1.035}}
+@media(prefers-reduced-motion:reduce){ .root :is(img,button,a){transition:none!important}}

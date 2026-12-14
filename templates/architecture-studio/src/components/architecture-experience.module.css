@@ -311,3 +311,7 @@
 
 /* V18 independent refinement */
 .experience{--paper:#f3f0e9;--ink:#34322d;--cream:#f7f4ed;--muted:#605d54;--line:#c9c3b8;--dark:#293b37;--gold:#ac936a}.experience h1,.experience h2{line-height:1.1;letter-spacing:-.045em}.experience p{line-height:1.7}
+
+/* V20: independent composition and interaction polish. */
+.projectGrid{gap:clamp(14px,2.5vw,34px)}.projectImage{overflow:hidden}.projectImage img{transition:scale .45s ease}.projectCaption{padding-block:14px}.materialList button,.storyChoices button{min-height:44px}@media(hover:hover){.projectCard:hover .projectImage img{scale:1.025}}
+@media(prefers-reduced-motion:reduce){ .experience :is(img,button,a){transition:none!important}}

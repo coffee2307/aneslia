@@ -219,3 +219,7 @@
 
 /* V18 independent refinement */
 .north{--ink:#203638;--dark:#183b40;--deep:#123036;--paper:#f6f5ef;--light:#e5eeea;--accent:#b75a3c;--line:#c6d2ca}.heroCopy h1{line-height:1.11;letter-spacing:-.045em}.heroLead{line-height:1.75;max-width:53ch}.decisionPanel{border-radius:10px;box-shadow:0 15px 42px #16322e10}.problemChoice{min-height:48px}.primary,.consult{min-height:46px}
+
+/* V20: independent composition and interaction polish. */
+.heroCopy h1{max-width:13ch}.decisionPanel{padding:clamp(18px,3vw,38px)}.problemChoice{transition:background .2s,border-color .2s;line-height:1.5}.problemChoice:hover{border-color:#9eb9ad}.stepsPreview{gap:clamp(12px,2vw,28px)}.workVisual{overflow:hidden}.workVisual img{transition:scale .4s ease}@media(hover:hover){.workItem:hover .workVisual img{scale:1.025}}
+@media(prefers-reduced-motion:reduce){ .north :is(img,button,a){transition:none!important}}

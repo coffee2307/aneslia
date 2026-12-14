@@ -668,3 +668,7 @@
 
 /* V18 independent refinement */
 .root{--ink:#293e33;--paper:#f8f2e6;--accent:#a27c53}.header{border-bottom-color:#d5cbb9}.featuredDish{border-color:#d8cdb9}.menuEntry{border-color:#ded2bf}.menuDescription p{line-height:1.65}.heroActions a,.bookingSubmit{min-height:48px}.bookingForm{border-radius:8px}
+
+/* V20: independent composition and interaction polish. */
+.featuredGrid{gap:clamp(14px,2vw,28px)}.featuredDish{overflow:hidden}.featuredDish img{transition:scale .4s ease}.menuEntry{padding-block:clamp(14px,2vw,24px)}.menuFilters button{min-height:44px}.bookingForm :is(input,select,textarea){min-height:44px}.bookingSubmit{transition:filter .2s}@media(hover:hover){.featuredDish:hover img{scale:1.02}}
+@media(prefers-reduced-motion:reduce){ .root :is(img,button,a){transition:none!important}}

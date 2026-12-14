@@ -23,3 +23,7 @@
 
 /* V18 independent refinement */
 .root{--indigo:#3e4079;--ink:#2b3256;--paper:#f5f6fb}.header{border-color:#dde1ec}.brand{color:#3e4079}.workspace{gap:clamp(12px,2vw,28px)}.exercise{border-radius:12px}.lessonTabs button,.options button{min-height:44px}.pageTitle h1{letter-spacing:-.035em;line-height:1.14}
+
+/* V20: independent composition and interaction polish. */
+.exercise{padding:clamp(18px,3vw,34px)}.options button{transition:background .18s,border-color .18s}.lessonTabs button{transition:color .18s,background .18s}.feedback{line-height:1.65}.lessonList{gap:14px}
+@media(prefers-reduced-motion:reduce){ .root :is(img,button,a){transition:none!important}}
