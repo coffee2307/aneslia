@@ -15,12 +15,13 @@ export function StudioCampaigns({inLibrary=false}:{inLibrary?:boolean}){
  const section=useRef<HTMLElement>(null);
  const [motion,setMotion]=useState({position:1,animate:false});
  const active=logicalIndex(motion.position);
- const [visible,setVisible]=useState(false),[reduced,setReduced]=useState(false),[hovered,setHovered]=useState(false),[focused,setFocused]=useState(false),[documentVisible,setDocumentVisible]=useState(true);
+ const [visible,setVisible]=useState(false),[reduced,setReduced]=useState(false),[dragOffset,setDragOffset]=useState(0),[dragging,setDragging]=useState(false),[paused,setPaused]=useState(false),[focused,setFocused]=useState(false),[documentVisible,setDocumentVisible]=useState(true);
  const [failedImages,setFailedImages]=useState<string[]>([]);
  useEffect(()=>{
   const failed=Array.from(section.current?.querySelectorAll<HTMLImageElement>(".campaign-full-link img")||[]).filter(img=>img.complete&&img.currentSrc.endsWith(".webp")&&!img.naturalWidth).map(img=>img.closest("article")?.getAttribute("data-campaign-id")).filter((id):id is string=>!!id).map(id=>language+":"+id);
   if(failed.length)setFailedImages(prev=>{const next=[...new Set([...prev,...failed])];return next.length===prev.length?prev:next;});
  },[active,language]);
+ const mouse=useRef<{id:number;x:number;started:boolean}|null>(null);
  const lastManual=useRef(0),lastSwipe=useRef(0),touch=useRef<{x:number;y:number}|null>(null);
  const move=(delta:number)=>setMotion(m=>{
   if(m.position===0||m.position===slides.length+1)return m;
@@ -49,14 +50,22 @@ export function StudioCampaigns({inLibrary=false}:{inLibrary?:boolean}){
   return()=>{observer?.disconnect();mq.removeEventListener("change",update);document.removeEventListener("visibilitychange",visibility)};
  },[]);
  useEffect(()=>{
-  if(!visible||reduced||hovered||focused||!documentVisible)return;
-  const timer=window.setInterval(()=>{if(Date.now()-lastManual.current>=6500)move(1);},7000);
+  if(!visible||reduced||dragging||paused||focused||!documentVisible)return;
+  const timer=window.setInterval(()=>{if(!mouse.current&&!touch.current)move(1);},5000);
   return()=>window.clearInterval(timer);
- },[visible,reduced,hovered,focused,documentVisible]);
- return <section ref={section} data-campaign-language={language} className={"studio-campaigns campaign-full-image-edition"+(inLibrary?" campaign-billboard":"")} aria-label="Ưu đãi và trải nghiệm nổi bật" onMouseEnter={()=>setHovered(true)} onMouseLeave={()=>setHovered(false)} onFocusCapture={()=>setFocused(true)} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget as Node))setFocused(false);}}>
+ },[visible,reduced,dragging,paused,focused,documentVisible,active]);
+ return <section ref={section} data-campaign-language={language} className={"studio-campaigns campaign-full-image-edition"+(inLibrary?" campaign-billboard":"")} aria-label="Ưu đãi và trải nghiệm nổi bật" onFocusCapture={e=>{if(e.target.matches(":focus-visible"))setFocused(true);}} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget as Node))setFocused(false);}}>
   <div className={inLibrary?"campaign-billboard-inner":"container"}>
-   <div className="studio-campaign-viewport" tabIndex={0} aria-label="Các banner có thể vuốt ngang" onKeyDown={e=>{if(e.target!==e.currentTarget)return;if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();go(active+(e.key==="ArrowRight"?1:-1));}}} onTouchStart={e=>{const t=e.touches[0];touch.current=t?{x:t.clientX,y:t.clientY}:null;lastManual.current=Date.now();}} onTouchCancel={()=>{touch.current=null;}} onTouchEnd={e=>{const start=touch.current,t=e.changedTouches[0];touch.current=null;if(!start||!t)return;const dx=t.clientX-start.x,dy=t.clientY-start.y;if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.2){lastSwipe.current=Date.now();go(active+(dx<0?1:-1));}}}>
-    <div className="studio-campaign-track" data-active={active} data-loop-position={motion.position} style={{transform:"translate3d(-"+motion.position*100+"%,0,0)",transition:motion.animate?undefined:"none"}} onTransitionEnd={e=>{if(e.target===e.currentTarget&&e.propertyName==="transform")settle()}}>
+   <div className="studio-campaign-viewport" data-dragging={dragging}
+    onPointerDown={e=>{if(e.pointerType!=="mouse"||e.button!==0||motion.position===0||motion.position===slides.length+1)return;mouse.current={id:e.pointerId,x:e.clientX,started:false};}}
+    onPointerMove={e=>{const m=mouse.current;if(!m||m.id!==e.pointerId)return;if(!(e.buttons&1)){mouse.current=null;setDragging(false);setDragOffset(0);return;}const dx=e.clientX-m.x;if(!m.started&&Math.abs(dx)<7)return;if(!m.started){m.started=true;e.currentTarget.setPointerCapture(e.pointerId);setDragging(true);}setDragOffset(Math.max(-e.currentTarget.clientWidth,Math.min(e.currentTarget.clientWidth,dx)));}}
+    onPointerUp={e=>{const m=mouse.current;if(!m||m.id!==e.pointerId)return;mouse.current=null;setDragging(false);setDragOffset(0);if(m.started){lastSwipe.current=Date.now();const dx=e.clientX-m.x;if(Math.abs(dx)>Math.min(65,e.currentTarget.clientWidth*.12))go(active+(dx<0?1:-1));else setMotion(v=>({...v,animate:true}));if(e.currentTarget.hasPointerCapture(e.pointerId))e.currentTarget.releasePointerCapture(e.pointerId);}}}
+    onPointerCancel={()=>{mouse.current=null;setDragging(false);setDragOffset(0);}}
+    onPointerLeave={()=>{if(mouse.current&&!mouse.current.started)mouse.current=null;}}
+    onLostPointerCapture={()=>{mouse.current=null;setDragging(false);setDragOffset(0);}}
+    onClickCapture={e=>{if(Date.now()-lastSwipe.current<450){e.preventDefault();e.stopPropagation();}}}
+    tabIndex={0} aria-label="Các banner có thể vuốt ngang" onKeyDown={e=>{if(e.target!==e.currentTarget)return;if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();go(active+(e.key==="ArrowRight"?1:-1));}}} onTouchStart={e=>{const t=e.touches[0];touch.current=t?{x:t.clientX,y:t.clientY}:null;lastManual.current=Date.now();}} onTouchCancel={()=>{touch.current=null;}} onTouchEnd={e=>{const start=touch.current,t=e.changedTouches[0];touch.current=null;if(!start||!t)return;const dx=t.clientX-start.x,dy=t.clientY-start.y;if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.2){lastSwipe.current=Date.now();go(active+(dx<0?1:-1));}}}>
+    <div className="studio-campaign-track" data-active={active} data-loop-position={motion.position} style={{transform:"translate3d(calc(-"+motion.position*100+"% + "+dragOffset+"px),0,0)",transition:motion.animate&&!dragging?undefined:"none"}} onTransitionEnd={e=>{if(e.target===e.currentTarget&&e.propertyName==="transform")settle()}}>
     {loopSlides.map((s,i)=><article key={s.id+"-"+i} data-campaign-id={s.id} data-loop-clone={i===0||i===loopSlides.length-1?true:undefined} className={"studio-campaign-card campaign-"+s.id} aria-label={s.label} aria-hidden={i!==motion.position} inert={i!==motion.position}>
      <Link className="campaign-full-link" onClick={e=>{if(Date.now()-lastSwipe.current<450)e.preventDefault();}} href={inLibrary&&s.id==="commerce"?"#template-collection":s.href} aria-label={s.cta} draggable={false}>
       <picture key={language}>
@@ -68,9 +77,10 @@ export function StudioCampaigns({inLibrary=false}:{inLibrary?:boolean}){
     </div>
    </div>
    <div className="studio-campaign-controls">
-    {!inLibrary&&<button type="button" aria-label="Banner trước" onClick={()=>go(active-1)}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>}
+    <button type="button" aria-label="Banner trước" onClick={()=>go(active-1)}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
     <div className="studio-campaign-dots">{slides.map((s,i)=><button key={s.id} type="button" aria-label={"Xem banner "+s.label} aria-pressed={active===i} onClick={()=>go(i)}><span/></button>)}</div>
-    {!inLibrary&&<button type="button" aria-label="Banner tiếp theo" onClick={()=>go(active+1)}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>}
+    <button type="button" aria-label="Banner tiếp theo" onClick={()=>go(active+1)}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+    <button type="button" className="campaign-autoplay-toggle" aria-label={paused?(language==="en"?"Resume autoplay":"Tiếp tục tự chuyển banner"):(language==="en"?"Pause autoplay":"Tạm dừng tự chuyển banner")} onClick={()=>setPaused(p=>!p)}><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">{paused?<path d="m8 5 12 7-12 7z"/>:<path d="M7 5h4v14H7zm6 0h4v14h-4z"/>}</svg></button>
    </div>
   </div>
  </section>

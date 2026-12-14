@@ -18,11 +18,13 @@ test("Public service pages no longer use numbered decorative labels",()=>{
  assert.match(read("app/layout.tsx"),/athena-shared-ui.css/);
 });
 
-test("Library billboard removes arrow controls only in the library and spans the available viewport",()=>{
+test("Library billboard has both arrow controls and spans the available viewport",()=>{
  const source=read("components/home/StudioCampaigns.tsx"),css=read("app/athena-shared-ui.css");
  assert.match(source,/inLibrary\?" campaign-billboard":""/);
  assert.match(source,/inLibrary\?"campaign-billboard-inner":"container"/);
- assert.equal((source.match(/!inLibrary&&<button type="button" aria-label="Banner /g)||[]).length,2);
+ assert.equal((source.match(/<button type="button" aria-label="Banner /g)||[]).length,2);
+ assert.match(read("app/services/web-development/templates/page.tsx"),/<StudioCampaigns inLibrary\/>/);
+ assert.match(source,/onPointerMove=/);assert.match(source,/},5000\)/);
  assert.match(css,/\.campaign-billboard>\.campaign-billboard-inner\{width:100%;max-width:none;margin:0;padding:0/);
  assert.match(css,/\.campaign-billboard \.studio-campaign-viewport\{border-radius:0/);
 });
