@@ -37,7 +37,7 @@ export function HomeTemplateShowcase(){
     </div>
     <div className="home-demo-cards" aria-live="polite">{items.map((item,i)=><article className="home-demo-card" key={item.slug}>
       <Link href={href(item)} className="home-demo-picture" aria-label={"Xem demo "+item.title}>
-       <LocalizedTemplateImage slug={item.slug} altVi={"Xem trước website "+item.title} altEn={"Website preview: "+item.title} fill sizes="(max-width:600px) 100vw, (max-width:1100px) 50vw, 33vw" />
+       <LocalizedTemplateImage slug={item.slug} altVi={"Xem trước website "+item.title} altEn={"Website preview: "+item.title} fill loading="eager" sizes="(max-width:600px) 100vw, (max-width:1100px) 50vw, 33vw" />
 
       </Link>
       <div className="home-demo-meta"><span>{String(i+1).padStart(2,"0")} / {item.industry}</span><span>{item.style}</span></div>

@@ -61,3 +61,22 @@
  .athena-site-shell:has(.agency-mobile-panel.is-open) .agency-contact-dock,.athena-site-shell:has(.athena-contact-overlay) .agency-contact-dock{visibility:hidden!important;pointer-events:none!important}
  .athena-site-shell:has(.agency-mobile-panel.is-open) .agency-contact-dock .agency-contact-action,.athena-site-shell:has(.athena-contact-overlay) .agency-contact-dock .agency-contact-action{visibility:hidden!important;pointer-events:none!important}
 }
+
+/* Direct screenshot fallback and native touch scrolling for service packages. */
+.athena-preview-unavailable{position:absolute;inset:0;display:grid;place-items:center;background:#ededed;color:#303030;font-size:13px;font-weight:600;text-align:center;padding:12px}
+.athena-package-rail{min-width:0;max-width:100%}
+.athena-package-swipe-hint{display:none}
+.athena-sales-packages:focus-visible{outline:2px solid #171717;outline-offset:3px}
+@media(max-width:760px){
+ .athena-site-shell .athena-package-swipe-hint{display:flex;align-items:center;justify-content:space-between;margin:8px 0 12px;color:#555;font-size:12px;line-height:1.4}
+ .athena-site-shell .athena-package-swipe-hint span{font-size:19px;color:#171717}
+ .athena-site-shell .athena-package-rail .athena-sales-packages{display:flex;grid-template-columns:none;gap:12px;width:100%;max-width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:0;overscroll-behavior-inline:contain;touch-action:pan-x pan-y;padding:2px 0 12px;align-items:stretch;scrollbar-width:thin;scrollbar-color:#aaa #eee}
+ .athena-site-shell .athena-package-rail .athena-sales-packages::after{content:"";flex:0 0 52px}
+ .athena-site-shell .athena-package-rail .athena-sales-package{flex:0 0 calc(100% - 64px);min-width:0;max-width:360px;scroll-snap-align:start;scroll-snap-stop:always;padding:18px;gap:9px}
+ .athena-site-shell .athena-package-rail .athena-sales-package:last-of-type{scroll-snap-align:start}
+ .athena-site-shell .athena-package-rail .athena-sales-package h3{font-size:19px}
+ .athena-site-shell .athena-package-rail .athena-sales-package strong{font-size:clamp(21px,6vw,30px);overflow-wrap:anywhere}
+ .athena-site-shell .athena-package-rail .athena-sales-package .athena-package-features{margin:0}
+ .athena-site-shell .athena-package-rail .athena-sales-package a{margin-top:auto;min-height:44px;white-space:normal;text-align:center}
+}
+@media(max-width:350px){.athena-site-shell .athena-package-rail .athena-sales-package{padding:13px}}
