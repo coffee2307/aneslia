@@ -1,1 +1,7 @@
-Original Poppy image library (retained). Product reference: David Yu, Pexels, https://www.pexels.com/photo/a-white-cat-sleeping-in-a-white-cat-house-11533580/ . External URL, no copied file. Supplied Figma assets returned HTTP 404; local existing photos are used instead. All products and prices are illustrative.
+Stock reference photographs (Pexels); example products, not actual Poppy inventory. Existing hero photo library retained.
+product-1.webp https://www.pexels.com/photo/12180851/
+product-2.webp https://www.pexels.com/photo/11533580/
+product-3.webp https://www.pexels.com/photo/7017669/
+product-4.webp https://www.pexels.com/photo/12928244/
+product-5.webp https://www.pexels.com/photo/7726310/
+product-6.webp https://www.pexels.com/photo/4887107/
