@@ -12,7 +12,7 @@ export const sovereignSites = {
  "campaign-landing":{stage:"sovereign",archetype:"campaign-poster",owner:"CAMPAIGN"},
  "hospitality-booking":{stage:"sovereign",archetype:"restaurant-booking",owner:"HOSPITALITY"},
  "architecture-studio":{stage:"sovereign",archetype:"architectural-gallery",owner:"ARCHITECTURE"},
- "wellness-clinic":{stage:"sovereign",archetype:"care-journey",owner:"WELLNESS"},
+ "wellness-clinic":{stage:"sovereign",archetype:"sapphire-journey",owner:"AN NHIÊN"},
  "property-showcase":{stage:"sovereign",archetype:"property-exploration",owner:"PROPERTY"},
  "education-platform":{stage:"sovereign",archetype:"learning-paths",owner:"EDUCATION"},
  "pet-store":{stage:"sovereign",archetype:"pet-commerce",owner:"POPPY"},

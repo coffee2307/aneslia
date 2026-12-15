@@ -1,18 +1,17 @@
 {
   "slug": "wellness-clinic",
-  "title": "Chăm sóc sức khỏe",
-  "industry": "Sức khỏe",
-  "style": "Organic Calm",
-  "purpose": "Giới thiệu liệu trình và giúp khách đặt lịch tư vấn",
-  "description": "Trải nghiệm nhẹ nhàng, thông tin dịch vụ rõ ràng và hành trình đặt lịch phù hợp trên điện thoại.",
+  "title": "An Nhiên — Trang sức cao cấp",
+  "industry": "Trang sức",
+  "style": "Sapphire / Fine Jewellery",
+  "purpose": "Giới thiệu bộ sưu tập, mua sắm trang sức và đặt lịch tư vấn",
+  "description": "An Nhiên — trải nghiệm trang sức sapphire với hành trình chiếc nhẫn bốn cảnh, 18 mẫu trang sức, giỏ hàng và lịch tư vấn riêng.",
   "variant": "wellness",
   "features": [
-    "Danh mục liệu trình",
-    "Hồ sơ đội ngũ",
-    "Biểu mẫu đặt lịch mô phỏng",
-    "Website demo nhiều trang với điều hướng desktop/mobile",
-    "Trang chi tiết, biểu mẫu tương tác và footer đầy đủ",
-    "Trải nghiệm trong popup hoặc mở toàn màn hình"
+    "Hành trình sapphire bốn cảnh, chuyển động hai chiều",
+    "Logo viên đá quý và nhận diện navy–champagne",
+    "18 mẫu trang sức, tìm kiếm, lọc, sắp xếp và yêu thích",
+    "Chọn size, chất liệu, giỏ hàng và bản nháp đặt hàng",
+    "Đặt lịch tư vấn riêng, Google Calendar, responsive và VI/EN"
   ],
   "modules": [
     "content",
@@ -25,12 +24,28 @@
     "license": "MIT"
   },
   "brand": "An Nhiên",
-  "layout": "organic",
+  "layout": "sapphire-journey",
   "images": [
-    "/images/image-1.jpg",
-    "/images/image-2.jpg",
-    "/images/image-3.jpg",
-    "/images/image-4.jpg",
-    "/images/image-5.jpg"
-  ]
+    "/jewellery/p-14058109.webp",
+    "/jewellery/p-14265443.webp",
+    "/jewellery/p-16082503.webp"
+  ],
+  "category": "Thời trang / Trang sức",
+  "tags": [
+    "Jewellery",
+    "Sapphire",
+    "Commerce"
+  ],
+  "pages": [
+    "Trang chủ",
+    "Bộ sưu tập",
+    "18 trang sản phẩm",
+    "Đặt hàng",
+    "Đặt lịch riêng",
+    "Journal",
+    "Câu chuyện",
+    "Bảo quản"
+  ],
+  "version": "3.0.0",
+  "qualityTier": "Fine Jewellery"
 }

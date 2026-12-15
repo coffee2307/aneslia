@@ -502,40 +502,41 @@
   },
   {
     "slug": "wellness-clinic",
-    "title": "Chăm sóc sức khỏe",
-    "category": "Sức khỏe / Chăm sóc",
-    "industry": "Sức khỏe",
-    "style": "Organic Calm",
-    "purpose": "Giới thiệu liệu trình và giúp khách đặt lịch tư vấn",
-    "description": "Trải nghiệm nhẹ nhàng, thông tin dịch vụ rõ ràng và hành trình đặt lịch phù hợp trên điện thoại.",
+    "title": "An Nhiên — Trang sức cao cấp",
+    "category": "Thời trang / Trang sức",
+    "industry": "Trang sức",
+    "style": "Sapphire / Fine Jewellery",
+    "purpose": "Giới thiệu bộ sưu tập, mua sắm trang sức và đặt lịch tư vấn",
+    "description": "An Nhiên — trải nghiệm trang sức sapphire với hành trình chiếc nhẫn bốn cảnh, 18 mẫu trang sức, giỏ hàng và lịch tư vấn riêng.",
     "variant": "wellness",
     "tags": [
-      "Wellness",
-      "Clinic",
-      "Booking"
+      "Jewellery",
+      "Sapphire",
+      "Commerce"
     ],
     "pages": [
       "Trang chủ",
-      "Liệu trình",
-      "Chi tiết liệu trình",
-      "Dịch vụ",
-      "Về chúng tôi",
-      "Đặt lịch"
+      "Bộ sưu tập",
+      "18 trang sản phẩm",
+      "Đặt hàng",
+      "Đặt lịch riêng",
+      "Journal",
+      "Câu chuyện",
+      "Bảo quản"
     ],
     "features": [
-      "Danh mục liệu trình",
-      "Hồ sơ đội ngũ",
-      "Biểu mẫu đặt lịch mô phỏng",
-      "Website demo nhiều trang với điều hướng desktop/mobile",
-      "Trang chi tiết, biểu mẫu tương tác và footer đầy đủ",
-      "Trải nghiệm trong popup hoặc mở toàn màn hình"
+      "Hành trình sapphire bốn cảnh, chuyển động hai chiều",
+      "Logo viên đá quý và nhận diện navy–champagne",
+      "18 mẫu trang sức, tìm kiếm, lọc, sắp xếp và yêu thích",
+      "Chọn size, chất liệu, giỏ hàng và bản nháp đặt hàng",
+      "Đặt lịch tư vấn riêng, Google Calendar, responsive và VI/EN"
     ],
     "modules": [
       "content",
       "contact",
       "booking"
     ],
-    "version": "2.0.0",
+    "version": "3.0.0",
     "status": "interactive-demo",
     "compatibility": {
       "starter": "web-foundation@1",
@@ -543,14 +544,12 @@
       "react": "19.x"
     },
     "estimatedPrice": "20–44 triệu đồng",
-    "qualityTier": "Wellness",
+    "qualityTier": "Fine Jewellery",
     "demoPath": "/template-demos/wellness-clinic",
     "images": [
-      "/template-demos/wellness-clinic/image-1.jpg",
-      "/template-demos/wellness-clinic/image-2.jpg",
-      "/template-demos/wellness-clinic/image-3.jpg",
-      "/template-demos/wellness-clinic/image-4.jpg",
-      "/template-demos/wellness-clinic/image-5.jpg"
+      "/immersive/an-nhien/p-14058109.webp",
+      "/immersive/an-nhien/p-14265443.webp",
+      "/immersive/an-nhien/p-16082503.webp"
     ],
     "reference": {
       "name": "startbootstrap-freelancer",

@@ -100,6 +100,7 @@ const nextConfig:NextConfig={
   // Poppy uses local pet photos, Pexels product photography and Google Fonts; same-origin preview only.
   {source:"/template-demos/pet-store/:path*",headers:[{key:"X-Frame-Options",value:"SAMEORIGIN"},{key:"Content-Security-Policy",value:policy.replace("frame-ancestors 'none'","frame-ancestors 'self'").replace("img-src 'self' data:","img-src 'self' data: https://images.pexels.com").replace("font-src 'self' data:","font-src 'self' data: https://fonts.gstatic.com").replace("style-src 'self' 'unsafe-inline'","style-src 'self' 'unsafe-inline' https://fonts.googleapis.com")}]},
   {source:"/immersive/my-kayyy/:path*",headers:[{key:"X-Frame-Options",value:"SAMEORIGIN"},{key:"Content-Security-Policy",value:policy.replace("frame-ancestors 'none'","frame-ancestors 'self'")+"; media-src 'self'"}]},
+  {source:"/immersive/an-nhien/:path*",headers:[{key:"X-Frame-Options",value:"SAMEORIGIN"},{key:"Content-Security-Policy",value:policy.replace("frame-ancestors 'none'","frame-ancestors 'self'").replace("img-src 'self' data:","img-src 'self' data: https://images.higgs.ai")}]},
   // SORA static freight demo: allow only same-origin Athena previews.
   {source:"/immersive/sora/:path*",headers:[
    {key:"X-Frame-Options",value:"SAMEORIGIN"},
