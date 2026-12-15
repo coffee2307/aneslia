@@ -684,36 +684,36 @@
     "title": "Cửa hàng thú cưng Poppy",
     "category": "Lifestyle / Retail",
     "industry": "Thú cưng",
-    "style": "Playful Pet Zine / Sticker Collage",
+    "style": "Pastel Pink / Pet Boutique",
     "purpose": "Website trình diễn với trải nghiệm theo ngành",
-    "description": "Poppy & Co. — cửa hàng thú cưng minh họa với ảnh vui nhộn, nhãn dán, hình khối tự do và bộ chọn trải nghiệm cho chó, mèo, vui chơi.",
+    "description": "Poppy & Co. — cửa hàng thú cưng hồng pastel với hero ba khung ảnh, logo riêng, danh mục sản phẩm và giỏ hàng minh họa.",
     "variant": "petshop",
     "tags": [
       "Pet Boutique",
-      "Playful",
-      "Sticker Collage"
+      "Pastel Pink",
+      "Responsive"
     ],
     "pages": [
       "Trang chủ",
-      "Danh mục / Dự án",
-      "3 trang chi tiết",
-      "Dịch vụ / Giải pháp",
-      "Về chúng tôi",
+      "Cửa hàng",
+      "6 trang sản phẩm",
+      "Cẩm nang",
+      "Thương hiệu",
       "Liên hệ"
     ],
     "features": [
-      "Hero ảnh bo tự do, nhãn dán và phong cách tạp chí thú cưng",
-      "Chọn ba câu chuyện về chó, mèo và vui chơi ngay tại trang đầu",
-      "Danh mục nội dung và trang chi tiết độc lập",
-      "Thiết kế responsive, hiệu ứng nhẹ có giảm chuyển động",
-      "Đây là bản demo, không nhận đơn hàng hoặc thanh toán"
+      "Hero trọn màn hình với ba ảnh thú cưng",
+      "Logo dấu chân trái tim và nhận diện hồng pastel",
+      "Tìm kiếm, yêu thích, giỏ hàng và bộ lọc danh mục",
+      "Hiệu ứng xuất hiện lần lượt và hỗ trợ giảm chuyển động",
+      "Demo không xử lý thanh toán thật"
     ],
     "modules": [
       "content",
       "contact",
       "catalog"
     ],
-    "version": "4.0.0",
+    "version": "5.0.0",
     "status": "interactive-demo",
     "compatibility": {
       "starter": "web-foundation@2",

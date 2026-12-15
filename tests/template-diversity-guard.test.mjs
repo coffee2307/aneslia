@@ -22,16 +22,16 @@ test("Athena authored UI and template locales contain no forbidden diagonal acti
 });
 test("Distinct standalone templates use different hero structures and interaction metaphors",()=>{
  const pet=read("templates/pet-store/src/components/Site.tsx");
- const petStyle=read("templates/pet-store/src/components/pets-sovereign.module.css");
+ const petStyle=read("templates/pet-store/src/components/PinkPoppy.module.css");
  const architecture=read("templates/architecture-studio/src/components/ArchitectureExperience.tsx");
  const archStyle=read("templates/architecture-studio/src/components/architecture-experience.module.css");
  const hospitality=read("templates/hospitality-booking/src/components/Site.tsx");
  const hosStyle=read("templates/hospitality-booking/src/components/hospitality-sovereign.module.css");
  const campaign=read("templates/campaign-landing/src/components/Site.tsx");
- assert.match(pet,/className=\{style\.poppyChips\}/);
- assert.match(pet,/aria-pressed=\{selected===i\}/);
- assert.match(petStyle,/grid-template-areas:"eyebrow" "picture" "copy" "ticker"/);
- assert.match(petStyle,/POPPY V3 \/ expressive pet-zine/);
+ assert.match(pet,/className=\{s\.photos\}/);
+ assert.match(pet,/aria-pressed=\{fav\}/);
+ assert.match(petStyle,/100svh/);
+ assert.match(petStyle,/Pastel|#fff1f5/);
  assert.match(architecture,/data-forma-marquee/);
  assert.match(archStyle,/background:#fff/);
  assert.match(architecture,/setPointerCapture/);
@@ -53,7 +53,7 @@ test("Template style metadata identifies different archetypes, not an interchang
  assert.equal(new Set(values).size,values.length,"Different industries must not share a generic style");
  for(const slug of ["pet-store","architecture-studio","hospitality-booking"]){
   const item=registry.find(e=>e.slug===slug);
-  assert.equal(item.version,"4.0.0");
+  assert.equal(item.version,slug==="pet-store"?"5.0.0":"4.0.0");
   assert.equal(item.features.length,5);
  }
 });
