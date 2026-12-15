@@ -55,39 +55,38 @@
   },
   {
     "slug": "modern-corporate",
-    "title": "Doanh nghiệp hiện đại",
-    "category": "Doanh nghiệp",
-    "industry": "Dịch vụ B2B",
-    "style": "Modern Corporate",
-    "purpose": "Trình bày dịch vụ và tạo yêu cầu tư vấn",
-    "description": "Kiến trúc thông tin rõ ràng cho doanh nghiệp cần giải thích dịch vụ, quy trình và năng lực.",
+    "title": "Mỳ Kayyy — Nhà hàng Hàn Quốc",
+    "category": "Nhà hàng / Dịch vụ",
+    "industry": "Nhà hàng & ẩm thực",
+    "style": "Korean street food / Cinematic menu",
+    "purpose": "Giới thiệu nhà hàng, thực đơn, gọi món và đặt bàn",
+    "description": "Mỳ Kayyy — website nhà hàng với ba video chế biến món ăn, thực đơn 30 lựa chọn, gọi món và đặt bàn minh họa.",
     "variant": "corporate",
     "tags": [
-      "Corporate",
-      "B2B",
-      "Rõ ràng"
+      "Restaurant",
+      "Korean Food",
+      "Cinematic"
     ],
     "pages": [
       "Trang chủ",
-      "Giải pháp",
-      "Chi tiết giải pháp",
-      "Dịch vụ",
-      "Về NORTH",
+      "Thực đơn",
+      "Câu chuyện",
+      "Đặt bàn & lịch hẹn",
       "Liên hệ"
     ],
     "features": [
-      "Điều hướng theo nhu cầu",
-      "Khối dịch vụ theo vấn đề",
-      "Lời kêu gọi tư vấn rõ ràng",
-      "Website demo nhiều trang với điều hướng desktop/mobile",
-      "Trang chi tiết, biểu mẫu tương tác và footer đầy đủ",
-      "Trải nghiệm trong popup hoặc mở toàn màn hình"
+      "Ba video chế biến món ăn với chuyển cảnh từng màn",
+      "Thực đơn 30 lựa chọn, lọc nhóm và tìm kiếm",
+      "Tùy chọn độ cay, sốt, số lượng và giỏ gọi món",
+      "Đặt bàn, lên lịch hẹn và Google Calendar",
+      "Landing page mở rộng, VI/EN và responsive"
     ],
     "modules": [
       "content",
-      "contact"
+      "contact",
+      "booking"
     ],
-    "version": "2.0.0",
+    "version": "3.0.0",
     "status": "interactive-demo",
     "compatibility": {
       "starter": "web-foundation@1",
@@ -95,14 +94,10 @@
       "react": "19.x"
     },
     "estimatedPrice": "22–45 triệu đồng",
-    "qualityTier": "Business",
+    "qualityTier": "Hospitality",
     "demoPath": "/template-demos/modern-corporate",
     "images": [
-      "/template-demos/modern-corporate/image-1.jpg",
-      "/template-demos/modern-corporate/image-2.jpg",
-      "/template-demos/modern-corporate/image-3.jpg",
-      "/template-demos/modern-corporate/image-4.jpg",
-      "/template-demos/modern-corporate/image-5.jpg"
+      "/immersive/my-kayyy/bowl-end.webp"
     ],
     "reference": {
       "name": "startbootstrap-agency",

@@ -12,6 +12,7 @@ export default async function DemoDetailPage({params,searchParams}:Props){
  const {slug,item}=await params;
  const max=(slug==="creative-studio"||slug==="pet-store")?6:slug==="commerce-standard"?5:3;
  if(!getTemplate(slug)||!Number.isInteger(Number(item))||Number(item)<1||Number(item)>max)notFound();
+ if(slug==="modern-corporate"){const p=await searchParams;redirect("/immersive/my-kayyy/index.html?"+new URLSearchParams({lang:p.lang==="en"?"en":"vi",view:"menu"}));}
  if(slug==="creative-studio"){const p=await searchParams;redirect("/immersive/sora/index.html?"+new URLSearchParams({lang:p.lang==="en"?"en":"vi",view:"detail",item}));}
  return <SovereignDemoRoute slug={slug} section="detail" itemIndex={Number(item)}/>;
 }

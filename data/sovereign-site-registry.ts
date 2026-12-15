@@ -4,7 +4,7 @@
  */
 export const sovereignSites = {
  "creative-studio":{stage:"sovereign",archetype:"freight-scroll",owner:"SORA"},
- "modern-corporate":{stage:"sovereign",archetype:"capability-navigation",owner:"NORTH"},
+ "modern-corporate":{stage:"sovereign",archetype:"cinematic-menu",owner:"Mỳ Kayyy"},
  "commerce-standard":{stage:"sovereign",archetype:"tactile-storefront",owner:"MOC"},
  "mellow-cafe":{stage:"sovereign",archetype:"customizable-beverage-menu",owner:"MELLOW"},
  "fashion-archive":{stage:"sovereign",archetype:"fashion-archive",owner:"FASHION"},
