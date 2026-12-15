@@ -31,8 +31,8 @@ test("All three distinct enhancements are source-owned, no shared visual object"
  const sora=load("templates/creative-studio/src/components/Site.tsx");
  const north=load("templates/modern-corporate/src/components/Site.tsx");
  const moc=load("templates/commerce-standard/src/components/Site.tsx");
- assert.match(sora,/editorialLayer/);
- assert.match(sora,/labStage/);
+ assert.match(sora,/setSlide/);
+ assert.match(sora,/campaignBody/);
  assert.match(north,/decisionResult/);
  assert.match(moc,/brandName/);
  const mobile=load("components/templates/WorldSite.tsx");

@@ -1,0 +1,401 @@
+{
+  "projects": [
+    [
+      "Morrow Coffee",
+      "Nhận diện",
+      "Brand identity",
+      "coffee",
+      "palette",
+      "Một thương hiệu cà phê cho nhịp sống thường ngày.",
+      "Coffee for the rhythm of everyday life.",
+      "Xây dựng hệ nhận diện ấm áp, dễ nhận biết từ bao bì nhỏ đến bảng hiệu.",
+      "Build a warm, recognizable identity from small packaging to signage.",
+      "Thiết kế wordmark, bảng màu đất, hệ chữ, bao bì và menu.",
+      "Wordmark, earth-tone palette, typography, packaging and menus."
+    ],
+    [
+      "Forma Living",
+      "Website",
+      "Digital design",
+      "interior",
+      "architecture",
+      "Không gian sống, được kể bằng hình ảnh và khoảng thở.",
+      "Living spaces told through imagery and breathing room.",
+      "Giúp người xem hiểu phong cách thiết kế và tìm dự án phù hợp.",
+      "Help visitors understand the design approach and discover relevant projects.",
+      "Kiến trúc thông tin, UI responsive, gallery và luồng liên hệ.",
+      "Information architecture, responsive UI, gallery and enquiry flow."
+    ],
+    [
+      "Field Ritual",
+      "Chiến dịch",
+      "Art direction",
+      "beauty",
+      "product",
+      "Một ngôn ngữ thị giác nhẹ nhàng cho sản phẩm chăm sóc cá nhân.",
+      "A quiet visual language for everyday personal care.",
+      "Đưa sự tối giản thành một hệ hình ảnh có thể mở rộng qua nhiều kênh.",
+      "Turn simplicity into a visual system across channels.",
+      "Moodboard, định hướng ánh sáng, bố cục sản phẩm và key visual.",
+      "Moodboard, lighting direction, product composition and key visuals."
+    ],
+    [
+      "Bloom & Stem",
+      "Nhận diện",
+      "Brand identity",
+      "floral",
+      "flowers",
+      "Đưa sự gần gũi của hoa tươi vào trải nghiệm thương hiệu.",
+      "Bring the intimacy of fresh flowers into a brand experience.",
+      "Tạo nhận diện linh hoạt cho cửa hàng, gói quà và mùa lễ.",
+      "Create a flexible identity for retail, gifting and seasonal campaigns.",
+      "Logo, màu sắc, nhãn, thẻ quà và quy tắc ứng dụng.",
+      "Logo, palette, labels, gift cards and application guidelines."
+    ],
+    [
+      "Open Form",
+      "Website",
+      "Digital design",
+      "digital",
+      "desk",
+      "Một trải nghiệm số rõ ràng cho sự kiện sáng tạo.",
+      "A clear digital experience for a creative event.",
+      "Giảm công sức tìm lịch chương trình và thông tin tham gia.",
+      "Reduce effort needed to find programme and participation details.",
+      "Landing page, chương trình, điều hướng và form đăng ký mẫu.",
+      "Landing page, programme, navigation and sample registration form."
+    ],
+    [
+      "Quiet Pages",
+      "Chiến dịch",
+      "Art direction",
+      "editorial",
+      "book",
+      "Biên tập một câu chuyện bằng nhịp chữ, ảnh và khoảng trắng.",
+      "Edit a story through typography, photography and white space.",
+      "Tạo cấu trúc đọc nhất quán cho ấn phẩm và nội dung số.",
+      "Create consistent reading rhythm for print and digital content.",
+      "Art direction, bố cục tạp chí, typography và hướng dẫn ảnh.",
+      "Art direction, magazine layout, typography and photography guidance."
+    ]
+  ],
+  "services": [
+    [
+      "01",
+      "Chiến lược & nhận diện",
+      "Strategy & identity",
+      "palette",
+      "Từ định vị, hệ thống logo đến bộ quy chuẩn có thể sử dụng mỗi ngày.",
+      "From positioning and logo systems to guidelines built for everyday use.",
+      [
+        "Nghiên cứu & định vị",
+        "Logo & typography",
+        "Bảng màu & ứng dụng",
+        "Brand guidelines"
+      ],
+      [
+        "Research & positioning",
+        "Logo & typography",
+        "Palette & applications",
+        "Brand guidelines"
+      ]
+    ],
+    [
+      "02",
+      "Thiết kế website",
+      "Digital experiences",
+      "digital",
+      "Website có câu chuyện, hành trình rõ ràng và giao diện phù hợp từng thiết bị.",
+      "Websites with a story, clear journeys and thoughtful responsive design.",
+      [
+        "Kiến trúc nội dung",
+        "UI/UX responsive",
+        "Phát triển giao diện",
+        "Bàn giao & hướng dẫn"
+      ],
+      [
+        "Content architecture",
+        "Responsive UI/UX",
+        "Frontend development",
+        "Handover & guidance"
+      ]
+    ],
+    [
+      "03",
+      "Art direction & chiến dịch",
+      "Art direction & campaigns",
+      "detail",
+      "Hệ thống hình ảnh nhất quán từ ảnh sản phẩm đến nội dung truyền thông.",
+      "Consistent visual systems across product photography and communication.",
+      [
+        "Moodboard",
+        "Key visual",
+        "Định hướng chụp ảnh",
+        "Bộ ấn phẩm chiến dịch"
+      ],
+      [
+        "Moodboard",
+        "Key visual",
+        "Photography direction",
+        "Campaign assets"
+      ]
+    ]
+  ],
+  "plans": [
+    [
+      "Foundation",
+      "3.500.000đ",
+      "$139",
+      "2–3 tuần",
+      "2–3 weeks",
+      "Cho thương hiệu mới cần nhận diện cơ bản.",
+      "For new brands building a visual foundation.",
+      [
+        "Logo chính & phụ",
+        "Bảng màu, font chữ",
+        "3 ứng dụng nhận diện",
+        "2 vòng chỉnh sửa"
+      ],
+      [
+        "Primary & secondary logos",
+        "Palette and typography",
+        "3 identity applications",
+        "2 revision rounds"
+      ]
+    ],
+    [
+      "Studio",
+      "8.900.000đ",
+      "$349",
+      "3–5 tuần",
+      "3–5 weeks",
+      "Cho thương hiệu cần hiện diện số chuyên nghiệp.",
+      "For brands seeking a professional digital presence.",
+      [
+        "Định hướng hình ảnh",
+        "Website tối đa 5 trang",
+        "Responsive & tương tác",
+        "3 vòng chỉnh sửa"
+      ],
+      [
+        "Visual direction",
+        "Website up to 5 pages",
+        "Responsive & interactive",
+        "3 revision rounds"
+      ]
+    ],
+    [
+      "Signature",
+      "15.000.000đ",
+      "$589",
+      "5–8 tuần",
+      "5–8 weeks",
+      "Hệ thống thương hiệu và website đồng bộ.",
+      "A connected identity and website system.",
+      [
+        "Chiến lược & nhận diện",
+        "Website theo phạm vi",
+        "Key visual chiến dịch",
+        "4 vòng chỉnh sửa"
+      ],
+      [
+        "Strategy & identity",
+        "Scoped website",
+        "Campaign key visual",
+        "4 revision rounds"
+      ]
+    ]
+  ],
+  "steps": [
+    [
+      "01",
+      "Khám phá",
+      "Discovery",
+      "Tìm hiểu mục tiêu, đối tượng, bối cảnh và phạm vi dự án.",
+      "Understand goals, audience, context and scope."
+    ],
+    [
+      "02",
+      "Định hướng",
+      "Direction",
+      "Xác lập thông điệp, moodboard và nguyên tắc thị giác trước khi thiết kế.",
+      "Agree messaging, moodboards and visual principles before designing."
+    ],
+    [
+      "03",
+      "Phát triển",
+      "Design & build",
+      "Tạo bản thử, kiểm tra trên thiết bị và tiếp nhận phản hồi theo từng mốc.",
+      "Prototype, test across devices and gather feedback at milestones."
+    ],
+    [
+      "04",
+      "Bàn giao",
+      "Handover",
+      "Nghiệm thu, bàn giao tài sản và hướng dẫn sử dụng theo thỏa thuận.",
+      "Review, hand over assets and provide agreed usage guidance."
+    ]
+  ],
+  "articles": [
+    [
+      "Nhận diện không chỉ là logo",
+      "Identity is more than a logo",
+      "palette",
+      "Thương hiệu nhất quán cần một bộ quy tắc, không chỉ một biểu tượng.",
+      "A consistent brand needs a system, not only a symbol.",
+      [
+        "Bắt đầu từ định vị và nhóm khách hàng. Logo, bảng màu, kiểu chữ và giọng điệu cần phản ánh cùng một lời hứa.",
+        "Kiểm tra hệ thống ở kích thước nhỏ, trên nền sáng tối và trong ứng dụng thực tế. Một bộ quy chuẩn ngắn nhưng rõ ràng giúp đội ngũ sử dụng đúng."
+      ],
+      [
+        "Start with positioning and audience. The logo, palette, typography and tone should express the same promise.",
+        "Test the system at small sizes, on light and dark backgrounds and in real applications. A concise guide helps teams use it consistently."
+      ]
+    ],
+    [
+      "Website cần nói điều gì trước tiên?",
+      "What should a website say first?",
+      "digital",
+      "Một hero tốt giải thích giá trị trước khi phô diễn hiệu ứng.",
+      "A strong hero communicates value before showing off effects.",
+      [
+        "Người dùng cần hiểu bạn là ai, bạn giúp họ làm gì và bước tiếp theo là gì. Hãy ưu tiên một thông điệp chính và một CTA rõ.",
+        "Dùng ảnh có ý nghĩa, giới hạn lựa chọn cạnh tranh và kiểm tra bố cục trên màn hình nhỏ. Hiệu ứng không nên làm chậm việc đọc."
+      ],
+      [
+        "Visitors need to know who you are, what you help them do and what to do next. Prioritize one message and one clear CTA.",
+        "Use meaningful images, limit competing choices and test small screens. Motion should not delay reading."
+      ]
+    ],
+    [
+      "Khoảng trắng là một phần thiết kế",
+      "White space is part of design",
+      "editorial",
+      "Khoảng cách tạo nhịp đọc, phân nhóm và thứ bậc.",
+      "Spacing creates reading rhythm, grouping and hierarchy.",
+      [
+        "Nhóm các yếu tố liên quan gần nhau, tách các phần có mục đích khác nhau. Điều này giúp người đọc nhận ra cấu trúc mà không cần thêm đường kẻ.",
+        "Xây dựng thang khoảng cách nhất quán. Trên mobile, giảm khoảng cách có chủ đích thay vì thu nhỏ mọi thành phần."
+      ],
+      [
+        "Keep related elements close and separate sections with different purposes. This makes structure visible without more lines.",
+        "Build a consistent spacing scale. On mobile, reduce spacing intentionally rather than shrinking everything."
+      ]
+    ],
+    [
+      "Chuẩn bị brief hiệu quả",
+      "Preparing a useful brief",
+      "process",
+      "Mục tiêu rõ giúp giảm vòng chỉnh sửa không cần thiết.",
+      "Clear goals reduce unnecessary revision cycles.",
+      [
+        "Mô tả vấn đề, người dùng, mục tiêu và phạm vi. Đưa ví dụ thích và không thích, kèm lý do.",
+        "Chốt người duyệt, lịch phản hồi và tiêu chí nghiệm thu trước khi triển khai. Phản hồi nên bám mục tiêu thay vì sở thích cá nhân."
+      ],
+      [
+        "Describe the problem, audience, goals and scope. Share examples you like and dislike, with reasons.",
+        "Agree decision-makers, feedback dates and acceptance criteria before production. Feedback should connect to objectives rather than personal taste."
+      ]
+    ],
+    [
+      "Màu sắc có vai trò gì?",
+      "What does colour do?",
+      "swatches",
+      "Màu sắc cần hỗ trợ nhận diện và khả năng đọc.",
+      "Colour should support recognition and readability.",
+      [
+        "Chọn màu dựa trên bối cảnh thương hiệu và khả năng sử dụng. Đừng dựa hoàn toàn vào ý nghĩa màu phổ quát.",
+        "Tạo màu chính, màu hỗ trợ và màu chức năng. Kiểm tra độ tương phản của chữ, nút và trạng thái tương tác."
+      ],
+      [
+        "Choose colours based on brand context and usability rather than universal colour meanings.",
+        "Define primary, supporting and functional colours. Check contrast for text, buttons and interaction states."
+      ]
+    ],
+    [
+      "Một chiến dịch, nhiều điểm chạm",
+      "One campaign, many touchpoints",
+      "beauty",
+      "Key visual tốt có thể mở rộng mà vẫn giữ cá tính.",
+      "A strong key visual scales without losing character.",
+      [
+        "Xác định một thông điệp và một hệ hình ảnh cốt lõi. Tạo quy tắc về bố cục, ảnh, chữ và cách dùng logo.",
+        "Thử trên các tỷ lệ khác nhau trước khi sản xuất. Mỗi kênh cần nội dung phù hợp, không đơn giản cắt một ảnh duy nhất."
+      ],
+      [
+        "Define one message and a core visual system. Set rules for layout, imagery, typography and logo use.",
+        "Test different aspect ratios before production. Each channel needs adapted content, not merely a crop of one image."
+      ]
+    ]
+  ],
+  "faqs": [
+    [
+      "Một dự án bắt đầu như thế nào?",
+      "How does a project start?",
+      "Chúng tôi thống nhất mục tiêu, phạm vi, thời gian và báo giá trước khi triển khai.",
+      "Goals, scope, timeline and quotation are agreed before production."
+    ],
+    [
+      "Giá đã gồm tất cả chưa?",
+      "Does the price cover everything?",
+      "Giá trên trang là minh họa. Phạm vi, chi phí bên thứ ba và điều kiện thanh toán cần được xác nhận bằng báo giá.",
+      "Displayed prices are illustrative. Scope, third-party costs and payment terms require a confirmed quotation."
+    ],
+    [
+      "Có được chỉnh sửa thiết kế không?",
+      "Can I request revisions?",
+      "Số vòng chỉnh sửa được quy định theo gói và thỏa thuận. Thay đổi phạm vi được báo giá riêng.",
+      "Revision rounds follow the package and agreement. Scope changes are quoted separately."
+    ],
+    [
+      "Tôi nhận được những tệp nào?",
+      "Which files are included?",
+      "Tệp thiết kế và hướng dẫn bàn giao theo phạm vi đã chốt; quyền sử dụng ảnh, font và tài sản bên thứ ba theo giấy phép.",
+      "Design files and handover guidance follow agreed scope; third-party images and fonts follow their licenses."
+    ],
+    [
+      "Có hỗ trợ sau bàn giao không?",
+      "Is post-handover support available?",
+      "Có thể thống nhất phạm vi hỗ trợ và nâng cấp riêng trong báo giá.",
+      "Support and future updates can be scoped separately in the quotation."
+    ],
+    [
+      "Có thể đặt lịch trực tuyến không?",
+      "Can I book online?",
+      "Bản trình diễn cho phép chọn thời gian mong muốn và tạo yêu cầu. Chưa kết nối lịch hoặc xác nhận lịch thật.",
+      "This demo lets you select a preferred time and prepare a request. It is not connected to a live calendar."
+    ]
+  ],
+  "photos": [
+    "architecture",
+    "beauty-still",
+    "beauty-texture",
+    "beauty",
+    "book",
+    "coffee-desk",
+    "coffee-life",
+    "coffee",
+    "desk",
+    "detail",
+    "digital-layout",
+    "digital-workspace",
+    "digital",
+    "editorial-spread",
+    "editorial-stack",
+    "editorial",
+    "floral-market",
+    "floral-wrap",
+    "floral",
+    "flowers",
+    "interior-light",
+    "interior-space",
+    "interior",
+    "layout",
+    "palette",
+    "process",
+    "product",
+    "studio",
+    "swatches",
+    "workspace"
+  ]
+}

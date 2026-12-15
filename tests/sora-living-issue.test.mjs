@@ -1,44 +1,37 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {readFileSync} from "node:fs";
-const f=p=>readFileSync(new URL("../templates/creative-studio/src/components/"+p,import.meta.url),"utf8");
-test("SORA owns a cover with native keyboard buttons and bounded desktop dragging",()=>{
- const src=f("SoraLivingCover.tsx");
- assert.match(src,/aria-pressed=\{page===i\}/);
- assert.match(src,/onPointerDown=\{down\}/);
- assert.match(src,/Math\.max\(-58,Math\.min\(58/);
- assert.match(src,/matchMedia\("\(hover:hover\) and \(pointer:fine\)"\)/);
- assert.match(src,/data-sora-parallax/);
- assert.doesNotMatch(src,/✳/);
+import {readFileSync,existsSync} from "node:fs";
+const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
+const source=read("templates/creative-studio/src/components/Site.tsx");
+const css=read("templates/creative-studio/src/components/SoraStudio.module.css");
+const content=JSON.parse(read("templates/creative-studio/src/data/sora-content.json"));
+test("SORA v2 owns bilingual routes, independent brand data, and a complete landing",()=>{
+ assert.match(source,/site\.brand/);
+ for(const route of ["home","work","services","about","contact","detail","pricing","process","journal","faq","booking","privacy","terms"])assert.ok(source.includes('section==="'+route+'"'),route);
+ for(const element of ["hero","ticker","projectGrid","serviceGrid","campaignBody","processGrid","pricing","comparison","journal","faq","closing"])assert.ok(source.includes(element),element);
+ assert.match(source,/data-template-no-translate/);
+ assert.match(source,/data-sora-v2/);
 });
-test("SORA letter desk uses native radio inputs and shows a dynamic draft",()=>{
- const src=f("SoraLetterDesk.tsx");
- assert.match(src,/type="radio"/);
- assert.match(src,/name="sora-topic"/);
- assert.match(src,/name="sora-topic"/);
- assert.match(src,/navigator\.clipboard\.writeText/);
- assert.match(src,/role="status"/);
- assert.doesNotMatch(src,/hello@example\.com/);
- assert.doesNotMatch(src,/<select/);
-});
-test("SORA alone owns the new components, preserving all authored routes",()=>{
- const src=f("Site.tsx");
- assert.match(src,/SoraLivingCover images=\{images\}/);
- assert.match(src,/SoraLetterDesk/);
- for(const route of ["home","work","contact","services","about","detail"])assert.match(src,new RegExp('section==="'+route+'"'));
-});
-test("SORA copy identifies concrete samples and services without vague project names",()=>{
- const site=f("Site.tsx"),cover=f("SoraLivingCover.tsx"),letter=f("SoraLetterDesk.tsx");
- for(const forbidden of ["Nếp —", "Lặng —", "Mùa —", "Một cá tính cần được nhìn thấy", "Một không gian số có dấu ấn riêng", "Một câu chuyện đáng được kể"]){
-  assert.ok(![site,cover,letter].some(src=>src.includes(forbidden)), "Vague text remains: "+forbidden);
+test("SORA photo library contains verified local paired assets and source register",()=>{
+ assert.equal(content.photos.length,30);
+ const refs=read("templates/creative-studio/public/ASSET-SOURCES.md");
+ for(const name of content.photos){
+  const file="sora-"+name+".webp";
+  assert.ok(existsSync(new URL("../templates/creative-studio/public/images/"+file,import.meta.url)),file);
+  assert.ok(existsSync(new URL("../public/sovereign/creative-studio/images/"+file,import.meta.url)),file);
+  assert.ok(refs.includes(file+": https://www.pexels.com/photo/"),file);
  }
- for(const phrase of ["Bộ nhận diện quán cà phê","Website studio nội thất","Bộ ảnh ra mắt sản phẩm","Đây là nội dung minh họa"]){assert.ok(site.includes(phrase), "Missing factual sample label: "+phrase);}
- for(const phrase of ["Logo.","Website.","Hình ảnh.","Chọn loại thiết kế"]){assert.ok(cover.includes(phrase), "Missing accessible cover label: "+phrase);}
- for(const phrase of ["Thiết kế logo, bảng màu, kiểu chữ","Thiết kế giao diện, trang nội dung","Thiết kế ảnh quảng cáo, banner"]){assert.ok(letter.includes(phrase), "Missing service deliverables: "+phrase);}
+ assert.equal(content.projects.length,6);assert.equal(content.articles.length,6);assert.equal(content.plans.length,3);
+ assert.match(source,/Reference photograph/);assert.match(source,/Illustrative pricing/);
 });
-test("SORA maintains Vietnamese font no-go and reduced motion",()=>{
- const css=f("Sora.module.css");
- assert.doesNotMatch(css,/(?:Georgia|Times New Roman)/);
- assert.match(css,/@media\(prefers-reduced-motion:reduce\)/);
- assert.match(css,/\.letterOption:focus-within/);
+test("SORA project and consultation forms only create drafts and preserve selected package",()=>{
+ for(const needle of ["setStep","new Blob","navigator.clipboard.writeText","type=\"email\"","type=\"date\"","type=\"time\"","get(\"plan\")","No data is submitted automatically"])assert.ok(source.includes(needle),needle);
+ assert.doesNotMatch(source,/fetch\s*\(|https?:\/\/.*api\//);
+ assert.match(source,/role="status"/);
+});
+test("SORA filters, carousel and mobile navigation use native controls and reduced motion",()=>{
+ for(const needle of ["aria-pressed={filter===f}","aria-pressed={slide===i}","aria-expanded={menu}","Escape","IntersectionObserver"])assert.ok(source.includes(needle),needle);
+ assert.match(css,/prefers-reduced-motion:reduce/);
+ assert.match(css,/Noto Serif/);assert.match(css,/Be Vietnam Pro/);
+ assert.doesNotMatch(css,/Georgia|Times New Roman/);
 });
