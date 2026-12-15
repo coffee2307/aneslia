@@ -8,3 +8,5 @@
 
 /* V18 independent refinement */
 .shell{background:#edf0ed;color:#203c40}.header{background:#edf0ed;border-color:#b9c5bf}.wordmark>b{background:#24494b}.nav a{font-size:12px;line-height:1.5}
+
+.shell:has([data-forma-ride]){overflow:clip;overflow-clip-margin:0}.shell:has([data-forma-ride])>main{overflow:visible}
