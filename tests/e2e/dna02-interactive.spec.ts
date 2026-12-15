@@ -4,13 +4,15 @@ for(const width of [320,390,428,768,1440]){
  test.describe("ATHENA-DNA-02 interaction and layout "+width,()=>{
   test.use({viewport:{width,height:width>=768?900:844},reducedMotion:"reduce"});
   test.setTimeout(120000);
-  test("hero previews are equal cards with direct demo links",async({page})=>{
+  test("hero previews switch the foreground window and preserve the demo link",async({page})=>{
    await page.goto("/");
-   const previews=page.locator(".hero-gallery-card");
+   const previews=page.locator(".hero-preview-window");
    await expect(previews).toHaveCount(2);
-   await expect(previews.nth(0)).toHaveAttribute("href",/\/template-demos\/creative-studio/);
-   await expect(previews.nth(1)).toHaveAttribute("href",/\/template-demos\/pet-store/);
-   await expect(page.locator(".hero-gallery-heading a")).toHaveAttribute("href","/services/web-development/templates");
+   await previews.nth(1).click();
+   await expect(previews.nth(0)).toHaveAttribute("aria-pressed","true");
+   await expect(page.locator(".hero-windows-caption a")).toHaveAttribute("href",/\/template-demos\/pet-store/);
+   await expect(previews.nth(0)).toHaveClass(/is-primary/);
+   await expect(previews.nth(0)).toContainText("Pet Store");
    expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(2);
   });
   test("projects can be selected and navigated",async({page})=>{

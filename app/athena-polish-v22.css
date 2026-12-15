@@ -62,35 +62,40 @@
 }
 @media(max-width:760px) and (max-height:620px){.athena-site-shell #main-content .dna-home-hero .dna02-preview-stage{height:108px}.athena-site-shell #main-content .dna-home-hero .dna-home-hero-grid{padding-block:9px}}
 
-/* V23: actual template screenshots in a balanced, directly clickable gallery. */
-.athena-site-shell #main-content .dna-home-hero .athena-hero-gallery-v23{min-width:0;align-self:center;display:grid;gap:18px;padding:0;background:none}
-.athena-site-shell #main-content .hero-gallery-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
-.athena-site-shell #main-content .hero-gallery-heading h2{font-size:clamp(20px,2.1vw,30px);line-height:1.2;letter-spacing:-.035em;margin:0 0 5px;color:#171717}
-.athena-site-shell #main-content .hero-gallery-heading p{font-size:13px;line-height:1.45;color:#666;margin:0}
-.athena-site-shell #main-content .hero-gallery-heading a{display:inline-flex;align-items:center;gap:6px;flex:none;font-size:12px;font-weight:650;min-height:44px;color:#202020;text-decoration:none}
-.athena-site-shell #main-content .hero-gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch}
-.athena-site-shell #main-content .hero-gallery-card{display:flex;flex-direction:column;min-width:0;padding:8px;background:#fff;border:1px solid #dededb;border-radius:14px;text-decoration:none;color:#181818;box-shadow:0 5px 18px #00000008;transition:box-shadow .22s,border-color .22s}
-.athena-site-shell #main-content .hero-gallery-image{position:relative;width:100%;aspect-ratio:1.6;background:#efefeb;border-radius:8px;overflow:hidden}
-.athena-site-shell #main-content .hero-gallery-card-body{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:12px 4px 5px;flex:1}
-.athena-site-shell #main-content .hero-gallery-card-body>div{min-width:0}
-.athena-site-shell #main-content .hero-gallery-card h3{font-size:clamp(13px,1.3vw,19px);line-height:1.3;margin:0 0 4px;letter-spacing:-.025em;overflow-wrap:anywhere}
-.athena-site-shell #main-content .hero-gallery-card p{font-size:11px;line-height:1.4;color:#666;margin:0}
-.athena-site-shell #main-content .hero-gallery-arrow{display:grid;place-items:center;width:32px;height:32px;flex:none;border-radius:50%;background:#f0f0ed;font-size:19px}
-.athena-site-shell #main-content .hero-gallery-card:focus-visible,.athena-site-shell #main-content .hero-gallery-heading a:focus-visible{outline:2px solid #806b43;outline-offset:3px}
-@media(hover:hover){.athena-site-shell #main-content .hero-gallery-card:hover{border-color:#aaa;box-shadow:0 9px 24px #00000012}}
+/* V24: layered browser previews, with independent, uncropped 8:5 image areas. */
+.athena-site-shell #main-content .dna-home-hero .athena-hero-windows-v24{min-width:0;width:100%;max-width:610px;align-self:center;justify-self:center;container-type:inline-size;padding:0}
+.athena-site-shell #main-content .hero-windows-stage{--primary:82%;--secondary:42%;--bar:29px;--gap:8px;position:relative;isolation:isolate;height:calc(77.5cqw + var(--bar)*2 + var(--gap) + 2px);width:100%}
+.athena-site-shell #main-content .hero-preview-window{position:absolute;display:flex;flex-direction:column;box-sizing:border-box;padding:0;background:#fff;border:1px solid #dadad7;border-radius:12px;overflow:hidden;box-shadow:0 12px 26px #00000012;cursor:pointer;text-align:left;color:#333;transition:box-shadow .28s;transform-origin:center}
+.athena-site-shell #main-content .hero-preview-window.is-primary{width:var(--primary);left:0;top:0;z-index:2;box-shadow:0 15px 35px #0000001a}
+.athena-site-shell #main-content .hero-preview-window.is-secondary{width:var(--secondary);left:calc(100% - var(--secondary));top:calc(51.25cqw + var(--bar) + var(--gap));z-index:1}
+.athena-site-shell #main-content .hero-window-chrome{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 10px;min-height:var(--bar);height:var(--bar);width:100%;box-sizing:border-box;background:#fcfcfb;border-bottom:1px solid #e8e8e5}
+.athena-site-shell #main-content .hero-window-dots{display:flex;gap:4px;align-items:center;flex:none}
+.athena-site-shell #main-content .hero-window-dots i{display:block;width:6px;height:6px;border-radius:50%;background:#ccc}
+.athena-site-shell #main-content .hero-window-name{font-size:11px;font-weight:500;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.athena-site-shell #main-content .hero-window-image{display:block;width:100%;position:relative;aspect-ratio:8/5;background:#f5f4f0;overflow:hidden}
+.athena-site-shell #main-content .hero-window-image img{object-fit:contain!important;object-position:center!important}
+.athena-site-shell #main-content .hero-windows-caption{position:absolute;left:0;top:calc(51.25cqw + var(--bar) + var(--gap));bottom:0;width:53%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:7px}
+.athena-site-shell #main-content .hero-windows-caption>span{font-size:11px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:#73736f}
+.athena-site-shell #main-content .hero-windows-caption a{font-size:clamp(12px,1.2vw,17px);font-weight:650;line-height:1.4;color:#171717;text-decoration:none;min-height:44px;display:flex;align-items:center;gap:7px}
+.athena-site-shell #main-content .hero-preview-window:focus-visible,.athena-site-shell #main-content .hero-windows-caption a:focus-visible{outline:2px solid #a18b65;outline-offset:3px}
+@media(hover:hover){.athena-site-shell #main-content .hero-preview-window:hover{box-shadow:0 16px 35px #00000025}.athena-site-shell #main-content .hero-windows-caption a:hover{text-decoration:underline;text-underline-offset:4px}}
 @media(max-width:760px){
- .athena-site-shell #main-content .dna-home-hero .athena-hero-gallery-v23{gap:9px;margin-top:10px;margin-right:52px}
- .athena-site-shell #main-content .hero-gallery-heading{align-items:center;gap:5px}
- .athena-site-shell #main-content .hero-gallery-heading h2{font-size:16px;margin:0}
- .athena-site-shell #main-content .hero-gallery-heading p{font-size:10px;margin-top:3px}
- .athena-site-shell #main-content .hero-gallery-heading a{font-size:10px;gap:3px}
- .athena-site-shell #main-content .hero-gallery-grid{gap:7px}
- .athena-site-shell #main-content .hero-gallery-card{padding:5px;border-radius:10px}
- .athena-site-shell #main-content .hero-gallery-image{border-radius:5px}
- .athena-site-shell #main-content .hero-gallery-card-body{padding:7px 2px 3px;gap:3px}
- .athena-site-shell #main-content .hero-gallery-card h3{font-size:12px;margin-bottom:3px}
- .athena-site-shell #main-content .hero-gallery-card p{font-size:9px}
- .athena-site-shell #main-content .hero-gallery-arrow{width:22px;height:22px;font-size:14px}
+ .athena-site-shell #main-content .dna-home-hero .athena-hero-windows-v24{width:calc(100% - 52px);justify-self:start;margin-top:8px}
+ .athena-site-shell #main-content .hero-windows-stage{--primary:80%;--secondary:40%;--bar:19px;--gap:5px;height:calc(75cqw + var(--bar)*2 + var(--gap) + 2px)}
+ .athena-site-shell #main-content .hero-preview-window{border-radius:8px}
+ .athena-site-shell #main-content .hero-preview-window.is-secondary,.athena-site-shell #main-content .hero-windows-caption{top:calc(50cqw + var(--bar) + var(--gap))}
+ .athena-site-shell #main-content .hero-window-chrome{padding:0 6px}
+ .athena-site-shell #main-content .hero-window-dots{gap:3px}
+ .athena-site-shell #main-content .hero-window-dots i{width:4px;height:4px}
+ .athena-site-shell #main-content .hero-window-name{font-size:9px}
+ .athena-site-shell #main-content .hero-preview-window.is-secondary .hero-window-dots{display:none}
+ .athena-site-shell #main-content .hero-windows-caption{gap:2px}
+ .athena-site-shell #main-content .hero-windows-caption>span{font-size:9px}
+ .athena-site-shell #main-content .hero-windows-caption a{font-size:11px;min-height:32px}
 }
-@media(max-width:350px){.athena-site-shell #main-content .hero-gallery-arrow{display:none}.athena-site-shell #main-content .hero-gallery-heading p{display:none}}
-@media(prefers-reduced-motion:reduce){.athena-site-shell #main-content .hero-gallery-card{transition:none}}
+@media(prefers-reduced-motion:reduce){.athena-site-shell #main-content .hero-preview-window{transition:none}}
+
+.athena-site-shell #main-content .hero-window-content{display:flex;flex-direction:column;width:100%;min-width:0;animation:athena-preview-change .36s cubic-bezier(.22,1,.36,1) both}
+@keyframes athena-preview-change{from{opacity:.72}to{opacity:1}}
+@media(max-width:760px){.athena-site-shell #main-content .hero-windows-caption{width:55%}}
+@media(prefers-reduced-motion:reduce){.athena-site-shell #main-content .hero-window-content{animation:none}}
