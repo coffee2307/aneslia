@@ -15,7 +15,7 @@ export function StudioCampaigns({inLibrary=false}:{inLibrary?:boolean}){
  const section=useRef<HTMLElement>(null);
  const [motion,setMotion]=useState({position:1,animate:false});
  const active=logicalIndex(motion.position);
- const [visible,setVisible]=useState(false),[reduced,setReduced]=useState(false),[dragOffset,setDragOffset]=useState(0),[dragging,setDragging]=useState(false),[paused,setPaused]=useState(false),[focused,setFocused]=useState(false),[documentVisible,setDocumentVisible]=useState(true);
+ const [visible,setVisible]=useState(false),[reduced,setReduced]=useState(false),[dragOffset,setDragOffset]=useState(0),[dragging,setDragging]=useState(false),[focused,setFocused]=useState(false),[hovered,setHovered]=useState(false),[documentVisible,setDocumentVisible]=useState(true);
  const [failedImages,setFailedImages]=useState<string[]>([]);
  useEffect(()=>{
   const failed=Array.from(section.current?.querySelectorAll<HTMLImageElement>(".campaign-full-link img")||[]).filter(img=>img.complete&&img.currentSrc.endsWith(".webp")&&!img.naturalWidth).map(img=>img.closest("article")?.getAttribute("data-campaign-id")).filter((id):id is string=>!!id).map(id=>language+":"+id);
@@ -50,11 +50,11 @@ export function StudioCampaigns({inLibrary=false}:{inLibrary?:boolean}){
   return()=>{observer?.disconnect();mq.removeEventListener("change",update);document.removeEventListener("visibilitychange",visibility)};
  },[]);
  useEffect(()=>{
-  if(!visible||reduced||dragging||paused||focused||!documentVisible)return;
+  if(!visible||reduced||dragging||focused||hovered||!documentVisible)return;
   const timer=window.setInterval(()=>{if(!mouse.current&&!touch.current)move(1);},5000);
   return()=>window.clearInterval(timer);
- },[visible,reduced,dragging,paused,focused,documentVisible,active]);
- return <section ref={section} data-campaign-language={language} className={"studio-campaigns campaign-full-image-edition"+(inLibrary?" campaign-billboard":"")} aria-label="Ưu đãi và trải nghiệm nổi bật" onFocusCapture={e=>{if(e.target.matches(":focus-visible"))setFocused(true);}} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget as Node))setFocused(false);}}>
+ },[visible,reduced,dragging,focused,hovered,documentVisible,active]);
+ return <section ref={section} data-campaign-language={language} className={"studio-campaigns campaign-full-image-edition"+(inLibrary?" campaign-billboard":"")} aria-label="Ưu đãi và trải nghiệm nổi bật" onMouseEnter={()=>setHovered(true)} onMouseLeave={()=>setHovered(false)} onFocusCapture={e=>{if(e.target.matches(":focus-visible"))setFocused(true);}} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget as Node))setFocused(false);}}>
   <div className={inLibrary?"campaign-billboard-inner":"container"}>
    <div className="studio-campaign-viewport" data-dragging={dragging}
     onPointerDown={e=>{if(e.pointerType!=="mouse"||e.button!==0||motion.position===0||motion.position===slides.length+1)return;mouse.current={id:e.pointerId,x:e.clientX,started:false};}}
@@ -80,7 +80,6 @@ export function StudioCampaigns({inLibrary=false}:{inLibrary?:boolean}){
     <button type="button" aria-label="Banner trước" onClick={()=>go(active-1)}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
     <div className="studio-campaign-dots">{slides.map((s,i)=><button key={s.id} type="button" aria-label={"Xem banner "+s.label} aria-pressed={active===i} onClick={()=>go(i)}><span/></button>)}</div>
     <button type="button" aria-label="Banner tiếp theo" onClick={()=>go(active+1)}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
-    <button type="button" className="campaign-autoplay-toggle" aria-label={paused?(language==="en"?"Resume autoplay":"Tiếp tục tự chuyển banner"):(language==="en"?"Pause autoplay":"Tạm dừng tự chuyển banner")} onClick={()=>setPaused(p=>!p)}><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">{paused?<path d="m8 5 12 7-12 7z"/>:<path d="M7 5h4v14H7zm6 0h4v14h-4z"/>}</svg></button>
    </div>
   </div>
  </section>

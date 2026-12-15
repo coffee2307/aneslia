@@ -8,3 +8,5 @@ construction-firm: https://www.pexels.com/photo/585419/, https://www.pexels.com/
 music-label: https://www.pexels.com/photo/164938/, https://www.pexels.com/photo/167092/, https://www.pexels.com/photo/210922/, https://www.pexels.com/photo/4571219/, https://www.pexels.com/photo/4087991/
 live-concert: https://www.pexels.com/photo/1763075/, https://www.pexels.com/photo/1105666/, https://www.pexels.com/photo/1190298/, https://www.pexels.com/photo/167491/, https://www.pexels.com/photo/154147/
 team-intranet: https://www.pexels.com/photo/3184291/, https://www.pexels.com/photo/3183150/, https://www.pexels.com/photo/3184360/, https://www.pexels.com/photo/3184639/, https://www.pexels.com/photo/3183197/
+
+SORA concept-1.svg to concept-5.svg: original vector design mockups made for this illustrative template; fictional brands and projects. No external images embedded. The existing studio interior photograph is retained only as an illustrative workspace image.

@@ -21,7 +21,7 @@ export function AthenaHeroStage(){
      <span className="hero-window-image"><LocalizedTemplateImage slug={item.slug} altVi={"Giao di\u1ec7n "+item.name} altEn={"Preview of "+item.name} fill priority sizes="(max-width:760px) 80vw, 42vw" style={{objectFit:"contain",objectPosition:"center"}}/></span>
     </span>
    </button>)}
-   <div className="hero-windows-caption"><span className="hero-preview-index"><i aria-hidden="true"/>{en?"Template previews":"M\u1eabu website"} <b>0{active+1} / 02</b></span><Link href={"/template-demos/"+previews[active].slug+"?lang="+language}>{en?"Explore ":"Tr\u1ea3i nghi\u1ec7m "}{previews[active].name} <span aria-hidden="true">{"\u2192"}</span></Link><small className="hero-preview-hint">{en?"Select the smaller window to switch.":"Ch\u1ea1m khung nh\u1ecf \u0111\u1ec3 \u0111\u1ed5i m\u1eabu."}</small></div>
+   <div className="hero-windows-caption"><Link href={"/template-demos/"+previews[active].slug+"?lang="+language}>{en?"Explore ":"Tr\u1ea3i nghi\u1ec7m "}{previews[active].name} <span aria-hidden="true">{"\u2192"}</span></Link><small className="hero-preview-hint">{en?"Select the smaller window to switch.":"Ch\u1ea1m khung nh\u1ecf \u0111\u1ec3 \u0111\u1ed5i m\u1eabu."}</small></div>
   </div>
  </section>;
 }

@@ -26,10 +26,11 @@
   "brand": "SORA",
   "layout": "editorial",
   "images": [
-    "/images/image-1.jpg",
-    "/images/image-2.jpg",
-    "/images/image-3.jpg",
-    "/images/image-4.jpg",
-    "/images/image-5.jpg"
+    "/images/concept-1.svg",
+    "/images/concept-2.svg",
+    "/images/concept-3.svg",
+    "/images/concept-4.svg",
+    "/images/concept-5.svg",
+    "/images/image-1.jpg"
   ]
 }
