@@ -13,8 +13,9 @@
   const dict=data[language]||{};
   const t=s=>{
    const key=s.trim();
-   if(!key||!dict[key]||dict[key]===key)return s;
-   return s.slice(0,s.indexOf(key))+dict[key]+s.slice(s.indexOf(key)+key.length);
+   const target=dict[key]||dict[key.replace(/\s+/g," ")];
+   if(!key||!target||target===key)return s;
+   return s.slice(0,s.indexOf(key))+target+s.slice(s.indexOf(key)+key.length);
   };
   const edit=(node)=>{
    if(node.nodeType===3){

@@ -21,6 +21,13 @@
    '<a href="/services/web-development/templates">Quay lại thư viện</a></div>'+
    '<p class="athena-demo-float-note">Bản trình diễn · Chưa phải báo giá chính thức</p></div>'+
    '<button type="button" class="athena-demo-float-handle" aria-controls="athena-dc-float-panel" aria-expanded="true" aria-label="Phóng to thông tin mẫu Digital Creators" title="Phóng to thông tin mẫu">'+lens(false)+'</button>';
+  const locale=new URLSearchParams(location.search).get("lang")||(document.documentElement.lang==="en"?"en":"vi");
+  const labels={"Thông tin mẫu Digital Creators": "Digital Creators template information", "ATHENA STUDIO · BẢN XEM TRƯỚC": "ATHENA STUDIO · PREVIEW", "Thu nhỏ bảng thông tin mẫu": "Minimize template information", "Thu nhỏ": "Minimize", "Digital Creators — Không gian sáng tạo số": "Digital Creators — Digital creative space", "Sáng tạo &amp; giáo dục · Immersive 3D": "Creativity &amp; education · Immersive 3D", "Chi phí dự kiến": "Estimated cost", "Theo phạm vi tùy biến": "Quoted by scope", "Tùy biến mẫu này": "Customize this template", "Quay lại thư viện": "Back to library", "Bản trình diễn · Chưa phải báo giá chính thức": "Demo · Not a formal quote", "Phóng to thông tin mẫu Digital Creators": "Expand Digital Creators template information", "Phóng to thông tin mẫu": "Expand template information"};
+  if(locale==="en"){
+    const walker=document.createTreeWalker(host,NodeFilter.SHOW_TEXT);
+    let n;while(n=walker.nextNode()){const k=n.data.trim();if(labels[k])n.data=n.data.replace(k,labels[k]);}
+    for(const el of [host,...host.querySelectorAll("[aria-label],[title]")])for(const attr of ["aria-label","title"]){const k=el.getAttribute(attr);if(k&&labels[k])el.setAttribute(attr,labels[k]);}
+  }
   const panel=host.querySelector(".athena-demo-float-panel");
   const closeButton=host.querySelector(".athena-demo-float-toggle");
   const openButton=host.querySelector(".athena-demo-float-handle");

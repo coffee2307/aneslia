@@ -1,6 +1,7 @@
 "use client";
 import {useEffect,type ReactNode} from "react";
 import localeData from "@/data/template-locales.json";
+import mainLocale from "@/lib/athena-language-en.json";
 
 type Locale="vi"|"en";
 const dictionary=localeData as {vi:Record<string,string>;en:Record<string,string>};
@@ -19,7 +20,7 @@ function useTemplateLocale(slug:string){
   }
   root.lang=lang;root.dataset.templateLanguage=lang;
   document.documentElement.lang=lang;
-  const entries=dictionary[lang];
+  const entries=lang==="en"?{...mainLocale,...dictionary.en}:dictionary.vi;
   const nodeMemo=new WeakMap<Text,Saved>();
   const attrMemo=new WeakMap<Element,Map<string,Saved>>();
   const text=(source:string)=>{

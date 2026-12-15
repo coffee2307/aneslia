@@ -23,3 +23,6 @@
 /* V20: independent composition and interaction polish. */
 .headline{line-height:1.09}.timeline{gap:clamp(16px,3vw,34px)}.logDetail{line-height:1.7}.image{overflow:hidden}.image img{transition:scale .4s ease}@media(hover:hover){.log:hover .image img{scale:1.02}}
 @media(prefers-reduced-motion:reduce){ .root :is(img,button,a){transition:none!important}}
+
+/* QA: keep long translated headings within mobile grid tracks. */
+@media(max-width:850px){.headline{grid-template-columns:minmax(0,1fr)}.headline>div:first-child,.headline h1,.pageTitle,.logDetail>div{min-width:0;max-width:100%}.headline h1,.pageTitle h1,.detail h1{font-size:clamp(32px,10vw,58px);overflow-wrap:anywhere}.image,.timeline,.logDetail{min-width:0}.overlay{flex-wrap:wrap;min-width:0}.timeline button{min-width:0;overflow-wrap:anywhere}}

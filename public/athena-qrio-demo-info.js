@@ -18,6 +18,13 @@
    '<a href="/services/web-development/templates">Quay lại thư viện</a></div>'+
    '<p class="athena-demo-float-note">Bản demo Qrio · Không kết nối backend riêng tư</p></div>'+
    '<button type="button" class="athena-demo-float-handle" aria-label="Phóng to thông tin mẫu" aria-controls="'+id+'" aria-expanded="false">'+lens(false)+'</button>';
+  const locale=new URLSearchParams(location.search).get("lang")||(document.documentElement.lang==="en"?"en":"vi");
+  const labels={"Thông tin bản mẫu Qrio": "Qrio template information", "ATHENA STUDIO · BẢN XEM TRƯỚC": "ATHENA STUDIO · PREVIEW", "Thu nhỏ thông tin mẫu": "Minimize template information", "SẢN PHẨM CÔNG NGHỆ": "TECHNOLOGY PRODUCT", "Website công cụ tạo mã QR · Trải nghiệm dùng thử": "QR code generator website · Interactive demo", "Chi phí dự kiến": "Estimated cost", "Theo phạm vi triển khai": "Quoted by scope", "Tùy biến mẫu này": "Customize this template", "Quay lại thư viện": "Back to library", "Bản demo Qrio · Không kết nối backend riêng tư": "Qrio demo · Private backend not connected", "Phóng to thông tin mẫu": "Expand template information"};
+  if(locale==="en"){
+    const walker=document.createTreeWalker(host,NodeFilter.SHOW_TEXT);
+    let n;while(n=walker.nextNode()){const k=n.data.trim();if(labels[k])n.data=n.data.replace(k,labels[k]);}
+    for(const el of [host,...host.querySelectorAll("[aria-label],[title]")])for(const attr of ["aria-label","title"]){const k=el.getAttribute(attr);if(k&&labels[k])el.setAttribute(attr,labels[k]);}
+  }
   const panel=host.querySelector(".athena-demo-float-panel");
   const minimize=host.querySelector(".athena-demo-float-toggle");
   const maximize=host.querySelector(".athena-demo-float-handle");

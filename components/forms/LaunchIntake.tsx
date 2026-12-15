@@ -1,5 +1,7 @@
 "use client";
 import {useState} from "react";
+import {useAthenaLanguage} from "@/components/i18n/AthenaLanguageProvider";
+import {localizedPackageAmount} from "@/lib/package-merchandising";
 import {createInquiryEmailDraft} from "@/lib/contact-email-draft";
 import {briefBudgets,briefTimelines} from "@/lib/project-brief";
 import {siteConfig} from "@/lib/constants";
@@ -15,10 +17,12 @@ const services=[
 ] as const;
 const stages=["Dịch vụ","Phạm vi","Thông tin liên hệ"] as const;
 
-export function LaunchIntake({initialPackage,initialService,addonSummary}:{initialService?:"website-care"|"ai-integration"|"web-development";addonSummary?:string;initialPackage?:{name:string;price:string;scope:string;service?:"website-care"|"ai-integration"|"web-development";aiNote?:string}}={}){
+export function LaunchIntake({initialPackage,initialService,addonSummary}:{initialService?:"website-care"|"ai-integration"|"web-development";addonSummary?:string;initialPackage?:{id?:string;name:string;price:string;scope:string;service?:"website-care"|"ai-integration"|"web-development";aiNote?:string}}={}){
+ const {language}=useAthenaLanguage();
+ const packagePrice=initialPackage?localizedPackageAmount(initialPackage.id||"",initialPackage.price,language):"";
  const [step,setStep]=useState(initialPackage?1:initialService?1:0);
  const [service,setService]=useState(initialPackage?(initialPackage.service||"web-development"):initialService||"");
- const [goal,setGoal]=useState(initialPackage?"Quan tâm gói "+initialPackage.name+" ("+initialPackage.price+"). "+initialPackage.scope:"");
+ const [goal,setGoal]=useState(initialPackage?"Quan tâm gói "+initialPackage.name+". "+initialPackage.scope:"");
  const [details,setDetails]=useState(addonSummary?"Tính năng muốn bổ sung: "+addonSummary:"");
  const [budget,setBudget]=useState("");
  const [timeline,setTimeline]=useState("");
@@ -34,7 +38,7 @@ export function LaunchIntake({initialPackage,initialService,addonSummary}:{initi
   if(step===1&&details.trim().length<20){setError("Vui lòng mô tả vấn đề tối thiểu 20 ký tự.");return;}
   if(step<2){setStep(step+1);return;}
   try{
-   const built=createInquiryEmailDraft({name,email,service,message:details,projectGoal:goal,budget,timeline},siteConfig.email);
+   const built=createInquiryEmailDraft({name,email,service,message:(initialPackage&&service===(initialPackage.service||"web-development")?initialPackage.name+" · "+packagePrice+"\n\n":"")+details,projectGoal:goal,budget,timeline},siteConfig.email);
    setDraft(built);setCopied(false);
   }catch(e){setError(e instanceof Error?e.message:"Vui lòng kiểm tra thông tin đã nhập.");}
  }
@@ -45,12 +49,12 @@ export function LaunchIntake({initialPackage,initialService,addonSummary}:{initi
  }
  return <div className="launch-flow">
   {addonSummary&&<div className="athena-selected-package"><strong>Tính năng bổ sung đã chọn</strong><p>{addonSummary}</p><small>Giá tham khảo, chốt trước khi thực hiện.</small></div>}
-  {initialPackage&&service===(initialPackage.service||"web-development")&&<div className="athena-selected-package"><p>Gói bạn đang xem: <strong>{initialPackage.name} · {initialPackage.price}</strong> (giá tham khảo)</p><p>{initialPackage.scope}</p>{initialPackage.aiNote&&<p>{initialPackage.aiNote}</p>}{step===1&&<p className="package-selected-help">Đã chọn gói. Bạn có thể quay lại để đổi dịch vụ.</p>}</div>}
+  {initialPackage&&service===(initialPackage.service||"web-development")&&<div className="athena-selected-package"><p>Gói bạn đang xem: <strong>{initialPackage.name} · <span data-athena-no-translate>{packagePrice}</span></strong> (giá tham khảo)</p><p>{initialPackage.scope}</p>{initialPackage.aiNote&&<p>{initialPackage.aiNote}</p>}{step===1&&<p className="package-selected-help">Đã chọn gói. Bạn có thể quay lại để đổi dịch vụ.</p>}</div>}
   <div className="launch-flow-progress" aria-label="Tiến độ chuẩn bị yêu cầu">
    {stages.map((label,i)=><div key={label} className={step===i?"is-active":i<step?"is-complete":""}><span>0{i+1}</span><strong>{label}</strong></div>)}
   </div>
   <div className="launch-flow-body">
-   {step===0&&<fieldset className="launch-flow-fieldset"><legend>Bạn muốn làm gì?</legend><p>Chọn hướng gần nhất. Athena sẽ trao đổi lại phạm vi trước khi báo giá.</p><div className="launch-service-grid">{services.map((s,i)=><button key={s.id} type="button" aria-pressed={service===s.id} onClick={()=>{if(initialPackage&&s.id!==(initialPackage.service||"web-development")&&goal.startsWith("Quan tâm gói "+initialPackage.name+" ("))setGoal("");setService(s.id);invalidate();}}><span>0{i+1}</span><strong>{s.title}</strong><small>{s.detail}</small><Icon name={service===s.id?"check":"arrow-right"} size={19}/></button>)}</div></fieldset>}
+   {step===0&&<fieldset className="launch-flow-fieldset"><legend>Bạn muốn làm gì?</legend><p>Chọn hướng gần nhất. Athena sẽ trao đổi lại phạm vi trước khi báo giá.</p><div className="launch-service-grid">{services.map((s,i)=><button key={s.id} type="button" aria-pressed={service===s.id} onClick={()=>{if(initialPackage&&s.id!==(initialPackage.service||"web-development")&&goal.startsWith("Quan tâm gói "+initialPackage.name))setGoal("");setService(s.id);invalidate();}}><span>0{i+1}</span><strong>{s.title}</strong><small>{s.detail}</small><Icon name={service===s.id?"check":"arrow-right"} size={19}/></button>)}</div></fieldset>}
    {step===1&&<fieldset className="launch-flow-fieldset"><legend>Bạn cần hỗ trợ điều gì?</legend><p>Không gửi tài khoản đăng nhập, API key, mật khẩu hoặc thông tin nhạy cảm.</p>
     <label>Mục tiêu chính <span>(không bắt buộc)</span><input value={goal} onChange={e=>{setGoal(e.target.value);invalidate();}} maxLength={600} placeholder="Ví dụ: có website giới thiệu dịch vụ và nhận liên hệ"/></label>
     <label>Nhu cầu của bạn <span>*</span><textarea value={details} onChange={e=>{setDetails(e.target.value);invalidate();}} required minLength={20} maxLength={3500} rows={6} placeholder="Ví dụ: Tôi có tiệm tóc, muốn giới thiệu bảng giá và nhận đặt lịch qua Zalo." /></label>

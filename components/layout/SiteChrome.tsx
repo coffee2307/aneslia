@@ -14,7 +14,7 @@ export function SiteChrome({children}:{children:ReactNode}){
  const pathname=usePathname();
  const isAuthenticationPage=pathname==="/login"||pathname==="/signup"||pathname==="/forgot-password";
  if(pathname.startsWith("/template-demos/")){
-  return <TemplateLocaleBridge slug={pathname.split("/")[2]}><main key={pathname} id="main-content" className="template-demo-main athena-route-enter">{children}<TemplateExperienceInfo slug={pathname.split("/")[2]}/></main></TemplateLocaleBridge>;
+  return <TemplateLocaleBridge key={pathname} slug={pathname.split("/")[2]}><main key={pathname} id="main-content" className="template-demo-main athena-route-enter">{children}<TemplateExperienceInfo slug={pathname.split("/")[2]}/></main></TemplateLocaleBridge>;
  }
  if(isAuthenticationPage){
   return <AthenaLanguageProvider><AuthSessionProvider>

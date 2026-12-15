@@ -131,6 +131,14 @@
       "signatureInteraction": "Sửa jitter nét cọ/scroll trong source gốc sau QA mobile.",
       "phase": 1,
       "status": "existing-original"
+    },
+    {
+      "slug": "mellow-cafe",
+      "title": "A slower café",
+      "scene": "Không gian quán và thực đơn đồ uống tương tác, không cam kết mô hình 3D.",
+      "signatureInteraction": "Chọn đồ uống, size, đường, đá và topping; trải nghiệm giỏ hàng mô phỏng.",
+      "phase": 3,
+      "status": "planned"
     }
   ]
 }
