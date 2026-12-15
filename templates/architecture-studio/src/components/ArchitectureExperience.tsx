@@ -24,7 +24,7 @@ const materials=[
 
 export function ArchitectureExperience({basePath="",assetBase="",images}:{basePath?:string;assetBase?:string;images:string[]}){
  const [chapter,setChapter]=useState(0);
- const plan=0;
+
  const [material,setMaterial]=useState(0);
  const [compare,setCompare]=useState(51);
  const [gallery,setGallery]=useState(0);
@@ -33,7 +33,7 @@ export function ArchitectureExperience({basePath="",assetBase="",images}:{basePa
  const image=(i:number)=>assetBase+images[i%images.length];
  const architecturalPhoto=assetBase+"/images/forma-photo-user.webp";
  const architecturalDrawing=assetBase+"/images/forma-drawing-user.webp";
- const planProgress=1;
+
 
 
 
@@ -84,10 +84,10 @@ export function ArchitectureExperience({basePath="",assetBase="",images}:{basePa
   <section className={s.planStudy} aria-label="The making of a plan">
    <div className={s.planVisual}>
     <div className={s.planPaper}>
-     <div className={s.planDrawing} data-plan={plan} style={{"--plan-reveal":Math.round(planProgress*100)+"%"} as CSSProperties}>
+     <div className={s.planDrawing}>
       <img className={s.planAsset} src={architecturalDrawing} alt="Technical architectural perspective supplied for FORMAs drawing study"/>
-      <div className={s.planRevealLine} aria-hidden="true"/>
-      <div className={s.planStageLabel}><span>ARCHITECTURAL DRAWING / 0{plan+1}</span><span>{plan===0?"COMPOSITION":plan===1?"SPATIAL LOGIC":"CONSTRUCTION DETAIL"}</span></div>
+      
+      
      </div>
      <div className={s.planFoot}><span>PLATE 002 · DRAWING STUDY</span><span>1:100 · CONCEPT</span></div>
     </div>
