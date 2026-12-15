@@ -8,7 +8,7 @@ Statuses: new → qualified → scope sent → approved → delivery → accepta
 
 ## Discovery and quotation template
 Client/authorized contact, objective, audience, pages/features, roles, content, device/browser requirements, accessibility, deliverables and measurable acceptance criteria, revisions, exclusions, dependencies, assets, deadlines, price/currency, tax/invoice treatment, third-party costs, change approval, cancellation, dispute procedure and written approval.
-Payment: after agreed acceptance and handover; Care per completed scoped round; AI usage separately reconciled. No automatic collection. Starter EN offer USD 44.99, standard USD 59; other international rates remain VND quotes until separately approved.
+Payment: after agreed acceptance and handover; Care per completed scoped round; AI usage separately reconciled. No automatic collection. Starter EN offer USD 38.99, standard USD 54.99; other international rates remain VND quotes until separately approved.
 
 ## Agreement checklist (not a signed contract)
 Confirm parties, authority to sign, invoicing/tax, scope, deadlines, payment, IP/third-party licenses, confidentiality, data purpose/retention, change orders, cancellation, support, liability and disputes. Obtain appropriate professional and guardian/representative review where required. No unapproved payment or signature.

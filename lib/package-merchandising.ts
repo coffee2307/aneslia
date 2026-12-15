@@ -30,7 +30,7 @@ export const aiOpeningNote="Giá AI là mức khởi điểm; giá cuối cùng 
 
 /** USD Starter offer is an explicitly selected commercial price, not a spot FX conversion.
  * Other services remain quoted in VND until their international rates are approved. */
-export const starterUsdOffer={price:"$44.99",standardPrice:"$59",percent:"23.7",savings:"$14.01"} as const;
+export const starterUsdOffer={price:"$38.99",standardPrice:"$54.99",percent:"29.1",savings:"$16.00"} as const;
 export function localizedPackageAmount(id:string,price:string,language:"vi"|"en"){
  if(language==="vi")return price;
  if(id==="starter"&&price==="990.000đ")return starterUsdOffer.price;

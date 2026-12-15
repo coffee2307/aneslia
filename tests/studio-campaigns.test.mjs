@@ -47,13 +47,13 @@ test("Image-only advertisements have identical proportions and no rounded corner
  assert.ok(existsSync("public/campaigns/pham-logo.svg"));
 });
 
-test("PHAM uses its own updated mobile and desktop artwork",()=>{const source=read("components/home/StudioCampaigns.tsx");assert.ok(source.includes('language==="en"?"en-v16":s.id==="experience"?"v6":s.id==="ai"?"v16":"v3"'));for(const variant of ["full","wide"])for(const format of ["webp","jpg"])assert.ok(existsSync("public/campaigns/experience-"+variant+"-v6."+format));});
+test("PHAM uses its own updated mobile and desktop artwork",()=>{const source=read("components/home/StudioCampaigns.tsx");assert.ok(source.includes('language==="en"?(s.id==="opening"?"en-v17":"en-v16"):s.id==="experience"?"v6":s.id==="ai"?"v16":"v3"'));for(const variant of ["full","wide"])for(const format of ["webp","jpg"])assert.ok(existsSync("public/campaigns/experience-"+variant+"-v6."+format));});
 
 test("All eight English posters exist with separate language-aware fallbacks",()=>{
  const source=read("components/home/StudioCampaigns.tsx");
  assert.match(source,/useAthenaLanguage/);
- assert.equal((source.match(/language==="en"\?"en-v16"/g)||[]).length,2);
- for(const id of ["opening","commerce","experience","ai"])for(const layout of ["full","wide"])for(const ext of ["webp","jpg"])assert.ok(existsSync("public/campaigns/"+id+"-"+layout+"-en-v16."+ext));
+ assert.equal((source.match(/s\.id==="opening"\?"en-v17":"en-v16"/g)||[]).length,2);
+ for(const id of ["opening","commerce","experience","ai"])for(const layout of ["full","wide"])for(const ext of ["webp","jpg"])assert.ok(existsSync("public/campaigns/"+id+"-"+layout+"-"+(id==="opening"?"en-v17":"en-v16")+"."+ext));
  assert.ok(source.includes('language+":"+s.id'));
 });
 

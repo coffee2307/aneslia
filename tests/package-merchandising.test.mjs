@@ -34,9 +34,9 @@ test("Matching benefits share identical wording and order across website package
 });
 
 test("USD Starter offer is consistent; other unapproved USD rates stay explicitly VND",()=>{
- assert.equal(localizedPackageAmount("starter","990.000đ","en"),"$44.99");
+ assert.equal(localizedPackageAmount("starter","990.000đ","en"),"$38.99");
  const en=localizedPackagePromotion("starter","990.000đ","en");
- assert.equal(en.standardPrice,"$59");assert.equal(en.savings,"$14.01");assert.equal(en.percent,"23.7");
+ assert.equal(en.standardPrice,"$54.99");assert.equal(en.savings,"$16.00");assert.equal(en.percent,"29.1");
  assert.equal(localizedPackageAmount("starter","990.000đ","vi"),"990.000đ");
  assert.equal(localizedPackageAmount("business","5.990.000đ","en"),"VND 5,990,000");
  assert.equal(localizedPackageAmount("ai-widget","Từ 1.490.000đ","en"),"From VND 1,490,000");

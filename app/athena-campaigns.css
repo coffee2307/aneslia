@@ -11,3 +11,6 @@
 
 /* English desktop artwork is natively 3:1; Vietnamese remains 14:5. */
 @media(min-width:761px){.studio-campaigns.campaign-full-image-edition[data-campaign-language="en"] .studio-campaign-viewport{aspect-ratio:3/1}}
+
+/* Preserve the new 16:9 opening artwork without stretching or cropping. */
+.studio-campaigns.campaign-full-image-edition[data-campaign-language="en"] .campaign-opening{background:#390a0a}
