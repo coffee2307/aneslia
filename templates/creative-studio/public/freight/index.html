@@ -86,7 +86,33 @@ html{-webkit-tap-highlight-color:transparent}button,a{-webkit-tap-highlight-colo
 @media(max-width:900px){.serviceList{grid-template-columns:repeat(2,minmax(0,1fr))}.serviceTile{border:0;border-bottom:1px solid #ddd;padding:20px 12px}.processGrid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:767px),(orientation:portrait){.lead h2{font-size:calc(40 * var(--u));line-height:1.28}.leadcopy{line-height:1.65;width:min(calc(300 * var(--u)),calc(100vw - 44px))}.card h2{line-height:1.3}.strip{top:calc(36 * var(--u))}.scrollHint{bottom:20px}.dialog{backdrop-filter:none}.panel{width:100%}.sectionHeading,.endCTA{flex-direction:column;align-items:start;gap:20px}.introBlock,.storyBlock,.pageHero,.quotePage,.projectGrid,.priceGrid,.reviewGrid{grid-template-columns:1fr;gap:26px}.siteFooter{grid-template-columns:1fr}.siteFooter nav{justify-content:flex-start}.navActions{gap:12px}.contentNav .brand{font-size:23px}.contentNav .brand svg{width:28px;height:28px}.pageHero p{font-size:16px}}
 @media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
-.contentNav{position:sticky;top:0;z-index:19;background:#fff}.siteContent section{scroll-margin-top:75px}.siteFooter .brand{color:#fff}html[lang=vi] .giant{line-height:1.12;font-size:calc(290 * var(--u))}@media(max-width:767px),(orientation:portrait){html[lang=vi] .giant{font-size:calc(155 * var(--u))}}.quoteForm select{accent-color:#111}</style></head><body>
+.contentNav{position:sticky;top:0;z-index:19;background:#fff}.siteContent section{scroll-margin-top:75px}.siteFooter .brand{color:#fff}html[lang=vi] .giant{line-height:1.12;font-size:calc(290 * var(--u))}@media(max-width:767px),(orientation:portrait){html[lang=vi] .giant{font-size:calc(155 * var(--u))}}.quoteForm select{accent-color:#111}
+/* Balanced editorial headings and lightweight section motion */
+.siteContent :is(h1,h2,h3){text-wrap:balance;overflow-wrap:normal;word-break:normal;hyphens:none;max-width:none;line-height:1.28}
+.siteContent .introBlock h2{font-size:clamp(34px,4.7vw,70px);max-width:none;line-height:1.3}
+.siteContent .sectionHeading{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:end;gap:clamp(20px,5vw,75px)}
+.siteContent .sectionHeading h2{max-width:none;font-size:clamp(34px,4.8vw,70px)}
+.siteContent .sectionHeading p{justify-self:end;width:100%;max-width:400px}
+.siteContent .pageHero h1{font-size:clamp(42px,6vw,90px)}
+.siteContent .introBlock{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(30px,5vw,76px)}
+.siteContent .heading-tail{white-space:nowrap}
+.siteContent .heading-tail[data-wrap=true]{white-space:normal}
+.siteContent .projectTile img,.siteContent .storyBlock img{filter:saturate(.78);object-position:center}
+.siteContent .storyBlock img{object-position:center 54%}
+.siteContent .motion-in{animation:soraRise .72s cubic-bezier(.2,.7,.25,1) both;animation-delay:var(--delay,0ms)}
+.siteContent .motion-in.photo-motion{animation:soraPhoto .9s cubic-bezier(.2,.7,.25,1) both;animation-delay:var(--delay,0ms)}
+@keyframes soraRise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes soraPhoto{from{opacity:.25;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
+@media(max-width:767px),(orientation:portrait){
+.siteContent .sectionHeading,.siteContent .introBlock{grid-template-columns:minmax(0,1fr);gap:20px}
+.siteContent .sectionHeading p{justify-self:start}
+.siteContent .sectionHeading h2,.siteContent .introBlock h2{font-size:clamp(32px,8.6vw,49px)}
+.siteContent .pageHero h1{font-size:clamp(38px,10vw,56px)}
+.siteContent .motion-in{animation-duration:.5s}
+.siteContent .motion-in.photo-motion{animation-duration:.6s}
+}
+@media(prefers-reduced-motion:reduce){.siteContent .motion-in{animation:none!important}}
+</style></head><body>
 <main class="track" id="track"><h1 class="sr-only">SORA Freight &amp; Logistics</h1><nav class="nav" aria-label="Main navigation"><a class="brand" href="#track" aria-label="SORA home"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#2f63ff" d="M4 5h34L26 17H4zM44 43H10l12-12h22z"/><path fill="#111" d="M44 5v12L4 43V31z"/></svg>SORA</a><div class="navlinks"><button type="button" id="menuBtn">→ Menu</button><button type="button" class="follow" id="followBtn">Follow</button><button class="pill" id="workBtn">Work with us</button></div></nav>
 <section class="scene" id="scene" aria-label="Scroll-driven freight handling and services"><video id="handling" muted playsinline preload="auto" poster="poster.jpg?v=yellow1" aria-label="Container loading onto a truck" disablepictureinpicture></video><div class="giant" id="giant" aria-hidden="true">OUR SERVICES</div><output id="speed" class="speed" aria-label="Scroll speed">00 KM/H</output><div class="band" id="band"><div class="strip" id="strip"><div class="lead"><h2>EVERYTHING YOUR<br>FREIGHT NEEDS.<br><span>UNDER ONE GROUP.</span></h2><div class="leadcopy"><p>From air to sea, from customs clearance to the last mile, we bring decades of practice to every freight discipline.</p><p>One integrated network means one partner, one point of contact and full visibility from origin to destination.</p></div></div><div class="cards" id="cards"></div></div><button class="pill servicesPill" id="servicesBtn" type="button">Our services →</button></div><div class="scrollHint">Scroll to explore</div><div class="mediaError" id="mediaError">The handling video could not load. <button id="retryMedia">Retry</button></div></section>
 </main>
@@ -137,9 +163,9 @@ const section=(id,body,cls="")=>'<section id="'+id+'" class="'+cls+'">'+body+'</
 const heading=(title,desc)=>'<div class="sectionHeading"><h2>'+title+'</h2><p>'+desc+'</p></div>';
 const names=data.map(d=>L(d[0],d[1]).replace("<br>"," "));
 const projects=[
- [L("Industrial equipment","Thiết bị công nghiệp"),L("A heavy-lift scenario requiring coordinated handling and route assessment.","Tình huống vận chuyển thiết bị tải trọng lớn cần khảo sát tuyến và phối hợp bốc xếp."),"project-heavy.jpg",L("Assess cargo dimensions, prepare a handling plan and coordinate delivery.","Đánh giá kích thước kiện hàng, lập phương án bốc xếp và điều phối giao hàng.")],
- [L("Regional container lanes","Tuyến container khu vực"),L("Door-to-door container movements combining inland freight and customs.","Vận chuyển container tận nơi kết hợp vận tải nội địa và thủ tục hải quan."),"project-container.jpg",L("Coordinate bookings, prepare documentation and schedule final delivery.","Điều phối đặt chỗ, chuẩn bị hồ sơ và lập lịch giao hàng.")],
- [L("Distribution network","Mạng lưới phân phối"),L("Recurring shipments and coordinated warehouse replenishment.","Lô hàng định kỳ và bổ sung tồn kho theo kế hoạch."),"project-truck.jpg",L("Plan regular departures and handovers around the destination schedule.","Lập lịch xuất hàng và bàn giao phù hợp với kế hoạch tại điểm đến.")]
+ [L("Industrial equipment","Thiết bị công nghiệp"),L("A heavy-lift scenario requiring coordinated handling and route assessment.","Tình huống vận chuyển thiết bị tải trọng lớn cần khảo sát tuyến và phối hợp bốc xếp."),"project-heavy.jpg?v=photo2",L("Assess cargo dimensions, prepare a handling plan and coordinate delivery.","Đánh giá kích thước kiện hàng, lập phương án bốc xếp và điều phối giao hàng.")],
+ [L("Regional container lanes","Tuyến container khu vực"),L("Door-to-door container movements combining inland freight and customs.","Vận chuyển container tận nơi kết hợp vận tải nội địa và thủ tục hải quan."),"project-container.jpg?v=photo2",L("Coordinate bookings, prepare documentation and schedule final delivery.","Điều phối đặt chỗ, chuẩn bị hồ sơ và lập lịch giao hàng.")],
+ [L("Distribution network","Mạng lưới phân phối"),L("Recurring shipments and coordinated warehouse replenishment.","Lô hàng định kỳ và bổ sung tồn kho theo kế hoạch."),"project-truck.jpg?v=photo2",L("Plan regular departures and handovers around the destination schedule.","Lập lịch xuất hàng và bàn giao phù hợp với kế hoạch tại điểm đến.")]
 ];
 const servicesSection=()=>section("services",heading(L("Every mode. One network.","Mọi phương thức. Một mạng lưới."),L("Choose the right service for your next shipment.","Chọn phương thức phù hợp với lô hàng của bạn."))+'<div class="serviceList">'+data.map((d,i)=>'<article class="serviceTile"><svg viewBox="0 0 24 24" aria-hidden="true">'+icons[i]+'</svg><h3>'+names[i]+'</h3><p>'+L(d[2],d[3])+'</p>'+link(href("services",{service:String(i+1)}),L("Details","Chi tiết"))+'</article>').join("")+'</div>');
 const projectSection=()=>section("work",heading(L("Work in motion.","Những hành trình vận tải."),L("Explore freight scenarios and coordination strategies.","Khám phá các tình huống vận tải và phương án điều phối."))+'<div class="projectGrid">'+projects.map((x,i)=>'<a class="projectTile" href="'+href("detail",{item:String(i+1)})+'"><figure><img loading="lazy" src="'+x[2]+'" alt="'+x[0]+'"></figure><h3>'+x[0]+'</h3><p>'+x[1]+'</p><span class="linkArrow">'+L("View case study","Xem tình huống")+' →</span></a>').join("")+'</div><p class="note">'+L("Illustrative scenarios, not completed customer shipments.","Các tình huống minh họa, không phải lô hàng khách hàng đã thực hiện.")+'</p>',"mutedSection");
@@ -154,7 +180,7 @@ const reviews=()=>section("reviews",heading(L("What good logistics feels like.",
  [L("A single contact made the handovers easier to coordinate.","Một đầu mối giúp phối hợp các khâu bàn giao thuận tiện hơn."),L("Supply chain team","Bộ phận chuỗi cung ứng")],
  [L("We could understand the route and documents before booking.","Có thể nắm rõ tuyến đường và hồ sơ trước khi đặt vận chuyển."),L("Procurement team","Bộ phận thu mua")]
 ].map(x=>'<article class="reviewCard"><blockquote>“'+x[0]+'”</blockquote><strong>'+x[1]+'</strong><small>'+L("Sample feedback · fictional","Phản hồi minh họa · giả định")+'</small></article>').join("")+'</div>',"mutedSection");
-const story=()=>section("story",'<img loading="lazy" src="project-heavy.jpg" alt="SORA"><div><h2>'+L("Built around the journey.","Đặt hành trình làm trung tâm.")+'</h2><p>'+L("Freight is more than moving cargo. It is the coordination of people, documents, equipment and time.","Vận tải không chỉ là di chuyển hàng hóa. Đó là sự phối hợp giữa con người, hồ sơ, thiết bị và thời gian.")+'</p><p>'+L("SORA connects those moving parts into one considered service concept.","SORA kết nối các khâu đó trong một concept dịch vụ thống nhất.")+'</p>'+link(href("about"),L("Our story","Câu chuyện SORA"))+'</div>',"storyBlock");
+const story=()=>section("story",'<img loading="lazy" src="story-logistics.jpg?v=photo2" alt="Warehouse storage and distribution reference"><div><h2>'+L("Built around the journey.","Đặt hành trình làm trung tâm.")+'</h2><p>'+L("Freight is more than moving cargo. It is the coordination of people, documents, equipment and time.","Vận tải không chỉ là di chuyển hàng hóa. Đó là sự phối hợp giữa con người, hồ sơ, thiết bị và thời gian.")+'</p><p>'+L("SORA connects those moving parts into one considered service concept.","SORA kết nối các khâu đó trong một concept dịch vụ thống nhất.")+'</p>'+link(href("about"),L("Our story","Câu chuyện SORA"))+'</div>',"storyBlock");
 const process=()=>section("process",heading(L("From origin to destination.","Từ điểm đi đến điểm đến."),L("A practical approach to every shipment.","Phương pháp phối hợp từng lô hàng."))+'<div class="processGrid">'+[
  [L("Understand","Tiếp nhận"),L("Collect cargo, route and timing requirements.","Tiếp nhận thông tin hàng hóa, tuyến đường và thời gian.")],
  [L("Plan","Lập kế hoạch"),L("Compare modes and clarify costs.","So sánh phương thức và làm rõ chi phí.")],
@@ -172,8 +198,8 @@ const form=()=>'<form class="quoteForm"><label>'+L("Name / company","Tên / doan
 const header='<header class="contentNav">'+brandMarkup()+'<div class="navActions"><button class="plain" type="button" data-menu>→ Menu</button><a class="pill" href="'+href("contact")+'">'+L("Work with us","Hợp tác")+'</a></div></header>';
 const footer='<footer class="siteFooter">'+brandMarkup()+'<nav>'+pages.map(x=>'<a href="'+href(x[0])+'">'+L(x[1],x[2])+'</a>').join("")+'<a href="'+href("faq")+'">FAQ</a><a href="'+href("privacy")+'">'+L("Privacy","Quyền riêng tư")+'</a></nav><small>'+L("© 2026 SORA. Fictional logistics concept by Athena Studio.","© 2026 SORA. Concept logistics giả định của Athena Studio.")+'</small></footer>';
 let contentHTML="";
-if(current==="home")contentHTML=section("intro",'<h2>'+L("Freight, without fragmentation.","Vận tải không rời rạc.")+'</h2><div><p>'+L("A connected freight concept covering air, ocean, customs, warehousing and special cargo.","Một concept vận tải kết nối hàng không, đường biển, hải quan, kho vận và hàng đặc biệt.")+'</p>'+link(href("services"),L("Explore services","Khám phá dịch vụ"))+'</div>',"introBlock")+servicesSection()+projectSection()+pricing()+reviews()+story()+process()+faq()+cta();
-else if(current==="services"){const i=Number(params.get("service"))-1;contentHTML=pageHead(L("Freight services.","Dịch vụ vận tải."),L("Five connected disciplines for different cargo requirements.","Năm nhóm dịch vụ kết nối, phù hợp từng loại hàng hóa."))+(i>=0&&i<5?section("detail",'<img src="project-container.jpg" alt="SORA"><div><h2>'+names[i]+'</h2><p>'+L(data[i][2],data[i][3])+'</p>'+link(href("contact",{service:String(i+1)}),L("Request quote","Yêu cầu báo giá"),"solid")+'</div>',"storyBlock"):"")+servicesSection()+process()+faq()+cta()}
+if(current==="home")contentHTML=section("intro",'<h2>'+L("Seamless freight.","Vận tải liền mạch.")+'</h2><div><p>'+L("A connected freight concept covering air, ocean, customs, warehousing and special cargo.","Một concept vận tải kết nối hàng không, đường biển, hải quan, kho vận và hàng đặc biệt.")+'</p>'+link(href("services"),L("Explore services","Khám phá dịch vụ"))+'</div>',"introBlock")+servicesSection()+projectSection()+pricing()+reviews()+story()+process()+faq()+cta();
+else if(current==="services"){const i=Number(params.get("service"))-1;contentHTML=pageHead(L("Freight services.","Dịch vụ vận tải."),L("Five connected disciplines for different cargo requirements.","Năm nhóm dịch vụ kết nối, phù hợp từng loại hàng hóa."))+(i>=0&&i<5?section("detail",'<img src="project-container.jpg?v=photo2" alt="SORA"><div><h2>'+names[i]+'</h2><p>'+L(data[i][2],data[i][3])+'</p>'+link(href("contact",{service:String(i+1)}),L("Request quote","Yêu cầu báo giá"),"solid")+'</div>',"storyBlock"):"")+servicesSection()+process()+faq()+cta()}
 else if(current==="work")contentHTML=pageHead(L("Selected project scenarios.","Tình huống dự án."),L("Explore different freight requirements.","Khám phá các nhu cầu vận tải khác nhau."))+projectSection()+process()+cta();
 else if(current==="detail"){const x=projects[Math.max(0,Math.min(2,(Number(params.get("item"))||1)-1))];contentHTML=pageHead(x[0],x[1])+section("case",'<img src="'+x[2]+'" alt="'+x[0]+'"><div><h2>'+L("The approach.","Phương án.")+'</h2><p>'+x[3]+'</p><p>'+L("Illustrative scenario, not an actual shipment.","Tình huống minh họa, không phải lô hàng thực tế.")+'</p>'+link(href("work"),L("All projects","Tất cả dự án"))+'</div>',"storyBlock")+process()+cta()}
 else if(current==="pricing")contentHTML=pageHead(L("Pricing built on scope.","Chi phí theo phạm vi."),L("No fixed rate applies to every shipment.","Không có mức cước cố định cho mọi lô hàng."))+pricing()+faq()+cta();
@@ -189,6 +215,23 @@ const closeMenu=()=>{if(!dialog.open)return;dialog.dataset.closing="true";setTim
 $("menuBtn").onclick=openMenu;content.querySelector("[data-menu]").onclick=openMenu;$("workBtn").onclick=()=>location.href=href("contact");$("followBtn").onclick=()=>location.href=href("about");$("closeBtn").onclick=closeMenu;dialog.addEventListener("cancel",e=>{e.preventDefault();closeMenu()});$("servicesBtn").onclick=()=>content.querySelector("#services")?.scrollIntoView({behavior:reduced.matches?"instant":"smooth"});
 for(const a of document.querySelectorAll(".brand"))a.href=href();
 document.title=L("SORA — Freight & Logistics","SORA — Logistics & vận tải");
+
+/* Keep final words together, but release the grouping for unusually narrow layouts. */
+const headings=[...content.querySelectorAll("h1,h2,h3")];
+for(const h of headings){
+ const words=h.textContent.trim().split(/\s+/);if(words.length<3||h.children.length)continue;
+ const tail=document.createElement("span");tail.className="heading-tail";tail.textContent=words.slice(-2).join(" ");
+ h.replaceChildren(document.createTextNode(words.slice(0,-2).join(" ")+" "),tail);
+}
+function fitHeadingTails(){for(const h of headings){const tail=h.querySelector(".heading-tail");if(!tail)continue;tail.dataset.wrap="false";if(tail.getBoundingClientRect().width>h.clientWidth-1)tail.dataset.wrap="true"}}
+document.fonts.ready.then(fitHeadingTails);fitHeadingTails();
+let headingResize;window.addEventListener("resize",()=>{clearTimeout(headingResize);headingResize=setTimeout(fitHeadingTails,120)},{passive:true});
+if(!reduced.matches&&"IntersectionObserver" in window){
+ const items=content.querySelectorAll(".sectionHeading,.introBlock>*,.serviceTile,.projectTile,.priceCard,.reviewCard,.storyBlock>*,.processGrid>article,.faqList details,.endCTA>*,.pageHero>*,.quotePage>*");
+ const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(!entry.isIntersecting)continue;const el=entry.target;el.classList.add("motion-in");observer.unobserve(el)}},{threshold:.12,rootMargin:"0px 0px -24px 0px"});
+ for(const el of items){const siblings=[...el.parentElement.children];el.style.setProperty("--delay",Math.min(siblings.indexOf(el)*65,195)+"ms");if(el.matches("img,.projectTile"))el.classList.add("photo-motion");if(el.getBoundingClientRect().top>=window.innerHeight*.8)observer.observe(el)}
+}
+
 
 })();
 </script></body></html>
