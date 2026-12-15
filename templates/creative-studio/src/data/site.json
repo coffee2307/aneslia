@@ -4,14 +4,14 @@
   "industry": "Logistics & vận tải",
   "style": "Scroll-driven freight / Product render",
   "purpose": "Giới thiệu mạng lưới vận tải và dịch vụ logistics",
-  "description": "SORA — trải nghiệm vận tải điều khiển bằng cuộn trang, video tương tác, năm nhóm dịch vụ và yêu cầu báo giá minh họa.",
+  "description": "SORA — website logistics với hero video tương tác, hệ thống dịch vụ, dự án, gói dịch vụ, câu chuyện và yêu cầu vận chuyển.",
   "variant": "portfolio",
   "features": [
-    "Video bốc xếp container điều khiển theo vị trí cuộn",
-    "Dải dịch vụ ngang với typography Anton",
-    "Năm dịch vụ logistics, menu VI/EN và yêu cầu vận chuyển",
-    "Tối ưu video riêng cho desktop và mobile",
-    "HTML, CSS và JavaScript thuần"
+    "Video bốc xếp container SORA điều khiển bằng cuộn",
+    "Dải dịch vụ ngang và landing page mở rộng",
+    "Các trang dịch vụ, dự án, bảng giá, câu chuyện và liên hệ",
+    "Menu chuyển động, VI/EN và yêu cầu vận chuyển minh họa",
+    "Video 720p riêng và tối ưu tua trên mobile"
   ],
   "modules": [
     "content",
@@ -26,5 +26,15 @@
   "layout": "freight-scroll",
   "images": [
     "/freight/poster.jpg"
+  ],
+  "pages": [
+    "Trang chủ",
+    "Dịch vụ",
+    "Dự án",
+    "Chi tiết dự án",
+    "Bảng giá",
+    "Câu chuyện",
+    "Liên hệ",
+    "FAQ"
   ]
 }
