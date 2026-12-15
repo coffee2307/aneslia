@@ -1,14 +1,14 @@
 {
   "slug": "wellness-clinic",
-  "title": "An Nhiên — Trang sức cao cấp",
+  "title": "AVJ — Trang sức cao cấp",
   "industry": "Trang sức",
   "style": "Sapphire / Fine Jewellery",
   "purpose": "Giới thiệu bộ sưu tập, mua sắm trang sức và đặt lịch tư vấn",
-  "description": "An Nhiên — trải nghiệm trang sức sapphire với hành trình chiếc nhẫn bốn cảnh, 18 mẫu trang sức, giỏ hàng và lịch tư vấn riêng.",
+  "description": "AVJ — thương hiệu trang sức concept, hành trình sapphire điều khiển trực tiếp bằng cuộn trang, 18 sản phẩm và trải nghiệm mua sắm.",
   "variant": "wellness",
   "features": [
-    "Hành trình sapphire bốn cảnh, chuyển động hai chiều",
-    "Logo viên đá quý và nhận diện navy–champagne",
+    "Hành trình sapphire cuộn liên tục, đảo chiều tự nhiên",
+    "Logo chữ AVJ và nhận diện navy–champagne",
     "18 mẫu trang sức, tìm kiếm, lọc, sắp xếp và yêu thích",
     "Chọn size, chất liệu, giỏ hàng và bản nháp đặt hàng",
     "Đặt lịch tư vấn riêng, Google Calendar, responsive và VI/EN"
@@ -23,7 +23,7 @@
     "url": "https://github.com/StartBootstrap/startbootstrap-freelancer",
     "license": "MIT"
   },
-  "brand": "An Nhiên",
+  "brand": "AVJ",
   "layout": "sapphire-journey",
   "images": [
     "/jewellery/p-14058109.webp",
@@ -46,6 +46,6 @@
     "Câu chuyện",
     "Bảo quản"
   ],
-  "version": "3.0.0",
+  "version": "3.1.0",
   "qualityTier": "Fine Jewellery"
 }
