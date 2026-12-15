@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#fff"><meta name="robots" content="noindex,nofollow"><title>SORA — Freight & Logistics</title><link rel="icon" href="logo.svg"><style>
+@font-face {
+  font-family: 'Anton';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(anton-vietnamese.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Anton';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(anton-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Anton';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(anton-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 400 600;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(archivo-vietnamese.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 400 600;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(archivo-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 400 600;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(archivo-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(mono-vietnamese.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(mono-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(mono-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root{--u:1px;--edge-px:45vh;--current-edge:83vh;--ph:0;--ink:#111;--blue:#2f63ff;color:#111;background:#fff;font-family:Archivo,Arial,sans-serif;font-weight:400}
+*{box-sizing:border-box}html,body{margin:0;width:100%;min-height:100%;overflow-x:clip}button,input,textarea,select{font:inherit}button,a{touch-action:manipulation}button{cursor:pointer}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #2f63ff;outline-offset:4px}.track{position:relative;background:#fff;min-height:100vh}.scene{position:sticky;top:0;height:100vh;height:100lvh;width:100%;overflow:hidden;isolation:isolate;background:linear-gradient(to bottom,#fff 0 var(--current-edge),#111 var(--current-edge) 100%)}.scene video{position:absolute;display:block;max-width:none;object-fit:fill;pointer-events:none;z-index:0}.nav{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;z-index:20;padding:calc(23 * var(--u)) calc(30 * var(--u));gap:20px}.brand{display:inline-flex;align-items:center;gap:calc(8 * var(--u));font-size:calc(30 * var(--u));font-weight:600;letter-spacing:-.065em;line-height:1;white-space:nowrap}.brand svg{width:calc(37 * var(--u));height:calc(37 * var(--u));display:block}.navlinks{display:flex;gap:calc(28 * var(--u));align-items:center}.navlinks button,.pill{border:0;background:none;color:inherit;font-size:calc(10 * var(--u));font-weight:500;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;padding:9px 0}.pill{border:1px solid currentColor;border-radius:999px;padding:calc(12 * var(--u)) calc(22 * var(--u));display:inline-flex;align-items:center;justify-content:center;gap:10px}.navlinks .pill{padding:calc(11 * var(--u)) calc(20 * var(--u));border:1px solid currentColor;border-radius:999px}.navlinks button:hover,.pill:hover{color:#2f63ff}.giant{position:absolute;bottom:calc(100% - var(--edge-px));left:0;color:#e9e9e9;font-family:Anton,Impact,sans-serif;font-size:calc(330 * var(--u));font-weight:400;line-height:.8;white-space:nowrap;mix-blend-mode:darken;z-index:1;pointer-events:none;transform:translate3d(100vw,0,0);will-change:transform;visibility:hidden}.scene[data-settled=true] .giant{visibility:visible}.speed{position:absolute;top:calc(52 * var(--u));left:calc(26 * var(--u));font-family:"JetBrains Mono",monospace;font-size:calc(10.5 * var(--u));color:#111;z-index:2;opacity:var(--ph);transition:opacity .2s;pointer-events:none}.band{position:absolute;left:0;right:0;top:var(--edge-px);bottom:0;background:#111;color:#fff;z-index:3;overflow:hidden;visibility:hidden}.scene[data-settled=true] .band{visibility:visible}.strip{position:absolute;top:calc(76 * var(--u));left:0;display:flex;align-items:flex-start;gap:calc(120 * var(--u));width:max-content;will-change:transform;transform:translate3d(100vw,0,0);padding-right:calc(25 * var(--u))}.lead{display:flex;align-items:flex-start;gap:calc(64 * var(--u));flex:none}.lead h2,.card h2{font-family:Anton,Impact,sans-serif;font-weight:400;margin:0;text-transform:uppercase}.lead h2{font-size:calc(64 * var(--u));line-height:.98;white-space:nowrap}.lead h2 span{color:#2f63ff}.leadcopy{width:calc(250 * var(--u));flex:none;font-size:calc(12 * var(--u));line-height:1.65;color:#ffffff9e}.leadcopy p{margin:0 0 1em}.cards{display:flex;gap:0;align-items:stretch}.card{flex:none;width:calc(270 * var(--u));padding:0 calc(30 * var(--u));border-left:1px solid #ffffff1f;min-height:calc(205 * var(--u))}.card:first-child{border:0}.card svg{width:calc(38 * var(--u));height:calc(38 * var(--u));fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:calc(22 * var(--u))}.card h2{font-size:calc(26 * var(--u));line-height:1.08;margin-bottom:calc(14 * var(--u));min-height:2.16em}.card p{font-size:calc(12.4 * var(--u));line-height:1.55;margin:0}.card h2,.card p{background-image:linear-gradient(90deg,#fff calc(var(--s,0%) - 34%),#2f63ff calc(var(--s,0%) - 6%),transparent calc(var(--s,0%) + 26%));background-clip:text;-webkit-background-clip:text;color:transparent}.servicesPill{position:absolute;bottom:calc(36 * var(--u));left:50%;transform:translate(-50%,calc((1 - var(--ph)) * 24px));opacity:var(--ph);transition:opacity .25s,transform .25s;color:#fff;z-index:5;background:#111}.scrollHint{position:absolute;bottom:calc(24 * var(--u));left:50%;transform:translateX(-50%);color:#fff;z-index:2;font-size:calc(11 * var(--u));letter-spacing:.1em;text-transform:uppercase;opacity:calc(1 - var(--ph));pointer-events:none}.dialog{position:fixed;inset:0;z-index:40;border:0;margin:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;background:#0006;backdrop-filter:blur(5px);color:#111}.dialog[open]{display:flex;justify-content:flex-end}.panel{background:#fff;padding:clamp(24px,5vw,60px);width:min(100%,540px);height:100%;overflow:auto}.panel header{display:flex;align-items:center;justify-content:space-between;margin-bottom:50px}.panel h2{font:400 clamp(36px,6vw,68px)/1 Anton,sans-serif;text-transform:uppercase;margin:0 0 24px}.panel p{line-height:1.6}.close{background:transparent;border:1px solid #ccc;border-radius:50%;width:44px;height:44px;font-size:24px}.panel nav{display:grid;gap:0}.panel nav button,.panel nav a{display:block;background:none;border:0;border-bottom:1px solid #ddd;color:#111;text-align:left;font:400 30px/1.2 Anton,sans-serif;text-transform:uppercase;padding:20px 0}.panel form{display:grid;gap:16px}.panel label{font-size:13px;display:grid;gap:8px}.panel input,.panel textarea,.panel select{width:100%;min-width:0;border:1px solid #bbb;padding:12px;border-radius:0;background:#fff;color:#111}.panel form button{background:#2f63ff;color:white;border:0;padding:15px;font-weight:600}.panel small{color:#555;line-height:1.5}.status{font-size:13px;color:#111}.mediaError{position:absolute;inset:25% 10% auto;text-align:center;z-index:8;padding:20px;background:#fff;color:#111;display:none}.mediaError[data-show=true]{display:block}.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:767px),(orientation:portrait){.nav{padding:16px 20px}.brand{font-size:27px;gap:6px}.brand svg{width:32px;height:32px}.navlinks{gap:14px}.navlinks button{font-size:10px}.navlinks .pill{font-size:9px;padding:10px 12px}.navlinks .follow{display:none}.giant{font-size:calc(180 * var(--u))}.speed{top:22px;left:20px;font-size:11px}.strip{top:calc(44 * var(--u));gap:calc(56 * var(--u));padding-left:22px}.lead{flex-direction:column;gap:calc(20 * var(--u))}.lead h2{font-size:calc(46 * var(--u))}.leadcopy{width:calc(300 * var(--u));font-size:calc(13 * var(--u));line-height:1.5}.card{width:calc(250 * var(--u));padding:0 calc(24 * var(--u));min-height:calc(225 * var(--u))}.card h2{font-size:calc(26 * var(--u))}.card p{font-size:calc(13 * var(--u))}.servicesPill{bottom:calc(24 * var(--u))}.scrollHint{font-size:10px}.panel header{margin-bottom:35px}}
+@media(max-width:360px){.nav{padding:12px 14px}.navlinks{gap:9px}.brand{font-size:23px}.brand svg{width:27px;height:27px}.navlinks .pill{padding:9px}.lead h2{font-size:calc(42 * var(--u))}}
+@media(prefers-reduced-motion:reduce){.speed,.servicesPill{transition:none}}
+</style></head><body>
+<main class="track" id="track"><h1 class="sr-only">SORA Freight &amp; Logistics</h1><nav class="nav" aria-label="Main navigation"><a class="brand" href="#track" aria-label="SORA home"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#2f63ff" d="M4 5h34L26 17H4zM44 43H10l12-12h22z"/><path fill="#111" d="M44 5v12L4 43V31z"/></svg>SORA</a><div class="navlinks"><button type="button" id="menuBtn">→ Menu</button><button type="button" class="follow" id="followBtn">Follow</button><button class="pill" id="workBtn">Work with us</button></div></nav>
+<section class="scene" id="scene" aria-label="Scroll-driven freight handling and services"><video id="handling" muted playsinline preload="auto" poster="poster.jpg" aria-label="Container loading onto a truck" disablepictureinpicture></video><div class="giant" id="giant" aria-hidden="true">OUR SERVICES</div><output id="speed" class="speed" aria-label="Scroll speed">00 KM/H</output><div class="band" id="band"><div class="strip" id="strip"><div class="lead"><h2>EVERYTHING YOUR<br>FREIGHT NEEDS.<br><span>UNDER ONE GROUP.</span></h2><div class="leadcopy"><p>From air to sea, from customs clearance to the last mile, we bring decades of practice to every freight discipline.</p><p>One integrated network means one partner, one point of contact and full visibility from origin to destination.</p></div></div><div class="cards" id="cards"></div></div><button class="pill servicesPill" id="servicesBtn" type="button">Our services →</button></div><div class="scrollHint">Scroll to explore ↓</div><div class="mediaError" id="mediaError">The handling video could not load. <button id="retryMedia">Retry</button></div></section>
+</main>
+<dialog class="dialog" id="dialog"><div class="panel"><header><a class="brand" href="#track"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#2f63ff" d="M4 5h34L26 17H4zM44 43H10l12-12h22z"/><path fill="#111" d="M44 5v12L4 43V31z"/></svg>SORA</a><button type="button" class="close" id="closeBtn" aria-label="Close">×</button></header><div id="panelContent"></div></div></dialog>
+<script>
+(()=>{"use strict";
+const $=id=>document.getElementById(id),clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const params=new URLSearchParams(location.search),lang=params.get("lang")==="vi"?"vi":"en",vi=lang==="vi",t=(en,v)=>vi?v:en;document.documentElement.lang=lang;
+const track=$("track"),scene=$("scene"),video=$("handling"),giant=$("giant"),strip=$("strip"),cards=$("cards"),speed=$("speed"),dialog=$("dialog"),panel=$("panelContent");
+const icons=[
+'<path d="M2 16l8-4 1-9 2-1 1 9 7 3v2l-7-1v4l2 2v1l-4-1-4 1v-1l2-2v-4l-8 3z"/>',
+'<path d="M3 14l9-4 9 4-3 5H6zM7 12V6h10v6M10 6V3h4v3M2 21c2-2 4 2 6 0s4 2 6 0 4 2 8 0"/>',
+'<path d="M5 2h9l5 5v15H5zM14 2v6h5M8 14l3 3 5-6M8 9h3"/>',
+'<path d="M2 9l10-6 10 6v13H2zM6 22V12h12v10M6 15h12M6 18h12"/>',
+'<path d="M2 4h20M12 4v8a3 3 0 1 1-3 3M12 17l-6 3v2h12v-2zM19 4v8"/>'];
+const data=[
+["AIR<br>FREIGHT","VẬN TẢI<br>HÀNG KHÔNG","Express, priority and deferred options across global lanes, booked and tracked end to end.","Vận chuyển nhanh, ưu tiên hoặc tiết kiệm trên các tuyến quốc tế, theo dõi xuyên suốt."],
+["OCEAN<br>FREIGHT","VẬN TẢI<br>ĐƯỜNG BIỂN","FCL and LCL sailings on every major trade lane, with carrier choice based on cost and transit time.","Vận chuyển nguyên container và hàng lẻ trên các tuyến chính, tối ưu chi phí và thời gian."],
+["CUSTOMS<br>BROKERAGE","THỦ TỤC<br>HẢI QUAN","Licensed in-house brokers for classification, duties and inspections, so goods clear first time.","Hỗ trợ phân loại hàng, thuế và kiểm tra hồ sơ để quy trình thông quan thuận lợi."],
+["WAREHOUSING<br>AND 3PL","KHO VẬN<br>VÀ 3PL","Bonded and general storage, pick and pack, and distribution that plugs straight into transport.","Kho ngoại quan, kho thường, đóng gói và phân phối kết nối trực tiếp với vận tải."],
+["PROJECT<br>CARGO","HÀNG<br>DỰ ÁN","Oversized and heavy-lift moves, engineered, permitted and escorted from factory to foundation.","Lập phương án vận chuyển hàng quá khổ, tải trọng lớn, giấy phép và điều phối từ nhà máy đến công trình."]
+];
+cards.innerHTML=data.map((d,i)=>'<article class="card" id="service-'+(i+1)+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+icons[i]+'</svg><h2>'+t(d[0],d[1])+'</h2><p>'+t(d[2],d[3])+'</p></article>').join("");
+if(vi){$("menuBtn").textContent="→ Menu";$("followBtn").textContent="Theo dõi";$("workBtn").textContent="Hợp tác";$("servicesBtn").textContent="Dịch vụ →";giant.textContent="DỊCH VỤ";document.querySelector(".lead h2").innerHTML="MỌI NHU CẦU<br>VẬN TẢI.<br><span>MỘT ĐỐI TÁC.</span>";const pp=document.querySelectorAll(".leadcopy p");pp[0].textContent="Từ hàng không đến đường biển, từ thủ tục hải quan đến giao hàng cuối cùng, mỗi khâu vận tải đều được kết nối.";pp[1].textContent="Một mạng lưới tích hợp, một đối tác, một đầu mối và khả năng theo dõi từ điểm đi đến điểm đến.";document.querySelector(".scrollHint").textContent="Cuộn để khám phá ↓"}
+const A=2.4;let B=1,vw=1,vh=1,vwVideo=1,vhVideo=1,top=0,edge=0,stripW=1,lettersW=1,cur=0,target=0,prevY=0,prevTime=0,smoothSpeed=0,source="",lastQ=0,recording=false,lastRecorded=0,frame=0;
+const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+function sourceForWidth(){const name=vw<=900?"handling-720.mp4":"handling-1080.mp4";if(source!==name){source=name;video.src=name;video.load();cur=0}}
+function layout(){vw=window.innerWidth;vh=scene.clientHeight||window.innerHeight;const portrait=vw<768||vw<=vh;const unit=portrait?Math.min(vw/430,1.4):Math.min(vw/1440,vh/960);document.documentElement.style.setProperty("--u",unit+"px");if(portrait){vwVideo=1.55*vw;vhVideo=vwVideo*1080/1920;top=.36*vh-.448*vhVideo;video.style.left=(vw*.5-.4*vwVideo)+"px"}else{const scale=Math.max(vw/1920,vh/1080);vwVideo=1920*scale;vhVideo=1080*scale;top=(vh-vhVideo)/2;video.style.left=((vw-vwVideo)/2)+"px"}video.style.width=vwVideo+"px";video.style.height=vhVideo+"px";video.style.top=top+"px";edge=top+.448*vhVideo;scene.style.setProperty("--edge-px",edge+"px");stripW=strip.scrollWidth;lettersW=giant.scrollWidth;B=(stripW+.45*vw)/vw*1.1;track.style.height=((1+A+B)*vh)+"px";sourceForWidth();draw(performance.now(),true)}
+function duration(){return Number.isFinite(video.duration)&&video.duration>0?video.duration:4.04}
+function seek(){if(video.readyState>=1&&!video.seeking&&Math.abs(video.currentTime-cur)>1/60){try{video.currentTime=clamp(cur,0,Math.max(0,duration()-1/48))}catch{}}}
+function draw(now,snap=false){const y=clamp(-track.getBoundingClientRect().top,0,(A+B)*vh),q=clamp(y/(A*vh)),r=clamp((y-A*vh)/(B*vh));lastQ=q;target=q*(duration()-1/48);cur=snap||reduced.matches?target:cur+(target-cur)*.2;seek();const p=clamp((cur-3.1)/.65);scene.style.setProperty("--current-edge",(top+(.829+(.448-.829)*p)*vhVideo)+"px");const settled=q>=.94;scene.dataset.settled=String(settled);scene.style.setProperty("--ph",settled?"1":"0");strip.style.transform="translate3d("+(vw-r*(stripW+.45*vw))+"px,0,0)";giant.style.transform="translate3d("+(vw-r*(lettersW+vw))+"px,0,0)";for(const card of cards.children){const s=clamp((.98-card.getBoundingClientRect().left/vw)/.3,-.4,1.6)*100;card.style.setProperty("--s",s+"%")}if(prevTime){const dt=Math.max(.001,(now-prevTime)/1000);const val=clamp(Math.abs(y-prevY)/dt/32,0,99);smoothSpeed+=(val-smoothSpeed)*.18}prevY=y;prevTime=now;speed.value=String(Math.round(smoothSpeed)).padStart(2,"0")+" KM/H";return target}
+function tick(now){if(!recording)draw(now);frame=requestAnimationFrame(tick)}
+video.addEventListener("seeked",seek);video.addEventListener("loadedmetadata",()=>{cur=lastQ*(duration()-1/48);seek()});video.addEventListener("error",()=>{$("mediaError").dataset.show="true"});video.addEventListener("loadeddata",()=>{$("mediaError").dataset.show="false"});$("retryMedia").onclick=()=>{video.load()};
+window.addEventListener("resize",layout);Promise.all([document.fonts.load("400 64px Anton",vi?"MỌI NHU CẦU VẬN TẢI":"OUR SERVICES"),document.fonts.load("400 16px Archivo"),document.fonts.load("400 12px \"JetBrains Mono\"")]).then(layout).catch(layout);document.fonts.ready.then(layout);layout();frame=requestAnimationFrame(tick);
+const jump=(p)=>{dialog.close();window.scrollTo({top:clamp(p,0,(A+B)*vh)+track.offsetTop,behavior:reduced.matches?"instant":"smooth"})};
+const servicesJump=()=>jump((A+.25*B)*vh);$("servicesBtn").onclick=()=>jump((A+.77*B)*vh);
+const safeText=(x)=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+function show(kind){if(kind==="menu"){panel.innerHTML='<h2>'+t("Explore SORA","Khám phá SORA")+'</h2><nav><button data-go="home">'+t("Home","Trang chủ")+'</button><button data-go="services">'+t("Services","Dịch vụ")+'</button><button data-go="about">'+t("About SORA","Về SORA")+'</button><button data-go="contact">'+t("Work with us","Hợp tác")+'</button><a href="?lang='+(vi?"en":"vi")+'">'+(vi?"English":"Tiếng Việt")+'</a></nav>';panel.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{const k=b.dataset.go;if(k==="home")jump(0);else if(k==="services")servicesJump();else show(k)})}else if(kind==="about"||kind==="follow"){panel.innerHTML='<h2>'+t("One integrated network.","Một mạng lưới tích hợp.")+'</h2><p>'+t("SORA is a fictional freight and logistics concept. Explore air, ocean, customs, warehousing and project cargo in one connected experience. No real tracking or social accounts are connected.","SORA là concept logistics giả định, kết nối hàng không, đường biển, hải quan, kho vận và hàng dự án. Không kết nối tài khoản hoặc hệ thống theo dõi thực tế.")+'</p><button class="pill" id="panelServices">'+t("Explore services","Khám phá dịch vụ")+'</button>';panel.querySelector("#panelServices").onclick=servicesJump}else{panel.innerHTML='<h2>'+t("Let's move.","Cùng vận chuyển.")+'</h2><p>'+t("Prepare a freight request. This demo does not send your information.","Tạo bản nháp yêu cầu vận chuyển. Demo không gửi thông tin.")+'</p><form id="quote"><label>'+t("Service","Dịch vụ")+'<select name="service">'+data.map(d=>'<option>'+t(d[0],d[1]).replace("<br>"," ")+'</option>').join("")+'</select></label><label>'+t("Origin","Điểm đi")+'<input name="origin" required></label><label>'+t("Destination","Điểm đến")+'<input name="destination" required></label><label>'+t("Cargo details","Thông tin hàng hóa")+'<textarea name="cargo" required rows="4"></textarea></label><button>'+t("Prepare request","Tạo yêu cầu")+'</button><div class="status" role="status"></div></form>';panel.querySelector("form").onsubmit=e=>{e.preventDefault();const f=new FormData(e.currentTarget);panel.querySelector(".status").textContent=t("Draft prepared (not sent): ","Đã tạo bản nháp (chưa gửi): ")+[...f.values()].join(" · ")}}if(!dialog.open)dialog.showModal()}
+$("menuBtn").onclick=()=>show("menu");$("followBtn").onclick=()=>show("follow");$("workBtn").onclick=()=>show("contact");$("closeBtn").onclick=()=>dialog.close();dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close()});dialog.addEventListener("close",()=>{document.body.style.overflow=""});new MutationObserver(()=>{if(dialog.open)document.body.style.overflow="hidden"}).observe(dialog,{attributes:true,attributeFilter:["open"]});
+if(params.get("rec")==="1"){const marker=document.createElement("div");marker.style.cssText="position:fixed;opacity:0;pointer-events:none;width:1px;height:1px";document.body.append(marker);const anim=marker.animate([{opacity:0,offset:0},{opacity:0,offset:.04,easing:"cubic-bezier(.4,.05,.55,.95)"},{opacity:1,offset:.96},{opacity:1,offset:1}],{duration:11000,fill:"both"});anim.pause();window.__recTime=(v,t)=>{recording=true;const ms=clamp(t,0,11)*1000;anim.currentTime=ms;const p=Number(getComputedStyle(marker).opacity);const y=p*(A+B)*vh;window.scrollTo(0,y);const dt=Math.max(.001,Math.abs(t-lastRecorded));const val=clamp(Math.abs(y-prevY)/dt/32,0,99);smoothSpeed=val;prevTime=0;const time=draw(ms,true);speed.value=String(Math.round(val)).padStart(2,"0")+" KM/H";lastRecorded=t;return time}}
+const initial=params.get("view");if(initial){setTimeout(()=>{if(initial==="services"||initial==="work"||initial==="detail")servicesJump();else if(initial==="contact"||initial==="booking"||initial==="pricing")show("contact");else show("about")},150)}
+})();
+</script></body></html>

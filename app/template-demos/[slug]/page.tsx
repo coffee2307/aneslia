@@ -3,17 +3,18 @@ import {SovereignDemoRoute} from "@/components/sovereign/SovereignDemoRoute";
 import {getTemplate,templates} from "@/lib/templates";
 import type {Metadata} from "next";
 
-type Props={params:Promise<{slug:string}>;searchParams:Promise<{embed?:string;lang?:string}>};
+type Props={params:Promise<{slug:string}>;searchParams:Promise<{embed?:string;lang?:string;rec?:string}>};
 export function generateStaticParams(){return templates.filter(template=>template.slug!=="digital-creators").map(template=>({slug:template.slug}));}
 export async function generateMetadata({params}:Props):Promise<Metadata>{
  const {slug}=await params;
  const item=getTemplate(slug);
  if(!item)return {title:"Không tìm thấy demo"};
- return {title:slug==="architecture-studio"?"FORMA — Spatial Atelier":"Demo "+item.title+" — Athena Studio",description:item.description,robots:{index:false,follow:false}};
+ return {title:slug==="architecture-studio"?"FORMA — Spatial Atelier":slug==="creative-studio"?"SORA — Freight & Logistics":"Demo "+item.title+" — Athena Studio",description:item.description,robots:{index:false,follow:false}};
 }
 export default async function TemplateDemoPage({params,searchParams}:Props){
- const [{slug},{embed,lang}]=await Promise.all([params,searchParams]);
+ const [{slug},{embed,lang,rec}]=await Promise.all([params,searchParams]);
  if(!getTemplate(slug))notFound();
+ if(slug==="creative-studio"){const q=new URLSearchParams();q.set("lang",lang==="en"?"en":"vi");if(rec==="1")q.set("rec","1");if(embed==="1")q.set("embed","1");redirect("/immersive/sora/index.html?"+q.toString());}
  if(slug==="saas-product"){const q=new URLSearchParams();if(lang==="vi"||lang==="en")q.set("lang",lang);if(embed==="1")q.set("embed","1");redirect("/immersive/qrio/index.html"+(q.size?"?"+q.toString():""));}
  return slug==="auto-showroom"?<>
   <link rel="preload" href="/models/mclaren-poster.webp?v=20261103" as="image" type="image/webp" fetchPriority="high"/>

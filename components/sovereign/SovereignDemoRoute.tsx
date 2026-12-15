@@ -10,6 +10,7 @@ export function SovereignDemoRoute({slug,section="home",itemIndex,embedded}:{
 }){
  const site=findSovereignSite(slug);
  if(!site)notFound();
+ if(slug==="creative-studio"){redirect("/immersive/sora/index.html?lang=vi"+(section==="home"?"":"&view="+section));}
  if(slug==="saas-product"){
   // Qrio is a separately authored, offline-safe showcase of the private Flask product.
   // Do not expose private Qrio backend code, secrets or ticket/customer data.

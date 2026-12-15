@@ -1,39 +1,36 @@
 [
   {
     "slug": "creative-studio",
-    "title": "Studio sáng tạo",
-    "category": "Portfolio / Studio",
-    "industry": "Sáng tạo",
-    "style": "Editorial",
-    "purpose": "Giới thiệu năng lực và dự án",
-    "description": "Một portfolio có nhịp đọc tạp chí, đặt tuyên ngôn và dự án nổi bật cạnh nhau.",
+    "title": "SORA — Logistics & vận tải",
+    "category": "Immersive / Logistics",
+    "industry": "Logistics & vận tải",
+    "style": "Scroll-driven freight / Product render",
+    "purpose": "Giới thiệu mạng lưới vận tải và dịch vụ logistics",
+    "description": "SORA — trải nghiệm vận tải điều khiển bằng cuộn trang, video tương tác, năm nhóm dịch vụ và yêu cầu báo giá minh họa.",
     "variant": "portfolio",
     "tags": [
-      "Portfolio",
-      "Creative Studio",
-      "Editorial"
+      "Logistics",
+      "Scroll-driven",
+      "Product render"
     ],
     "pages": [
       "Trang chủ",
-      "Dự án",
-      "Chi tiết dự án",
-      "Chuyên môn",
-      "Studio",
+      "Dịch vụ",
+      "Giới thiệu",
       "Liên hệ"
     ],
     "features": [
-      "Bố cục dự án bất đối xứng",
-      "Typography tiêu đề lớn",
-      "Trang case study theo cấu trúc bài toán và giải pháp",
-      "Website demo nhiều trang với điều hướng desktop/mobile",
-      "Trang chi tiết, biểu mẫu tương tác và footer đầy đủ",
-      "Trải nghiệm trong popup hoặc mở toàn màn hình"
+      "Video bốc xếp container điều khiển theo vị trí cuộn",
+      "Dải dịch vụ ngang với typography Anton",
+      "Năm dịch vụ logistics, menu VI/EN và yêu cầu vận chuyển",
+      "Tối ưu video riêng cho desktop và mobile",
+      "HTML, CSS và JavaScript thuần"
     ],
     "modules": [
       "content",
       "contact"
     ],
-    "version": "2.0.0",
+    "version": "3.0.0",
     "status": "interactive-demo",
     "compatibility": {
       "starter": "web-foundation@1",
@@ -44,11 +41,7 @@
     "qualityTier": "Studio",
     "demoPath": "/template-demos/creative-studio",
     "images": [
-      "/template-demos/creative-studio/image-1.jpg",
-      "/template-demos/creative-studio/image-2.jpg",
-      "/template-demos/creative-studio/image-3.jpg",
-      "/template-demos/creative-studio/image-4.jpg",
-      "/template-demos/creative-studio/image-5.jpg"
+      "/immersive/sora/poster.jpg"
     ],
     "reference": {
       "name": "startbootstrap-freelancer",

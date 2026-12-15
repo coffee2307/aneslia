@@ -1,18 +1,17 @@
 {
   "slug": "creative-studio",
-  "title": "SORA Studio",
-  "industry": "Sáng tạo",
-  "style": "Editorial",
-  "purpose": "Giới thiệu năng lực và dự án",
-  "description": "Independent creative studio concept: strategy, visual identity, digital experiences and art direction.",
+  "title": "SORA — Logistics & vận tải",
+  "industry": "Logistics & vận tải",
+  "style": "Scroll-driven freight / Product render",
+  "purpose": "Giới thiệu mạng lưới vận tải và dịch vụ logistics",
+  "description": "SORA — trải nghiệm vận tải điều khiển bằng cuộn trang, video tương tác, năm nhóm dịch vụ và yêu cầu báo giá minh họa.",
   "variant": "portfolio",
   "features": [
-    "Bilingual VI/EN brand website",
-    "Six concept case studies",
-    "Service packages and comparison",
-    "Journal with six articles",
-    "Consultation request and project brief",
-    "Privacy and terms"
+    "Video bốc xếp container điều khiển theo vị trí cuộn",
+    "Dải dịch vụ ngang với typography Anton",
+    "Năm dịch vụ logistics, menu VI/EN và yêu cầu vận chuyển",
+    "Tối ưu video riêng cho desktop và mobile",
+    "HTML, CSS và JavaScript thuần"
   ],
   "modules": [
     "content",
@@ -24,37 +23,8 @@
     "license": "MIT"
   },
   "brand": "SORA",
-  "layout": "editorial",
+  "layout": "freight-scroll",
   "images": [
-    "/images/sora-studio.webp",
-    "/images/sora-process.webp",
-    "/images/sora-coffee.webp",
-    "/images/sora-interior.webp",
-    "/images/sora-beauty.webp",
-    "/images/sora-floral.webp",
-    "/images/sora-editorial.webp",
-    "/images/sora-digital.webp",
-    "/images/sora-palette.webp",
-    "/images/sora-layout.webp",
-    "/images/sora-product.webp",
-    "/images/sora-workspace.webp",
-    "/images/sora-architecture.webp",
-    "/images/sora-flowers.webp",
-    "/images/sora-book.webp",
-    "/images/sora-detail.webp",
-    "/images/sora-desk.webp",
-    "/images/sora-swatches.webp",
-    "/images/sora-coffee-life.webp",
-    "/images/sora-coffee-desk.webp",
-    "/images/sora-interior-light.webp",
-    "/images/sora-interior-space.webp",
-    "/images/sora-beauty-still.webp",
-    "/images/sora-beauty-texture.webp",
-    "/images/sora-floral-wrap.webp",
-    "/images/sora-floral-market.webp",
-    "/images/sora-digital-workspace.webp",
-    "/images/sora-digital-layout.webp",
-    "/images/sora-editorial-stack.webp",
-    "/images/sora-editorial-spread.webp"
+    "/freight/poster.jpg"
   ]
 }
