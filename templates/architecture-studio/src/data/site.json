@@ -2,17 +2,17 @@
   "slug": "architecture-studio",
   "title": "Kiến trúc & không gian",
   "industry": "Kiến trúc",
-  "style": "Bespoke Architecture / Monochrome Marquee",
+  "style": "Spatial Atelier / Architectural Editorial",
   "purpose": "Trưng bày công trình, quy trình và năng lực thiết kế",
-  "description": "FORMA — studio kiến trúc với bố cục tối giản đen trắng, dải ảnh tương tác và hồ sơ công trình.",
+  "description": "FORMA — kiến trúc cao cấp, bố cục editorial, hồ sơ công trình và nghiên cứu vật liệu.",
   "variant": "architecture",
   "features": [
-    "Geist typography with Vietnamese glyph coverage",
-    "Infinite architecture image marquee with pointer drag and inertia",
-    "Responsive full-screen and side-drawer menu",
-    "Selected project studies and detail pages",
-    "Material library and project inquiry",
-    "Reduced motion and keyboard navigation"
+    "Custom geometric FORMA identity",
+    "Editorial architecture landing page",
+    "Independent architectural reference photography",
+    "Project collection and detailed visual studies",
+    "Interactive material palette and project inquiry",
+    "Draggable image archive and reduced motion"
   ],
   "modules": [
     "content",
@@ -26,10 +26,10 @@
   "brand": "FORMA",
   "layout": "editorial",
   "images": [
-    "/images/image-1.jpg",
-    "/images/image-2.jpg",
-    "/images/image-3.jpg",
-    "/images/image-4.jpg",
-    "/images/image-5.jpg"
+    "/atelier/study-04.webp",
+    "/atelier/study-03.webp",
+    "/atelier/study-09.webp",
+    "/atelier/study-10.webp",
+    "/atelier/study-01.webp"
   ]
 }
