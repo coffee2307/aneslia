@@ -4,17 +4,19 @@ import {SovereignDemoRoute} from "@/components/sovereign/SovereignDemoRoute";
 import type {SovereignSection} from "@/data/sovereign-site-registry";
 import {getTemplate,templates} from "@/lib/templates";
 const sections=["work","services","about","contact"] as const;
+const velarSections=["overview","config","booking"] as const;
 const annSections=["shop","booking","journal","care","checkout","bespoke"] as const;
 const kaySections=["menu","booking","visit"] as const;
 const soraSections=["pricing","process","journal","faq","booking","privacy","terms"] as const;
 type Props={params:Promise<{slug:string;section:string}>;searchParams:Promise<{lang?:string;embed?:string}>};
-export function generateStaticParams(){return templates.flatMap(t=>(t.slug==="creative-studio"?[...sections,...soraSections]:t.slug==="modern-corporate"?[...sections,...kaySections]:t.slug==="wellness-clinic"?[...sections,...annSections]:sections).map(section=>({slug:t.slug,section})));}
+export function generateStaticParams(){return templates.flatMap(t=>(t.slug==="creative-studio"?[...sections,...soraSections]:t.slug==="modern-corporate"?[...sections,...kaySections]:t.slug==="wellness-clinic"?[...sections,...annSections]:t.slug==="auto-showroom"?[...sections,...velarSections]:sections).map(section=>({slug:t.slug,section})));}
 export async function generateMetadata({params}:Props):Promise<Metadata>{
  const {slug,section}=await params;const item=getTemplate(slug);
  return {title:(sections.find(s=>s===section)??"Website")+" — "+(item?.title??"Demo"),robots:{index:false,follow:false}};
 }
 export default async function DemoSectionPage({params,searchParams}:Props){
  const {slug,section}=await params;
+ if(slug==="auto-showroom"&&[...sections,...velarSections].some(s=>s===section)){const p=await searchParams;redirect("/immersive/velar/index.html?"+new URLSearchParams({lang:p.lang==="en"?"en":"vi",view:section,...(p.embed==="1"?{embed:"1"}:{})}));}
  if(slug==="wellness-clinic"&&[...sections,...annSections].some(s=>s===section)){const p=await searchParams;redirect("/immersive/an-nhien/index.html?"+new URLSearchParams({lang:p.lang==="en"?"en":"vi",view:section,...(p.embed==="1"?{embed:"1"}:{})}));}
  if(slug==="modern-corporate"&&[...sections,...kaySections].some(s=>s===section)){const p=await searchParams;redirect("/immersive/my-kayyy/index.html?"+new URLSearchParams({lang:p.lang==="en"?"en":"vi",view:section==="contact"?"visit":section,...(p.embed==="1"?{embed:"1"}:{})}));}
  if(slug==="creative-studio"&&[...sections,...soraSections].some(s=>s===section)){const p=await searchParams;redirect("/immersive/sora/index.html?"+new URLSearchParams({lang:p.lang==="en"?"en":"vi",view:section,...(p.embed==="1"?{embed:"1"}:{})}));}

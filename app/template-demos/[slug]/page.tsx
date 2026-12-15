@@ -18,9 +18,6 @@ export default async function TemplateDemoPage({params,searchParams}:Props){
  if(slug==="modern-corporate"){redirect("/immersive/my-kayyy/index.html?"+new URLSearchParams({lang:lang==="en"?"en":"vi",...(embed==="1"?{embed:"1"}:{})}));}
  if(slug==="creative-studio"){const q=new URLSearchParams();q.set("lang",lang==="en"?"en":"vi");if(rec==="1")q.set("rec","1");if(embed==="1")q.set("embed","1");redirect("/immersive/sora/index.html?"+q.toString());}
  if(slug==="saas-product"){const q=new URLSearchParams();if(lang==="vi"||lang==="en")q.set("lang",lang);if(embed==="1")q.set("embed","1");redirect("/immersive/qrio/index.html"+(q.size?"?"+q.toString():""));}
- return slug==="auto-showroom"?<>
-  <link rel="preload" href="/models/mclaren-poster.webp?v=20261103" as="image" type="image/webp" fetchPriority="high"/>
-  <link rel="preload" href="/models/mclaren.glb?v=20261029-p1-vecarz" as="fetch" type="model/gltf-binary" crossOrigin="anonymous" fetchPriority="high"/>
-  <SovereignDemoRoute slug={slug} section="home" embedded={embed==="1"}/>
- </>:<SovereignDemoRoute slug={slug} section="home" embedded={embed==="1"}/>;
+ if(slug==="auto-showroom"){redirect("/immersive/velar/index.html?"+new URLSearchParams({lang:lang==="en"?"en":"vi",...(embed==="1"?{embed:"1"}:{})}));}
+ return <SovereignDemoRoute slug={slug} section="home" embedded={embed==="1"}/>;
 }
