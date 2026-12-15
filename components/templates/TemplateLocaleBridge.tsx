@@ -90,7 +90,7 @@ function useTemplateLocale(slug:string){
   const keepLocale=(event:MouseEvent)=>{
    if(!(event.target instanceof Element))return;
    const anchor=event.target.closest<HTMLAnchorElement>("a[href]");
-   if(!anchor||anchor.closest("[data-sora-v2],[data-forma-ride]"))return;
+   if(!anchor||anchor.closest("[data-sora-v2]"))return;
    const url=new URL(anchor.href,window.location.href);
    const path="/template-demos/"+slug;
    if(url.origin!==window.location.origin||!(url.pathname===path||url.pathname.startsWith(path+"/")))return;
