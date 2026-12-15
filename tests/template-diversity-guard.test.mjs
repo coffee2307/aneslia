@@ -33,8 +33,8 @@ test("Distinct standalone templates use different hero structures and interactio
  assert.match(petStyle,/grid-template-areas:"eyebrow" "picture" "copy" "ticker"/);
  assert.match(petStyle,/POPPY V3 \/ expressive pet-zine/);
  assert.match(architecture,/className=\{s\.heroCrosshair\}/);
- assert.match(archStyle,/FORMA V3 \/ technical monograph/);
- assert.match(archStyle,/background-size:46px 46px/);
+ assert.match(archStyle,/--forma-paper/);
+ assert.match(archStyle,/chapterSelect\[aria-pressed=true\]/);
  assert.match(hospitality,/className=\{s\.photoControls\}/);
  assert.match(hosStyle,/BẾP & CHUYỆN V3 \/ restaurant storytelling/);
  assert.match(hosStyle,/grid-row:2;z-index:4/);
