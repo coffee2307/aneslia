@@ -1,35 +1,35 @@
 {
-    "slug":  "architecture-studio",
-    "title":  "Kiáº¿n trĂºc \u0026 khĂ´ng gian",
-    "industry":  "Kiáº¿n trĂºc",
-    "style":  "Quiet Editorial Architecture",
-    "purpose":  "TrÆ°ng bĂ y cĂ´ng trĂ¬nh, quy trĂ¬nh vĂ  nÄƒng lá»±c thiáº¿t káº¿",
-    "description":  "FORMA - studio kiến trúc nghiên cứu không gian, tỷ lệ, ánh sáng và vật liệu.",
-    "variant":  "architecture",
-    "features":  [
-                     "Editorial architectural portfolio and static photography",
-                     "Selected project studies and project detail pages",
-                     "Drawing and photography comparison",
-                     "Interactive material library",
-                     "Visual archive and project inquiry",
-                     "Responsive layouts and reduced motion"
-                 ],
-    "modules":  [
-                    "content",
-                    "contact"
-                ],
-    "reference":  {
-                      "name":  "startbootstrap-agency",
-                      "url":  "https://github.com/StartBootstrap/startbootstrap-agency",
-                      "license":  "MIT"
-                  },
-    "brand":  "FORMA",
-    "layout":  "editorial",
-    "images":  [
-                   "/images/image-1.jpg",
-                   "/images/image-2.jpg",
-                   "/images/image-3.jpg",
-                   "/images/image-4.jpg",
-                   "/images/image-5.jpg"
-               ]
+  "slug": "architecture-studio",
+  "title": "Kiến trúc & không gian",
+  "industry": "Kiến trúc",
+  "style": "Bespoke Architecture / Monochrome Marquee",
+  "purpose": "Trưng bày công trình, quy trình và năng lực thiết kế",
+  "description": "FORMA — studio kiến trúc với bố cục tối giản đen trắng, dải ảnh tương tác và hồ sơ công trình.",
+  "variant": "architecture",
+  "features": [
+    "Geist typography with Vietnamese glyph coverage",
+    "Infinite architecture image marquee with pointer drag and inertia",
+    "Responsive full-screen and side-drawer menu",
+    "Selected project studies and detail pages",
+    "Material library and project inquiry",
+    "Reduced motion and keyboard navigation"
+  ],
+  "modules": [
+    "content",
+    "contact"
+  ],
+  "reference": {
+    "name": "startbootstrap-agency",
+    "url": "https://github.com/StartBootstrap/startbootstrap-agency",
+    "license": "MIT"
+  },
+  "brand": "FORMA",
+  "layout": "editorial",
+  "images": [
+    "/images/image-1.jpg",
+    "/images/image-2.jpg",
+    "/images/image-3.jpg",
+    "/images/image-4.jpg",
+    "/images/image-5.jpg"
+  ]
 }

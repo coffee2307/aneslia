@@ -1,123 +1,80 @@
 "use client";
 import Link from "next/link";
-import {useState,type CSSProperties} from "react";
+import {useEffect,useRef,useState,type PointerEvent} from "react";
 import s from "./architecture-experience.module.css";
 
-type Chapter={step:string;title:string;note:string;image:number;meta:string};
-const chapters:Chapter[]=[
- {step:"01",title:"From the first line.",note:"A sketch is where a space begins: proportion, movement and a first conversation with light.",image:0,meta:"SKETCH · THE FIRST LINE"},
- {step:"02",title:"Structure takes shape.",note:"We explore massing, rhythm and the relationship between the built form and the spaces around it.",image:1,meta:"MODEL · SPACE & FORM"},
- {step:"03",title:"Material has memory.",note:"Stone, timber and concrete change how a room feels long before furniture arrives.",image:2,meta:"MATERIAL · TEXTURE & TOUCH"},
- {step:"04",title:"Light completes the room.",note:"The final experience is not a drawing. It is the movement of sunlight through a space.",image:3,meta:"LIGHT · A LIVING SPACE"}
+const sourceIds=[
+ "120544_94be5de4-0f4f-494c-bb78-c532290040a6",
+ "120601_5c6e4705-b992-4227-9dff-9b000351c283",
+ "120619_7bc65416-a3d7-4e8c-9929-743f233378fe",
+ "120627_b40a97b0-c5fa-408c-a77e-dc8fa44f8584",
+ "120635_515cde41-2dc6-48ce-a236-088a5bc74ca8",
+ "120645_5a1170c6-145b-477b-abd2-f8620acccd8d"
 ];
-const projects=[
- {title:"The Vertical Study",type:"URBAN FORM",image:0,description:"An exploration of lines, density and a quiet space within the city."},
- {title:"The Interior Sequence",type:"SPATIAL DESIGN",image:1,description:"Transitions between an entrance, a shared room and the light beyond."},
- {title:"The Material House",type:"MATERIAL STUDY",image:2,description:"A balance between warm surfaces, exposed structure and open air."}
-];
-const materials=[
- {title:"Concrete",code:"M01",description:"Quiet in appearance. Precise in its relationship to light.",image:0},
- {title:"Stone",code:"M02",description:"A surface that carries geological time and small imperfections.",image:2},
- {title:"Timber",code:"M03",description:"Warmth, tactility and a human scale inside large spaces.",image:3},
- {title:"Glass",code:"M04",description:"A threshold between built space, daylight and the outside world.",image:4}
-];
-
-export function ArchitectureExperience({basePath="",assetBase="",images}:{basePath?:string;assetBase?:string;images:string[]}){
- const [chapter,setChapter]=useState(0);
-
- const [material,setMaterial]=useState(0);
- const [compare,setCompare]=useState(51);
- const [gallery,setGallery]=useState(0);
-
- const go=(path:string)=>basePath+(path==="/"?"":path);
- const image=(i:number)=>assetBase+images[i%images.length];
- const architecturalPhoto=assetBase+"/images/forma-photo-user.webp";
- const architecturalDrawing=assetBase+"/images/forma-drawing-user.webp";
-
-
-
-
- const active=chapters[chapter];
+const original=(id:string)=>"https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260725_"+id+".png";
+const images=sourceIds.map(id=>"https://images.higgs.ai/?default=1&output=webp&url="+encodeURIComponent(original(id))+"&w=1920&q=85");
+const SPEED=.8;
+function ImageMarquee({assetBase}:{assetBase:string}){
+ const track=useRef<HTMLDivElement>(null);
+ const first=useRef<HTMLDivElement>(null);
+ const motion=useRef({offset:0,velocity:0,dragging:false,pointer:-1,startX:0,startOffset:0,lastX:0,lastTime:0});
+ const [dragging,setDragging]=useState(false);
+ const [paused,setPaused]=useState(false);
+ const pause=useRef(false);
+ useEffect(()=>{pause.current=paused},[paused]);
+ useEffect(()=>{
+  let raf=0,last=0;
+  const preference=window.matchMedia("(prefers-reduced-motion: reduce)");
+  const wrap=(offset:number,w:number)=>w>0?-(((-offset%w)+w)%w):offset;
+  const tick=(now:number)=>{
+   const el=track.current, group=first.current,m=motion.current;
+   const dt=last?Math.min(2.5,(now-last)/16.667):1;last=now;
+   if(el&&group){
+    const width=group.getBoundingClientRect().width;
+    if(!m.dragging&&!pause.current&&!preference.matches){
+     if(Math.abs(m.velocity)>.1){m.offset+=m.velocity*dt;m.velocity*=Math.pow(.95,dt)}
+     else{m.velocity=0;m.offset-=SPEED*dt}
+    }
+    const x=wrap(m.offset,width);
+    if(!m.dragging)m.offset=x;
+    el.style.transform="translate3d("+x+"px,0,0)";
+   }
+   raf=requestAnimationFrame(tick);
+  };
+  raf=requestAnimationFrame(tick);
+  return()=>cancelAnimationFrame(raf);
+ },[]);
+ const down=(e:PointerEvent<HTMLDivElement>)=>{
+  if(!e.isPrimary||e.button!==0)return;
+  const m=motion.current;m.dragging=true;m.pointer=e.pointerId;m.velocity=0;m.startX=e.clientX;m.startOffset=m.offset;m.lastX=e.clientX;m.lastTime=performance.now();
+  e.currentTarget.setPointerCapture(e.pointerId);setDragging(true);
+ };
+ const move=(e:PointerEvent<HTMLDivElement>)=>{
+  const m=motion.current;if(!m.dragging||m.pointer!==e.pointerId)return;
+  const now=performance.now(),dt=Math.max(1,now-m.lastTime);
+  m.velocity=Math.max(-64,Math.min(64,(e.clientX-m.lastX)/dt*16));m.offset=m.startOffset+e.clientX-m.startX;m.lastX=e.clientX;m.lastTime=now;
+ };
+ const up=(e:PointerEvent<HTMLDivElement>)=>{
+  const m=motion.current;if(m.pointer!==e.pointerId)return;
+  if(performance.now()-m.lastTime>100||e.type==="pointercancel")m.velocity=0;
+  m.dragging=false;m.pointer=-1;setDragging(false);
+  if(e.currentTarget.hasPointerCapture(e.pointerId))e.currentTarget.releasePointerCapture(e.pointerId);
+ };
+ return <section className={s.marquee} aria-label="Architecture gallery">
+  <div className={s.maskTop} aria-hidden="true"><svg viewBox="0 0 1440 100" preserveAspectRatio="none"><path fill="#fff" d="M0 0H1440V50C1440 50 1200 100 720 100C240 100 0 50 0 50V0Z"/></svg></div>
+  <div className={s.maskBottom} aria-hidden="true"><svg viewBox="0 0 1440 100" preserveAspectRatio="none"><path fill="#fff" d="M0 100H1440V50C1440 50 1200 0 720 0C240 0 0 50 0 50V100Z"/></svg></div>
+  <div className={s.dragSurface} tabIndex={0} aria-label="Drag gallery, or use left and right arrows" onKeyDown={e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();motion.current.offset+=e.key==="ArrowLeft"?180:-180;motion.current.velocity=0}else if(e.key===" "){e.preventDefault();setPaused(v=>!v)}}} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onLostPointerCapture={up} data-dragging={dragging}>
+   <div ref={track} className={s.track} data-forma-marquee>
+    {[0,1].map(copy=><div key={copy} className={s.group} ref={copy===0?first:undefined} aria-hidden={copy===1?true:undefined}>{images.map((src,i)=><div className={s.slide} key={src}><img src={assetBase+"/bespoke/architecture-"+(i+1)+".webp"} data-source={src} alt="" draggable={false} loading="lazy" onError={e=>{const el=e.currentTarget;const fallback=src;if(!el.dataset.fallback){el.dataset.fallback="true";el.src=fallback}else if(el.dataset.fallback==="true"){el.dataset.fallback="raw";el.src=original(sourceIds[i])}}}/></div>)}</div>)}
+   </div>
+  </div>
+  <button className={s.pause} type="button" onClick={()=>setPaused(v=>!v)} aria-pressed={paused}>{paused?"Play gallery":"Pause gallery"}</button>
+ </section>
+}
+export function ArchitectureExperience({basePath="",assetBase=""}:{basePath?:string;assetBase?:string;images?:string[]}){
  return <div className={s.experience} data-forma-home>
-  <section className={s.hero} aria-label="FORMA Architecture Studio">
-   <div className={s.heroMeta}><span>ARCHITECTURAL ATELIER</span><span>INDEPENDENT CONCEPT STUDIO / 2026</span></div>
-   <div className={s.heroLayout}>
-    <div className={s.heroCopy}>
-     <small>EXPLORING SPACE, MATERIAL & LIGHT</small>
-     <h1>Space for <em>the everyday.</em></h1>
-     <p>Architecture lives somewhere between the first line on paper and the way daylight enters a room.</p>
-     <Link className={s.primaryLink} href={go("/work")}>EXPLORE SELECTED STUDIES <span aria-hidden="true">+</span></Link>
-     <div className={s.heroIndex}><span>FORMA / 2026</span><span>EXPLORE THE STUDIO ↓</span></div>
-    </div>
-    <figure className={s.heroPicture}>
-     <img src={image(0)} alt="Concept architecture photo looking upward through contemporary structures"/>
-     <figcaption><span>GÓC NHÌN KIẾN TRÚC</span><span>VISUAL STUDY — DEMONSTRATION</span></figcaption>
-     <span className={s.heroCrosshair} aria-hidden="true"/>
-    </figure>
-   </div>
-  </section>
-  <section className={s.story} aria-label="From sketch to light">
-   <div className={s.storyVisual}>
-    <div className={s.storyPicture}>
-     <img key={chapter} src={image(active.image)} alt={"Architectural image for "+active.title}/>
-     <div className={s.storyGrid} aria-hidden="true"/>
-     <div className={s.storyPictureFooter}><span>{active.meta}</span><span>{active.step} / 04</span></div>
-    </div>
-    <div className={s.storyIndicator} aria-hidden="true">{chapters.map((c,i)=><span key={c.step} data-active={chapter===i}/>)}</div>
-   </div>
-   <div className={s.storyChapters}>
-    {chapters.map((c,i)=><article key={c.step} data-story-chapter={i} className={s.storyChapter} data-active={chapter===i}>
-     <div className={s.chapterNumber}>CHAPTER {c.step} <span>—</span> THE PROCESS</div>
-     <h2>{c.title}</h2><p>{c.note}</p>
-     <button className={s.chapterSelect} type="button" aria-pressed={chapter===i} onClick={()=>setChapter(i)}>{chapter===i?"Selected":"View study"} <span aria-hidden="true">+</span></button>
-    </article>)}
-   </div>
-  </section>
-  <section className={s.projects} >
-   <div className={s.sectionTop}><span>STUDIES IN SPACE</span><Link href={go("/work")}>VIEW THE INDEX <span aria-hidden="true">+</span></Link></div>
-   <div className={s.sectionHeading}><h2>Selected work<span>.</span></h2><p>Three visual studies that reveal how structure, proportion and light work together. These are illustrative concepts, not commissioned projects.</p></div>
-   <div className={s.projectGrid}>{projects.map((p,i)=><Link href={go("/work/"+(i+1))} className={s.projectCard} key={p.title} data-index={i+1}>
-    <div className={s.projectImage}><img src={image(p.image)} alt={"Illustration of "+p.title}/><span className={s.projectArrow} aria-hidden="true">+</span></div>
-    <div className={s.projectCaption}><small>{p.type}</small><h3>{p.title}</h3><p>{p.description}</p></div>
-   </Link>)}</div>
-  </section>
-  <section className={s.planStudy} aria-label="The making of a plan">
-   <div className={s.planVisual}>
-    <div className={s.planPaper}>
-     <div className={s.planDrawing}>
-      <img className={s.planAsset} src={architecturalDrawing} alt="Technical architectural perspective supplied for FORMAs drawing study"/>
-      
-      
-     </div>
-     <div className={s.planFoot}><span>PLATE 002 · DRAWING STUDY</span><span>1:100 · CONCEPT</span></div>
-    </div>
-   </div>
-   <div className={s.planChapters}>
-    {[["01","Every room begins as a line.","Lines establish boundaries. They also suggest where the human body can move."],["02","The plan becomes a sequence.","Proportion gives each room a purpose and creates a rhythm of spaces."],["03","The drawing makes room for life.","From a technical idea to a place for sunlight, conversation and the everyday."]].map(([n,title,body],i)=><article key={n} data-plan-chapter={i}><small>QUAN SÁT KHÔNG GIAN</small><h2>{title}</h2><p>{body}</p></article>)}
-   </div>
-  </section>
-  <section className={s.compareSection} >
-   <div className={s.sectionTop}><span>FROM DRAWING TO BUILT</span><span>INTERACTIVE STUDY</span></div>
-   <div className={s.compareIntro}><h2>Drawn, then built.</h2><p>Drag the divider to compare the detailed drawing with its corresponding architectural photograph. This is a visual design study.</p></div>
-   <div className={s.comparison} style={{"--compare":compare+"%"} as CSSProperties}>
-    <img className={s.afterImage} src={architecturalPhoto} alt="Interior photograph of the architectural project"/>
-    <div className={s.beforeImage} aria-hidden="true"><img src={architecturalDrawing} alt=""/></div>
-    <div className={s.compareDivider} aria-hidden="true"><span>↔</span></div>
-    <span className={s.beforeLabel}>ARCHITECTURAL DRAWING</span><span className={s.afterLabel}>PHOTOGRAPH</span>
-    <input aria-label="Reveal architectural drawing versus interior photograph" className={s.compareRange} type="range" min="0" max="100" step="1" value={compare} onChange={e=>setCompare(Number(e.target.value))}/>
-   </div>
-  </section>
-  <section className={s.materialSection} >
-   <div className={s.sectionTop}><span>THE MATERIAL LIBRARY</span><span>TOUCH, TEXTURE, TIME</span></div>
-   <div className={s.materialHeading}><h2>Honest materials.</h2><p>A few carefully chosen surfaces are enough to give an interior its character.</p></div>
-   <div className={s.materialLayout}>
-    <div className={s.materialList} role="group" aria-label="Explore architectural materials">{materials.map((m,i)=><button key={m.code} type="button" aria-pressed={material===i} onClick={()=>setMaterial(i)}><span>{m.code}</span><strong>{m.title}</strong><span className={s.materialPlus} aria-hidden="true">{material===i?"−":"+"}</span></button>)}</div>
-    <figure className={s.materialVisual}><img key={material} src={image(materials[material].image)} alt={materials[material].title+" visual reference"}/><figcaption><span>{materials[material].title}</span><p>{materials[material].description}</p></figcaption></figure>
-   </div>
-  </section>
-  <section className={s.gallerySection} ><div className={s.sectionTop}><span>LIGHT IN FRAMES</span><span>VISUAL ARCHIVE</span></div><h2>A quieter point of view.</h2>
-   <div className={s.galleryLayout}><figure><img key={gallery} src={image(gallery+1)} alt={"FORMA visual archive image "+(gallery+1)}/><figcaption>ARCHIVE / 0{gallery+1} OF 04</figcaption></figure><div className={s.galleryAside}><span>CURATED FRAMES</span><p>Each image explores a different quality of light, structure and material.</p><div className={s.galleryControls}><button onClick={()=>setGallery(v=>(v+3)%4)} aria-label="Previous archive image" type="button">←</button><span>0{gallery+1} / 04</span><button onClick={()=>setGallery(v=>(v+1)%4)} aria-label="Next archive image" type="button">Tiếp</button></div><Link href={go("/about")}>OUR PERSPECTIVE +</Link></div></div>
-  </section>
-  <section className={s.finalCta} ><small>EVERY SPACE HAS A FIRST LINE</small><h2>Begin with a conversation.</h2><p>Tell us about a place, a material, or the way you want to live in a space.</p><Link href={go("/contact")}>START A CONVERSATION <span aria-hidden="true">+</span></Link></section>
- </div>;
+  <section className={s.hero}><h1>Bespoke Architecture<br/>Studio</h1><p>The building you deserve has never been built before.</p></section>
+  <ImageMarquee assetBase={assetBase}/>
+  <section className={s.bottom}><p>We design private residences and commercial spaces from a blank page. No templates, no repeated floorplans, no shortcuts.</p><div className={s.actions}><Link href={basePath+"/contact"}>Book a meeting</Link><Link href={basePath+"/work"}>See Projects</Link></div></section>
+ </div>
 }
