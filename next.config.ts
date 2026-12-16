@@ -81,6 +81,8 @@ const nextConfig:NextConfig={
  ];},
  async headers(){return [
   {source:"/:path*",headers},
+  // Browser/CDN caching for immutable-in-session media, with bounded revalidation.
+  ...["/immersive/:site/motion-v2/:path*","/immersive/:site/motion-sharp/:path*","/immersive/:site/motion-hd/:path*","/immersive/:site/scrub/:path*","/template-previews/:path*"].map(source=>({source,headers:[{key:"Cache-Control",value:"public, max-age=86400, stale-while-revalidate=604800"}]})),
   // The model URL is versioned; avoid a 3.6 MB re-download or revalidation on every visit.
   {source:"/models/mclaren.glb",headers:[{key:"Cache-Control",value:"public, max-age=31536000, immutable"}]},
   {source:"/models/mclaren-poster.webp",headers:[{key:"Cache-Control",value:"public, max-age=31536000, immutable"}]},

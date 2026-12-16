@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "next dev --hostname 127.0.0.1 --port 3182",
-    "build": "next build",
+    "build": "next build && node scripts/prune-render-cache.mjs",
     "start": "next start",
     "lint": "eslint . && node scripts/dna03-symbol-gate.mjs",
     "typecheck": "tsc --noEmit",
