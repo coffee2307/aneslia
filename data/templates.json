@@ -533,7 +533,7 @@
     ],
     "features": [
       "Hành trình ruby cuộn liên tục, đảo chiều tự nhiên",
-      "Logo chữ AVJ và nhận diện ruby–champagne",
+      "Biểu tượng đá quý AVJ và nhận diện ruby–champagne",
       "18 mẫu trang sức, tìm kiếm, lọc, sắp xếp và yêu thích",
       "Chọn size, chất liệu, giỏ hàng và bản nháp đặt hàng",
       "Đặt lịch tư vấn riêng, Google Calendar, responsive và VI/EN"
@@ -554,9 +554,9 @@
     "qualityTier": "Fine Jewellery",
     "demoPath": "/template-demos/wellness-clinic",
     "images": [
-      "/immersive/an-nhien/p-14058109.webp",
-      "/immersive/an-nhien/p-14265443.webp",
-      "/immersive/an-nhien/p-16082503.webp"
+      "/immersive/an-nhien/ruby-p-14058109.webp",
+      "/immersive/an-nhien/ruby-p-14265443.webp",
+      "/immersive/an-nhien/ruby-p-16082503.webp"
     ],
     "reference": {
       "name": "startbootstrap-freelancer",

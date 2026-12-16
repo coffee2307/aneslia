@@ -8,7 +8,7 @@
   "variant": "wellness",
   "features": [
     "Hành trình ruby cuộn liên tục, đảo chiều tự nhiên",
-    "Logo chữ AVJ và nhận diện ruby–champagne",
+    "Biểu tượng đá quý AVJ và nhận diện ruby–champagne",
     "18 mẫu trang sức, tìm kiếm, lọc, sắp xếp và yêu thích",
     "Chọn size, chất liệu, giỏ hàng và bản nháp đặt hàng",
     "Đặt lịch tư vấn riêng, Google Calendar, responsive và VI/EN"
@@ -26,9 +26,9 @@
   "brand": "AVJ",
   "layout": "sapphire-journey",
   "images": [
-    "/jewellery/p-14058109.webp",
-    "/jewellery/p-14265443.webp",
-    "/jewellery/p-16082503.webp"
+    "/jewellery/ruby-p-14058109.webp",
+    "/jewellery/ruby-p-14265443.webp",
+    "/jewellery/ruby-p-16082503.webp"
   ],
   "category": "Thời trang / Trang sức",
   "tags": [

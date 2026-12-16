@@ -9,3 +9,6 @@
 
 /* Ruby halo: transparent before the element boundary, no clipped blur surface. */
 .traveler .glow{width:126%;height:126%;top:39%;left:49.5%;filter:none;pointer-events:none;background:radial-gradient(ellipse closest-side,rgba(184,33,64,.72) 0%,rgba(142,23,49,.42) 26%,rgba(110,18,40,.16) 48%,rgba(70,15,30,.055) 66%,rgba(70,15,30,0) 84%,transparent 100%)}
+
+/* AVJ Ruby refinement: isolated gemstones, no photographic backplate or artificial halo. */
+.stage .cardImage{background-size:100% 100%;background-repeat:no-repeat;mask-image:none}.stage .journeyCard{background:var(--dark)}.traveler .reflection{display:none!important}.siteHeader .brand img{width:142px;height:46px}.drawer .brand img{width:134px;height:44px}.footer .brand img{width:152px;height:50px}.productImage.darkPhoto,.detailImage:has(img[src*="hero-"]),.detailImage:has(img[src*="ruby-royal"]){background:#1b0d15}.productImage.darkPhoto img{object-fit:contain}.stage .scrollHint{font-size:13px;left:57px}.mob .tag{display:none}@media(max-width:900px){.siteHeader .brand img{width:117px;height:39px}.mob .scrollHint{display:none}.stage .skip{left:68px}}
