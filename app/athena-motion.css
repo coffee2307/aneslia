@@ -191,3 +191,11 @@ html:has(.athena-site-shell){scroll-behavior:smooth;scroll-padding-top:var(--ath
 @media(hover:hover) and (pointer:fine){.athena-site-shell .ath-film-card.ath-hovering :is(.home-demo-picture img,.dna-browser-preview img){animation:none;scale:1.045;translate:calc((var(--ath-x,50%) - 50%)*.035) 0;transition:scale .5s,translate .35s}.athena-site-shell .dna-button-primary:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 25%,#fff2 50%,transparent 75%);transform:translateX(-105%);transition:transform .65s}.athena-site-shell .dna-button-primary:hover:before{transform:translateX(105%)}}
 @media(max-width:760px){.athena-site-shell .ath-title-ready .ath-word-mask>span{animation-duration:.8s}.athena-site-shell .ath-film-media.ath-film-seen:is(.home-demo-picture,.dna-browser-preview):after{animation-duration:.85s}.athena-site-shell .athena-home-closing.ath-film-visible .closing-inner{translate:none}.athena-site-shell .hero-window-image img{translate:none}}
 @media(prefers-reduced-motion:reduce){.athena-site-shell .ath-title-ready .ath-word-mask>span,.athena-site-shell .hero-window-content,.athena-site-shell .ath-film-media:after,.athena-site-shell .dna-care-mark,.athena-site-shell .athena-ai-paper>div,.athena-site-shell .home-demo-filters button{animation:none!important;translate:none!important;scale:1!important;clip-path:none!important}.athena-site-shell .ath-film-section:before{transform:none}.athena-site-shell .ath-word-mask{overflow:visible}}
+
+/* Statistic numerals must inherit the strong typography, not the caption style. */
+.athena-site-shell .home-demo-facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,3vw,28px)}
+.athena-site-shell .home-demo-facts>div{min-width:0;gap:9px}
+.athena-site-shell .home-demo-facts>div>strong{font-size:clamp(32px,3.5vw,46px);font-weight:600;line-height:1.08;letter-spacing:-.055em;color:inherit}
+.athena-site-shell .home-demo-facts strong .ath-count,.athena-site-shell .home-demo-facts strong .ath-count>span{font:inherit;letter-spacing:inherit;color:inherit;line-height:inherit;font-variant-numeric:tabular-nums}
+.athena-site-shell .home-demo-facts>div>span{font-size:12px;line-height:1.5}
+@media(max-width:760px){.athena-site-shell .home-demo-facts>div>strong{font-size:36px}.athena-site-shell .home-demo-facts>div>span{font-size:11px}}
