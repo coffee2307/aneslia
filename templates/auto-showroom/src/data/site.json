@@ -4,14 +4,16 @@
   "industry": "Ô tô",
   "style": "Crimson / Performance Luxury",
   "purpose": "Khám phá xe concept, tùy chỉnh và đặt lịch lái thử",
-  "description": "VELAR R — trải nghiệm cấu hình coupé bốn bước với hiệu ứng camera, mâm quay, màu sơn và nội thất, cùng website thương hiệu đồng nhất.",
+  "description": "VELAR R — hành trình cấu hình tự động chuyển bước khi cuộn, landing page mở rộng và studio McLaren P1 3D tham khảo riêng.",
   "variant": "automotive",
   "features": [
     "Bốn màu sơn, ba mâm xe, năm vật liệu nội thất",
     "Hiệu ứng mặt nạ tròn, camera zoom và mâm quay độc lập",
     "Tổng kết cấu hình, lưu lựa chọn và yêu cầu đặt hàng minh họa",
     "Website thương hiệu đồng bộ, đặt lịch và Google Calendar",
-    "Responsive, VI/EN, hỗ trợ giảm chuyển động"
+    "Responsive, VI/EN, hỗ trợ giảm chuyển động",
+    "Cuộn tự động chuyển tab và tiếp tục xuống landing page",
+    "Studio McLaren P1 3D tham khảo riêng"
   ],
   "modules": [
     "content",
@@ -41,7 +43,7 @@
     "Thương hiệu",
     "Đặt lịch lái thử"
   ],
-  "version": "4.0.0",
+  "version": "4.2.0",
   "tags": [
     "Automotive",
     "Configurator",
