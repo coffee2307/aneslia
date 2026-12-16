@@ -32,7 +32,7 @@ export function AthenaServiceShowcase({mode="home"}:{mode?:Mode}){
     <h3>{service.shortTitle}</h3>
     <p>{service.description}</p>
     <div className="dna-service-tags">{service.features.slice(0,2).map(label=><span key={label}>{label}</span>)}</div>
-    <Link className="dna-service-cta" href={"/services/"+service.slug}>Khám phá dịch vụ <span aria-hidden="true">→</span></Link>
+    <Link className="dna-service-cta" href={"/services/"+service.slug}>Khám phá dịch vụ <span aria-hidden="true"><svg className="athena-arrow-icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{display:"inline-block",verticalAlign:"-.16em",flexShrink:0}}><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></Link>
    </div>
   </article>)}
  </div>;

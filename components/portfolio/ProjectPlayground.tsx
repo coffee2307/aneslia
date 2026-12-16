@@ -37,6 +37,6 @@ export function ProjectPlayground(){
       <span>{p.number}</span><strong>{p.title.split("\n").map((line,j)=><span key={line}>{j>0&&<br/>}{line}</span>)}</strong><small>{p.caption}</small>
     </button>)}
   </div>
-  <div className="dna02-work-note" aria-live="polite"><span>Chọn hoặc kéo thẻ dự án</span><p>{cards[active].description}</p><Link href={"/projects/"+cards[active].slug}>Mở dự án {cards[active].slug==="pham"?"PHAM":cards[active].slug==="econith"?"ECONITH":"Digital Creators"} <span aria-hidden="true">→</span></Link></div>
+  <div className="dna02-work-note" aria-live="polite"><span>Chọn hoặc kéo thẻ dự án</span><p>{cards[active].description}</p><Link href={"/projects/"+cards[active].slug}>Mở dự án {cards[active].slug==="pham"?"PHAM":cards[active].slug==="econith"?"ECONITH":"Digital Creators"} <span aria-hidden="true"><svg className="athena-arrow-icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{display:"inline-block",verticalAlign:"-.16em",flexShrink:0}}><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></Link></div>
  </div>;
 }

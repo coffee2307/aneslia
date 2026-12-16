@@ -28,7 +28,7 @@ export function HomeTemplateShowcase(){
     <h2 id="home-demo-title">Website mẫu</h2>
     <p className="home-demo-lede">Chọn theo ngành nghề, xem demo và ngân sách tham khảo.</p>
     <div className="home-demo-facts"><div><strong><MotionCount value={templates.length}/></strong><span>Mẫu đa ngành</span></div><div><strong><MotionCount value={groups.length}/></strong><span>Nhóm phong cách</span></div></div>
-    <Link href="/services/web-development/templates" className="home-demo-all">Xem toàn bộ {templates.length} mẫu <span aria-hidden="true">→</span></Link>
+    <Link href="/services/web-development/templates" className="home-demo-all">Xem toàn bộ {templates.length} mẫu <span aria-hidden="true"><svg className="athena-arrow-icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{display:"inline-block",verticalAlign:"-.16em",flexShrink:0}}><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></Link>
    </div>
    <div className="home-demo-content">
     <div className="home-demo-filters" role="group" aria-label="Lọc mẫu website">
@@ -42,7 +42,7 @@ export function HomeTemplateShowcase(){
 
       <h3><Link href={href(item)}>{item.title}</Link></h3>
       <p className="athena-demo-estimate">{item.estimatedPrice} · <Link href={"/templates/"+item.slug}>Chi tiết</Link></p>
-      <Link className="home-demo-visit" href={href(item)}>Trải nghiệm website <span aria-hidden="true">→</span></Link>
+      <Link className="home-demo-visit" href={href(item)}>Trải nghiệm website <span aria-hidden="true"><svg className="athena-arrow-icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{display:"inline-block",verticalAlign:"-.16em",flexShrink:0}}><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></Link>
      </article>)}</div>
     <div className="home-demo-footer"><span>Muốn tạo một thiết kế riêng theo thương hiệu?</span><Link href="/contact">Thiết kế cho thương hiệu của bạn</Link></div>
    </div>

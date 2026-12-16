@@ -24,7 +24,7 @@ export default function Pricing(){
   </div></section>
   <PricingSections website={<><section className="page-section" id="website-packages" aria-labelledby="website-packages-title"><div className="container">
 
-   <div className="pricing-section-head"><div><h2 id="website-packages-title">Thiết kế website</h2><p>4 gói · Phí triển khai một lần</p></div><a href="#so-sanh-goi">So sánh gói →</a></div>
+   <div className="pricing-section-head"><div><h2 id="website-packages-title">Thiết kế website</h2><p>4 gói · Phí triển khai một lần</p></div><a href="#so-sanh-goi">So sánh gói <svg className="athena-arrow-icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{display:"inline-block",verticalAlign:"-.16em",flexShrink:0}}><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
    <WebsitePackageCards/>
   </div></section>
   <WebsitePlanCompare/><div className="container"><WebsiteAddons/></div></>} care={<ServicePackageCards service="website-care"/>} ai={<ServicePackageCards service="ai-integration"/>}/>

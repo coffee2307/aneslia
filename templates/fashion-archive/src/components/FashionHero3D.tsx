@@ -239,7 +239,7 @@ export default function FashionHero3D({modelBase,collectionUrl}:Props){
     <div className={s.index}><span>ATELIER ARCHIVE</span><span>STUDY / 01—03</span></div>
     <h1 id="fashion-hero-title">FORM<br/><em>IN MOTION.</em></h1>
     <p>Khám phá hình thể, tỷ lệ và phom dáng qua ba nghiên cứu thời trang trong không gian 3D.</p>
-    <div className={s.actions}><Link href={collectionUrl} className={s.primary}>KHÁM PHÁ BỘ SƯU TẬP <span aria-hidden="true"></span></Link><a className={s.secondary} href="#fashion-collection">XEM CÁC LOOK <span aria-hidden="true">↓</span></a></div>
+    <div className={s.actions}><Link href={collectionUrl} className={s.primary}>KHÁM PHÁ BỘ SƯU TẬP <span aria-hidden="true"></span></Link><a className={s.secondary} href="#fashion-collection">XEM CÁC LOOK <span aria-hidden="true"><svg className="athena-arrow-icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{display:"inline-block",verticalAlign:"-.16em",flexShrink:0}}><path d="M12 5v14m-6-6 6 6 6-6"/></svg></span></a></div>
     <div className={s.edition}><span>THREE FIGURES</span><span>ONE MOVING GALLERY</span></div>
    </div>
    <div className={s.modelColumn}>

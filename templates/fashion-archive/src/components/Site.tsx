@@ -89,7 +89,7 @@ export function Site({section="home",itemIndex=1,basePath="",assetBase=""}:{sect
     <div className={s.collectionBottom}>CÁC HÌNH ẢNH CHỈ PHỤC VỤ MỤC ĐÍCH MINH HỌA.</div>
    </section>}
    {section==="detail"&&<article className={s.detailPage}>
-    <Link className={s.backLink} href={go("/work")}>← TRỞ LẠI COLLECTION</Link><div className={s.detailLayout}>
+    <Link className={s.backLink} href={go("/work")}><svg className="athena-arrow-icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{display:"inline-block",verticalAlign:"-.16em",flexShrink:0}}><path d="M19 12H5m6-6-6 6 6 6"/></svg> TRỞ LẠI COLLECTION</Link><div className={s.detailLayout}>
      <div className={s.detailPhotos} data-dna04-artifact="fashion-archive-detailPhotos"><div className={s.detailMain}><img src={media[(chosen.image+detailImage)%media.length]} alt={"Góc nhìn "+(detailImage+1)+" của "+chosen.name}/><span>LOOK {chosen.id} / VISUAL STUDY</span></div><div className={s.detailThumbs} role="group" aria-label="Thay đổi ảnh sản phẩm">{[0,1,2].map(i=><button type="button" key={i} aria-pressed={detailImage===i} onClick={()=>setDetailImage(i)}><img src={media[(chosen.image+i)%media.length]} alt={"Ảnh "+(i+1)}/></button>)}</div></div>
      <div className={s.detailCopy}><span>{chosen.kind}</span><h1>{chosen.title}</h1><h2>{chosen.name}</h2><p>{chosen.desc}</p><div className={s.detailNotes}><div><small>ĐIỂM NHẤN</small><p>{chosen.feature}</p></div><div><small>TRẠNG THÁI</small><p>Hình ảnh minh họa cho mẫu website; chưa có sản phẩm bán hoặc dữ liệu tồn kho.</p></div></div><Link href={go("/contact")}>LIÊN HỆ VỀ LOOK NÀY <span aria-hidden="true"></span></Link></div>
     </div>
@@ -114,6 +114,6 @@ export function Site({section="home",itemIndex=1,basePath="",assetBase=""}:{sect
     </form>
    </section>}
   </main>
-  <footer className={s.footer}><div className={s.footerHeading}><span>{site.brand}</span><Link href={go("/")}>VỀ ĐẦU TRANG ↑</Link></div><div className={s.footerSignature}>FORM<span>.</span><br/><em>IN LIGHT</em></div><div className={s.footerBottom}><span>© 2026 · INDEPENDENT FASHION CONCEPT · ATHENA STUDIO</span><nav aria-label="Điều hướng cuối trang">{navItems.map(([label,url])=><Link key={url} href={go(url)}>{label}</Link>)}</nav></div></footer>
+  <footer className={s.footer}><div className={s.footerHeading}><span>{site.brand}</span><Link href={go("/")}>VỀ ĐẦU TRANG <svg className="athena-arrow-icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{display:"inline-block",verticalAlign:"-.16em",flexShrink:0}}><path d="M12 19V5m-6 6 6-6 6 6"/></svg></Link></div><div className={s.footerSignature}>FORM<span>.</span><br/><em>IN LIGHT</em></div><div className={s.footerBottom}><span>© 2026 · INDEPENDENT FASHION CONCEPT · ATHENA STUDIO</span><nav aria-label="Điều hướng cuối trang">{navItems.map(([label,url])=><Link key={url} href={go(url)}>{label}</Link>)}</nav></div></footer>
  </div>;
 }

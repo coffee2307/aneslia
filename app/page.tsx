@@ -41,7 +41,7 @@ export default function HomePage(){
   <ServiceTicker/>
 
 
-  <section className="athena-home-pricing" aria-labelledby="home-price-title"><div className="container"><div className="home-pricing-heading"><h2 id="home-price-title">Bảng giá website</h2><p>Chọn theo nhu cầu. Thanh toán sau bàn giao.</p></div><WebsitePackageCards/><Link href="/pricing#so-sanh-goi" className="athena-hero-contact">So sánh các gói và chi phí →</Link></div></section>
+  <section className="athena-home-pricing" aria-labelledby="home-price-title"><div className="container"><div className="home-pricing-heading"><h2 id="home-price-title">Bảng giá website</h2><p>Chọn theo nhu cầu. Thanh toán sau bàn giao.</p></div><WebsitePackageCards/><Link href="/pricing#so-sanh-goi" className="athena-hero-contact">So sánh các gói và chi phí <svg className="athena-arrow-icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{display:"inline-block",verticalAlign:"-.16em",flexShrink:0}}><path d="M5 12h14m-6-6 6 6-6 6"/></svg></Link></div></section>
   <StudioCampaigns/>
   <HomeTemplateShowcase/>
   <section id="giai-phap" className="dna-home-services" aria-labelledby="solutions-title">
@@ -59,7 +59,7 @@ export default function HomePage(){
    </div>
    <div className="method-grid">{steps.map(step=><div className="method-item reveal" key={step.number}><div className="method-line"/><h3>{step.title}</h3><p>{step.detail}</p></div>)}</div>
    <div className="client-process-cta">
-    <Link href="/process" className="athena-hero-contact">Xem chi tiết quy trình bàn giao →</Link>
+    <Link href="/process" className="athena-hero-contact">Xem chi tiết quy trình bàn giao <svg className="athena-arrow-icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{display:"inline-block",verticalAlign:"-.16em",flexShrink:0}}><path d="M5 12h14m-6-6 6 6-6 6"/></svg></Link>
    </div>
   </div></section>
 

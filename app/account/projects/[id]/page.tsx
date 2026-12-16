@@ -62,7 +62,7 @@ export default async function ProjectDetail({params,searchParams}:Props){
     <input type="hidden" name="id" value={id}/><label>Trạng thái<select name="status" defaultValue={project.status}>{Object.entries(projectStatus).map(([k,v])=><option value={k} key={k}>{v}</option>)}</select></label>
     <button className="pill-link pill-dark" type="submit">Cập nhật dự án </button></form></div>}
   </>}
-  <div className="ops-bottom-link"><Link href="/account/projects">← Tất cả dự án</Link></div>
+  <div className="ops-bottom-link"><Link href="/account/projects"><svg className="athena-arrow-icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{display:"inline-block",verticalAlign:"-.16em",flexShrink:0}}><path d="M19 12H5m6-6-6 6 6 6"/></svg> Tất cả dự án</Link></div>
   {messageFromNotice(notice)&&<span className="sr-only">{messageFromNotice(notice)}</span>}
  </OperationsShell>;
 }

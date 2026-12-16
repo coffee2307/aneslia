@@ -40,7 +40,7 @@ export function SoraLivingCover({images,workHref}:{images:string[];workHref:stri
    <div className={s.issueTop}><span>STUDIO THIẾT KẾ ĐỘC LẬP</span><span>ẤN BẢN 01 — 2026</span></div>
    <h1><span>Logo.</span><br/><em>Website.</em><br/>Hình ảnh.</h1>
    <p>SORA xây dựng nhận diện, website và hình ảnh chiến dịch từ một câu hỏi: thương hiệu cần nói điều gì, với ai và bằng cách nào?</p>
-   <div className={s.livingActions}><Link href={workHref} className={s.livingPrimary}>Khám phá dự án </Link><a href="#sora-manifesto" className={s.livingSecondary}>Cách chúng tôi làm việc <span aria-hidden="true">↓</span></a></div>
+   <div className={s.livingActions}><Link href={workHref} className={s.livingPrimary}>Khám phá dự án </Link><a href="#sora-manifesto" className={s.livingSecondary}>Cách chúng tôi làm việc <span aria-hidden="true"><svg className="athena-arrow-icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{display:"inline-block",verticalAlign:"-.16em",flexShrink:0}}><path d="M12 5v14m-6-6 6 6 6-6"/></svg></span></a></div>
    <div className={s.livingPagePicker} role="group" aria-label="Thay đổi trang bìa">
     {pages.map((p,i)=><button key={p.eyebrow} type="button" aria-label={"Xem "+p.eyebrow} aria-pressed={page===i} onClick={()=>setPage(i)}><span>0{i+1}</span><i/></button>)}
     <span className={s.livingHint}>Chọn loại thiết kế</span>
