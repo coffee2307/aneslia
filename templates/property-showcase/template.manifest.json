@@ -1,10 +1,10 @@
 {
   "slug": "property-showcase",
-  "name": "Bất động sản cao cấp",
+  "name": "Meridian Estates",
   "layout": "structured",
   "originalDemo": "/template-demos/property-showcase",
-  "status": "standalone-baseline-extraction",
-  "fidelity": "original bespoke demos require visual parity review",
+  "status": "implemented-meridian-demo",
+  "fidelity": "Reference imagery and illustrative architecture; standalone routes browser-tested",
   "license": {
     "name": "startbootstrap-business-casual",
     "url": "https://github.com/StartBootstrap/startbootstrap-business-casual",

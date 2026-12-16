@@ -8,7 +8,7 @@
   "hospitality-booking": "1d64a19bd79c2be2",
   "architecture-studio": "272e24e111ba331c",
   "wellness-clinic": "82ea29c0bf6edacd",
-  "property-showcase": "dd028fcf6cd6de7c",
+  "property-showcase": "e6f3c5bcf33b8c32",
   "education-platform": "64aa399917a7365b",
   "pet-store": "82a4308df31c1a16",
   "auto-showroom": "3dfad7bd780bf842",
@@ -38,13 +38,15 @@
   "pet-store-en": "45a3e41f41981227",
   "wellness-clinic-vi": "901c690d0e3f6457",
   "wellness-clinic-en": "5cdaab4c19970f1c",
-  "property-showcase-vi": "dd028fcf6cd6de7c",
-  "property-showcase-en": "9cd2186baee3f7b5",
+  "property-showcase-vi": "e6f3c5bcf33b8c32",
+  "property-showcase-en": "69ada6e16978cea7",
   "education-platform-vi": "64aa399917a7365b",
   "education-platform-en": "acef4226b7e30b20",
   "construction-firm-vi": "934dee58e1be1a8c",
   "construction-firm-en": "e75250c17ac598dc",
   "mellow-cafe-vi": "625c4af355317353",
   "mellow-cafe": "625c4af355317353",
-  "mellow-cafe-en": "5760cdd73e2f9d1b"
+  "mellow-cafe-en": "5760cdd73e2f9d1b",
+  "property-showcase-vi-webp": "f827cad75b307ea0",
+  "property-showcase-en-webp": "792af5e308f2a227"
 }

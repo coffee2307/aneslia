@@ -565,12 +565,12 @@
   },
   {
     "slug": "property-showcase",
-    "title": "Bất động sản cao cấp",
+    "title": "Meridian Estates — Bất động sản cao cấp",
     "category": "Bất động sản",
     "industry": "Bất động sản",
-    "style": "Quiet Luxury",
+    "style": "Architectural / Institutional Luxury",
     "purpose": "Giới thiệu dự án, tiện ích và nhận yêu cầu xem nhà",
-    "description": "Cách trình bày bất động sản theo từng không gian, bản đồ tiện ích và thông tin có thể so sánh.",
+    "description": "Meridian Estates — trải nghiệm bất động sản cao cấp với sáu hồ sơ, Villa Sera, hành trình kiến trúc, công cụ đầu tư và thư mời tham quan minh họa.",
     "variant": "property",
     "tags": [
       "Real Estate",
@@ -586,12 +586,12 @@
       "Liên hệ"
     ],
     "features": [
-      "Lọc căn theo diện tích và mức giá",
-      "Thư viện ảnh công trình",
-      "Đăng ký lịch tham quan mô phỏng",
-      "Website demo nhiều trang với điều hướng desktop/mobile",
-      "Trang chi tiết, biểu mẫu tương tác và footer đầy đủ",
-      "Trải nghiệm trong popup hoặc mở toàn màn hình"
+      "Lối vào chìa khóa và điều hướng thang máy",
+      "Sáu bất động sản, bộ lọc, danh sách lưu",
+      "Villa Sera: ngày–đêm, gallery, mặt bằng SVG",
+      "Biểu đồ minh họa và máy tính khoản vay",
+      "Đặt lịch demo, thư mời và lịch ICS",
+      "Giao diện song ngữ desktop/mobile"
     ],
     "modules": [
       "content",
