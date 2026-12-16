@@ -13,20 +13,20 @@ for(const width of [320,390,428]){
   try{
    await page.goto(origin+"/template-demos/creative-studio",{waitUntil:"domcontentloaded",timeout:15000});
    const host=page.locator('[data-athena-demo-info="creative-studio"]');
-   await host.locator(".athena-demo-float-panel").waitFor({state:"visible"});
+   await host.locator(".asi-panel").waitFor({state:"visible"});
    assert.equal(await page.getByText("KÉO ẢNH ĐỂ ĐỔI TRANG / HOẶC CHẠM NÚT").count(),0);
    assert.equal(await page.locator('[aria-label="Trang bìa trước"]').count(),0);
    assert.equal(await page.locator('[aria-label="Trang bìa tiếp theo"]').count(),0);
    assert.equal(await page.locator('[aria-label="Thay đổi trang bìa"] button').count(),3);
-   assert.equal(await host.locator('.athena-demo-float-toggle svg').count(),1);
-   await host.locator('.athena-demo-float-toggle').click();
-   await host.locator('.athena-demo-float-handle').waitFor({state:"visible"});
-   assert.equal(await host.getAttribute("class"),"athena-demo-float is-collapsed");
-   assert.equal(await host.locator('.athena-demo-float-panel').getAttribute("aria-hidden"),"true");
-   assert.equal(await host.locator('.athena-demo-float-handle svg path[d="M10.8 7.8v6"]').count(),1);
-   await host.locator('.athena-demo-float-handle').click();
-   await host.locator('.athena-demo-float-panel').waitFor({state:"visible"});
-   assert.equal(await host.locator('.athena-demo-float-panel').getAttribute("aria-hidden"),"false");
+   assert.equal(await host.locator('.asi-toggle svg').count(),1);
+   await host.locator('.asi-toggle').click();
+   await host.locator('.asi-handle').waitFor({state:"visible"});
+   assert.equal(await host.getAttribute("class"),"athena-static-info asi-ready");
+   assert.equal(await host.locator('.asi-panel').getAttribute("aria-hidden"),"true");
+   assert.equal(await host.locator('.asi-handle svg path[d="M10 7v6"]').count(),1);
+   await host.locator('.asi-handle').click();
+   await host.locator('.asi-panel').waitFor({state:"visible"});
+   assert.equal(await host.locator('.asi-panel').getAttribute("aria-hidden"),"false");
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   }finally{await page.close()}
  });
@@ -72,12 +72,12 @@ await check("Digital Creators uses same smooth zoom icons",async()=>{
  try{
   await page.goto(origin+"/immersive/digital-creators/index.html",{waitUntil:"domcontentloaded"});
   const host=page.locator('[data-athena-demo-info="digital-creators"]');
-  await host.locator(".athena-demo-float-panel").waitFor({state:"visible"});
-  await host.locator(".athena-demo-float-toggle").click();
-  await host.locator(".athena-demo-float-handle").waitFor({state:"visible"});
-  assert.equal(await host.locator(".athena-demo-float-panel").getAttribute("aria-hidden"),"true");
-  await host.locator(".athena-demo-float-handle").click();
-  await host.locator(".athena-demo-float-panel").waitFor({state:"visible"});
+  await host.locator(".asi-panel").waitFor({state:"visible"});
+  await host.locator(".asi-toggle").click();
+  await host.locator(".asi-handle").waitFor({state:"visible"});
+  assert.equal(await host.locator(".asi-panel").getAttribute("aria-hidden"),"true");
+  await host.locator(".asi-handle").click();
+  await host.locator(".asi-panel").waitFor({state:"visible"});
  }finally{await page.close()}
 });
 await browser.close();

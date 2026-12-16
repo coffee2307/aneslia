@@ -29,7 +29,7 @@ for(const [width,height] of sizes.filter(([w])=>!process.env.SHOWROOM_QA_WIDTHS|
   const response=await page.goto(root,{waitUntil:"load",timeout:45000});assert(response?.status()===200,"HTTP "+response?.status());
   await ready(page);
   const floatingInfo=page.locator('[data-athena-demo-info="auto-showroom"]');
-  const floatingHandle=floatingInfo.locator(".athena-demo-float-handle");
+  const floatingHandle=floatingInfo.locator(".asi-handle");
   await floatingHandle.waitFor({state:"visible",timeout:12000});
   assert((await floatingInfo.getAttribute("class"))?.includes("is-collapsed"),"Immersive info must start collapsed");
   // The five camera controls are never covered by a non-dismissed info panel.
@@ -99,8 +99,8 @@ for(const [width,height] of sizes.filter(([w])=>!process.env.SHOWROOM_QA_WIDTHS|
   assert(ctaExposed,"Floating information obscures primary CTA");
   await cta.click();await page.waitForTimeout(1000);
   await floatingHandle.click();
-  await floatingInfo.locator(".athena-demo-float-panel").waitFor({state:"visible",timeout:8000});
-  await floatingInfo.locator(".athena-demo-float-toggle").click();
+  await floatingInfo.locator(".asi-panel").waitFor({state:"visible",timeout:8000});
+  await floatingInfo.locator(".asi-toggle").click();
   await floatingHandle.waitFor({state:"visible",timeout:8000});
   const afterCTA=await camera(page);assert(afterCTA.progress>.10,"CTA does not advance "+afterCTA.progress);
   assert(errors.length===0,"runtime errors "+errors.join(" | "));

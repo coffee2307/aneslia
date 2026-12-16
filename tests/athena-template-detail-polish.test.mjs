@@ -4,21 +4,21 @@ import {readFileSync} from "node:fs";
 const read=f=>readFileSync(f,"utf8");
 test("All hosted static demos and Next demos preserve a reachable minimizable Athena panel",()=>{
  const chrome=read("components/layout/SiteChrome.tsx"),popup=read("components/templates/TemplateExperienceInfo.tsx"),shared=read("public/athena-demo-info.js");
- for(const [dir,slug] of Object.entries({"qrio":"saas-product","digital-creators":"digital-creators","an-nhien":"wellness-clinic","my-kayyy":"modern-corporate","sora":"creative-studio","velar":"auto-showroom"})){
+ for(const [dir,slug] of Object.entries({"qrio":"saas-product","digital-creators":"digital-creators","an-nhien":"wellness-clinic","my-kayyy":"modern-corporate","sora":"creative-studio","velar":"auto-showroom","mellow":"mellow-cafe"})){
   const html=read("public/immersive/"+dir+"/index.html");
-  assert.match(html,/athena-demo-info-data\.js/);assert.match(html,/athena-demo-info\.css/);
+  assert.doesNotMatch(html,/athena-demo-info-data\.js/);
   assert.ok(html.includes('src="/athena-demo-info.js" data-slug="'+slug+'"'));
   assert.doesNotMatch(html,/athena-(qrio|digital)-demo-info\.js/);
  }
  assert.match(read("public/immersive/qrio/home.html"),/athena-demo-info\.js/);
  assert.match(chrome,/TemplateExperienceInfo slug=/);
- assert.match(popup,/window\.sessionStorage\.getItem\(key\)!=="collapsed"/);
- assert.match(popup,/toggle\(false\)/);assert.match(popup,/toggle\(true\)/);
+ assert.match(popup,/AthenaDemoInfo\?\.mount/);
+ assert.match(popup,/AthenaDemoInfo\?\.unmount/);
  assert.match(shared,/window\.self!==window\.top/);
  assert.match(shared,/q\.get\("embed"\)==="1"/);
  assert.match(shared,/update\(false,true\)/);assert.match(shared,/update\(true,true\)/);
  assert.match(shared,/sessionStorage\.getItem\(key\)!=="collapsed"/);
- assert.match(shared,/entry\.price/);
+ assert.match(shared,/entry\.price/);assert.match(shared,/attachShadow/);assert.match(shared,/\/api\/template-info/);assert.match(read("app/api/template-info/route.ts"),/t\.estimatedPrice/);
 });
 test("Close X is borderless and MỘC/Poppy add strokes are centered",()=>{
  const modal=read("app/template-revamp.css");

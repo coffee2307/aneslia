@@ -1,0 +1,14 @@
+/* Digital Creators-only mobile adjustments. */
+@media(max-width:360px){
+ body:has(.dc-constellation-toggle) .nav-actions{transform:translateX(-8px)}
+ body:has(.dc-constellation-toggle) .motion-overline{max-width:calc(100vw - 24px)}
+ body:has(.dc-constellation-toggle) .rubik-halo{max-width:calc(100vw - 18px)}
+ body:has(.dc-constellation-toggle) .lab-ruler-top{max-width:calc(100vw - 50px);overflow:hidden}
+}
+body:has(.dc-constellation-toggle) .theme-toggle{min-width:44px;min-height:44px}
+
+/* Final narrow-device containment for the independent Digital Creators experience. */
+@media(max-width:360px){
+ html:has(.dc-constellation-toggle),body:has(.dc-constellation-toggle){overflow-x:clip}
+ body:has(.dc-constellation-toggle) .nav-actions{transform:translateX(-20px)!important}
+}

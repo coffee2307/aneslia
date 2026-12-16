@@ -13,17 +13,17 @@ try{
     await page.goto(origin+"/services/web-development/templates",{waitUntil:"domcontentloaded"});
     await page.locator(".template-card-preview").first().click();
     await page.waitForURL("**/template-demos/creative-studio",{timeout:15000});
-    await page.locator('[data-athena-demo-info="creative-studio"] .athena-demo-float-panel').waitFor({state:"visible",timeout:12000});
+    await page.locator('[data-athena-demo-info="creative-studio"] .asi-panel').waitFor({state:"visible",timeout:12000});
     const widget=page.locator('[data-athena-demo-info="creative-studio"]');
     assert.equal(await page.locator(".template-demo-modal[open]").count(),0);
     const size=await widget.boundingBox();
     assert(size&&size.x>=0&&size.x+size.width<=width+2);
-    await widget.locator(".athena-demo-float-toggle").click();
-    assert.equal(await widget.locator(".athena-demo-float-handle").count(),1);
+    await widget.locator(".asi-toggle").click();
+    assert.equal(await widget.locator(".asi-handle").count(),1);
     await page.goto(origin+"/template-demos/creative-studio/work",{waitUntil:"domcontentloaded"});
-    await widget.locator(".athena-demo-float-handle").waitFor({state:"visible",timeout:10000});
-    await widget.locator(".athena-demo-float-handle").click();
-    assert.equal(await widget.locator(".athena-demo-float-panel").count(),1);
+    await widget.locator(".asi-handle").waitFor({state:"visible",timeout:10000});
+    await widget.locator(".asi-handle").click();
+    assert.equal(await widget.locator(".asi-panel").count(),1);
    }finally{await page.close()}
   });
  }
@@ -45,9 +45,9 @@ try{
   const page=await browser.newPage({viewport:{width:1440,height:900}});
   try{
    await page.goto(origin+"/template-demos/modern-corporate",{waitUntil:"domcontentloaded"});
-   await page.locator('[data-athena-demo-info="modern-corporate"] .athena-demo-float-panel').waitFor({state:"visible"});
-   await page.locator(".athena-demo-float-toggle").click();
-   assert.equal(await page.locator(".athena-demo-float-handle").count(),1);
+   await page.locator('[data-athena-demo-info="modern-corporate"] .asi-panel').waitFor({state:"visible"});
+   await page.locator(".asi-toggle").click();
+   assert.equal(await page.locator(".asi-handle").count(),1);
   }finally{await page.close()}
  });
  await check("embedded demo has no widget",async()=>{
@@ -63,9 +63,9 @@ try{
   try{
    const r=await page.goto(origin+"/immersive/digital-creators/index.html",{waitUntil:"domcontentloaded",timeout:20000});
    assert.equal(r?.status(),200);
-   await page.locator('[data-athena-demo-info="digital-creators"] .athena-demo-float-panel').waitFor({state:"visible",timeout:12000});
-   await page.locator(".athena-demo-float-toggle").click();
-   assert.equal(await page.locator('[data-athena-demo-info="digital-creators"] .athena-demo-float-handle').count(),1);
+   await page.locator('[data-athena-demo-info="digital-creators"] .asi-panel').waitFor({state:"visible",timeout:12000});
+   await page.locator(".asi-toggle").click();
+   assert.equal(await page.locator('[data-athena-demo-info="digital-creators"] .asi-handle').count(),1);
   }finally{await page.close()}
  });
  await check("all 15 demos respond",async()=>{

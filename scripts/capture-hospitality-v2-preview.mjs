@@ -16,7 +16,7 @@ try{
   heading:document.querySelector("#hospitality-content h1")?.textContent?.trim(),
   overflow:document.documentElement.scrollWidth-innerWidth,
   broken:[...document.images].filter(img=>{const r=img.getBoundingClientRect();return r.top<innerHeight&&img.complete&&!img.naturalWidth}).length,
-  floating:document.querySelectorAll(".athena-demo-float.is-expanded").length
+  floating:document.querySelectorAll(".athena-static-info.is-expanded").length
  }));
  assert(info.heading&&info.overflow<=3&&info.broken===0&&info.floating===0,JSON.stringify(info));
  const png=await page.screenshot({type:"png",animations:"disabled",timeout:30000});

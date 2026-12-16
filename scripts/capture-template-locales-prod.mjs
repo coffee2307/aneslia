@@ -91,7 +91,7 @@ async function processNext(){
     await page.waitForTimeout(300);
    }
    // The cover must show the template itself, never Athena preview controls.
-   await page.addStyleTag({content:".athena-demo-float,.athena-demo-info,.athena-demo-float-handle{display:none!important}"});
+   await page.addStyleTag({content:".athena-static-info,.athena-demo-info,.asi-handle{display:none!important}"});
    const state=await page.evaluate(()=>{
     const main=document.querySelector(".template-demo-main")||document.querySelector("#root")||document.body;
     const walker=document.createTreeWalker(main,NodeFilter.SHOW_TEXT);let n;const visible=[];

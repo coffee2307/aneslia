@@ -16,7 +16,7 @@ for(const slug of ["campaign-landing","saas-product"]){
   const state=await page.evaluate(()=>({
    heading:document.querySelector("main h1")?.innerText||null,
    overflow:document.documentElement.scrollWidth-innerWidth,
-   overlays:document.querySelectorAll(".athena-demo-float.is-expanded").length,
+   overlays:document.querySelectorAll(".athena-static-info.is-expanded").length,
    broken:[...document.images].filter(x=>x.complete&&!x.naturalWidth).map(x=>x.getAttribute("src")),
   }));
   if(!state.heading||state.overflow>3||state.overlays||state.broken.length)throw Error("Unclean screenshot "+JSON.stringify(state));

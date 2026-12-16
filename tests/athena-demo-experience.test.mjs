@@ -29,10 +29,10 @@ test("desktop modal controls and sidebar remain unchanged",()=>{
 });
 test("Digital Creators standalone demo restores information overlay, excluding iframe previews",()=>{
  const html=read("public/immersive/digital-creators/index.html");
- const js=read("public/athena-digital-demo-info.js");
+ const js=read("public/athena-demo-info.js");
  const css=read("public/athena-demo-info.css");
- assert.match(html,/athena-demo-info\.css/);
- assert.match(html,/athena-digital-demo-info\.js/);
+ assert.match(js,/style.href="\/athena-demo-info\.css"/);
+ assert.match(html,/athena-demo-info\.js/);
  assert.match(js,/window\.self!==window\.top/);
  assert.doesNotMatch(js,/get\("athenaInfo"\)/);
  assert.match(js,/sessionStorage\.getItem\(key\)!=="collapsed"/);
@@ -43,13 +43,13 @@ test("Digital Creators standalone demo restores information overlay, excluding i
 
 test("Zoom controls and CSS animation replace three dots on all demos",()=>{
  const widget=read("components/templates/TemplateExperienceInfo.tsx");
- const digital=read("public/athena-digital-demo-info.js");
+ const digital=read("public/athena-demo-info.js");
  const css=read("public/athena-demo-info.css");
- assert.match(widget,/<ZoomIcon out\/>/);
- assert.match(widget,/<ZoomIcon\/>/);
+ assert.match(widget,/AthenaDemoInfo\?\.mount/);
+ assert.match(digital,/asi-handle/);
  assert.doesNotMatch(widget,/•••/);
- assert.match(widget,/inert=\{!expanded\}/);
- assert.match(digital,/const lens=/);
+ assert.match(digital,/panel\.inert=!next/);
+ assert.match(digital,/asi-toggle/);
  assert.doesNotMatch(digital,/•••/);
  assert.match(css,/transition:opacity/);
  assert.match(css,/prefers-reduced-motion:reduce/);
