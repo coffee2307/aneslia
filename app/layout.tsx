@@ -1,3 +1,4 @@
+import "@/public/athena-template-motion.css";
 import "@/public/athena-label-cleanup.css";
 import Script from "next/script";
 import type { Metadata, Viewport } from "next";
@@ -91,5 +92,5 @@ export const metadata: Metadata = {
 };
 export const viewport: Viewport = { themeColor: "#ffffff", width: "device-width", initialScale: 1 };
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="vi"><body><Script src="/athena-label-cleanup.js" strategy="afterInteractive"/><a className="skip-link" href="#main-content">Chuyển tới nội dung chính</a><SiteChrome>{children}</SiteChrome></body></html>;
+  return <html lang="vi"><body><Script src="/athena-template-motion.js" strategy="afterInteractive"/><Script src="/athena-label-cleanup.js" strategy="afterInteractive"/><a className="skip-link" href="#main-content">Chuyển tới nội dung chính</a><SiteChrome>{children}</SiteChrome></body></html>;
 }
