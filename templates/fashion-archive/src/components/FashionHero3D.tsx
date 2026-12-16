@@ -40,7 +40,7 @@ export default function FashionHero3D({modelBase,collectionUrl}:Props){
   let destroyed=false,renderer:THREE.WebGLRenderer|null=null,raf=0;
   let deadline=0,failed=false;
   const fallback=()=>{if(destroyed||failed)return;failed=true;window.clearTimeout(deadline);cancelAnimationFrame(raf);setStatus("unavailable");setEnabled(false);};
-  const armDeadline=()=>{window.clearTimeout(deadline);deadline=window.setTimeout(fallback,10000);};
+  const armDeadline=()=>{window.clearTimeout(deadline);deadline=window.setTimeout(fallback,30000);};
   armDeadline();
   let observer:IntersectionObserver|null=null,resize:ResizeObserver|null=null;
   let loaderDispose:(()=>void)|null=null;

@@ -313,3 +313,5 @@
 /* V20: independent composition and interaction polish. */
 .lookFrame{overflow:hidden}.lookFrame img{transition:scale .5s cubic-bezier(.2,.7,.3,1)}.lookMeta{padding-block:12px}.filters button{min-height:44px}.detailThumbs button{transition:border-color .2s,opacity .2s}@media(hover:hover){.lookFrameLink:hover .lookFrame img{scale:1.035}}
 @media(prefers-reduced-motion:reduce){ .root :is(img,button,a){transition:none!important}}
+
+.root{--paper:#E4DED3;--ink:#1B1815;--copper:#8A0B12;--gold:#8A0B12;--muted:#5E574F}.root :where(a,button,input,textarea):focus-visible{outline-color:#8A0B12}.topIndex{background:#1B1815}.header{background:#E4DED3}.logoDot{color:#8A0B12}.footer{background:#1B1815}.root .headAction{background:#8A0B12;color:#FBF5EE}.root .lookFrame{background:#C9C3B8}

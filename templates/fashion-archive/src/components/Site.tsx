@@ -2,7 +2,8 @@
 import Link from "next/link";
 import {useEffect,useState} from "react";
 import site from "../data/site.json";
-import FashionHero3D from "./FashionHero3D";
+import EditorialLetter from "./EditorialLetter";
+import FashionBag from "./FashionBag";
 import s from "./runway-sovereign.module.css";
 
 type Section="home"|"work"|"services"|"about"|"contact"|"detail";
@@ -54,34 +55,10 @@ export function Site({section="home",itemIndex=1,basePath="",assetBase=""}:{sect
 
 
 
+ if(section==="home")return <div className={s.root} id="fashion-archive-top"><EditorialLetter basePath={basePath} assetBase={assetBase} media={media}/><FashionBag basePath={basePath}/></div>;
  return <div className={s.root} id="fashion-archive-top">
   {storyMenu}
   <main>
-   {section==="home"&&<>
-    <link rel="preload" href={assetBase+"/models/pose-floor-fast.glb"} as="fetch" crossOrigin="anonymous" fetchPriority="high"/>
-    <FashionHero3D modelBase={assetBase+"/models"} collectionUrl={go("/work")}/>
-    <section className={s.collectionSection} id="fashion-collection">
-     <div className={s.sectionIntro}><span>THE EDITION</span><h2>THREE LOOKS.<br/><em>THREE WAYS TO SEE.</em></h2><p>Ba hướng thể hiện phom dáng, màu sắc và ánh sáng. Đây là các mẫu minh họa cho trải nghiệm website, không phải sản phẩm đang bán.</p></div>
-     <div className={s.collectionGrid}>{looks.map((look,i)=>card(look,i))}</div>
-     <div className={s.collectionBottom}><span>THE ARCHIVE / 001—003</span><Link href={go("/work")}>XEM TOÀN BỘ COLLECTION <span aria-hidden="true"></span></Link></div>
-    </section>
-    <section className={s.materialSection} aria-label="Khám phá chất liệu và phom dáng">
-     <div className={s.materialHeading}><span>THE OBSERVATION</span><h2>LOOK CLOSER<span>.</span></h2><p>Chọn một hướng quan sát để thay đổi hình ảnh và cách đọc chi tiết.</p></div>
-     <div className={s.materialWorkbench} data-dna04-artifact="fashion-archive-materialWorkbench">
-      <div className={s.materialControls} role="group" aria-label="Chọn khía cạnh cần quan sát">{materials.map((item,i)=><button key={item.name} type="button" aria-pressed={material===i} onClick={()=>setMaterial(i)}><small>{item.point}</small><strong>{item.name}</strong><span aria-hidden="true"></span></button>)}</div>
-      <div className={s.materialWindow} onPointerMove={e=>{if(e.pointerType==="mouse"){const box=e.currentTarget.getBoundingClientRect();setPointer({x:Math.round((e.clientX-box.left)/box.width*100),y:Math.round((e.clientY-box.top)/box.height*100)})}}} onPointerLeave={()=>setPointer({x:50,y:50})} style={{"--pointer-x":pointer.x+"%","--pointer-y":pointer.y+"%"} as React.CSSProperties}>
-       <img src={media[materials[material].image]} alt={"Ảnh minh họa quan sát "+materials[material].name} loading="lazy"/>
-       <div className={s.materialHighlight} aria-hidden="true"/>
-       <div className={s.materialLabel}><span>{materials[material].point}</span><h3>{materials[material].name}</h3><p>{materials[material].desc}</p></div>
-      </div>
-     </div>
-    </section>
-    <section className={s.atelierTeaser}>
-     <div className={s.atelierTeaserImage}><img src={media[0]} alt="Giá treo quần áo và những chất liệu thời trang, ảnh minh họa" loading="lazy"/><span>BEHIND THE FORM / 2026</span></div>
-     <div className={s.atelierTeaserText}><small>THE MAKING</small><h2>EVERY FORM<br/><em>BEGINS SOMEWHERE.</em></h2><p>Phom dáng, chất liệu và cách trình bày được phát triển qua từng bước. Xem một quy trình thiết kế mẫu dễ hiểu.</p><Link href={go("/services")}>ĐẾN ATELIER <span aria-hidden="true"></span></Link></div>
-    </section>
-    <section className={s.finalCampaign}><div className={s.finalCampaignVisual}><img src={media[2]} loading="lazy" alt="Hình ảnh campaign thời trang minh họa"/></div><div className={s.finalCampaignCopy}><small>AFTER THE LIGHT</small><h2>LET THE<br/><em>LOOK SPEAK.</em></h2><p>Khám phá bộ sưu tập theo phom dáng, chi tiết và cách phối đồ.</p><Link href={go("/work")}>KHÁM PHÁ COLLECTION <span aria-hidden="true"></span></Link></div><div className={s.finalCampaignLine} aria-hidden="true"/></section>
-   </>}
    {section==="work"&&<section className={s.archivePage}>
     <div className={s.subpageCover}><small>COLLECTION 01</small><h1>WEAR THE<br/><em>DIFFERENCE.</em></h1><div><p>Ba nghiên cứu hình ảnh về phong cách cá nhân. Hình ảnh dùng cho website mẫu; không phải hàng hóa đang mở bán.</p><span>LOOKBOOK</span></div></div>
     <div className={s.filters} role="group" aria-label="Lọc các look">{[["Tất cả","Tất cả"],["Phom dáng","SILHOUETTE"],["Màu sắc","COLOUR"],["Campaign","CAMPAIGN"]].map(([label,value])=><button key={value} type="button" aria-pressed={filter===value} onClick={()=>setFilter(value)}>{label}<span aria-hidden="true"></span></button>)}</div>
@@ -113,6 +90,7 @@ export function Site({section="home",itemIndex=1,basePath="",assetBase=""}:{sect
      <p className={s.contactPrivacy}>Đây là website mẫu. Không có hộp thư nhận yêu cầu hoặc hệ thống gửi tin nhắn thực tế.</p>
     </form>
    </section>}
+  <FashionBag basePath={basePath} product={section==="detail"?{id:itemIndex,name:chosen.title,image:media[chosen.image]}:undefined}/>
   </main>
   <footer className={s.footer}><div className={s.footerHeading}><span>{site.brand}</span><Link href={go("/")}>VỀ ĐẦU TRANG <svg className="athena-arrow-icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{display:"inline-block",verticalAlign:"-.16em",flexShrink:0}}><path d="M12 19V5m-6 6 6-6 6 6"/></svg></Link></div><div className={s.footerSignature}>FORM<span>.</span><br/><em>IN LIGHT</em></div><div className={s.footerBottom}><span>© 2026 · INDEPENDENT FASHION CONCEPT · ATHENA STUDIO</span><nav aria-label="Điều hướng cuối trang">{navItems.map(([label,url])=><Link key={url} href={go(url)}>{label}</Link>)}</nav></div></footer>
  </div>;

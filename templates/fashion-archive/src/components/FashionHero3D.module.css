@@ -70,3 +70,5 @@
 .photoFallback>span{position:absolute;bottom:12px;left:12px;background:#fff;color:#222;padding:6px 9px;font-size:11px}
 .fallbackAction{position:absolute;right:12px;bottom:12px;z-index:4;min-height:44px;padding:9px 15px;background:#fff;border:1px solid #222;color:#222;font:600 12px "Be Vietnam Pro",sans-serif;cursor:pointer}
 .modelStage[data-model-state="unavailable"],.modelStage[data-model-state="loading"]{cursor:default}
+
+.hero{--paper:#E4DED3;--ink:#1B1815;--accent:#8A0B12;min-height:0;background:var(--paper)}.heroGrid{padding:28px clamp(22px,4vw,60px);gap:28px}.copy h1{font-size:clamp(35px,4.1vw,62px);font-weight:500;letter-spacing:-.035em}.copy h1 em{color:#8A0B12}.copy p{font-weight:400;color:#5e574f}.index{color:#8a0b12}.primary{background:#8a0b12;border-radius:99px;box-shadow:none}.primary:hover{background:#6e070d}.secondary{color:#5e574f}.modelStage{background:#d8d0c3}.modelText strong{color:#1b1815}
