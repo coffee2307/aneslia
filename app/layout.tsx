@@ -77,6 +77,7 @@ import "@/app/athena-pricing-compact.css";
 import "@/app/template-library-v20.css";
 import "@/app/athena-interaction-v21.css";
 import "@/app/athena-polish-v22.css";
+import "@/app/athena-motion.css";
 
 fontAwesomeConfig.autoAddCss = false;
 

@@ -1,4 +1,5 @@
 "use client";
+import {MotionNumber} from "@/components/experience/MotionNumber";
 import {useState} from "react";
 import Link from "next/link";
 import {getTemplate,templates} from "@/lib/templates";
@@ -26,7 +27,7 @@ export function HomeTemplateShowcase(){
 
     <h2 id="home-demo-title">Website mẫu</h2>
     <p className="home-demo-lede">Chọn theo ngành nghề, xem demo và ngân sách tham khảo.</p>
-    <div className="home-demo-facts"><div><strong>{templates.length}</strong><span>Mẫu đa ngành</span></div><div><strong>{groups.length}</strong><span>Nhóm phong cách</span></div></div>
+    <div className="home-demo-facts"><div><strong><MotionNumber value={String(templates.length)}/></strong><span>Mẫu đa ngành</span></div><div><strong><MotionNumber value={String(groups.length)}/></strong><span>Nhóm phong cách</span></div></div>
     <Link href="/services/web-development/templates" className="home-demo-all">Xem toàn bộ {templates.length} mẫu <span aria-hidden="true">→</span></Link>
    </div>
    <div className="home-demo-content">

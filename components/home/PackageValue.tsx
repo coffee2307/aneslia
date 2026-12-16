@@ -1,4 +1,5 @@
 "use client";
+import {MotionNumber} from "@/components/experience/MotionNumber";
 import {useAthenaLanguage} from "@/components/i18n/AthenaLanguageProvider";
 import {localizedPackagePromotion,localizedPackageAmount,packageMerits} from "@/lib/package-merchandising";
 export function PackageCheck(){return <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.7"><path d="m3 8 3 3 7-7"/></svg>}
@@ -20,11 +21,11 @@ export function PackagePrice({id,price,compact=false}:{id:string;price:string;co
  const {language}=useAthenaLanguage();
  const from=price.startsWith("Từ "),monthly=price.endsWith("/tháng"),promotion=localizedPackagePromotion(id,price,language);
  const amount=localizedPackageAmount(id,price.replace(/^Từ /,"").replace(/\/tháng$/,""),language);
- if(compact)return <div className="package-price-block package-price-compact"><strong className="package-price-amount">{from&&<span className="package-price-prefix">Từ </span>}{amount}{monthly&&<span className="package-price-unit">/tháng</span>}</strong>{promotion&&<><div className="package-compact-reference"><span>{promotion.monthly?"Từ kỳ sau":"Giá sau ưu đãi"}</span><del>{promotion.standardPrice}</del></div><span className="package-savings">Tiết kiệm {promotion.savings}{monthly?" kỳ đầu":from?" ở mức khởi điểm":""}</span></>}</div>;
+ if(compact)return <div className="package-price-block package-price-compact"><strong className="package-price-amount">{from&&<span className="package-price-prefix">Từ </span>}<MotionNumber value={amount}/>{monthly&&<span className="package-price-unit">/tháng</span>}</strong>{promotion&&<><div className="package-compact-reference"><span>{promotion.monthly?"Từ kỳ sau":"Giá sau ưu đãi"}</span><del>{promotion.standardPrice}</del></div><span className="package-savings">Tiết kiệm {promotion.savings}{monthly?" kỳ đầu":from?" ở mức khởi điểm":""}</span></>}</div>;
  return <div className="package-price-block">
   <span className="package-price-caption">{promotion?(monthly?"Ưu đãi kỳ đầu":from?"Giá ưu đãi từ":"Giá ưu đãi khai trương"):from?"Phí triển khai từ":monthly?"Phí bảo trì":"Phí triển khai"}</span>
   {promotion&&<PackageOffer id={id} price={price}/>}
-  <strong className="package-price-amount">{amount}{monthly&&<span className="package-price-unit">/tháng</span>}</strong>
+  <strong className="package-price-amount"><MotionNumber value={amount}/>{monthly&&<span className="package-price-unit">/tháng</span>}</strong>
   {promotion&&<span className="package-savings">Tiết kiệm {promotion.savings}{monthly?" kỳ đầu":from?" ở mức giá khởi điểm":""}</span>}
  </div>;
 }

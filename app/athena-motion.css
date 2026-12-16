@@ -1,0 +1,41 @@
+
+/* Athena motion system, isolated from standalone template experiences. */
+.athena-site-shell .ath-motion-ready{opacity:.68;translate:0 20px;transition:opacity .75s cubic-bezier(.22,.75,.2,1),translate .85s cubic-bezier(.22,.75,.2,1);transition-delay:var(--ath-delay,0ms)}
+.athena-site-shell .ath-motion-ready.ath-motion-in{opacity:1;translate:0 0}
+.athena-site-shell .ath-motion-ready:focus-within{opacity:1;translate:none;transition-delay:0s}
+.athena-site-shell .ath-motion-ready:is(h1,h2,h3,p){translate:0 9px;opacity:.78}
+.athena-site-shell .ath-motion-ready.ath-motion-in:is(h1,h2,h3,p){translate:0 0;opacity:1}
+.athena-site-shell .ath-page-progress{position:absolute;inset:auto 0 0;height:2px;overflow:hidden;pointer-events:none;z-index:4}
+.athena-site-shell .ath-page-progress i{display:block;height:100%;background:#aa8b56;transform:scaleX(0);transform-origin:left}
+.athena-site-shell .dna-home-hero-copy>h1{animation:athHeroIn .85s cubic-bezier(.2,.75,.2,1) both}
+.athena-site-shell .dna-home-hero-copy>p{animation:athHeroIn .75s .12s both}
+.athena-site-shell .athena-hero-price{animation:athHeroIn .8s .2s both}
+.athena-site-shell .dna-hero-actions{animation:athHeroIn .8s .3s both}
+.athena-site-shell .athena-hero-windows-v24{animation:athHeroIn 1s .18s both;translate:0 var(--ath-parallax,0px)}
+.athena-site-shell .hero-window-content{animation:athWindowIn .6s cubic-bezier(.2,.75,.2,1) both}
+@keyframes athHeroIn{from{opacity:.45;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes athWindowIn{from{opacity:.3;translate:0 7px}to{opacity:1;translate:0 0}}
+.athena-site-shell .ath-number{display:inline-block;white-space:nowrap;font-variant-numeric:tabular-nums;line-height:1.12}
+.athena-site-shell .ath-number-visual{display:inline-flex;align-items:baseline;line-height:1em;font-size:inherit!important;color:inherit}
+.athena-site-shell .ath-digit{height:1em;display:inline-block;overflow:hidden;line-height:1em;vertical-align:baseline;width:1ch;font-size:inherit!important;contain:layout paint}
+.athena-site-shell .ath-digit-track{display:flex;flex-direction:column;line-height:1em;font-size:inherit!important}
+.athena-site-shell .ath-digit-track>span{display:block;height:1em;min-height:1em;flex:none;font:inherit!important;line-height:1em!important;color:inherit;text-align:center}
+.athena-site-shell .ath-digit-track.is-running{animation:athRoll cubic-bezier(.13,.7,.18,1) backwards}
+@keyframes athRoll{from{transform:translateY(0)}}
+.athena-site-shell .agency-service-menu[open] .agency-dropdown{animation:athMenuIn .3s cubic-bezier(.22,.75,.2,1) both}
+.athena-site-shell .agency-service-menu[open] .agency-dropdown>a,.athena-site-shell .agency-mobile-panel.is-open .agency-mobile-primary,.athena-site-shell .agency-mobile-panel.is-open .agency-mobile-service-group,.athena-site-shell .agency-mobile-panel.is-open .agency-mobile-contact{animation:athMenuIn .4s cubic-bezier(.22,.75,.2,1) both}
+.athena-site-shell .agency-mobile-panel.is-open .agency-mobile-primary:nth-child(2),.athena-site-shell .agency-service-menu[open] .agency-dropdown>a:nth-of-type(2){animation-delay:.045s}
+.athena-site-shell .agency-mobile-panel.is-open .agency-mobile-primary:nth-child(3),.athena-site-shell .agency-service-menu[open] .agency-dropdown>a:nth-of-type(3){animation-delay:.09s}
+.athena-site-shell .agency-mobile-panel.is-open .agency-mobile-primary:nth-child(4){animation-delay:.135s}
+.athena-site-shell .agency-mobile-panel.is-open .agency-mobile-service-group{animation-delay:.15s}
+@keyframes athMenuIn{from{opacity:0;translate:0 9px}to{opacity:1;translate:0 0}}
+.athena-site-shell .dna-button,.athena-site-shell .home-demo-visit,.athena-site-shell .agency-menu-toggle{transition:background .25s,color .25s,border-color .25s,scale .25s}
+.athena-site-shell :is(.dna-button,.home-demo-visit,.agency-menu-toggle):active{scale:.98}
+.athena-site-shell .home-demo-picture img,.athena-site-shell .dna-browser-preview img{transition:scale .7s cubic-bezier(.22,.75,.2,1)}
+@media(hover:hover) and (pointer:fine){.athena-site-shell .home-demo-card:hover .home-demo-picture img,.athena-site-shell .dna-service-card:hover .dna-browser-preview img{scale:1.035}.athena-site-shell :is(.home-demo-card,.dna-service-card,.athena-sales-package){transition:box-shadow .35s,border-color .35s,opacity .75s,translate .85s}.athena-site-shell :is(.home-demo-card,.dna-service-card,.athena-sales-package).ath-motion-in:hover{translate:0 -4px}.athena-site-shell .agency-desktop-nav>a{transition:color .2s}.athena-site-shell .home-demo-visit span,.athena-site-shell .dna-service-cta span,.athena-site-shell .package-card-cta span{display:inline-block;transition:translate .3s}.athena-site-shell :is(.home-demo-visit,.dna-service-cta,.package-card-cta):hover span{translate:4px 0}}
+.athena-site-shell .method-item.ath-motion-in .method-line{animation:athLineIn .8s cubic-bezier(.22,.75,.2,1) both;transform-origin:left}
+@keyframes athLineIn{from{scale:0 1}to{scale:1 1}}
+.athena-site-shell .studio-campaign-track{transition-timing-function:cubic-bezier(.22,.75,.2,1)}
+.athena-site-shell button,.athena-site-shell a{-webkit-tap-highlight-color:transparent}
+@media(max-width:760px){.athena-site-shell .ath-motion-ready{translate:0 12px;transition-duration:.6s}.athena-site-shell .ath-motion-ready.ath-motion-in{translate:0 0}.athena-site-shell .athena-hero-windows-v24{translate:none}}
+@media(prefers-reduced-motion:reduce){.athena-site-shell .ath-motion-ready,.athena-site-shell .ath-motion-in{opacity:1!important;translate:none!important;transition:none!important}.athena-site-shell :is(.dna-home-hero-copy>*,.athena-hero-windows-v24,.hero-window-content,.ath-digit-track,.agency-dropdown,.agency-dropdown>a,.agency-mobile-primary,.agency-mobile-service-group,.agency-mobile-contact,.method-line){animation:none!important;translate:none!important}.athena-site-shell .ath-page-progress{display:none}}
