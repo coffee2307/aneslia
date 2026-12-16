@@ -62,7 +62,7 @@ export default function FashionHero3D({modelBase,collectionUrl,onProgress}:Props
    if(destroyed)return;
    const gl=new T.WebGLRenderer({canvas:watchedCanvas,alpha:true,antialias:window.innerWidth>760,powerPreference:"low-power"});
    renderer=gl;
-   gl.outputColorSpace=T.SRGBColorSpace;
+   gl.setClearColor(0x000000,0);gl.outputColorSpace=T.SRGBColorSpace;
    gl.toneMapping=T.ACESFilmicToneMapping;
    gl.toneMappingExposure=1.13;
    const scene=new T.Scene();
@@ -120,14 +120,15 @@ export default function FashionHero3D({modelBase,collectionUrl,onProgress}:Props
    }
    const render=(timestamp:number)=>{
     raf=0;
-    if(destroyed||document.hidden||!isVisible)return;
+    if(destroyed||failed||document.hidden||!isVisible)return;
     const dt=frameBefore?Math.min((timestamp-frameBefore)/1000,.05):0;
     frameBefore=timestamp;
     // Clockwise viewed from the Z+ end: negative world-Z yaw.
-    if(!reduced&&objectLoaded&&!dragging&&timestamp>=freezeUntil){pivot.rotation.z-=dt*.28}
+    if(!reduced&&objectLoaded&&!dragging&&timestamp>=freezeUntil){pivot.rotation.z-=dt*.36}
     if(host.current)host.current.dataset.rotation=pivot.rotation.z.toFixed(4);
     gl.render(scene,camera);
-    // Render on demand; no idle turntable loop.
+    // Continue only while an actual model is visible and motion is permitted.
+    if(!reduced&&objectLoaded&&!destroyed&&!failed&&isVisible&&!document.hidden)raf=requestAnimationFrame(render);
    };
    syncLoop=()=>{
     cancelAnimationFrame(raf);raf=0;frameBefore=0;
@@ -176,7 +177,7 @@ export default function FashionHero3D({modelBase,collectionUrl,onProgress}:Props
     reduceQuery.removeEventListener("change",onReduce);
     draco?.dispose();
     for(const entry of cache.values())disposeScene(entry.group);
-    cache.clear();gl.dispose();gl.forceContextLoss();
+    cache.clear();gl.dispose();
    };
    fit();void preload();
   }
@@ -223,8 +224,8 @@ export default function FashionHero3D({modelBase,collectionUrl,onProgress}:Props
  return <section className={s.hero} aria-labelledby="fashion-hero-title" data-fashion-3d-hero>
   <div className={s.heroGrid}>
    <div className={s.copy}>
-    <div className={s.index}><span>ATELIER ARCHIVE</span><span>STUDY / 01—03</span></div>
-    <h1 id="fashion-hero-title">FORM<br/><em>IN MOTION.</em></h1>
+    <div className={s.index}><span>ORVANE</span><span>STUDY / 01—03</span></div>
+    <h2 id="fashion-hero-title">FORM<br/><em>IN MOTION.</em></h2>
     <p>Khám phá hình thể, tỷ lệ và phom dáng qua ba nghiên cứu thời trang trong không gian 3D.</p>
     <div className={s.actions}><Link href={collectionUrl} className={s.primary}>KHÁM PHÁ BỘ SƯU TẬP <span aria-hidden="true"></span></Link><a className={s.secondary} href="#fashion-collection">XEM CÁC LOOK <span aria-hidden="true"><svg className="athena-arrow-icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{display:"inline-block",verticalAlign:"-.16em",flexShrink:0}}><path d="M12 5v14m-6-6 6 6 6-6"/></svg></span></a></div>
     <div className={s.edition}><span>THREE FIGURES</span><span>ONE MOVING GALLERY</span></div>
@@ -239,12 +240,12 @@ export default function FashionHero3D({modelBase,collectionUrl,onProgress}:Props
       {status!=="ready"&&<div className={s.photoFallback}><img src={fallbackImage} alt="Ảnh lookbook minh họa" fetchPriority="high"/><span>Ảnh lookbook</span></div>}
       {enabled&&<canvas ref={canvas} className={s.canvas} style={{visibility:status==="ready"?"visible":"hidden"}} aria-label={MODELS[active].caption} role="img"/>}
       {status==="ready"&&<span className={s.dragHint}>Kéo ngang để xoay</span>}
-      {status==="loading"&&<button type="button" className={s.fallbackAction} onClick={()=>{setEnabled(false);setStatus("unavailable")}}>Xem ảnh</button>}
+      {status==="loading"&&<button type="button" className={s.fallbackAction} onClick={()=>{setEnabled(false);setStatus("unavailable");onProgress?.(0,true)}}>Xem ảnh</button>}
       {status==="unavailable"&&<button type="button" className={s.fallbackAction} onClick={()=>{setStatus("loading");setAttempt(v=>v+1);setEnabled(true)}}>Thử 3D</button>}
     </div>
     <div className={s.modelFooter}>
      <div className={s.modelText}><span>SCULPTURAL STUDIES / {MODELS[active].id.toUpperCase()}</span><strong>{MODELS[active].title}</strong><p>{MODELS[active].caption}</p></div>
-     <div className={s.controls} role="group" aria-label="Chọn mô hình 3D">{MODELS.map((model,index)=><button type="button" key={model.id} onClick={()=>choose(index)} aria-label={`Mô hình ${index+1}: ${model.caption}`} aria-pressed={active===index} disabled={status==="loading"} data-selected={active===index}><span/></button>)}</div>
+     <div className={s.controls} role="group" aria-label="Chọn mô hình 3D">{MODELS.map((model,index)=><button type="button" key={model.id} onClick={()=>choose(index)} aria-label={`Mô hình ${index+1}: ${model.caption}`} aria-pressed={active===index} disabled={status!=="ready"} data-selected={active===index}><span/></button>)}</div>
     </div>
     <div className={s.attribution}><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">Models: CC BY 4.0</a><a href="https://sketchfab.com/3d-models/woman-posing-sitting-on-the-floor-d2cb341b9ff44f04ac5cb92ad69a1161" target="_blank" rel="noopener noreferrer">Pose: ustunmesut0</a><a href="https://sketchfab.com/3d-models/woman-picking-flowers-low-poly-f39b34790d464ad7ae84f504413ffc60" target="_blank" rel="noopener noreferrer">Flowers: Fadly.W</a><a href="https://sketchfab.com/3d-models/graceful-squatting-female-2c75128e56224662a5f27d613dd0f505" target="_blank" rel="noopener noreferrer">Squatting: Fadly.W</a></div>
    </div>

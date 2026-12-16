@@ -24,7 +24,7 @@ const materials=[
  {name:"Ánh sáng",point:"LIGHT",image:3,desc:"Thay đổi hướng sáng để làm rõ màu sắc và cấu trúc của một look."}
 ];
 export function Site({section="home",itemIndex=1,basePath="",assetBase=""}:{section?:Section;itemIndex?:number;basePath?:string;assetBase?:string}){
- const [menu,setMenu]=useState(false);
+ const [menu,setMenu]=useState(false),[homeReady,setHomeReady]=useState(false);
  const [selected,setSelected]=useState(0);
  const [filter,setFilter]=useState("Tất cả");
  const [material,setMaterial]=useState(0);
@@ -34,20 +34,20 @@ export function Site({section="home",itemIndex=1,basePath="",assetBase=""}:{sect
  const [inquiry,setInquiry]=useState("");
  const [pointer,setPointer]=useState({x:50,y:50});
  const media=site.images.map(path=>assetBase+path);
- const go=(path:string)=>basePath+(path==="/"?"":path);
+ const go=(path:string)=>(basePath+(path==="/"?"":path))||"/";
  const chosen=looks[Math.max(0,(itemIndex-1)%looks.length)];
  const visibleLooks=looks.map((look,i)=>({look,index:i})).filter(({look})=>filter==="Tất cả"||look.kind===filter);
- useEffect(()=>{setMenu(false)},[section]);
+ useEffect(()=>{setMenu(false);setHomeReady(false)},[section]);
  useEffect(()=>{if(!menu)return;const close=(event:KeyboardEvent)=>{if(event.key==="Escape")setMenu(false)};window.addEventListener("keydown",close);return()=>window.removeEventListener("keydown",close)},[menu]);
  useEffect(()=>{setDetailImage(0)},[itemIndex]);
- const storyMenu=<><div className={s.topIndex}><span>{site.brand.toUpperCase()} / 2026</span><span>INDEPENDENT FASHION CONCEPT — DEMO</span></div><header className={s.header}>
-   <Link className={s.logo} href={go("/")}>{site.brand.split(" ")[0]} <em>{site.brand.split(" ").slice(1).join(" ")}</em><span className={s.logoDot}>.</span></Link>
-   <nav aria-label="Điều hướng chính">{navItems.map(([text,path])=><Link href={go(path)} key={path}>{text}</Link>)}</nav>
-   <Link className={s.headAction} href={go("/work")}>COLLECTION 01 <span aria-hidden="true"></span></Link>
+ const storyMenu=<div className={s.headerGroup} data-fashion-header inert={section==="home"&&!homeReady}><header className={s.header}>
+   <Link className={s.logo} href={go("/")} aria-label="ORVANE — Trang chủ"><img src={assetBase+"/orvane-logo.svg"} alt="ORVANE" width={112} height={35}/></Link>
+   <nav aria-label="Điều hướng chính">{navItems.map(([text,path])=><Link href={go(path)} key={path} aria-current={(section==="work"||section==="detail")&&path==="/work"||section==="services"&&path==="/services"||section==="about"&&path==="/about"||section==="contact"&&path==="/contact"?"page":undefined}>{text}</Link>)}</nav>
+   <div className={s.headTools}><button type="button" className={s.headBag} aria-label="Mở giỏ hàng" onClick={()=>window.dispatchEvent(new Event("orvane-demo-bag-open"))}><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></button><Link className={s.headAction} href={go("/work")}>COLLECTION 01</Link></div>
    <button className={s.hamburger} aria-expanded={menu} onClick={()=>setMenu(v=>!v)} aria-label={menu?"Đóng điều hướng":"Mở điều hướng"} type="button"><i/><i/><i/></button>
   </header>
   {menu&&<button className={s.menuScrim} type="button" aria-label="Đóng điều hướng" onClick={()=>setMenu(false)}/>}
-  <aside className={s.menuPanel} inert={!menu} aria-hidden={!menu}><div className={s.menuTitle}>{site.brand}</div>{navItems.map(([text,path],i)=><Link href={go(path)} onClick={()=>setMenu(false)} key={path}><small>0{i+1}</small>{text}<span aria-hidden="true"></span></Link>)}<button onClick={()=>setMenu(false)} type="button">ĐÓNG MENU ×</button></aside></>;
+  <aside className={s.menuPanel} inert={!menu} aria-hidden={!menu}><div className={s.menuTitle}>{site.brand}</div>{navItems.map(([text,path],i)=><Link href={go(path)} onClick={()=>setMenu(false)} key={path}><small>0{i+1}</small>{text}<span aria-hidden="true"></span></Link>)}<button onClick={()=>setMenu(false)} type="button">ĐÓNG MENU ×</button></aside></div>;
  const card=(look:typeof looks[number],index:number)=> <Link className={s.lookCard} data-dna04-artifact="fashion-archive-lookCard" href={go("/work/"+(index+1))} key={look.id}>
   <div className={s.lookFrame}><img src={media[look.image]} loading="lazy" alt={"Ảnh minh họa phong cách "+look.name}/><span>{look.kind}</span><div className={s.lookFrameLink} aria-hidden="true">XEM LOOK </div></div>
   <div className={s.lookMeta}><h3>{look.name}</h3><p>{look.desc}</p></div>
@@ -55,11 +55,12 @@ export function Site({section="home",itemIndex=1,basePath="",assetBase=""}:{sect
 
 
 
- if(section==="home")return <div className={s.root} id="fashion-archive-top"><EditorialLetter basePath={basePath} assetBase={assetBase} media={media}/><FashionBag basePath={basePath}/></div>;
+
  return <div className={s.root} id="fashion-archive-top">
   {storyMenu}
   <main>
-   {section==="work"&&<section className={s.archivePage}>
+   {section==="home"&&<EditorialLetter basePath={basePath} assetBase={assetBase} media={media} onEntered={setHomeReady}/>}
+{section==="work"&&<section className={s.archivePage}>
     <div className={s.subpageCover}><small>COLLECTION 01</small><h1>WEAR THE<br/><em>DIFFERENCE.</em></h1><div><p>Ba nghiên cứu hình ảnh về phong cách cá nhân. Hình ảnh dùng cho website mẫu; không phải hàng hóa đang mở bán.</p><span>LOOKBOOK</span></div></div>
     <div className={s.filters} role="group" aria-label="Lọc các look">{[["Tất cả","Tất cả"],["Phom dáng","SILHOUETTE"],["Màu sắc","COLOUR"],["Campaign","CAMPAIGN"]].map(([label,value])=><button key={value} type="button" aria-pressed={filter===value} onClick={()=>setFilter(value)}>{label}<span aria-hidden="true"></span></button>)}</div>
     <div className={s.collectionGrid}>{visibleLooks.map(({look,index})=>card(look,index))}</div>
@@ -78,7 +79,7 @@ export function Site({section="home",itemIndex=1,basePath="",assetBase=""}:{sect
    </section>}
    {section==="about"&&<section className={s.aboutPage}>
     <div className={s.subpageCover}><small>THE STORY</small><h1>AN ARCHIVE<br/><em>OF FORM.</em></h1><div><p>Không gian khám phá hình ảnh, ánh sáng và cách trình bày trang phục.</p><span>ABOUT · THE CONCEPT</span></div></div>
-    <div className={s.aboutGrid}><div><small>WHAT THIS IS</small><h2>ÁNH SÁNG LÀ CÁCH CHÚNG TÔI KỂ CHUYỆN.</h2><p>Atelier Archive là thương hiệu khái niệm trong thư viện Athena Studio. Mọi hình ảnh, collection và look ở đây được sử dụng để minh họa một website thời trang giàu tương tác.</p><p>Không có tuyên bố về khách hàng thật, sản phẩm đã sản xuất hay doanh thu bán hàng. Khi triển khai cho thương hiệu thực tế, hình ảnh và nội dung sẽ được thay bằng dữ liệu có quyền sử dụng.</p><Link href={go("/contact")}>TRAO ĐỔI VỀ THƯƠNG HIỆU <span aria-hidden="true"></span></Link></div><figure><img src={media[0]} alt="Quần áo trên giá treo, hình ảnh tham khảo"/><figcaption>VISUAL REFERENCE</figcaption></figure></div>
+    <div className={s.aboutGrid}><div><small>WHAT THIS IS</small><h2>ÁNH SÁNG LÀ CÁCH CHÚNG TÔI KỂ CHUYỆN.</h2><p>ORVANE là thương hiệu thời trang hư cấu được xây dựng riêng cho thư viện mẫu Athena Studio. Các thiết kế, hình ảnh và mô hình dùng để minh họa trải nghiệm, không phải sản phẩm đang được bán.</p><p>Không có tuyên bố về khách hàng thật, sản phẩm đã sản xuất hay doanh thu bán hàng. Khi triển khai cho thương hiệu thực tế, hình ảnh và nội dung sẽ được thay bằng dữ liệu có quyền sử dụng.</p><Link href={go("/contact")}>TRAO ĐỔI VỀ THƯƠNG HIỆU <span aria-hidden="true"></span></Link></div><figure><img src={media[0]} alt="Quần áo trên giá treo, hình ảnh tham khảo"/><figcaption>VISUAL REFERENCE</figcaption></figure></div>
    </section>}
    {section==="contact"&&<section className={s.contactPage}>
     <div className={s.contactLead}><small>{site.brand.toUpperCase()} / CONTACT</small><h1>LET'S MAKE<br/><em>IT VISIBLE.</em></h1><p>Chọn nội dung cần trao đổi. Website sẽ soạn thư nháp trên thiết bị của bạn, không gửi dữ liệu lên máy chủ.</p><div className={s.contactPicture}><img src={media[3]} alt="Ảnh thời trang minh họa"/></div></div>
@@ -90,8 +91,8 @@ export function Site({section="home",itemIndex=1,basePath="",assetBase=""}:{sect
      <p className={s.contactPrivacy}>Đây là website mẫu. Không có hộp thư nhận yêu cầu hoặc hệ thống gửi tin nhắn thực tế.</p>
     </form>
    </section>}
-  <FashionBag basePath={basePath} product={section==="detail"?{id:itemIndex,name:chosen.title,image:media[chosen.image]}:undefined}/>
+  <FashionBag basePath={basePath} locked={section==="home"&&!homeReady} product={section==="detail"?{id:itemIndex,name:chosen.title,image:media[chosen.image]}:undefined}/>
   </main>
-  <footer className={s.footer}><div className={s.footerHeading}><span>{site.brand}</span><Link href={go("/")}>VỀ ĐẦU TRANG <svg className="athena-arrow-icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{display:"inline-block",verticalAlign:"-.16em",flexShrink:0}}><path d="M12 19V5m-6 6 6-6 6 6"/></svg></Link></div><div className={s.footerSignature}>FORM<span>.</span><br/><em>IN LIGHT</em></div><div className={s.footerBottom}><span>© 2026 · INDEPENDENT FASHION CONCEPT · ATHENA STUDIO</span><nav aria-label="Điều hướng cuối trang">{navItems.map(([label,url])=><Link key={url} href={go(url)}>{label}</Link>)}</nav></div></footer>
+  <footer className={s.footer} inert={section==="home"&&!homeReady}><div className={s.footerHeading}><span>{site.brand}</span><Link href={go("/")} onClick={e=>{if(section==="home"){e.preventDefault();window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"})}}}>VỀ ĐẦU TRANG <svg className="athena-arrow-icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{display:"inline-block",verticalAlign:"-.16em",flexShrink:0}}><path d="M12 19V5m-6 6 6-6 6 6"/></svg></Link></div><div className={s.footerSignature}><img src={assetBase+"/orvane-logo.svg"} alt="ORVANE" width={600} height={187}/><p>Form, material and movement.</p></div><div className={s.footerBottom}><span>© 2026 · INDEPENDENT FASHION CONCEPT · ATHENA STUDIO</span><nav aria-label="Điều hướng cuối trang">{navItems.map(([label,url])=><Link key={url} href={go(url)}>{label}</Link>)}</nav></div></footer>
  </div>;
 }
