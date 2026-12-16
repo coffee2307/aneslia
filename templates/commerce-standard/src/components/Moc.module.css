@@ -214,3 +214,26 @@
 /* V20: independent composition and interaction polish. */
 .productWall{gap:clamp(12px,2vw,28px)}.tileImage img{transition:scale .4s cubic-bezier(.2,.7,.3,1)}.tileFoot{padding-block:13px}.tileAdd{transition:background .18s,color .18s}.detailForm{gap:16px}@media(hover:hover){.tile:hover .tileImage img{scale:1.03}}
 @media(prefers-reduced-motion:reduce){ .moc :is(img,button,a){transition:none!important}}
+
+/* MỘC editorial identity v4 */
+@font-face{font-family:"Bodoni Moda";font-style:normal;font-weight:400 600;font-display:block;src:url("./fonts/bodoni-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:"Bodoni Moda";font-style:normal;font-weight:400 600;font-display:block;src:url("./fonts/bodoni-normal-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:"Bodoni Moda";font-style:italic;font-weight:400 600;font-display:block;src:url("./fonts/bodoni-italic.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:"Bodoni Moda";font-style:italic;font-weight:400 600;font-display:block;src:url("./fonts/bodoni-italic-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:"Caveat Brush";font-style:normal;font-weight:400;font-display:block;src:url("./fonts/caveat-brush.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+
+.moc{--moc-paper:#f7f7f4;--moc-pink:#ef6f79;--moc-ink:#070707;background:#f7f7f4!important;color:#070707!important;font-family:"Bodoni Moda","Noto Serif",Georgia,serif!important;font-optical-sizing:auto}
+.moc :is(h1,h2,h3,p,small,span,strong,em,b,a,button,label,input,select,textarea,summary,figcaption,div){font-family:inherit!important}
+.moc :is(button,input,select,textarea,.browsePanel,.tileImage,.cartDrawer,.quick){border-radius:0!important;box-shadow:none!important}
+.moc .shippingNote{background:#f1f1ed;color:#070707;font-size:10px;font-weight:500;letter-spacing:.14em}
+.moc .storeHead{min-height:76px;height:76px;background:#f7f7f4;color:#070707;box-shadow:none;border-bottom:1px solid #07070733}
+.moc .wordmark{font-size:clamp(32px,4vw,58px);line-height:.95;font-weight:600}.moc .wordmark small{font-size:9px;letter-spacing:.12em}
+.moc .wordmark span{color:#070707}.moc .wordmark .brandDot{color:#ef6f79}
+.moc .leftNav a,.moc .support,.moc .secondary a{font-size:11px;font-weight:500;letter-spacing:.1em}.moc .secondary{background:#f1f1ed;border-color:#07070722;gap:clamp(12px,3vw,42px)}
+.moc .cartTrigger{border:1px solid #07070755;min-width:44px;min-height:44px}.moc .cartTrigger strong{background:#070707;color:white;border-radius:0}
+.moc .menuToggle i{background:#070707;height:1px}.moc .browsePanel,.moc .cartDrawer,.moc .quick{background:#f7f7f4;color:#070707}.moc .browsePanel nav a,.moc .browseClose{border-color:#07070744}.moc .browsePanel nav a:hover{background:#f3d6dc}.moc .overlay,.moc .menuOverlay{background:#07070799}
+.moc .productWall{gap:24px 15px}.moc .tileImage{background:#e7e7e4}.moc .tileImage img{mix-blend-mode:multiply}.moc .tileImage>span{background:#f7f7f4;color:#070707}.moc .tileFoot small{color:#525252;font-weight:500}.moc .tileFoot h3{font-size:clamp(19px,2vw,29px);font-weight:500}.moc .tileFoot p,.moc .price{color:#a83b4c;font-size:20px}.moc .tileAdd{border-color:#07070744;color:#070707}.moc .tileAdd:hover{background:#070707;color:white}
+.moc .shopHeading h1,.moc .careHero h1,.moc .storyWords h1,.moc .supportPage h1{font-weight:500;letter-spacing:-.045em}.moc .catalogTools button{border-color:#07070744}.moc .catalogTools button[aria-pressed="true"]{background:#070707;color:white}.moc .catalogTools,.moc .detailInfo{border-color:#07070744}
+.moc .careHero,.moc .supportPage form{background:#e4e5e0}.moc .careHero h1 em,.moc .storyWords h1 em,.moc .footerIntro em{color:#070707}.moc .buy,.moc .supportPage form button{background:#070707;color:#f7f7f4}.moc .keepShopping{border-color:#070707;color:#070707}
+.moc .shopFooter{background:#f3d6dc;color:#070707}.moc .footerIntro,.moc .bottom{border-color:#07070744}.moc .footerRows a,.moc .footerRows p{font-size:16px}.moc .footerRows b{font-weight:500;letter-spacing:.14em}.moc .supportPage textarea,.moc .supportPage select{border-color:#07070755}
+@media(max-width:700px){.moc .storeHead{height:66px;min-height:66px}.moc .wordmark{font-size:36px}.moc .wordmark small{font-size:7px}.moc .tileFoot p{font-size:17px}.moc .tileFoot h3{font-size:19px}.moc .productWall{gap:24px 10px}}

@@ -107,12 +107,12 @@
   },
   {
     "slug": "commerce-standard",
-    "title": "Cửa hàng trực tuyến",
+    "title": "MỘC — Vật dụng & nội thất",
     "category": "Thương mại điện tử",
     "industry": "Bán lẻ",
-    "style": "Minimalist",
+    "style": "Didone Editorial / Scroll-driven",
     "purpose": "Trưng bày sản phẩm và dẫn tới nền tảng thanh toán",
-    "description": "Một mặt tiền thương mại gọn, ưu tiên danh mục, hình ảnh sản phẩm và khả năng khám phá.",
+    "description": "Cửa hàng vật dụng nội thất với ba phân cảnh cuộn, ảnh tĩnh nghệ thuật, bộ sưu tập, bảng giá, giỏ hàng và tư vấn minh họa.",
     "variant": "commerce",
     "tags": [
       "E-commerce",
@@ -121,25 +121,25 @@
     ],
     "pages": [
       "Trang chủ",
-      "Cửa hàng",
+      "Menu / Cửa hàng",
       "Chi tiết sản phẩm",
-      "Bộ sưu tập",
+      "Bảng giá",
+      "Chất liệu & bảo quản",
       "Câu chuyện",
       "Liên hệ"
     ],
     "features": [
-      "Lưới sản phẩm linh hoạt",
-      "Trang chi tiết có thông tin rõ",
-      "Có thể kết nối Shopify hoặc backend riêng sau khi chốt phạm vi",
-      "Website demo nhiều trang với điều hướng desktop/mobile",
-      "Trang chi tiết, biểu mẫu tương tác và footer đầy đủ",
-      "Trải nghiệm trong popup hoặc mở toàn màn hình"
+      "Ba phân cảnh sticky và chuyển động theo cuộn",
+      "Ảnh sản phẩm hòa nền, typography Didone và phối màu blush",
+      "Danh mục lọc, xem nhanh, chi tiết và giỏ hàng",
+      "Bảng giá, câu chuyện, bảo quản, liên hệ và FAQ",
+      "Hỗ trợ responsive và giảm chuyển động"
     ],
     "modules": [
       "catalog",
       "commerce"
     ],
-    "version": "2.0.0",
+    "version": "4.0.0",
     "status": "interactive-demo",
     "compatibility": {
       "starter": "web-foundation@1",
