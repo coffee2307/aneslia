@@ -1,6 +1,8 @@
 "use client";
 import type {ReactNode} from "react";
 import {usePathname} from "next/navigation";
+import {MotionIntro} from "@/components/experience/MotionIntro";
+import {AdvancedMotion} from "@/components/experience/AdvancedMotion";
 import {StudioScrollEffects} from "@/components/experience/StudioScrollEffects";
 import {Navbar} from "@/components/layout/Navbar";
 import {AuthSessionProvider} from "@/components/auth/AuthSessionProvider";
@@ -27,7 +29,7 @@ export function SiteChrome({children}:{children:ReactNode}){
   <main key={pathname} id="main-content" className="athena-route-enter">{children}</main>
   <ContactDock/>
   <Footer/>
-  <StudioScrollEffects/>
+  <StudioScrollEffects/><AdvancedMotion/><MotionIntro/>
   </div>
  </AuthSessionProvider></AthenaLanguageProvider>;
 }

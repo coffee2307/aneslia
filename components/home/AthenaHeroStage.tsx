@@ -1,5 +1,6 @@
 "use client";
 import {useState} from "react";
+import {MotionLabel} from "@/components/experience/MotionLabel";
 import {LocalizedTemplateImage} from "@/components/templates/LocalizedTemplateImage";
 import {useAthenaLanguage} from "@/components/i18n/AthenaLanguageProvider";
 import Link from "next/link";
@@ -17,7 +18,7 @@ export function AthenaHeroStage(){
   <div className="hero-windows-stage" data-active={active}>
    {[previews[active],previews[1-active]].map((item,i)=><button key={i} type="button" className={"hero-preview-window "+(i===0?"is-primary":"is-secondary")} onClick={()=>i===1&&setActive(1-active)} aria-pressed={i===0} aria-label={(en?"Preview ":"Xem tr\u01b0\u1edbc ")+item.name}>
     <span key={item.slug} className="hero-window-content">
-     <span className="hero-window-chrome"><span className="hero-window-dots" aria-hidden="true"><i/><i/><i/></span><span className="hero-window-name">{item.name}</span><span className="hero-window-status" aria-hidden="true">{i===0?"\u25CF":"\u21C4"}</span></span>
+     <span className="hero-window-chrome"><span className="hero-window-dots" aria-hidden="true"><i/><i/><i/></span><MotionLabel text={item.name}/><span className="hero-window-status" aria-hidden="true">{i===0?"\u25CF":"\u21C4"}</span></span>
      <span className="hero-window-image"><LocalizedTemplateImage slug={item.slug} altVi={"Giao di\u1ec7n "+item.name} altEn={"Preview of "+item.name} fill priority sizes="(max-width:760px) 80vw, 42vw" style={{objectFit:"contain",objectPosition:"center"}}/></span>
     </span>
    </button>)}

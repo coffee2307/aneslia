@@ -79,3 +79,77 @@
 @media(hover:hover) and (pointer:fine){.athena-site-shell .hero-preview-window.is-secondary:hover{filter:brightness(1.04)}.athena-site-shell .ath-motion-image.ath-motion-in:hover :is(.home-demo-picture img,.dna-browser-preview img,.template-card-image img){animation:none;scale:1.045}.athena-site-shell :is(.agency-contact-action,.home-demo-all,.package-card-cta):hover{filter:brightness(1.06)}}
 @media(max-width:760px){.athena-site-shell .ath-motion-title.ath-motion-in{animation-duration:.6s}}
 @media(prefers-reduced-motion:reduce){.athena-site-shell .agency-contact-shortcuts[data-contact-attention=true] .agency-contact-action,.athena-site-shell .ath-motion-title.ath-motion-in,.athena-site-shell .ath-motion-image.ath-motion-in img,.athena-site-shell .athena-contact-overlay,.athena-site-shell .athena-contact-dialog,.athena-site-shell .athena-contact-qr,.athena-site-shell .athena-package-swipe-hint svg,.athena-site-shell .dna-care-lines>div,.athena-site-shell .agency-faq-list details[open]>*{animation:none!important;transition:none!important}}
+
+/* Motion System 3: native scrolling, composited transitions, scoped to Athena. */
+html:has(.athena-site-shell){scroll-behavior:smooth;scroll-padding-top:var(--athena-header-height,80px)}
+.athena-site-shell .brand-symbol{animation:athBrandAssemble .85s cubic-bezier(.16,1,.3,1) both}
+.athena-site-shell .brand-wordmark{animation:athBrandType .7s .12s both}
+@keyframes athBrandAssemble{from{clip-path:inset(0 50%);scale:.88;opacity:.35}to{clip-path:inset(0);scale:1;opacity:1}}
+@keyframes athBrandType{from{clip-path:inset(0 100% 0 0);opacity:.4}to{clip-path:inset(0);opacity:1}}
+.athena-site-shell .athena-route-enter{animation:athRouteIn .45s cubic-bezier(.2,.7,.25,1) both}
+@keyframes athRouteIn{from{opacity:.68}to{opacity:1}}
+.athena-site-shell .dna-home-hero-copy h1{animation:athHeadingMask .9s cubic-bezier(.16,1,.3,1) both}
+.athena-site-shell .dna-home-hero-copy h1 em{display:inline-block;animation:athHeadingMask 1s .12s cubic-bezier(.16,1,.3,1) both}
+@keyframes athHeadingMask{from{clip-path:inset(0 0 100% 0);translate:0 12px;opacity:.45}to{clip-path:inset(0);translate:0 0;opacity:1}}
+.athena-site-shell .ath-motion-title.ath-motion-in{animation:athHeadingMask .8s cubic-bezier(.22,.75,.2,1) both}
+.athena-site-shell .ath-motion-image.ath-motion-in :is(.home-demo-picture,.dna-browser-preview,.template-card-image){animation:athPhotoMask .8s cubic-bezier(.22,.75,.2,1) both}
+@keyframes athPhotoMask{from{clip-path:inset(0 0 9% 0 round 4px)}to{clip-path:inset(0 round 0px)}}
+.athena-site-shell .athena-ticker:not(.ath-onstage) .athena-ticker-track,.athena-site-shell .athena-ticker:hover .athena-ticker-track,.athena-site-shell .athena-ticker:focus-within .athena-ticker-track{animation-play-state:paused}
+.athena-site-shell :is(.dna-button,.home-demo-visit,.home-demo-all,.package-card-cta,.pill-link){position:relative;isolation:isolate;overflow:hidden}
+.athena-site-shell .ath-press-ripple{position:absolute;z-index:2;pointer-events:none;width:250%;aspect-ratio:1;border-radius:50%;background:currentColor}
+.athena-site-shell .agency-desktop-nav>a,.athena-site-shell .athena-hero-contact{position:relative}
+.athena-site-shell .agency-desktop-nav>a:after,.athena-site-shell .athena-hero-contact:after{content:"";position:absolute;bottom:-3px;left:0;right:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.athena-site-shell .agency-desktop-nav>a:is(:hover,.agency-nav-current):after,.athena-site-shell .athena-hero-contact:hover:after{transform:scaleX(1)}
+.athena-site-shell .agency-header{transition:box-shadow .3s,background-color .3s}
+.athena-site-shell .agency-header.ath-scroll-down:not(:focus-within){box-shadow:0 3px 14px #00000008}
+.athena-site-shell .agency-toggle-line{transition:transform .3s,opacity .3s}
+.athena-site-shell .agency-menu-backdrop{transition:opacity .3s,visibility .3s}
+.athena-site-shell .agency-mobile-panel{transition:opacity .3s,translate .35s,visibility .35s}
+.athena-site-shell .agency-mobile-panel:not(.is-open){translate:0 -10px;opacity:0}
+.athena-site-shell .agency-mobile-panel.is-open{translate:0 0;opacity:1}
+.athena-site-shell .home-demo-cards .home-demo-card{animation:athCardFilter .55s cubic-bezier(.16,1,.3,1) both}
+.athena-site-shell .home-demo-card:nth-child(2){animation-delay:.06s}.athena-site-shell .home-demo-card:nth-child(3){animation-delay:.12s}.athena-site-shell .home-demo-card:nth-child(4){animation-delay:.18s}
+@keyframes athCardFilter{from{opacity:.35;scale:.985}to{opacity:1;scale:1}}
+.athena-site-shell .athena-sales-package{position:relative;isolation:isolate}
+.athena-site-shell .athena-sales-package[data-package-tier="signature"]:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,transparent 32%,#eac77d26 48%,transparent 64%);background-size:230% 100%;opacity:0}
+.athena-site-shell .athena-sales-package[data-package-tier="signature"].ath-onstage:after{animation:athGoldSweep 1.8s ease-out both}
+@keyframes athGoldSweep{0%{background-position:100% 0;opacity:0}25%{opacity:1}100%{background-position:-100% 0;opacity:0}}
+.athena-site-shell .athena-sales-package[data-package-tier="business"].ath-motion-in .package-name-row{animation:athHeadingMask .65s both}
+.athena-site-shell .athena-sales-package[data-package-tier="standard"].ath-motion-in .package-name-row{animation:athWindowIn .55s both}
+.athena-site-shell .method-grid.ath-onstage .method-item .method-line{transform-origin:left;animation:athLineIn .85s both}
+.athena-site-shell .method-grid.ath-onstage .method-item:nth-child(2) .method-line{animation-delay:.15s}
+.athena-site-shell .method-grid.ath-onstage .method-item:nth-child(3) .method-line{animation-delay:.3s}
+.athena-site-shell .ath-motion-field{transition:border-color .2s,box-shadow .25s}
+.athena-site-shell .ath-motion-field:focus{outline-color:#9c8053;box-shadow:0 0 0 3px #ad925c22}
+.athena-site-shell .agency-contact-shortcuts[data-contact-attention=true] .agency-contact-action{box-shadow:0 0 0 3px #bda57528,0 6px 16px #0001}
+.athena-site-shell .studio-campaign-card[aria-hidden=false] img{animation:athCampaignZoom 5s linear both}
+@keyframes athCampaignZoom{from{scale:1}to{scale:1.018}}
+.athena-site-shell .athena-home-closing.ath-onstage .closing-inner h2{animation:athHeadingMask .9s both}
+.athena-site-shell .agency-footer.ath-onstage .agency-footer-brand{animation:athBrandType .8s both}
+.athena-site-shell :is(.home-demo-picture,.dna-browser-preview).ath-onstage img{translate:0 calc(var(--ath-depth,0px)*.25)}
+@media(hover:hover) and (pointer:fine){
+ .athena-site-shell :is(.home-demo-card,.dna-service-card,.athena-sales-package,.template-card,.ae-project-tile).ath-hovering{transform:perspective(1200px) rotateX(var(--ath-rx,0deg)) rotateY(var(--ath-ry,0deg));transition:transform .25s,box-shadow .3s,opacity .65s,translate .7s}
+ .athena-site-shell :is(.dna-button,.home-demo-visit,.home-demo-all,.package-card-cta,.pill-link).ath-hovering{transform:translate(var(--ath-mx,0px),var(--ath-my,0px));transition:transform .24s,background .25s,color .25s}
+ .athena-site-shell :is(.home-demo-card,.dna-service-card,.template-card).ath-hovering{box-shadow:0 12px 35px #00000012}
+ .athena-site-shell .athena-sales-package.ath-hovering{box-shadow:0 12px 30px #00000016}
+ .athena-site-shell .athena-sales-package[data-package-tier="signature"].ath-hovering{box-shadow:0 0 0 1px #b99857,0 14px 40px #94733d25}
+ .athena-site-shell .athena-sales-package[data-package-tier="signature"].ath-hovering:after{opacity:1;background:radial-gradient(circle at var(--ath-x,50%) var(--ath-y,50%),#eac77d30,transparent 45%);animation:none}
+}
+@media(max-width:760px){.athena-site-shell .ath-motion-image.ath-motion-in :is(.home-demo-picture,.dna-browser-preview,.template-card-image){animation-duration:.6s}.athena-site-shell .studio-campaign-card[aria-hidden=false] img{animation:none}}
+@media(prefers-reduced-motion:reduce){html:has(.athena-site-shell){scroll-behavior:auto}.athena-site-shell .brand-symbol,.athena-site-shell .brand-wordmark,.athena-site-shell .athena-route-enter,.athena-site-shell .dna-home-hero-copy h1,.athena-site-shell .dna-home-hero-copy h1 em,.athena-site-shell .ath-motion-title.ath-motion-in,.athena-site-shell .ath-motion-image.ath-motion-in :is(.home-demo-picture,.dna-browser-preview,.template-card-image),.athena-site-shell .home-demo-card,.athena-site-shell .studio-campaign-card img,.athena-site-shell .athena-sales-package:after,.athena-site-shell .method-line,.athena-site-shell .agency-footer-brand,.athena-site-shell .closing-inner h2{animation:none!important;transform:none!important;clip-path:none!important;translate:none!important}}
+
+.athena-site-shell .ath-count{display:inline-block;text-align:left;font-variant-numeric:tabular-nums}
+.athena-site-shell .ath-intro{position:fixed;top:calc(var(--athena-header-height,80px) + 12px);left:50%;translate:-50% 0;z-index:100;display:grid;justify-items:center;gap:7px;padding:12px 22px;background:#fff;color:#171717;box-shadow:0 8px 30px #0002;border:1px solid #ddd;border-radius:12px;font-size:10px;letter-spacing:.1em;pointer-events:none;animation:athMenuIn .25s both}
+.athena-site-shell .ath-intro>div{width:100%;height:2px;background:#ded8cf}
+.athena-site-shell .ath-intro i{display:block;height:100%;background:#aa8b56;transform-origin:left;transition:transform .25s}
+.athena-site-shell .ath-intro small{font-variant-numeric:tabular-nums}
+.athena-site-shell .athena-sales-package[data-package-tier="essential"].ath-motion-in .package-name-row{animation:athWindowIn .55s both}
+.athena-site-shell .athena-sales-package[data-package-tier="starter"].ath-motion-in .package-name-row{animation:athRouteIn .4s both}
+.athena-site-shell .athena-sales-package[data-package-tier="signature"].ath-onstage{outline:1px solid #aa8b5640;outline-offset:-1px}
+.athena-site-shell .athena-sales-packages{scroll-behavior:smooth}
+.athena-site-shell .agency-header.ath-scroll-down .brand-symbol{scale:.94;transition:scale .3s}
+.athena-site-shell .agency-header:not(.ath-scroll-down) .brand-symbol{scale:1;transition:scale .3s}
+@media(min-width:1050px){.athena-site-shell .home-demo-intro{top:calc(var(--athena-header-height,100px) + 30px)}.athena-site-shell .home-demo-picture.ath-onstage img{scale:calc(1.02 + .02 * var(--ath-view,0));transition:scale .25s}}
+@media(prefers-reduced-motion:reduce){.athena-site-shell .ath-intro{display:none}.athena-site-shell .athena-sales-packages{scroll-behavior:auto}.athena-site-shell .agency-header .brand-symbol{scale:1;transition:none}}
+
+.athena-site-shell .ath-scramble{position:relative;display:inline-block}.athena-site-shell .ath-scramble-visual{position:absolute;inset:0;white-space:nowrap;overflow:hidden;font:inherit;letter-spacing:inherit}.athena-site-shell .athena-sales-package[data-package-tier="signature"].ath-onstage{animation:athPremiumTrace 1.35s ease-out both}@keyframes athPremiumTrace{0%{outline-color:transparent}45%{outline-color:#c3a368}100%{outline-color:#aa8b5640}}@media(hover:hover) and (pointer:fine){.athena-site-shell .dna-button:hover{box-shadow:inset 0 0 0 1px currentColor}.athena-site-shell .athena-sales-package[data-package-tier="signature"] .package-name-row{position:relative}.athena-site-shell .athena-sales-package[data-package-tier="signature"] .package-name-row:after{content:"";height:1px;position:absolute;left:0;right:0;bottom:-4px;background:linear-gradient(90deg,transparent,#c3a368,transparent);transform:scaleX(0);transition:transform .5s}.athena-site-shell .athena-sales-package[data-package-tier="signature"]:hover .package-name-row:after{transform:scaleX(1)}}@media(prefers-reduced-motion:reduce){.athena-site-shell .athena-sales-package[data-package-tier="signature"].ath-onstage{animation:none}}
