@@ -1,8 +1,8 @@
 "use client";
-import {useState} from "react";
-import Link from "next/link";
+import {useCallback,useState} from "react";
 import {WorldScene} from "@/components/immersive/WorldScene";
-export function Velar3DStudio(){
- const [enabled,setEnabled]=useState(false),[zoom,setZoom]=useState(0),[preset,setPreset]=useState(0);
- return <main className="velar3d"><div className="velar3d-head"><Link href="/template-demos/auto-showroom">VELAR / STUDIO</Link><Link href="/template-demos/auto-showroom">Quay lại VELAR →</Link></div><div className="velar3d-copy"><span>INTERACTIVE 3D STUDIO</span><h1>McLaren P1</h1><p>Mô hình 3D tham khảo độc lập. Kéo để xoay xe, chọn góc nhìn và phóng to hoặc thu nhỏ.</p></div><div className="velar3d-stage" style={{backgroundImage:'url(/models/mclaren-poster.webp)'}}>{enabled?<WorldScene slug="auto-showroom" preset={preset} zoom={zoom} onRequestFallback={()=>setEnabled(false)}/>:<button className="velar3d-start" onClick={()=>setEnabled(true)}>Bật mô hình 3D →</button>}</div><div className="velar3d-controls"><div>{[0,1,2,3,4].map((p,i)=><button key={p} disabled={!enabled} aria-pressed={preset===p} onClick={()=>setPreset(p)}>{["Tổng thể","Thân xe","Chi tiết","Góc cao","Góc rộng"][i]}</button>)}</div><div><button disabled={!enabled} aria-label="Thu nhỏ" onClick={()=>setZoom(x=>Math.max(-2,x-1))}>−</button><button disabled={!enabled} onClick={()=>setZoom(0)}>Reset</button><button disabled={!enabled} aria-label="Phóng to" onClick={()=>setZoom(x=>Math.min(2,x+1))}>+</button></div></div><p className="velar3d-credit">3D model: <a href="https://sketchfab.com/heynic" target="_blank" rel="noreferrer">vecarz (@heynic)</a> · <a href="https://sketchfab.com/3d-models/mclaren-p1-wwwvecarzcom-adae2edc721e4ce7b31c1d06a581e30a" target="_blank" rel="noreferrer">McLaren P1</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>. Điều chỉnh ánh sáng và vật liệu hiển thị. VELAR là concept độc lập, không liên kết McLaren Automotive.</p></main>
+export function VelarInlineModel(){
+ const [fallback,setFallback]=useState(false);
+ const onFallback=useCallback(()=>setFallback(true),[]);
+ return <div className="velar-inline-model" aria-label="McLaren P1 model">{!fallback&&<WorldScene slug="auto-showroom" preset={0} scrollRootId="velar-inline-track" onRequestFallback={onFallback}/>}</div>;
 }

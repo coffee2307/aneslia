@@ -228,11 +228,16 @@ export function McLarenShowroomScene({preset,enabled=true,scrollRootId,onRequest
   };
   wakeRef.current=schedule;
 
+  const inline=scrollRootId==="velar-inline-track"&&window.parent!==window;
+  let scrollWindow:Window=window;
+  if(inline){try{if(window.parent.document.getElementById(scrollRootId))scrollWindow=window.parent;}catch{/* iframe can only read same-origin parent */}}
   const measureProgress=()=>{
-   const el=scrollRootId?document.getElementById(scrollRootId):canvas;
+   const el=scrollRootId?scrollWindow.document.getElementById(scrollRootId):canvas;
    if(!el)return;
    const rect=el.getBoundingClientRect();
-   goalProgress=clamp(-rect.top/Math.max(1,scrollRootId?rect.height-innerHeight:rect.height),0,1);
+   const sticky=inline?el.querySelector(".vModelSticky"):null;
+   const offset=inline?(scrollWindow.document.querySelector("header")?.clientHeight||0):0;
+   goalProgress=clamp((offset-rect.top)/Math.max(1,scrollRootId?rect.height-(sticky?.clientHeight||scrollWindow.innerHeight):rect.height),0,1);
   };
   const resize=()=>{
    const rect=canvas.getBoundingClientRect();
@@ -462,7 +467,7 @@ export function McLarenShowroomScene({preset,enabled=true,scrollRootId,onRequest
   },{rootMargin:"30px"});
   const resizeObserver=new ResizeObserver(()=>{resize();schedule();});
   intersection.observe(canvas);resizeObserver.observe(canvas);
-  window.addEventListener("scroll",onScroll,{passive:true});
+  scrollWindow.addEventListener("scroll",onScroll,{passive:true});
   document.addEventListener("visibilitychange",onVisibility);
   canvas.addEventListener("webglcontextlost",onLost);
   canvas.addEventListener("pointerdown",pointerDown);
@@ -515,7 +520,7 @@ export function McLarenShowroomScene({preset,enabled=true,scrollRootId,onRequest
    disposed=true;finishLoading();wakeRef.current=()=>{};
    cancelAnimationFrame(request);
    intersection.disconnect();resizeObserver.disconnect();
-   window.removeEventListener("scroll",onScroll);
+   scrollWindow.removeEventListener("scroll",onScroll);
    document.removeEventListener("visibilitychange",onVisibility);
    canvas.removeEventListener("webglcontextlost",onLost);
    canvas.removeEventListener("pointerdown",pointerDown);

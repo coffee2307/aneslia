@@ -737,7 +737,7 @@
     "industry": "Ô tô",
     "style": "Crimson / Performance Luxury",
     "purpose": "Khám phá xe concept, tùy chỉnh và đặt lịch lái thử",
-    "description": "VELAR R — hành trình cấu hình tự động chuyển bước khi cuộn, landing page mở rộng và studio McLaren P1 3D tham khảo riêng.",
+    "description": "VELAR R — hành trình cấu hình tự động chuyển bước khi cuộn, landing page mở rộng và mô hình McLaren P1 3D xoay theo cuộn ngay trên landing page.",
     "variant": "automotive",
     "tags": [
       "Automotive",
@@ -759,7 +759,7 @@
       "Website thương hiệu đồng bộ, đặt lịch và Google Calendar",
       "Responsive, VI/EN, hỗ trợ giảm chuyển động",
       "Cuộn tự động chuyển tab và tiếp tục xuống landing page",
-      "Studio McLaren P1 3D tham khảo riêng"
+      "Model McLaren P1 3D xoay theo cuộn ngay trên landing page"
     ],
     "modules": [
       "content",
@@ -767,7 +767,7 @@
       "catalog",
       "booking"
     ],
-    "version": "4.2.0",
+    "version": "4.3.0",
     "status": "interactive-demo",
     "compatibility": {
       "starter": "web-foundation@2",
