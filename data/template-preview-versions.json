@@ -2,7 +2,7 @@
   "creative-studio": "43627a6bb31dfe94",
   "modern-corporate": "b6c6d5350f6c414d",
   "commerce-standard": "dc1de6bb67c8d841",
-  "fashion-archive": "29be464ff838b68b",
+  "fashion-archive": "9db0adc8ad176114",
   "saas-product": "e31838f9c7a847a3",
   "campaign-landing": "9dd7669020197c3d",
   "hospitality-booking": "1d64a19bd79c2be2",
@@ -20,8 +20,8 @@
   "modern-corporate-en": "2542070dd5bd2fbf",
   "commerce-standard-vi": "dc1de6bb67c8d841",
   "commerce-standard-en": "261e719031c3f565",
-  "fashion-archive-vi": "29be464ff838b68b",
-  "fashion-archive-en": "5512666aa5ee2d0f",
+  "fashion-archive-vi": "9db0adc8ad176114",
+  "fashion-archive-en": "cd82b3e65f74e8d9",
   "saas-product-vi": "e31838f9c7a847a3",
   "saas-product-en": "5055e4f17299094e",
   "campaign-landing-vi": "9dd7669020197c3d",
@@ -46,8 +46,5 @@
   "construction-firm-en": "e75250c17ac598dc",
   "mellow-cafe-vi": "625c4af355317353",
   "mellow-cafe": "625c4af355317353",
-  "mellow-cafe-en": "5760cdd73e2f9d1b",
-  "auto-showroom-en-webp": "440d867271afdd8d",
-  "auto-showroom-vi-webp": "b1f7857b12565a83",
-  "fashion-archive-vi-webp": "245e0cc8b6342532"
+  "mellow-cafe-en": "5760cdd73e2f9d1b"
 }
