@@ -203,6 +203,25 @@
 
 
 @media(max-width:820px),(orientation:portrait){.sec:first-child .media img,.sec:first-child .media video{object-position:62% 52%}.copy h1,.copy h2{text-wrap:pretty}.copy .dish-count{font:400 .54em/1.4 var(--sans);white-space:nowrap;color:var(--muted);letter-spacing:0;vertical-align:baseline}}
+
+/* Full-bleed mobile food film: no card frame, seamless dark background. */
+@media(max-width:820px),(orientation:portrait){
+ .hero{background:var(--bg)}
+ .sec,.sec:nth-child(2),.sec:nth-child(3){padding:0;display:block}
+ .sec .media{position:absolute;inset:42px 0 auto;width:100%;height:52%;border:0;border-radius:0;background:var(--bg);overflow:hidden}
+ .sec .media img,.sec .media video{object-fit:cover;object-position:50% 52%}
+ .sec:first-child .media img,.sec:first-child .media video{object-position:95% 52%}
+ .sec .media::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(to bottom,var(--bg) 0%,transparent 12%,transparent 70%,var(--bg) 100%)}
+ .sec .copy{position:absolute;top:52%;left:18px;right:18px;bottom:auto;width:auto;margin:0;gap:9px;z-index:4}
+ .copy h1,.copy h2{text-wrap:pretty;text-shadow:0 2px 12px #0c0b0b50}
+ .tabs{background:var(--bg);z-index:9}
+ .next{z-index:10}
+}
+@media(max-width:360px){
+ .sec .media{height:49%}
+ .sec .copy{top:50%;left:14px;right:14px;gap:8px}
+}
+
 </style><link rel="stylesheet" href="/athena-label-cleanup.css"><script defer src="/athena-label-cleanup.js"></script></head><body><header class="header"><a class="brand" href="?"><img src="logo.svg" alt="">Mỳ Kayyy</a><nav class="nav" id="nav"></nav><div class="actions"><button class="bag" id="bag" aria-label="Giỏ món"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h16l-1.5 14h-13zM8 9V6a4 4 0 0 1 8 0v3"/></svg><b id="count" hidden>0</b></button><a class="btn" href="?view=booking">Đặt bàn</a><button class="mobileMenu" id="mobileMenu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h16M4 16h16"/></svg></button></div></header>
 <main id="main"></main><footer class="footer" id="footer"></footer><dialog id="drawer" class="drawer"><header><span class="brand"><img src="logo.svg" alt="">Mỳ Kayyy</span><button class="close" aria-label="Đóng" id="close">×</button></header><div id="drawerBody"></div></dialog>
 <script>
