@@ -13,3 +13,5 @@ button{font:inherit;border:1px solid #ddd;background:#fff;color:#171717;display:
 @media(hover:hover){button:hover{background:#ebe8e3}.asi-links a:first-child:hover{background:#353535}.asi-links a+a:hover{background:#e5e1dc}}
 @media(max-width:600px){:host{left:max(12px,env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));width:min(310px,calc(100vw - 24px))}.asi-panel{padding:15px;max-height:68dvh}h2{font-size:18px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+:host(.asi-ready) .asi-panel{transform-origin:bottom left;will-change:transform,opacity}:host(.asi-ready:not(.is-expanded)) .asi-panel{transform:translate3d(0,32px,0) scale(.91)}:host(.asi-ready.is-expanded) .asi-panel{transform:translate3d(0,0,0) scale(1);transition:opacity .28s ease,transform .48s cubic-bezier(.2,1.2,.3,1),visibility 0s}@media(prefers-reduced-motion:reduce){:host(.asi-ready) .asi-panel{transition:none!important}}

@@ -1,0 +1,18 @@
+(()=>{"use strict";
+window.AthenaMotionV2=function(canvas,site,onReady){
+const sora=site==="sora",ctx=canvas.getContext("2d",{alpha:false}),base=new URL("motion-v2/",location.href),pages=new Map();let m=null,edges=null,overview=null,high=null,highPage=-1,highPending=-1,aim=0,drawn=-1,quality="",key="",timer=0,settled=false,loading=0,failed=false,highFailed=new Set();
+async function decode(url){const r=await fetch(url);if(!r.ok)throw Error(r.status);const blob=await r.blob();if(window.createImageBitmap){try{return await createImageBitmap(blob)}catch{}}const im=new Image(),u=URL.createObjectURL(blob);try{im.src=u;await im.decode();return im}finally{URL.revokeObjectURL(u)}}
+const loadOverview=decode(new URL("scrub/overview.webp",location.href)).then(im=>{overview=im;onReady()}).catch(()=>{});
+if(sora)fetch(new URL("scrub-hd/manifest.json",location.href)).then(r=>r.json()).then(v=>{edges=v.edges;onReady()}).catch(()=>{});
+function next(){if(!m||loading||failed)return;const n=Math.ceil(m.count/m.per),target=Math.floor(Math.min(m.count-1,Math.round(aim/m.step))/m.per);let idx=Array.from({length:n},(_,i)=>i).filter(i=>!pages.has(i)).sort((a,b)=>Math.abs(a-target)-Math.abs(b-target))[0];if(idx===undefined)return;loading=1;decode(new URL("sheet-"+idx+".webp",base)).then(im=>{pages.set(idx,im);onReady()}).catch(()=>{failed=true}).finally(()=>{loading=0;setTimeout(next,30)})}
+fetch(new URL("manifest.json",base)).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(v=>{m=v;next()}).catch(()=>{failed=true});
+function loadHigh(){const page=aim;if(highPage===page||highPending!==-1||highFailed.has(page))return;highPending=page;decode(new URL((sora?"motion-hd/":"frames/")+String(page).padStart(3,"0")+".webp",location.href)).then(im=>{if(high?.close)high.close();high=im;highPage=page}).catch(()=>{highFailed.add(page)}).finally(()=>{highPending=-1;onReady()})}
+function draw(frame,rect){const count=sora?97:250,i=Math.max(0,Math.min(count-1,Math.round(frame)));if(i!==aim||!timer&&!settled){aim=i;settled=false;clearTimeout(timer);timer=setTimeout(()=>{timer=0;settled=true;loadHigh();onReady()},260)}
+let im,sw,sh,cols,index,q;const hp=i;if(settled&&highPage!==hp)loadHigh();if(settled&&high&&highPage===hp){im=high;sw=sora?1920:960;sh=sora?1080:540;cols=1;index=0;q=sora?"FHD":"H"}else if(m){const j=Math.min(m.count-1,Math.round(i/m.step)),p=Math.floor(j/m.per);im=pages.get(p);if(im){sw=m.w;sh=m.h;cols=m.cols;index=j%m.per;q="M"}}
+if(!im&&overview){im=overview;sw=256;sh=144;cols=12;index=i;q="L"}if(!im)return drawn>=0;
+let w=sw,h=sh;if(!sora&&rect?.width&&rect?.height){const scale=Math.min(1,sw/rect.width,sh/rect.height);w=Math.max(1,Math.round(rect.width*scale));h=Math.max(1,Math.round(rect.height*scale))}
+const k=q+":"+index+":"+i+":"+w+":"+h;if(k===key)return true;if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+const sx=(index%cols)*sw,sy=Math.floor(index/cols)*sh,scale=Math.max(w/sw,h/sh),dw=sw*scale,dh=sh*scale;ctx.drawImage(im,sx,sy,sw,sh,(w-dw)/2,(h-dh)/2,dw,dh);key=k;drawn=i;quality=q;return true}
+return{draw,prime(){next()},invalidate(){key=""},edge(i){return edges?.[Math.max(0,Math.min(96,Math.round(i)))]},stats(){return{ready:drawn>=0||!!overview||pages.size>0,drawn,pages:pages.size,pending:loading+Number(highPending!==-1),quality,width:canvas.width,height:canvas.height,buffered:!!m&&pages.size===Math.ceil(m.count/m.per)}}}
+};
+})();
