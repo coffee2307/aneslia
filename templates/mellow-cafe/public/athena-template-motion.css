@@ -1,0 +1,23 @@
+/* Permanent interaction policy: no browser-blue tap or selection flash. */
+*,*::before,*::after{-webkit-tap-highlight-color:transparent!important}
+:where(button,a,summary,[role=button],[role=tab],[role=menuitem],label):not([contenteditable=true]){-webkit-user-select:none;user-select:none}
+:where(button,a,summary,[role=button],[role=tab],[role=menuitem]):focus:not(:focus-visible){outline:none!important}
+html[data-athena-input=pointer] :is(button,a,summary,[role=button],[role=tab],[role=menuitem]):focus{outline:none!important}
+html[data-athena-input=keyboard] :is(button,a,summary,[role=button],[role=tab],[role=menuitem],input,select,textarea):focus-visible{outline:2px solid currentColor!important;outline-offset:4px!important}
+::selection{background:#8886;color:inherit}
+[data-ath-template-motion] .atm-reveal{opacity:.78;translate:0 16px;transition:opacity .7s cubic-bezier(.22,.75,.2,1),translate .8s cubic-bezier(.22,.75,.2,1);transition-delay:var(--atm-delay,0ms)}
+[data-ath-template-motion] .atm-reveal.atm-in,[data-ath-template-motion] .atm-reveal:focus-within{opacity:1;translate:0 0}
+[data-ath-template-motion] .atm-title.atm-in{animation:atm-title-in .85s cubic-bezier(.16,1,.3,1) both;animation-delay:var(--atm-delay,0ms)}
+@keyframes atm-title-in{from{opacity:.65;translate:0 .4em;clip-path:inset(0 0 38% 0)}to{opacity:1;translate:0 0;clip-path:inset(-.3em -.3em -.3em -.3em)}}
+[data-ath-template-motion] .atm-image.atm-in{animation:atm-picture-in .9s cubic-bezier(.16,1,.3,1) both}
+@keyframes atm-picture-in{from{opacity:.7;scale:1.025}to{opacity:1;scale:1}}
+[data-ath-template-motion] .atm-pressed{animation:atm-press .26s cubic-bezier(.2,.7,.3,1)}
+@keyframes atm-press{0%,100%{scale:1}45%{scale:.965}}
+[data-ath-template-motion] .atm-open{animation:atm-open .3s cubic-bezier(.16,1,.3,1) both}
+@keyframes atm-open{from{opacity:.5;translate:0 6px}to{opacity:1;translate:0 0}}
+[data-ath-template-motion] .atm-progress{position:fixed;inset:0 0 auto;height:2px;z-index:10001;pointer-events:none;opacity:.75;overflow:hidden}
+[data-ath-template-motion] .atm-progress i{display:block;width:100%;height:100%;background:var(--atm-accent,#a89980);transform:scaleX(0);transform-origin:left}
+[data-ath-template-motion] .atm-card.atm-in{transition:translate .35s,opacity .65s,box-shadow .35s}
+@media(hover:hover) and (pointer:fine){[data-ath-template-motion] .atm-card.atm-in:hover{translate:0 -4px}[data-ath-template-motion] .atm-image.atm-in:hover{animation:none;scale:1.025;transition:scale .5s cubic-bezier(.22,.75,.2,1)}}
+@media(max-width:760px){[data-ath-template-motion] .atm-reveal{translate:0 10px;transition-duration:.6s}}
+@media(prefers-reduced-motion:reduce){[data-ath-template-motion] .atm-reveal,[data-ath-template-motion] .atm-in{opacity:1!important;translate:none!important;animation:none!important;transition:none!important;clip-path:none!important}[data-ath-template-motion] .atm-pressed,[data-ath-template-motion] .atm-open{animation:none!important}[data-ath-template-motion] .atm-progress{display:none}}

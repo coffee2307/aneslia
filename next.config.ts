@@ -102,6 +102,7 @@ const nextConfig:NextConfig={
   {source:"/immersive/my-kayyy/:path*",headers:[{key:"X-Frame-Options",value:"SAMEORIGIN"},{key:"Content-Security-Policy",value:policy.replace("frame-ancestors 'none'","frame-ancestors 'self'")+"; media-src 'self'"}]},
   {source:"/immersive/an-nhien/:path*",headers:[{key:"X-Frame-Options",value:"SAMEORIGIN"},{key:"Content-Security-Policy",value:policy.replace("frame-ancestors 'none'","frame-ancestors 'self'").replace("img-src 'self' data:","img-src 'self' data: https://images.higgs.ai")}]},
   {source:"/immersive/velar/:path*",headers:[{key:"X-Frame-Options",value:"SAMEORIGIN"},{key:"Content-Security-Policy",value:policy.replace("frame-ancestors 'none'","frame-ancestors 'self'").replace("img-src 'self' data:","img-src 'self' data: blob: https://images.higgs.ai")}]},
+  {source:"/immersive/mellow/:path*",headers:[{key:"X-Frame-Options",value:"SAMEORIGIN"},{key:"Content-Security-Policy",value:policy.replace("frame-ancestors 'none'","frame-ancestors 'self'")+"; media-src 'self' https://d8j0ntlcm91z4.cloudfront.net"}]},
   // SORA static freight demo: allow only same-origin Athena previews.
   {source:"/immersive/sora/:path*",headers:[
    {key:"X-Frame-Options",value:"SAMEORIGIN"},

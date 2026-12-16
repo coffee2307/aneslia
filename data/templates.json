@@ -169,7 +169,7 @@
     "industry": "Đồ uống & F&B",
     "style": "Café editorial",
     "purpose": "Giới thiệu thực đơn và đặt đồ uống",
-    "description": "Quán cà phê và trà sữa hiện đại, menu trực quan, tùy chỉnh đồ uống và giỏ hàng tương tác.",
+    "description": "Trải nghiệm matcha xay đá bằng phim tương tác khi cuộn, thực đơn cà phê và trà sữa, cửa hàng matcha, giỏ hàng và đặt chỗ minh họa.",
     "variant": "commerce",
     "tags": [
       "Cafe",
@@ -182,15 +182,22 @@
     "pages": [
       "Trang chủ",
       "Thực đơn",
+      "Cửa hàng",
       "Câu chuyện",
-      "Không gian"
+      "Đặt chỗ",
+      "Yêu thích",
+      "Thanh toán",
+      "FAQ"
     ],
     "features": [
       "Thực đơn lọc theo nhóm đồ uống",
       "Chọn size, đường, đá và topping",
       "Giỏ hàng, số lượng và tổng giá tương tác",
       "Giao diện tiếng Việt và tiếng Anh",
-      "Demo đặt món, không thanh toán thật"
+      "Demo đặt món, không thanh toán thật",
+      "Hành trình video Grind – Pour – Sip – Shop",
+      "Tìm kiếm và lưu món yêu thích",
+      "Đặt chỗ và thanh toán minh họa"
     ],
     "modules": [
       "catalog",
