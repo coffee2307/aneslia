@@ -18,3 +18,37 @@ body.configMode.journeyFinished{overflow:visible}body.configMode:not(.journeyFin
 
 /* In-page cinematic McLaren model: native scroll, no nested scroll trap. */
 .velarLanding{overflow:clip}.vModelTrack{height:340svh;position:relative;background:#11151a;scroll-margin-top:76px}.vModelSticky{position:sticky;top:76px;height:calc(100svh - 76px);isolation:isolate;overflow:hidden;color:#f0ece9}.vModelBackdrop{position:absolute;inset:0;z-index:-2}.vModelBackdrop>img,.vModelBackdrop>iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain;pointer-events:none}.vModelBackdrop>iframe:not([src]){display:none}.vModelSticky:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(180deg,#11151a 0%,#11151a80 13%,transparent 38%,transparent 75%,#11151abf 100%)}.vModelCopy{position:absolute;top:clamp(25px,4vh,50px);left:var(--g);right:var(--g);pointer-events:none}.vModelCopy h2{font-size:clamp(30px,4.4vw,64px);line-height:1.05;margin:10px 0 12px}.vModelCopy p{font-size:13px;max-width:48ch;color:#c2c5ca}.vModelFooter{position:absolute;bottom:42px;left:var(--g);right:var(--g);display:flex;align-items:center;gap:25px;font-size:11px}.vModelProgress{height:1px;flex:1;background:#ffffff36}.vModelProgress i{display:block;height:100%;background:#e96661;transform:scaleX(0);transform-origin:left}.vModelCredit{position:absolute;bottom:13px;left:var(--g);right:var(--g);font-size:10px;color:#b4b9bf}.vModelCredit a{text-decoration:underline}.vModelTrack iframe{pointer-events:none}@media(max-width:1100px){.vModelSticky{top:66px;height:calc(100svh - 66px)}}@media(max-width:700px){.vModelTrack{height:280svh;scroll-margin-top:60px}.vModelSticky{top:60px;height:calc(100svh - 60px)}.vModelCopy h2{font-size:clamp(29px,8vw,42px)}.vModelCopy p{font-size:12px;max-width:30ch}.vModelFooter{gap:12px;bottom:52px}.vModelCredit{font-size:9px}}@media(prefers-reduced-motion:reduce){.vModelTrack{height:auto}.vModelSticky{position:relative;top:0;min-height:420px;height:75svh}.vModelFooter{display:none}}
+
+/* VELAR refined: stable optical framing and early WebGL warmup */
+body.configMode:not(.journeyFinished) .afterConfig{display:block;position:absolute;top:0;left:0;width:100%;height:0;overflow:clip;visibility:hidden;pointer-events:none}
+body.configMode:not(.journeyFinished) .vModelBackdrop>iframe{position:fixed;top:76px;left:0;width:100vw;height:calc(100svh - 76px);visibility:visible;opacity:0;pointer-events:none}
+.config .shot{inset:0;overflow:hidden;transform-origin:50% 50%;background:#0b0808;will-change:opacity,clip-path}
+.config .shot img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;image-rendering:auto}
+.config .interior:after{background:linear-gradient(180deg,#080505d4,transparent 28%,transparent 55%,#080505dc)}
+.config .matCards{bottom:clamp(20px,4vh,42px);gap:10px;align-items:stretch;scrollbar-width:thin;scrollbar-color:#72534c transparent}
+.config .matCards .option{background:#211b1bea;border:1px solid #ffffff24;min-height:124px;transition:background .25s,border-color .25s;box-shadow:0 5px 20px #0002}
+.config .matCards .option[aria-pressed=true]{background:#eee8e3;border-color:#e8d7ce;color:#a42323}
+.config .matCards .option img{object-position:50% 50%;border-radius:2px}
+.config .tabs{border:1px solid #ffffff1a;height:46px}
+.config .tabs button{font-weight:500;letter-spacing:.025em}
+.config .configBar{gap:clamp(12px,2vw,30px);background:linear-gradient(#080505eb,transparent)}
+.config.finish .configBar{background:linear-gradient(#f0ece9,#f0ece900)}
+.config .load{background:radial-gradient(ellipse at 50% 56%,#291414,#0a0606 70%);z-index:35;gap:18px}
+.config .load progress{appearance:none;height:2px;border:0;background:#ffffff20;width:clamp(180px,28vw,320px)}
+.config .load progress::-webkit-progress-bar{background:#ffffff20}
+.config .load progress::-webkit-progress-value{background:#c94138;transition:width .3s}
+.config .load p{font-size:12px;letter-spacing:.075em;min-height:2em}
+.config .load img{width:145px;margin-bottom:12px}
+.config .option{transition:background .22s,color .22s;outline-offset:-2px}
+.config .option:hover:not([aria-pressed=true]){background:#49332f}
+.config .ticker button{transition:color .25s}
+.landingMode .nav a{transition:color .2s}
+.landingMode header{border-bottom-color:#ffffff15}
+.velarLanding .vSectionHead h2,.velarLanding .vModelCopy h2{line-height:1.12;text-wrap:balance}
+.velarLanding .vPaintStage,.velarLanding .vTrimPhoto,.velarLanding .vGalleryGrid button{border:1px solid #ffffff12}
+.velarLanding .vTrimOptions button{min-height:60px;transition:background .25s}
+.velarLanding .vWheelGrid article{transition:border-color .25s,background .25s}
+.velarLanding .vWheelGrid article:hover{border-color:#ad5a51;background:#180f0f}
+.velarLanding .vIn{animation-duration:.95s}
+@media(max-width:1100px){body.configMode:not(.journeyFinished) .vModelBackdrop>iframe{top:66px;height:calc(100svh - 66px)}.config .tabs{height:40px}}
+@media(max-width:700px){body.configMode:not(.journeyFinished) .vModelBackdrop>iframe{top:60px;height:calc(100svh - 60px)}.config .shot img{object-position:50% 50%}.config .matCards{bottom:25px}.config .matCards .option{min-height:108px}.config .configBar{gap:8px}.config .tabs{height:38px}}

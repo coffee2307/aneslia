@@ -121,7 +121,8 @@ export function McLarenShowroomScene({preset,enabled=true,scrollRootId,onRequest
   const canvas=canvasRef.current;
   if(!canvas||!enabled)return;
   const slowTimer=window.setTimeout(()=>setSlow(true),5500);
-  const deadline=window.setTimeout(()=>setStatus("fallback"),12000);
+  const prewarm=scrollRootId==="velar-inline-track";
+  const deadline=window.setTimeout(()=>setStatus("fallback"),prewarm?24000:12000);
   const finishLoading=()=>{window.clearTimeout(slowTimer);window.clearTimeout(deadline);};
   const motion=window.matchMedia("(prefers-reduced-motion: reduce)");
   if(motion.matches){setStatus("fallback");finishLoading();return;}
@@ -210,7 +211,7 @@ export function McLarenShowroomScene({preset,enabled=true,scrollRootId,onRequest
   let loaded=false,disposed=false,model:THREE.Object3D|null=null;
   let request=0,visible=true,frameTime=0,drawn=false;
   const preferImmediateCamera=softwareRenderer;
-  const budget=createShowroomBudget(isMobile,softwareRenderer);
+  const budget=createShowroomBudget(isMobile,softwareRenderer,prewarm);
   let pendingResize=false;
   let queuedContinuation=false;
   let drag=false,dragPointer:number|null=null,previousX=0;
@@ -224,7 +225,7 @@ export function McLarenShowroomScene({preset,enabled=true,scrollRootId,onRequest
   // Only CPU-backed WebGL uses a compatibility ceiling.
   const limit=softwareRenderer?65:0;
   const schedule=()=>{
-   if(!disposed&&loaded&&visible&&!document.hidden&&!request)request=requestAnimationFrame(draw);
+   if(!disposed&&loaded&&(visible||!drawn&&prewarm)&&!document.hidden&&!request)request=requestAnimationFrame(draw);
   };
   wakeRef.current=schedule;
 
@@ -234,6 +235,7 @@ export function McLarenShowroomScene({preset,enabled=true,scrollRootId,onRequest
   const measureProgress=()=>{
    const el=scrollRootId?scrollWindow.document.getElementById(scrollRootId):canvas;
    if(!el)return;
+   if(inline&&el.closest("[inert]")){goalProgress=0;return;}
    const rect=el.getBoundingClientRect();
    const sticky=inline?el.querySelector(".vModelSticky"):null;
    const offset=inline?(scrollWindow.document.querySelector("header")?.clientHeight||0):0;
@@ -242,7 +244,7 @@ export function McLarenShowroomScene({preset,enabled=true,scrollRootId,onRequest
   const resize=()=>{
    const rect=canvas.getBoundingClientRect();
    if(rect.width<5||rect.height<5)return;
-   const natural=Math.min(window.devicePixelRatio||1,isMobile?1.25:1.7);
+   const natural=prewarm&&!softwareRenderer?(isMobile?Math.min(window.devicePixelRatio||1,1.8):Math.min(2,Math.max(window.devicePixelRatio||1,1920/rect.width))):Math.min(window.devicePixelRatio||1,isMobile?1.25:1.7);
    const fit=Math.min(1,Math.sqrt(budget.pixels/Math.max(1,rect.width*rect.height*natural*natural)));
    const effectiveDpr=natural*fit;
    renderer.setPixelRatio(effectiveDpr);
@@ -266,7 +268,7 @@ export function McLarenShowroomScene({preset,enabled=true,scrollRootId,onRequest
   };
   function draw(now:number){
    request=0;
-   if(disposed||!loaded||!visible||document.hidden)return;
+   if(disposed||!loaded||(!visible&&(drawn||!prewarm))||document.hidden)return;
    const elapsed=now-frameTime;
    if(elapsed<limit){schedule();return;}
    const continuous=queuedContinuation;
@@ -463,7 +465,7 @@ export function McLarenShowroomScene({preset,enabled=true,scrollRootId,onRequest
   const onMotion=()=>{if(motion.matches){finishLoading();setStatus("fallback");visible=false;cancelAnimationFrame(request);request=0;}};
   const intersection=new IntersectionObserver(entries=>{
    visible=entries.some(item=>item.isIntersecting);
-   if(visible){measureProgress();schedule();}else{cancelAnimationFrame(request);request=0;}
+   if(visible||prewarm&&!drawn){measureProgress();schedule();}else{cancelAnimationFrame(request);request=0;}
   },{rootMargin:"30px"});
   const resizeObserver=new ResizeObserver(()=>{resize();schedule();});
   intersection.observe(canvas);resizeObserver.observe(canvas);

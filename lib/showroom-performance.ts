@@ -55,9 +55,9 @@ export function batchShowroomMeshes(root:THREE.Object3D){
 
 /** A render-time controller: no quality changes from a single slow frame,
  * never jump the camera to its target simply because the GPU is busy. */
-export function createShowroomBudget(mobile:boolean,software:boolean){
- let pixels=software?(mobile?120000:240000):mobile?240000:1800000;
- const minimum=software?90000:mobile?90000:350000;
+export function createShowroomBudget(mobile:boolean,software:boolean,highQuality=false){
+ let pixels=software?(mobile?120000:240000):mobile?(highQuality?1000000:240000):(highQuality?3200000:1800000);
+ const minimum=software?90000:mobile?(highQuality?400000:90000):(highQuality?1450000:350000);
  let slow=0,lastChange=-Infinity;
  return {get pixels(){return pixels;},sample(ms:number,now:number){
   slow=ms>28?slow+1:Math.max(0,slow-1);
