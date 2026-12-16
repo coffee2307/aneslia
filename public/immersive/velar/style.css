@@ -115,3 +115,25 @@ dialog.navDialog nav a:hover,dialog.navDialog nav a[aria-current=page]{color:#f0
 .config[data-step="2"][data-moving=true] .interiorRail button{pointer-events:none}
 .config:has(.scrollGuide:not(.dismissed))[data-step="0"] .hint{opacity:0}
 @media(prefers-reduced-motion:no-preference){.config[data-ready=true] .configBar{animation:railIn .55s both}}
+
+/* Stable tab contrast, no moving background underneath unrelated text. */
+.config .tabs{background:#262222;isolation:isolate;gap:2px;padding:2px}
+.config .tabs .pill{display:none}
+.config .tabs button{background:#262222;color:#f1e9e5!important;opacity:1!important;transform:none;transition:box-shadow .25s}
+.config .tabs button[aria-selected=true]{background:#eee9e4;color:#211919!important;box-shadow:inset 0 -2px #a92b29}
+.config.finish .tabs{background:#d8d0cc}
+.config.finish .tabs button{background:#e8e2df;color:#322725!important}
+.config.finish .tabs button[aria-selected=true]{background:#2b2323;color:#fff!important;box-shadow:inset 0 -2px #c94138}
+.config .tabs button:focus-visible{outline-offset:-3px}
+.config .tabs button:active{transform:none}
+.config .configBar{animation:none!important;opacity:1;transform:none}
+.config .ticker button strong{line-height:1.3;white-space:nowrap}
+.config .ticker button{will-change:opacity}
+.config .matCards,.config .wheelCards{will-change:auto}
+.velarLanding [data-vreveal].vPending:not(.vIn){opacity:.65;translate:none}
+.velarLanding .vIn{animation:vStableFade .65s ease-out both;translate:none}
+@keyframes vStableFade{from{opacity:.65}to{opacity:1}}
+.velarLanding .vWheelGrid article.vIn,.velarLanding .vOwnershipGrid article.vIn{animation-delay:0s}
+.vModelTrack{height:640svh}
+@media(max-width:700px){.vModelTrack{height:540svh}.config .tabs button{font-size:12px;letter-spacing:0}}
+@media(prefers-reduced-motion:reduce){.vModelTrack{height:auto}.velarLanding [data-vreveal].vPending{opacity:1!important}}

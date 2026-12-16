@@ -280,7 +280,7 @@ export function McLarenShowroomScene({preset,enabled=true,scrollRootId,onRequest
    // camera glide. Cap idle gaps so the first frame after a wheel event cannot
    // consume the entire transition. The initial frame starts at the true pose.
    const travelStep=continuous?clamp(elapsed,8,80):16.7;
-   const scrollFollow=preferImmediateCamera?1:1-Math.exp(-travelStep/(isMobile?90:120));
+   const scrollFollow=preferImmediateCamera?1:1-Math.exp(-travelStep/(inline?(isMobile?155:185):(isMobile?90:120)));
    currentMode=scrollRootId?modeRef.current:currentMode+(modeRef.current-currentMode)*lerp;
    currentProgress=scrollRootId
     ?(drawn?currentProgress+(goalProgress-currentProgress)*scrollFollow:goalProgress)
@@ -299,7 +299,7 @@ export function McLarenShowroomScene({preset,enabled=true,scrollRootId,onRequest
    const lower=Math.min(3,Math.floor(position));
    const fraction=position-lower;
    const smoothFraction=fraction*fraction*(3-2*fraction);
-   const scrollOrbit=narrativeOrbit(currentProgress);
+   const scrollOrbit=inline?wrapOrbit(.72+Math.PI*2*(currentProgress-.16*Math.sin(2*Math.PI*currentProgress)/(2*Math.PI))):narrativeOrbit(currentProgress);
    const scrollHeight=THREE.MathUtils.lerp(journeyElevations[lower],journeyElevations[lower+1],smoothFraction);
    const scrollDistance=THREE.MathUtils.lerp(journeyDistances[lower],journeyDistances[lower+1],smoothFraction);
    if(scrollRootId){
