@@ -115,6 +115,58 @@ html{-webkit-tap-highlight-color:transparent}button,a{-webkit-tap-highlight-colo
 
 /* Keep scroll guidance above dynamic mobile browser chrome. */
 @media(max-width:767px),(orientation:portrait){.scrollHint{bottom:max(40px,calc(100lvh - 100dvh + 40px),calc(var(--hint-inset,0px) + 40px + env(safe-area-inset-bottom,0px)));z-index:18;line-height:1.5;white-space:nowrap}}
+
+/* SORA rail feature: a self-contained editorial chapter, not a replacement hero. */
+.siteContent #rail-story{position:relative;isolation:isolate;overflow:hidden;padding:0;background:#0a0b0c;color:#f7f5ef;min-height:720px;min-height:clamp(660px,100svh,960px);display:grid;place-items:stretch;box-sizing:border-box}
+#rail-story .rail-film,#rail-story .rail-tint{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#rail-story .rail-film{object-fit:cover;object-position:center;background:#0a0b0c}
+#rail-story .rail-tint{background:linear-gradient(180deg,rgba(0,0,0,.20),rgba(0,0,0,.08) 36%,rgba(0,0,0,.08) 52%,rgba(0,0,0,.36));z-index:1}
+#rail-story .rail-stage{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) clamp(100px,17vw,265px) minmax(0,1fr);grid-template-rows:auto auto minmax(65px,1fr) auto auto;align-content:stretch;gap:0;padding:clamp(88px,10vh,105px) clamp(24px,9vw,180px) clamp(48px,8vh,88px);width:100%;max-width:1600px;margin:auto;min-height:inherit;box-sizing:border-box}
+#rail-story .rail-label{grid-column:1/-1;text-align:center;font:600 10px/1.4 Archivo,Arial,sans-serif;letter-spacing:.29em;text-transform:uppercase;color:#f7f5ef;margin-bottom:16px}
+.siteContent #rail-story .rail-headline{grid-column:1/-1;font:400 clamp(44px,5.2vw,88px)/1.12 Anton,Impact,sans-serif;letter-spacing:-.018em;text-transform:uppercase;text-align:center;max-width:none;color:#f7f5ef;text-shadow:0 8px 28px #0008;overflow:visible}
+#rail-story .rail-headline>span{display:block;white-space:nowrap;line-height:inherit}
+#rail-story .rail-mark{grid-row:4;grid-column:1/-1;justify-self:center;width:52px;height:52px;margin-bottom:16px;color:#d6523a;transform:translateX(-65px)}
+#rail-story .rail-feature{grid-row:5;min-width:0;align-self:end;max-width:300px;text-shadow:0 2px 10px #0009}
+#rail-story .rail-left{grid-column:1;justify-self:end;text-align:right}
+#rail-story .rail-right{grid-column:3;justify-self:start;text-align:left}
+#rail-story .rail-icon{display:block;width:36px;height:38px;margin-bottom:16px;color:#f9f9f9}
+#rail-story .rail-left .rail-icon{margin-left:auto}
+.siteContent #rail-story .rail-feature h3{font:600 clamp(17px,1.6vw,24px)/1.25 Archivo,Arial,sans-serif;letter-spacing:-.02em;color:#f9f9f9;margin:0 0 12px;text-transform:uppercase;max-width:none}
+.siteContent #rail-story .rail-feature p{font:400 clamp(12px,1.06vw,15px)/1.55 Archivo,Arial,sans-serif;color:#ffffffe0;max-width:285px;margin:0}
+#rail-story .rail-left p{margin-left:auto}
+#rail-story .atm-reveal{opacity:1!important;translate:none!important;animation:none!important;clip-path:none!important;transition:none!important}
+@media(prefers-reduced-motion:no-preference){
+#rail-story.rail-enter .rail-label{animation:railRise .55s .15s both}
+#rail-story.rail-enter .rail-headline>span{animation:railLine .9s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(.28s + var(--ri)*.09s)}
+#rail-story.rail-enter .rail-mark{animation:railMark .7s .72s both}
+#rail-story.rail-enter .rail-left{animation:railLeft .75s .82s both}
+#rail-story.rail-enter .rail-right{animation:railRight .75s .9s both}
+}
+@keyframes railRise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes railLine{from{opacity:0;transform:translateY(.26em);clip-path:inset(100% -.3em -.3em -.3em)}to{opacity:1;transform:none;clip-path:inset(-.3em)}}
+@keyframes railMark{from{opacity:0;scale:.88}to{opacity:1;scale:1}}
+@keyframes railLeft{from{opacity:0;transform:translate(-12px,8px)}to{opacity:1;transform:none}}
+@keyframes railRight{from{opacity:0;transform:translate(12px,8px)}to{opacity:1;transform:none}}
+@media(min-width:610px) and (orientation:portrait){
+.siteContent #rail-story{min-height:clamp(760px,100svh,1050px)}
+#rail-story .rail-stage{padding:90px 5vw 65px;grid-template-columns:minmax(0,1fr) clamp(100px,22vw,200px) minmax(0,1fr)}
+.siteContent #rail-story .rail-headline{font-size:clamp(54px,8vw,83px)}
+}
+@media(max-width:609px){
+.siteContent #rail-story{min-height:clamp(680px,100svh,870px)}
+#rail-story .rail-stage{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(45px,1fr) auto auto auto;min-height:inherit;padding:94px max(22px,env(safe-area-inset-right)) 34px max(22px,env(safe-area-inset-left))}
+#rail-story .rail-label{font-size:9px;margin-bottom:16px}
+.siteContent #rail-story .rail-headline{font-size:clamp(29px,10.4vw,57px);line-height:1.13}
+#rail-story .rail-mark{grid-row:4;width:40px;height:40px;transform:translateX(-20px);margin-bottom:12px}
+#rail-story .rail-left{grid-column:1;grid-row:5;justify-self:end;text-align:right;margin-bottom:20px}
+#rail-story .rail-right{grid-column:1;grid-row:6;justify-self:start;text-align:left}
+#rail-story .rail-feature{width:min(76%,295px);max-width:none}
+#rail-story .rail-icon{width:29px;height:30px;margin-bottom:7px}
+.siteContent #rail-story .rail-feature h3{font-size:15px;line-height:1.25;margin-bottom:6px}
+.siteContent #rail-story .rail-feature p{font-size:12px;line-height:1.45}
+#rail-story .rail-tint{background:linear-gradient(180deg,#0005,transparent 45%,#0006 70%,#0009)}
+}
+
 </style><link rel="stylesheet" href="/athena-label-cleanup.css"><script defer src="/athena-label-cleanup.js"></script><link rel="stylesheet" href="../athena-template-motion.css"><script defer src="../athena-template-motion.js"></script></head><body>
 <main class="track" id="track"><h1 class="sr-only">SORA Freight &amp; Logistics</h1><nav class="nav" aria-label="Main navigation"><a class="brand" href="#track" aria-label="SORA home"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#2f63ff" d="M4 5h34L26 17H4zM44 43H10l12-12h22z"/><path fill="#111" d="M44 5v12L4 43V31z"/></svg>SORA</a><div class="navlinks"><button type="button" id="menuBtn">→ Menu</button><button type="button" class="follow" id="followBtn">Follow</button><button class="pill" id="workBtn">Work with us</button></div></nav>
 <section class="scene" id="scene" aria-label="Scroll-driven freight handling and services"><video id="handling" muted playsinline preload="auto" poster="poster.jpg?v=yellow1" aria-label="Container loading onto a truck" disablepictureinpicture></video><div class="giant" id="giant" aria-hidden="true">OUR SERVICES</div><output id="speed" class="speed" aria-label="Scroll speed">00 KM/H</output><div class="band" id="band"><div class="strip" id="strip"><div class="lead"><h2>EVERYTHING YOUR<br>FREIGHT NEEDS.<br><span>UNDER ONE GROUP.</span></h2><div class="leadcopy"><p>From air to sea, from customs clearance to the last mile, we bring decades of practice to every freight discipline.</p><p>One integrated network means one partner, one point of contact and full visibility from origin to destination.</p></div></div><div class="cards" id="cards"></div></div><button class="pill servicesPill" id="servicesBtn" type="button">Our services →</button></div><div class="scrollHint">Scroll to explore</div><div class="mediaError" id="mediaError">The handling video could not load. <button id="retryMedia">Retry</button></div></section>
@@ -201,8 +253,9 @@ const pageHead=(title,desc)=>section("page-title",'<h1>'+title+'</h1><p>'+desc+'
 const form=()=>'<form class="quoteForm"><label>'+L("Name / company","Tên / doanh nghiệp")+'<input name="company" required maxlength="100"></label><label>Email<input name="email" type="email" required></label><label>'+L("Service","Dịch vụ")+'<select name="service">'+names.map(x=>'<option>'+x+'</option>').join("")+'</select></label><label>'+L("Origin","Điểm đi")+'<input name="origin" required></label><label>'+L("Destination","Điểm đến")+'<input name="destination" required></label><label>'+L("Cargo / requirements","Hàng hóa / yêu cầu")+'<textarea name="cargo" required rows="4"></textarea></label><button class="solid">'+L("Prepare request","Tạo bản nháp yêu cầu")+' →</button><div class="status" role="status"></div><small>'+L("Demo only. No information is sent.","Chỉ minh họa. Không gửi thông tin.")+'</small></form>';
 const header='<header class="contentNav">'+brandMarkup()+'<div class="navActions"><button class="plain" type="button" data-menu>→ Menu</button><a class="pill" href="'+href("contact")+'">'+L("Work with us","Hợp tác")+'</a></div></header>';
 const footer='<footer class="siteFooter">'+brandMarkup()+'<nav>'+pages.map(x=>'<a href="'+href(x[0])+'">'+L(x[1],x[2])+'</a>').join("")+'<a href="'+href("faq")+'">FAQ</a><a href="'+href("privacy")+'">'+L("Privacy","Quyền riêng tư")+'</a></nav><small>'+L("© 2026 SORA. Fictional logistics concept by Athena Studio.","© 2026 SORA. Concept logistics giả định của Athena Studio.")+'</small></footer>';
+const railStory=()=>'<section id="rail-story" aria-labelledby="rail-title"><video class="rail-film" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261005_115944_095d91d4-030f-4e82-b42b-a388c0816d24.mp4" autoplay muted loop playsinline disablepictureinpicture preload="metadata" aria-label="Aerial view of a container freight train crossing black coal terrain"></video><div class="rail-tint" aria-hidden="true"></div><div class="rail-stage"><div class="rail-label">'+L("Why us","Vì sao chọn SORA")+'</div><h2 class="rail-headline" id="rail-title">'+(vi?["VẬN TẢI","BỀN BỈ","CÙNG BẠN","TIẾN XA."]:["LOGISTICS","THAT WORKS","AS HARD AS","YOU DO."]).map((s,i)=>'<span style="--ri:'+i+'">'+s+'</span>').join("")+'</h2><svg class="rail-mark" viewBox="0 0 52 52" fill="none" aria-hidden="true"><circle cx="26" cy="26" r="23" stroke="currentColor" stroke-width="1.6" stroke-dasharray="98.3 46.3" transform="rotate(2.5 26 26)"/><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="26.5" cy="26.1" r="2.3"/><path d="M28.9 27.6C31.6 29 32.9 31.2 31.8 33.3 30.7 35.4 27.2 36.1 24.2 35.1"/></g></svg><div class="rail-feature rail-left"><svg class="rail-icon" viewBox="0 0 35 34" fill="none" aria-hidden="true"><defs><clipPath id="rail-globe-clip"><circle cx="17.5" cy="17" r="9.8"/></clipPath></defs><circle cx="17.5" cy="17" r="16" stroke="currentColor" stroke-width="1.8" stroke-dasharray="3.6 3"/><circle cx="17.5" cy="17" r="9.8" fill="currentColor"/><path d="M11.9 7.2V26.8M17.5 7.2V26.8M23.1 7.2V26.8M7.7 11.4H27.3M7.7 17H27.3M7.7 22.6H27.3" stroke="#101215" stroke-width=".9" clip-path="url(#rail-globe-clip)"/></svg><h3>'+L("One point of contact","Một đầu mối liên hệ")+'</h3><p>'+L("No more chasing multiple vendors. One team manages your entire end-o-end flow origin to destination.","Không cần theo sát nhiều nhà cung cấp. Một đội ngũ điều phối toàn bộ hành trình từ điểm đi đến điểm đến.")+'</p></div><div class="rail-feature rail-right"><svg class="rail-icon" viewBox="0 0 35 38" fill="currentColor" aria-hidden="true"><rect x=".5" y=".5" width="17" height="9.6" rx=".5"/><rect x="10.5" y="13.5" width="13.5" height="10.9" rx=".5"/><rect x="17.5" y="28.3" width="17" height="9.7" rx=".5"/><path d="M3 3v5M6 3v5M9 3v5M12 3v5M15 3v5M13 16v6M16 16v6M19 16v6M22 16v6M20 31v5M23 31v5M26 31v5M29 31v5M32 31v5" stroke="#101215" stroke-width="1"/></svg><h3>'+L("Full supply chain visibility","Toàn cảnh chuỗi cung ứng")+'</h3><p>'+L("Track your freight in real time and get proactive updates before issues become delays.","Theo dõi hành trình hàng hóa và nhận thông tin chủ động trước khi sự cố gây chậm trễ.")+'</p></div></div></section>';
 let contentHTML="";
-if(current==="home")contentHTML=section("intro",'<h2>'+L("Seamless freight.","Vận tải liền mạch.")+'</h2><div><p>'+L("A connected freight concept covering air, ocean, customs, warehousing and special cargo.","Một concept vận tải kết nối hàng không, đường biển, hải quan, kho vận và hàng đặc biệt.")+'</p>'+link(href("services"),L("Explore services","Khám phá dịch vụ"))+'</div>',"introBlock")+servicesSection()+projectSection()+pricing()+reviews()+story()+process()+faq()+cta();
+if(current==="home")contentHTML=section("intro",'<h2>'+L("Seamless freight.","Vận tải liền mạch.")+'</h2><div><p>'+L("A connected freight concept covering air, ocean, customs, warehousing and special cargo.","Một concept vận tải kết nối hàng không, đường biển, hải quan, kho vận và hàng đặc biệt.")+'</p>'+link(href("services"),L("Explore services","Khám phá dịch vụ"))+'</div>',"introBlock")+servicesSection()+railStory()+projectSection()+pricing()+reviews()+story()+process()+faq()+cta();
 else if(current==="services"){const i=Number(params.get("service"))-1;contentHTML=pageHead(L("Freight services.","Dịch vụ vận tải."),L("Five connected disciplines for different cargo requirements.","Năm nhóm dịch vụ kết nối, phù hợp từng loại hàng hóa."))+(i>=0&&i<5?section("detail",'<img src="project-container.jpg?v=photo2" alt="SORA"><div><h2>'+names[i]+'</h2><p>'+L(data[i][2],data[i][3])+'</p>'+link(href("contact",{service:String(i+1)}),L("Request quote","Yêu cầu báo giá"),"solid")+'</div>',"storyBlock"):"")+servicesSection()+process()+faq()+cta()}
 else if(current==="work")contentHTML=pageHead(L("Selected project scenarios.","Tình huống dự án."),L("Explore different freight requirements.","Khám phá các nhu cầu vận tải khác nhau."))+projectSection()+process()+cta();
 else if(current==="detail"){const x=projects[Math.max(0,Math.min(2,(Number(params.get("item"))||1)-1))];contentHTML=pageHead(x[0],x[1])+section("case",'<img src="'+x[2]+'" alt="'+x[0]+'"><div><h2>'+L("The approach.","Phương án.")+'</h2><p>'+x[3]+'</p><p>'+L("Illustrative scenario, not an actual shipment.","Tình huống minh họa, không phải lô hàng thực tế.")+'</p>'+link(href("work"),L("All projects","Tất cả dự án"))+'</div>',"storyBlock")+process()+cta()}
@@ -212,6 +265,16 @@ else if(current==="faq")contentHTML=pageHead("FAQ",L("Common questions.","Câu h
 else if(current==="privacy"||current==="terms")contentHTML=pageHead(L("Demo information.","Thông tin bản demo."),L("A fictional showcase by Athena Studio.","Website minh họa của Athena Studio."))+section("policy",'<h2>'+L("Your information.","Thông tin của bạn.")+'</h2><p>'+L("The form does not transmit information or create bookings. Rates, reviews and projects are illustrative.","Biểu mẫu không truyền thông tin hoặc tạo đơn. Cước, đánh giá và dự án đều là minh họa.")+'</p>');
 else contentHTML=pageHead(L("The SORA story.","Câu chuyện SORA."),L("A concept built around clarity, coordination and movement.","Concept lấy sự rõ ràng, phối hợp và chuyển động làm trung tâm."))+story()+process()+reviews()+cta();
 const content=document.createElement("div");content.className="siteContent";content.innerHTML=header+contentHTML+footer;track.after(content);
+const rail=content.querySelector("#rail-story");
+if(rail){
+ const film=rail.querySelector("video");film.muted=true;
+ const preload=document.createElement("link");preload.rel="preload";preload.as="video";preload.type="video/mp4";preload.href=film.src;document.head.append(preload);
+ const reducedRail=matchMedia("(prefers-reduced-motion: reduce)");let railVisible=false;
+ const syncRail=()=>{if(railVisible&&!document.hidden&&!reducedRail.matches)film.play().catch(()=>{});else film.pause()};
+ if("IntersectionObserver" in window){film.pause();new IntersectionObserver(entries=>{railVisible=entries[0].isIntersecting;if(railVisible)rail.classList.add("rail-enter");syncRail()},{threshold:.12}).observe(rail)}else{railVisible=true;rail.classList.add("rail-enter");syncRail()}
+ document.addEventListener("visibilitychange",syncRail);reducedRail.addEventListener("change",syncRail);
+}
+
 if(current!=="home"){document.body.classList.add("innerPage");video.pause()}
 const f=content.querySelector("form");if(f){const plan=Number(params.get("plan"));if(plan>=1&&plan<=3){const label=document.createElement("label");label.textContent=L("Service package","Gói dịch vụ");const select=document.createElement("select");select.name="plan";plans.forEach(x=>{const option=document.createElement("option");option.textContent=x[0];select.append(option)});select.selectedIndex=plan-1;label.append(select);f.prepend(label)}const i=Number(params.get("service"));if(i>=1&&i<=5)f.elements.service.selectedIndex=i-1;f.onsubmit=e=>{e.preventDefault();f.querySelector(".status").textContent=L("Draft created. No data sent. ","Đã tạo bản nháp. Chưa gửi dữ liệu. ")+f.elements.origin.value+" → "+f.elements.destination.value}}
 const openMenu=()=>{panel.innerHTML='<h2>'+L("Explore SORA","Khám phá SORA")+'</h2><nav>'+pages.map((x,i)=>'<a style="--i:'+i+'" href="'+href(x[0])+'" '+(current===x[0]?'aria-current="page"':'')+'>'+L(x[1],x[2])+'</a>').join("")+'<a style="--i:6" href="'+href(current).replace("lang="+lang,"lang="+(vi?"en":"vi"))+'">'+(vi?"English":"Tiếng Việt")+'</a></nav>';dialog.dataset.closing="false";if(!dialog.open)dialog.showModal()};

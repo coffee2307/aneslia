@@ -107,7 +107,7 @@ const nextConfig:NextConfig={
    {key:"X-Frame-Options",value:"SAMEORIGIN"},
    {key:"Content-Security-Policy",value:policy
     .replace("frame-ancestors 'none'","frame-ancestors 'self'")
-    + "; media-src 'self'"}
+    + "; media-src 'self' https://d8j0ntlcm91z4.cloudfront.net"}
   ]},
   // Qrio public showcase can be framed by Athena only; its private backend is never exposed.
   {source:"/immersive/qrio/:path*",headers:[
