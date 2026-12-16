@@ -19,12 +19,13 @@ export default function ProductsPage(){
    <div className="container">
     <div className="athena-product-breadcrumb"><Link href="/">Trang chủ</Link><span aria-hidden="true">/</span><span>Sản phẩm</span></div>
     <div className="athena-products-heading">
-     <div><h1 id="products-heading">Những công cụ nhỏ.<br/><span>Cho vấn đề thật.</span></h1></div>
-     <div className="athena-products-intro-aside"><p>Chúng tôi nghiên cứu những công cụ số giúp doanh nghiệp theo dõi, hiểu và xử lý công việc rõ ràng hơn. Chỉ giới thiệu những khả năng đã có cơ sở kiểm chứng.</p></div>
+     <div><h1 id="products-heading">Product Lab.<br/><span>Phòng nghiên cứu sản phẩm.</span></h1></div>
+     <div className="athena-products-intro-aside"><p>Nơi Athena biến vấn đề thực tế của doanh nghiệp thành ý tưởng, nguyên mẫu và thử nghiệm công cụ số. Đây không phải danh mục dịch vụ đã mở bán.</p></div>
     </div>
    </div>
   </section>
 
+  <section className="athena-lab-explain"><div className="container"><h2>Product Lab hoạt động như thế nào?</h2><p>Khác với dịch vụ thiết kế website theo yêu cầu, Product Lab nghiên cứu sản phẩm có thể phục vụ nhiều doanh nghiệp. Chúng tôi xác định vấn đề, tạo nguyên mẫu, kiểm chứng khả năng và chỉ cân nhắc phát hành khi đủ điều kiện.</p><div className="athena-lab-stages"><article><small>01 · NGHIÊN CỨU</small><h3>Hiểu vấn đề</h3><p>Xác định nhu cầu, đối tượng sử dụng và phạm vi giải pháp.</p></article><article><small>02 · NGUYÊN MẪU</small><h3>Thử nghiệm ý tưởng</h3><p>Minh họa giao diện, luồng sử dụng và khả năng kỹ thuật.</p></article><article><small>03 · KIỂM CHỨNG</small><h3>Đánh giá trước phát hành</h3><p>Kiểm tra độ ổn định, bảo mật và giá trị sử dụng. Chưa cam kết ngày mở bán.</p></article></div><p className="athena-lab-status"><strong>Hiện tại:</strong> SitePulse là nguyên mẫu nội bộ. Bản demo bên dưới sử dụng dữ liệu giả lập, không thực sự giám sát website. Không thu phí hoặc nhận đăng ký công khai.</p></div></section>
   <section className="athena-products-showcase" aria-labelledby="sitepulse-heading">
    <div className="container">
     <div className="athena-products-section-top"><div><p>Không phải sản phẩm thương mại đang mở bán.</p></div></div>

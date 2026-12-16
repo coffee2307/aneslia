@@ -63,13 +63,13 @@ export default function HomePage(){
    </div>
   </div></section>
 
-  <section className="dna-product-lab" aria-label="Product Lab đang nghiên cứu">
+  <section className="dna-product-lab" aria-label="Phòng nghiên cứu sản phẩm Athena">
    <div className="container athena-lab-inline">
 
-    <div><h2>Góc nghiên cứu Athena</h2>
-     <p>Product Lab và SitePulse hiện ở giai đoạn nghiên cứu, chưa mở bán. Khám phá định hướng và trạng thái của từng dự án.</p>
+    <div><h2>Phòng nghiên cứu sản phẩm</h2>
+     <p>Product Lab là nơi Athena thử nghiệm công cụ số của riêng mình. SitePulse là nguyên mẫu hỗ trợ theo dõi website; chưa mở bán hoặc cung cấp dịch vụ giám sát tự động.</p>
     </div>
-    <Link href="/products" className="dna-button dna-button-quiet">Tìm hiểu Product Lab</Link>
+    <Link href="/products" className="dna-button dna-button-quiet">Khám phá phòng nghiên cứu</Link>
    </div>
   </section>
   <section className="closing-block athena-home-closing"><div className="container closing-inner">

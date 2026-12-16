@@ -41,7 +41,7 @@
       "next": "15.5.x",
       "react": "19.x"
     },
-    "estimatedPrice": "18–32 triệu đồng",
+    "estimatedPrice": "4,9–8,9 triệu đồng",
     "qualityTier": "Studio",
     "demoPath": "/template-demos/creative-studio",
     "images": [
@@ -93,7 +93,7 @@
       "next": "15.5.x",
       "react": "19.x"
     },
-    "estimatedPrice": "22–45 triệu đồng",
+    "estimatedPrice": "3,9–7,9 triệu đồng",
     "qualityTier": "Hospitality",
     "demoPath": "/template-demos/modern-corporate",
     "images": [
@@ -146,7 +146,7 @@
       "next": "15.5.x",
       "react": "19.x"
     },
-    "estimatedPrice": "28–60 triệu đồng",
+    "estimatedPrice": "3,9–8,9 triệu đồng",
     "qualityTier": "Commerce",
     "demoPath": "/template-demos/commerce-standard",
     "images": [
@@ -210,7 +210,7 @@
       "next": "15.5.x",
       "react": "19.x"
     },
-    "estimatedPrice": "Báo giá theo phạm vi",
+    "estimatedPrice": "3,9–7,9 triệu đồng",
     "qualityTier": "Studio",
     "demoPath": "/template-demos/mellow-cafe",
     "images": [
@@ -268,7 +268,7 @@
       "next": "15.5.x",
       "react": "19.x"
     },
-    "estimatedPrice": "25–55 triệu đồng",
+    "estimatedPrice": "5,9–9,9 triệu đồng",
     "qualityTier": "Editorial Commerce",
     "demoPath": "/template-demos/fashion-archive",
     "images": [
@@ -322,7 +322,7 @@
       "next": "15.5.x",
       "react": "19.x"
     },
-    "estimatedPrice": "Theo phạm vi tùy biến",
+    "estimatedPrice": "2,9–5,9 triệu đồng",
     "qualityTier": "Original Project / QR",
     "demoPath": "/template-demos/saas-product",
     "images": [
@@ -378,7 +378,7 @@
       "next": "15.5.x",
       "react": "19.x"
     },
-    "estimatedPrice": "12–24 triệu đồng",
+    "estimatedPrice": "1,9–3,9 triệu đồng",
     "qualityTier": "Campaign",
     "demoPath": "/template-demos/campaign-landing",
     "images": [
@@ -435,7 +435,7 @@
       "next": "15.5.x",
       "react": "19.x"
     },
-    "estimatedPrice": "20–42 triệu đồng",
+    "estimatedPrice": "3,9–7,9 triệu đồng",
     "qualityTier": "Hospitality",
     "demoPath": "/template-demos/hospitality-booking",
     "images": [
@@ -491,7 +491,7 @@
       "next": "15.5.x",
       "react": "19.x"
     },
-    "estimatedPrice": "24–52 triệu đồng",
+    "estimatedPrice": "4,9–8,9 triệu đồng",
     "qualityTier": "Architecture",
     "demoPath": "/template-demos/architecture-studio",
     "images": [
@@ -550,7 +550,7 @@
       "next": "15.5.x",
       "react": "19.x"
     },
-    "estimatedPrice": "20–44 triệu đồng",
+    "estimatedPrice": "3,9–7,9 triệu đồng",
     "qualityTier": "Fine Jewellery",
     "demoPath": "/template-demos/wellness-clinic",
     "images": [
@@ -606,7 +606,7 @@
       "next": "15.5.x",
       "react": "19.x"
     },
-    "estimatedPrice": "25–58 triệu đồng",
+    "estimatedPrice": "3,9–7,9 triệu đồng",
     "qualityTier": "Property",
     "demoPath": "/template-demos/property-showcase",
     "images": [
@@ -664,7 +664,7 @@
       "next": "15.5.x",
       "react": "19.x"
     },
-    "estimatedPrice": "22–48 triệu đồng",
+    "estimatedPrice": "2,9–5,9 triệu đồng",
     "qualityTier": "Education",
     "demoPath": "/template-demos/education-platform",
     "images": [
@@ -721,7 +721,7 @@
       "next": "15.5.x",
       "react": "19.x"
     },
-    "estimatedPrice": "12–24 triệu đồng",
+    "estimatedPrice": "2,9–5,9 triệu đồng",
     "qualityTier": "Tailored Concept",
     "demoPath": "/template-demos/pet-store",
     "images": [
@@ -781,7 +781,7 @@
       "next": "15.5.x",
       "react": "19.x"
     },
-    "estimatedPrice": "25–48 triệu đồng",
+    "estimatedPrice": "6,9–12,9 triệu đồng",
     "qualityTier": "Tailored Concept",
     "demoPath": "/template-demos/auto-showroom",
     "images": [
@@ -839,7 +839,7 @@
       "next": "15.5.x",
       "react": "19.x"
     },
-    "estimatedPrice": "22–45 triệu đồng",
+    "estimatedPrice": "2,9–5,9 triệu đồng",
     "qualityTier": "Tailored Concept",
     "demoPath": "/template-demos/construction-firm",
     "images": [
@@ -894,7 +894,7 @@
       "next": "15.5.x",
       "react": "19.x"
     },
-    "estimatedPrice": "Theo phạm vi tùy biến",
+    "estimatedPrice": "3,9–7,9 triệu đồng",
     "qualityTier": "Immersive Studio",
     "demoPath": "/template-demos/digital-creators",
     "images": [],

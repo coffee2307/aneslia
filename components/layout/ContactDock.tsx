@@ -26,8 +26,9 @@ export function ContactDock(){
    setAttention(true);
    reset=window.setTimeout(()=>setAttention(false),3000);
   };
+  const first=window.setTimeout(shake,12000);
   const repeat=window.setInterval(shake,30000);
-  return()=>{window.clearInterval(repeat);if(reset!==undefined)window.clearTimeout(reset)};
+  return()=>{window.clearTimeout(first);window.clearInterval(repeat);if(reset!==undefined)window.clearTimeout(reset)};
  },[]);
  useEffect(()=>{
   const footer=document.querySelector(".agency-footer");

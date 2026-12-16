@@ -37,7 +37,7 @@ export function Footer(){
     </div>
     <div className="agency-footer-column"><h3>GIẢI PHÁP</h3>
      {offerings.filter(s=>s.slug!=="micro-saas").map(s=><Link key={s.slug} href={"/services/"+s.slug}>{s.shortTitle}</Link>)}
-     <Link href="/products">Product Lab · Đang nghiên cứu</Link>
+     <Link href="/products">Phòng nghiên cứu sản phẩm</Link>
     </div>
     <div className="agency-footer-column"><h3>HỖ TRỢ</h3>
      <Link href="/process">Quy trình hợp tác</Link>

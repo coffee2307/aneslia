@@ -14,6 +14,6 @@ export default function ServicesPage(){
    <div><h2>Bạn cần tư vấn?</h2><p>Trao đổi nhu cầu trước khi chọn phương án.</p></div>
    <Link href="/contact" className="dna-button dna-button-secondary">Liên hệ Athena</Link>
   </div></section>
-  <section className="dna-lab-notice"><div className="container"><p><strong>Product Lab</strong> — Các sản phẩm Micro-SaaS đang được nghiên cứu, chưa mở bán.</p><Link href="/products">Tìm hiểu thêm <span aria-hidden="true"><svg className="athena-arrow-icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{display:"inline-block",verticalAlign:"-.16em",flexShrink:0}}><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></Link></div></section>
+  <section className="dna-lab-notice"><div className="container"><p><strong>Phòng nghiên cứu sản phẩm (Product Lab)</strong> — Nơi Athena thử nghiệm công cụ số độc lập, chưa mở bán.</p><Link href="/products">Tìm hiểu thêm <span aria-hidden="true"><svg className="athena-arrow-icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{display:"inline-block",verticalAlign:"-.16em",flexShrink:0}}><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></Link></div></section>
  </div>;
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
+import {AthenaBrandMark} from "@/components/ui/AthenaBrandMark";
 import {usePathname} from "next/navigation";
 import {useEffect,useRef,useState} from "react";
 import {navigation} from "@/data/navigation";
@@ -72,7 +72,7 @@ export function Navbar(){
   </div></div>
   <div className="container agency-nav-shell">
    <Link href="/" className="brand-lockup" aria-label="Athena Studio — Trang chủ">
-    <span className="brand-symbol"><Image src="/branding/logo-symbol-black.svg" alt="" width={48} height={48} priority/></span>
+    <span className="brand-symbol"><AthenaBrandMark/></span>
     <span className="brand-wordmark">ATHENA{" "}<span>STUDIO</span></span>
    </Link>
    <nav className="agency-desktop-nav" aria-label="Điều hướng chính">
