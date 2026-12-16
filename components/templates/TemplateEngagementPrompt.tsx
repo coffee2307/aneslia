@@ -27,7 +27,7 @@ export function TemplateEngagementPrompt({slug,embedded=false}:{slug:string;embe
  return <div className="template-interest-backdrop" role="presentation">
   <section className="template-interest-card" role="dialog" aria-modal="true" aria-labelledby="template-interest-title">
    <button type="button" className="template-interest-close" onClick={close} aria-label="Đóng lời mời">×</button>
-   <p className="template-demo-eyebrow">ATHENA STUDIO / CÙNG BẠN LÀM RIÊNG</p>
+
    <h2 id="template-interest-title">Bạn có thích mẫu này?</h2>
    <p>Hãy cho Athena biết điều bạn muốn giữ lại. Chúng tôi sẽ tùy biến giao diện theo thương hiệu, nội dung và cách bạn vận hành.</p>
    <div className="template-interest-actions">

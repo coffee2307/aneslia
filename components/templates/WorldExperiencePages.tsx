@@ -87,7 +87,7 @@ export function WorldExperiencePages({slug,section,itemIndex=1,world,extra,addTo
   if(sector==="automotive")return <main className="experience-sub experience-automotive" data-sector={sector} id="world-main">
    <section className="bv-catalog-head">
     <Crumb root={root} label={extra.navWork}/>
-    <span className="experience-kicker">BLACK VELOCITY / SELECTED STUDIES</span>
+
     <h1>THE MACHINE.<br/><em>THREE PERSPECTIVES.</em></h1>
     <p>Không phải ba mẫu xe khác nhau: đây là ba cách quan sát cùng một chiếc McLaren concept trong không gian trải nghiệm VELAR. Những ảnh phụ trợ chỉ minh họa phong cách thiết kế.</p>
     <Link href={root+"/experience"}>OPEN THE 3D EXPERIENCE <Angle/></Link>

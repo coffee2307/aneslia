@@ -55,7 +55,7 @@ export function LocalPasswordAuth({mode,googleEnabled=false,githubEnabled=false,
   finally{setBusy(false);}
  }
  return <div className="auth-panel">
-  <p className="small-index">ATHENA / TÀI KHOẢN</p>
+
   <h1>{mode==="login"?"Đăng nhập":"Tạo tài khoản"}<em>.</em></h1>
   <p className="auth-description">{mode==="login"?"Đăng nhập để tiếp tục làm việc với Athena Studio.":"Tạo tài khoản để quản lý dự án và trao đổi cùng Athena Studio."}</p>
   <div className="athena-oauth-providers" role="group" aria-label="Đăng nhập bằng tài khoản khác">

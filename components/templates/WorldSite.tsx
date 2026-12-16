@@ -80,7 +80,7 @@ export function WorldSite({slug,section="home",itemIndex,embedded=false}:Props){
   <p className="world-eyebrow">TIẾP THEO / {world.brand}</p>
   <h2>{heading??extra.contactTitle}</h2><p>{extra.contactIntro}</p>
   <Link href={root+"/contact"} className="world-btn world-btn-inverse">Bắt đầu trao đổi <Arrow/></Link>
-  
+
  </section>;
  const home=()=> <main id="world-main">
   <section className="world-hero">
@@ -92,7 +92,7 @@ export function WorldSite({slug,section="home",itemIndex,embedded=false}:Props){
    {slug==="saas-product"&&<div className="world-dashboard" aria-label="Minh họa giao diện quản lý công việc"><div className="world-dashboard-head"><span>◉ LUMA / OVERVIEW</span><span>● SYSTEM ACTIVE</span></div><div className="world-dashboard-grid"><div><small>THIS WEEK</small><strong>84%</strong><span>Project progress</span></div><div><small>IN PROGRESS</small><strong>12</strong><span>Active tasks</span></div><div><small>UP NEXT</small><strong>03</strong><span>Team priorities</span></div></div><div className="world-dashboard-bars"><i/><i/><i/><i/><i/><i/><i/></div></div>}
   </section>
   <div className="world-ticker"><div><span>{extra.slogan}</span><b>·</b><span>{world.brand}</span><b>·</b><span>{extra.slogan}</span><b>·</b><span>{world.brand}</span></div></div>
-  <section className="world-section world-home-intro"><div className="world-section-label">01 / THE IDEA</div><div className="world-home-intro-text"><p className="world-eyebrow">{extra.aboutLabel}</p><h2>{extra.storyTitle}</h2><p>{extra.story}</p><Link className="world-inline-link" href={root+"/about"}>Khám phá câu chuyện <Arrow/></Link></div></section>
+  <section className="world-section world-home-intro"><div className="world-home-intro-text"><p className="world-eyebrow">{extra.aboutLabel}</p><h2>{extra.storyTitle}</h2><p>{extra.story}</p><Link className="world-inline-link" href={root+"/about"}>Khám phá câu chuyện <Arrow/></Link></div></section>
   <section className="world-section world-section-work"><div className="world-section-heading"><div><p className="world-eyebrow">02 / {extra.worksLabel}</p><h2>{world.section}</h2></div><Link className="world-inline-link" href={root+"/work"}>Xem tất cả <Arrow/></Link></div>{cards(true)}</section>
   <section className="world-section world-home-services"><div className="world-section-heading"><div><p className="world-eyebrow">03 / {extra.servicesLabel}</p><h2>Điều chúng tôi mang lại<span className="world-highlight">.</span></h2></div><p>{extra.approach}</p></div>{servicePreview()}</section>
   <section className="world-visual-essay"><div className="world-essay-photo"><Image src={img(4)} alt={world.brand+" — hình ảnh câu chuyện"} fill sizes="(max-width:700px) 100vw, 52vw"/></div><div className="world-essay-copy"><p className="world-eyebrow">BUILT WITH INTENTION</p><span className="world-essay-no">01 — 03</span><h2>{extra.slogan}</h2><p>{extra.approach}</p><Link className="world-inline-link" href={root+"/services"}>Khám phá thêm <Arrow/></Link></div></section>
@@ -108,7 +108,7 @@ export function WorldSite({slug,section="home",itemIndex,embedded=false}:Props){
   <section className="world-page-heading"><p className="world-eyebrow">GET IN TOUCH / {world.brand}</p><h1>Liên hệ<span>.</span></h1><div><p>{extra.contactIntro}</p><span>LET&apos;S TALK </span></div></section>
   <section className="world-section world-contact-layout"><div className="world-contact-details"><p className="world-eyebrow">START A CONVERSATION</p><h2>{extra.contactTitle}</h2><p>{extra.story}</p><div className="world-contact-facts"><div><span>TRANG THÁI</span><strong>Bản demo tương tác</strong></div><div><span>PHẠM VI</span><strong>{extra.servicesLabel}</strong></div><div><span>PHẢN HỒI</span><strong>Biểu mẫu mô phỏng, không gửi dữ liệu</strong></div></div></div>
   <form className="world-contact-form" onSubmit={handleForm}>
-   <p className="world-eyebrow">01 / YOUR ENQUIRY</p>
+
    <div className="world-form-row"><label htmlFor={formId+"-name"}>Tên của bạn <span>*</span><input id={formId+"-name"} name="name" autoComplete="name" required minLength={2} placeholder="Họ và tên"/></label><label htmlFor={formId+"-mail"}>Email <span>*</span><input id={formId+"-mail"} name="email" type="email" autoComplete="email" required placeholder="ten@example.com"/></label></div>
    <div className="world-form-row"><label htmlFor={formId+"-phone"}>Số điện thoại (không bắt buộc)<input id={formId+"-phone"} name="phone" type="tel" autoComplete="tel" placeholder="+84 ..."/></label><label htmlFor={formId+"-interest"}>{isBooking?"Dịch vụ quan tâm":"Bạn quan tâm đến"} <span>*</span><select id={formId+"-interest"} required defaultValue=""><option value="" disabled>Chọn một nội dung</option>{extra.services.map(s=><option key={s.title} value={s.title}>{s.title}</option>)}<option value="other">Trao đổi khác</option></select></label></div>
    {isBooking&&<div className="world-form-row"><label htmlFor={formId+"-date"}>Ngày mong muốn <span>*</span><input id={formId+"-date"} name="date" type="date" min={new Date().toLocaleDateString("en-CA")} required/></label><label htmlFor={formId+"-guests"}>{slug==="hospitality-booking"?"Số khách":"Số người tham gia"}<select id={formId+"-guests"} defaultValue="2">{[1,2,3,4,5,6].map(n=><option key={n} value={n}>{n} người</option>)}</select></label></div>}

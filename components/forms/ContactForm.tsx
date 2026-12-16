@@ -44,7 +44,7 @@ export function ContactForm({configured,siteKey}:Props){
   }catch(e){setStatus("error");setMessage(e instanceof Error?e.message:"Có lỗi xảy ra. Vui lòng liên hệ qua email.");}
  }
  return <div className="contact-box">
-  <p className="small-index">YÊU CẦU TƯ VẤN / ATHENA</p><h2>Mô tả vấn đề<br/><em>bạn cần xử lý.</em></h2>
+  <h2>Mô tả vấn đề<br/><em>bạn cần xử lý.</em></h2>
   <p>Gửi thông tin website (nếu có), khó khăn hiện tại và mục tiêu mong muốn. Không gửi mật khẩu, mã truy cập hoặc dữ liệu nhạy cảm.</p>
    {selectedTemplate&&getTemplate(selectedTemplate)&&<div className="template-inquiry-selection"><span>MẪU BẠN ĐANG THAM KHẢO</span><strong>{getTemplate(selectedTemplate)?.title}</strong><Link href="/services/web-development/templates">Xem lại thư viện</Link></div>}
   {configured?<form className="inquiry-form" onSubmit={submit}>

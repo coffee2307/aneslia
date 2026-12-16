@@ -115,7 +115,7 @@ export function IndependentIdentityLab({
   finally{setPending(false);}
  }
  return <div className="identity-lab">
-  <p className="small-index">ATHENA CORE / IDENTITY LAB</p>
+
   <h1>Truy cập <em>đơn giản.</em></h1>
   <p className="identity-lab-caption">Thử nghiệm đăng nhập độc lập: Google, GitHub hoặc email OTP. Không kết nối với tài khoản Supabase, chưa mở cho khách hàng.</p>
   {stage==="authenticated"?<>

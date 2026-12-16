@@ -83,7 +83,7 @@ export function AuthPanel({mode,googleEnabled=false}:{mode:Mode;googleEnabled?:b
  }
  const emailBlocked=failure?.kind==="email_quota"||failure?.kind==="throttled";
  return <div className="auth-panel">
-  <p className="small-index">ATHENA / BẢO MẬT TÀI KHOẢN</p>
+
   <h1>{mode==="login"?"Đăng nhập":mode==="signup"?"Tạo tài khoản":mode==="forgot"?"Khôi phục":"Mật khẩu mới"}<em>.</em></h1>
   <p className="auth-description">{mode==="login"?"Truy cập hồ sơ của bạn bằng tài khoản đã xác minh.":mode==="signup"?"Đăng ký để chuẩn bị sử dụng các dịch vụ khách hàng của Athena.":mode==="forgot"?"Nhập email để nhận hướng dẫn khôi phục mật khẩu.":"Vui lòng đặt mật khẩu mới để bảo vệ tài khoản."}</p>
   <form method="post" className="auth-form" onSubmit={submit} aria-busy={pending}>
