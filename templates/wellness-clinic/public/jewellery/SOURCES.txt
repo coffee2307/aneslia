@@ -18,3 +18,4 @@ p-11425855.webp https://www.pexels.com/photo/11425855/
 p-8281878.webp https://www.pexels.com/photo/8281878/
 p-32382389.webp https://www.pexels.com/photo/32382389/
 p-29986284.webp https://www.pexels.com/photo/29986284/
+Ruby campaign imagery: user-supplied Ruby_Gold_Collection.zip (SHA-256 5071b9458884e00e83dc7401765e35c8019fdc43839dd94695753a2a2a1dfa68). Original bare-hand asset retained; background masks prepared for cinematic transitions.
