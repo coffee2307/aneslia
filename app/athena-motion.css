@@ -153,3 +153,41 @@ html:has(.athena-site-shell){scroll-behavior:smooth;scroll-padding-top:var(--ath
 @media(prefers-reduced-motion:reduce){.athena-site-shell .ath-intro{display:none}.athena-site-shell .athena-sales-packages{scroll-behavior:auto}.athena-site-shell .agency-header .brand-symbol{scale:1;transition:none}}
 
 .athena-site-shell .ath-scramble{position:relative;display:inline-block}.athena-site-shell .ath-scramble-visual{position:absolute;inset:0;white-space:nowrap;overflow:hidden;font:inherit;letter-spacing:inherit}.athena-site-shell .athena-sales-package[data-package-tier="signature"].ath-onstage{animation:athPremiumTrace 1.35s ease-out both}@keyframes athPremiumTrace{0%{outline-color:transparent}45%{outline-color:#c3a368}100%{outline-color:#aa8b5640}}@media(hover:hover) and (pointer:fine){.athena-site-shell .dna-button:hover{box-shadow:inset 0 0 0 1px currentColor}.athena-site-shell .athena-sales-package[data-package-tier="signature"] .package-name-row{position:relative}.athena-site-shell .athena-sales-package[data-package-tier="signature"] .package-name-row:after{content:"";height:1px;position:absolute;left:0;right:0;bottom:-4px;background:linear-gradient(90deg,transparent,#c3a368,transparent);transform:scaleX(0);transition:transform .5s}.athena-site-shell .athena-sales-package[data-package-tier="signature"]:hover .package-name-row:after{transform:scaleX(1)}}@media(prefers-reduced-motion:reduce){.athena-site-shell .athena-sales-package[data-package-tier="signature"].ath-onstage{animation:none}}
+
+/* Cinematic choreography: transform-only scroll layers, native layout retained. */
+.athena-site-shell .ath-cinematic-title{animation:none!important;clip-path:none!important;opacity:1!important;transform:none!important}
+.athena-site-shell .ath-title-line{display:block}
+.athena-site-shell .ath-title-line.ath-title-accent{font-family:inherit;font-style:italic;color:inherit}
+.athena-site-shell .ath-word-mask{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.13em;margin-bottom:-.13em;margin-right:.22em}
+.athena-site-shell .ath-word-mask:last-child{margin-right:0}
+.athena-site-shell .ath-word-mask>span{display:inline-block}
+.athena-site-shell .ath-title-ready .ath-word-mask>span{animation:athWordEntrance 1.05s cubic-bezier(.16,1,.3,1) both;animation-delay:var(--word-delay,0ms)}
+@keyframes athWordEntrance{from{translate:0 110%;opacity:.2}to{translate:0 0;opacity:1}}
+.athena-site-shell .ath-film-section{position:relative}
+.athena-site-shell :is(.athena-home-pricing,.home-demo-section,.dna-home-services,.dna-method-section,.dna-product-lab).ath-film-section:before{content:"";position:absolute;top:0;left:var(--film-gutter,5%);right:var(--film-gutter,5%);height:1px;background:linear-gradient(90deg,transparent,#ab946e88,transparent);transform:scaleX(var(--film-line,0));transform-origin:center;pointer-events:none}
+.athena-site-shell .ath-film-media.ath-film-seen:is(.home-demo-picture,.dna-browser-preview){isolation:isolate}
+.athena-site-shell .ath-film-media.ath-film-seen:is(.home-demo-picture,.dna-browser-preview):after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 32%,#fff2 49%,transparent 65%);transform:translateX(-110%);pointer-events:none;animation:athScreenSweep 1.15s .12s ease-out both}
+@keyframes athScreenSweep{to{transform:translateX(110%)}}
+.athena-site-shell .hero-window-image img{transition:translate .35s cubic-bezier(.2,.75,.2,1);translate:calc(var(--film-pointer-x,0)*6px) calc(var(--film-pointer-y,0)*5px)}
+.athena-site-shell .hero-preview-window.is-secondary .hero-window-image img{translate:calc(var(--film-pointer-x,0)*-4px) calc(var(--film-pointer-y,0)*-3px)}
+.athena-site-shell .hero-window-content{animation:athWindowCinematic .85s cubic-bezier(.16,1,.3,1) both}
+@keyframes athWindowCinematic{from{opacity:.45;scale:.985;clip-path:inset(0 0 8% 0)}to{opacity:1;scale:1;clip-path:inset(0)}}
+.athena-site-shell .ath-film-card.ath-film-visible .athena-package-name{transition:letter-spacing .45s}
+.athena-site-shell .athena-sales-package[data-package-tier="signature"].ath-film-visible .package-name-row{background:linear-gradient(105deg,currentColor 25%,#d8b774 50%,currentColor 75%);background-size:250% 100%;background-clip:text}
+.athena-site-shell .athena-sales-package[data-package-tier="signature"] .package-card-cta{transition:box-shadow .35s,background .35s,color .35s}
+.athena-site-shell .athena-sales-package[data-package-tier="signature"] .package-card-cta:hover{box-shadow:inset 0 0 0 1px #c1a36d,0 0 18px #bca36a26}
+.athena-site-shell .ath-nav-tracer{position:absolute;height:1px;left:0;bottom:0;pointer-events:none;background:#a58a57;transition:transform .4s,width .4s}
+.athena-site-shell .agency-desktop-nav{position:relative}
+.athena-site-shell .method-grid.ath-film-visible .method-line{animation:none!important;scale:var(--film-line,0) 1;transform-origin:left}
+.athena-site-shell .method-item .method-line{transition:scale .15s linear}
+.athena-site-shell .athena-home-closing.ath-film-visible .closing-inner{translate:0 calc(var(--film-depth,0px)*.35)}
+.athena-site-shell .dna-care-board .dna-care-mark{display:inline-block}
+.athena-site-shell .dna-service-card.ath-film-visible .dna-care-mark{animation:athMarkCheck .65s cubic-bezier(.16,1,.3,1) both}
+.athena-site-shell .dna-care-lines>div:nth-child(2) .dna-care-mark{animation-delay:.13s!important}.athena-site-shell .dna-care-lines>div:nth-child(3) .dna-care-mark{animation-delay:.26s!important}
+@keyframes athMarkCheck{from{scale:.5;opacity:.4}65%{scale:1.15}to{scale:1;opacity:1}}
+.athena-site-shell .dna-service-card.ath-film-visible .athena-ai-paper>div{animation:athDetailIn .65s both}.athena-site-shell .athena-ai-paper>div:nth-of-type(2){animation-delay:.12s!important}.athena-site-shell .athena-ai-paper>div:nth-of-type(3){animation-delay:.24s!important}
+.athena-site-shell .home-demo-filters button[aria-pressed=true]{animation:athFilterPulse .35s cubic-bezier(.16,1,.3,1) both}
+@keyframes athFilterPulse{0%{scale:.97}60%{scale:1.025}100%{scale:1}}
+@media(hover:hover) and (pointer:fine){.athena-site-shell .ath-film-card.ath-hovering :is(.home-demo-picture img,.dna-browser-preview img){animation:none;scale:1.045;translate:calc((var(--ath-x,50%) - 50%)*.035) 0;transition:scale .5s,translate .35s}.athena-site-shell .dna-button-primary:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 25%,#fff2 50%,transparent 75%);transform:translateX(-105%);transition:transform .65s}.athena-site-shell .dna-button-primary:hover:before{transform:translateX(105%)}}
+@media(max-width:760px){.athena-site-shell .ath-title-ready .ath-word-mask>span{animation-duration:.8s}.athena-site-shell .ath-film-media.ath-film-seen:is(.home-demo-picture,.dna-browser-preview):after{animation-duration:.85s}.athena-site-shell .athena-home-closing.ath-film-visible .closing-inner{translate:none}.athena-site-shell .hero-window-image img{translate:none}}
+@media(prefers-reduced-motion:reduce){.athena-site-shell .ath-title-ready .ath-word-mask>span,.athena-site-shell .hero-window-content,.athena-site-shell .ath-film-media:after,.athena-site-shell .dna-care-mark,.athena-site-shell .athena-ai-paper>div,.athena-site-shell .home-demo-filters button{animation:none!important;translate:none!important;scale:1!important;clip-path:none!important}.athena-site-shell .ath-film-section:before{transform:none}.athena-site-shell .ath-word-mask{overflow:visible}}

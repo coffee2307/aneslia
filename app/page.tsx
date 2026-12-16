@@ -1,6 +1,7 @@
 import {StudioCampaigns} from "@/components/home/StudioCampaigns";
 import {ServiceTicker} from "@/components/experience/ServiceTicker";
 import {HomeTemplateShowcase} from "@/components/home/HomeTemplateShowcase";
+import {CinematicTitle} from "@/components/experience/CinematicTitle";
 import {AthenaHeroStage} from "@/components/home/AthenaHeroStage";
 import {AthenaServiceShowcase} from "@/components/home/AthenaServiceShowcase";
 import {WebsitePackageCards} from "@/components/home/WebsitePackageCards";
@@ -28,7 +29,7 @@ export default function HomePage(){
    <div className="container dna-home-hero-grid">
     <div className="dna-home-hero-copy">
 
-     <h1 id="hero-title">Website chuyên nghiệp.<br/><em>Chi phí hợp lý.</em></h1>
+     <CinematicTitle/>
      <p>Thiết kế, lập trình và bàn giao website. Không cần biết công nghệ.</p>
      <div className="athena-hero-price"><span>Website theo thương hiệu · Ưu đãi mở bán</span><PackageOffer id={websitePackages[0].id} price={websitePackages[0].price}/><HomeHeroAmount price={websitePackages[0].price}/><small>1–3 trang · chưa gồm tên miền và hosting</small><p className="athena-pay-after">Không đặt cọc. Thanh toán sau bàn giao.</p></div><div className="dna-hero-actions"><Link className="dna-button dna-button-primary" href="/pricing/starter">Chọn gói 990.000đ</Link><Link className="dna-button dna-button-quiet" href="/services/web-development/templates">Xem mẫu website</Link></div>
 
