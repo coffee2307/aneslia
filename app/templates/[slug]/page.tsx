@@ -16,7 +16,7 @@ export default async function TemplateDetailPage({params}:Props){
  return <div className="page-shell template-detail">
   <section className="page-hero"><div className="container">
    <p className="page-kicker"><Link href="/services/web-development/templates">THƯ VIỆN MẪU</Link><span aria-hidden="true"> · </span>{item.category.toLocaleUpperCase("vi")}</p>
-   <h1>{item.title}<br/><em>{item.style} · {item.industry}</em></h1>
+   <h1>{item.title}</h1>
    <div className="page-hero-lede"><p>{item.description} Mở demo để thử bộ lọc, điều hướng và các tương tác mô phỏng; nội dung, ảnh và chức năng có thể được thay theo dự án.</p><LocalizedDemoLink slug={item.slug} href={item.demoPath}/></div>
   </div></section>
   <section className="page-section"><div className="container template-detail-grid">

@@ -20,14 +20,14 @@ export function ContactDock(){
  activeRef.current=active;
  useEffect(()=>{
   let reset:number|undefined;
-  let repeat:number|undefined;
+
   const shake=()=>{
-   if(document.hidden||activeRef.current||window.matchMedia("(prefers-reduced-motion: reduce)").matches||document.querySelector(".agency-mobile-panel.is-open"))return;
+   if(document.hidden||activeRef.current||document.querySelector(".agency-contact-dock.is-footer-visible,.agency-contact-shortcuts:hover,.agency-contact-shortcuts:focus-within")||window.matchMedia("(prefers-reduced-motion: reduce)").matches||document.querySelector(".agency-mobile-panel.is-open"))return;
    setAttention(true);
-   reset=window.setTimeout(()=>setAttention(false),2800);
+   reset=window.setTimeout(()=>setAttention(false),3000);
   };
-  const first=window.setTimeout(()=>{shake();repeat=window.setInterval(shake,300000)},60000);
-  return()=>{window.clearTimeout(first);if(repeat!==undefined)window.clearInterval(repeat);if(reset!==undefined)window.clearTimeout(reset)};
+  const repeat=window.setInterval(shake,30000);
+  return()=>{window.clearInterval(repeat);if(reset!==undefined)window.clearTimeout(reset)};
  },[]);
  useEffect(()=>{
   const footer=document.querySelector(".agency-footer");
@@ -94,7 +94,7 @@ export function ContactDock(){
   </nav>
   {choice&&<div className="athena-contact-overlay" onMouseDown={e=>{if(e.target===e.currentTarget)close();}}>
    <section className="athena-contact-dialog" role="dialog" aria-modal="true" aria-labelledby="athena-contact-title">
-    <div className="athena-contact-head"><span>ATHENA / LIÊN HỆ TRỰC TIẾP</span>
+    <div className="athena-contact-head">
      <button ref={closer} aria-label="Đóng cửa sổ liên hệ" onClick={close}><Icon name="x" size={20}/></button>
     </div>
     <div className="athena-contact-tabs" role="group" aria-label="Chọn kênh liên hệ">

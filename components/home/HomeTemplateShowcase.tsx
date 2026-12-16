@@ -39,7 +39,7 @@ export function HomeTemplateShowcase(){
        <LocalizedTemplateImage slug={item.slug} altVi={"Xem trước website "+item.title} altEn={"Website preview: "+item.title} fill loading="eager" sizes="(max-width:600px) 100vw, (max-width:1100px) 50vw, 33vw" />
 
       </Link>
-      <div className="home-demo-meta"><span>{item.industry}</span><span>{item.style}</span></div>
+
       <h3><Link href={href(item)}>{item.title}</Link></h3>
       <p className="athena-demo-estimate">{item.estimatedPrice} · <Link href={"/templates/"+item.slug}>Chi tiết</Link></p>
       <Link className="home-demo-visit" href={href(item)}>Trải nghiệm website <span aria-hidden="true">→</span></Link>

@@ -20,19 +20,19 @@ export function StudioScrollEffects(){
    const r=el.getBoundingClientRect();if(r.bottom<=0)return;
    const order=Math.min(3,Math.max(0,Array.from(el.parentElement?.children||[]).indexOf(el)));
    el.style.setProperty("--ath-delay",order*55+"ms");
-   active.add(el);el.classList.add("ath-motion-ready");
+   active.add(el);el.classList.add("ath-motion-ready");if(el.matches(".home-demo-card,.dna-service-card,.template-card,.athena-product-card,.ae-project-tile"))el.classList.add("ath-motion-image");if(el.matches("h2,.section-heading,.dna-section-heading,.home-pricing-heading>*"))el.classList.add("ath-motion-title");
    if(r.top<innerHeight*.87)el.classList.add("ath-motion-in");else observer.observe(el);
   })};
   const bar=document.createElement("div");bar.className="ath-page-progress";bar.setAttribute("aria-hidden","true");bar.append(document.createElement("i"));shell.querySelector(".agency-header")?.append(bar);
-  const stage=main.querySelector<HTMLElement>(".athena-hero-windows-v24");
+  const stage=main.querySelector<HTMLElement>(".athena-hero-windows-v24");const campaign=main.querySelector<HTMLElement>(".studio-campaign-viewport");
   const paint=()=>{frame=0;const max=document.documentElement.scrollHeight-innerHeight;const p=max>0?Math.max(0,Math.min(1,scrollY/max)):0;bar.firstElementChild?.setAttribute("style","transform:scaleX("+p+")");
-   if(stage&&innerWidth>760){const r=stage.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)stage.style.setProperty("--ath-parallax",Math.max(0,Math.min(24,scrollY*.065))+"px")}
+   if(campaign&&innerWidth>760){const r=campaign.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)campaign.style.setProperty("--ath-campaign-glow",Math.max(0,Math.min(1,1-Math.abs(r.top+r.height/2-innerHeight/2)/innerHeight)).toFixed(3))}if(stage&&innerWidth>760){const r=stage.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)stage.style.setProperty("--ath-parallax",Math.max(0,Math.min(24,scrollY*.065))+"px")}
   };
   const request=()=>{if(!frame)frame=requestAnimationFrame(paint)};
   const mutations=new MutationObserver(()=>{if(!scanFrame)scanFrame=requestAnimationFrame(scan)});
   mutations.observe(main,{childList:true,subtree:true});scan();paint();
   window.addEventListener("scroll",request,{passive:true});window.addEventListener("resize",request,{passive:true});
-  return()=>{observer.disconnect();mutations.disconnect();cancelAnimationFrame(scanFrame);cancelAnimationFrame(frame);window.removeEventListener("scroll",request);window.removeEventListener("resize",request);bar.remove();stage?.style.removeProperty("--ath-parallax");active.forEach(el=>{el.classList.remove("ath-motion-ready","ath-motion-in");el.style.removeProperty("--ath-delay")})};
+  return()=>{observer.disconnect();mutations.disconnect();cancelAnimationFrame(scanFrame);cancelAnimationFrame(frame);window.removeEventListener("scroll",request);window.removeEventListener("resize",request);bar.remove();stage?.style.removeProperty("--ath-parallax");campaign?.style.removeProperty("--ath-campaign-glow");active.forEach(el=>{el.classList.remove("ath-motion-ready","ath-motion-in","ath-motion-image","ath-motion-title");el.style.removeProperty("--ath-delay")})};
  },[path]);
  return null;
 }

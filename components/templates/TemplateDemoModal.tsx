@@ -43,7 +43,7 @@ export function TemplateDemoModal({template,onClose,language="vi"}:{template:Tem
    </div>
   </section>
   <aside className="template-demo-info">
-   <p className="template-demo-eyebrow">MẪU THIẾT KẾ ATHENA STUDIO</p><span className="template-demo-index">{template.industry} · {template.style}</span>
+   <p className="template-demo-eyebrow">MẪU THIẾT KẾ ATHENA STUDIO</p>
    <h2 id="template-demo-title">{template.title}</h2>
    <p className="template-demo-description">{template.description}</p>
    <div className="template-demo-price"><span>CHI PHÍ DỰ KIẾN</span><strong>{template.estimatedPrice}</strong><small>Ước tính sơ bộ, chưa phải báo giá chính thức.</small></div>

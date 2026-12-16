@@ -42,7 +42,7 @@ export function TemplateExperienceInfo({slug}:{slug:string}){
    </div>
    <p className="athena-demo-float-brand">{site?.owner?.replaceAll("-"," ")??"WEBSITE"}</p>
    <h2>{template.title}</h2>
-   <p className="athena-demo-float-category">{template.industry} · {template.style}</p>
+
    <div className="athena-demo-float-price"><span>Chi phí dự kiến</span><strong>{template.estimatedPrice}</strong></div>
    <div className="athena-demo-float-links">
     <Link href={inquiry}>Tùy biến mẫu này</Link>
