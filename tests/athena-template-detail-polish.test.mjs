@@ -2,25 +2,23 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 const read=f=>readFileSync(f,"utf8");
-test("Standalone Next, Digital Creators, Qrio preserve a reachable minimizable Athena panel",()=>{
- const chrome=read("components/layout/SiteChrome.tsx");
- const popup=read("components/templates/TemplateExperienceInfo.tsx");
- const digital=read("public/athena-digital-demo-info.js");
- const qrio=read("public/athena-qrio-demo-info.js");
- for(const html of ["public/immersive/qrio/index.html","public/immersive/qrio/home.html"]){
-  assert.match(read(html),/athena-qrio-demo-info\.js/);
-  assert.match(read(html),/athena-demo-info\.css/);
+test("All hosted static demos and Next demos preserve a reachable minimizable Athena panel",()=>{
+ const chrome=read("components/layout/SiteChrome.tsx"),popup=read("components/templates/TemplateExperienceInfo.tsx"),shared=read("public/athena-demo-info.js");
+ for(const [dir,slug] of Object.entries({"qrio":"saas-product","digital-creators":"digital-creators","an-nhien":"wellness-clinic","my-kayyy":"modern-corporate","sora":"creative-studio","velar":"auto-showroom"})){
+  const html=read("public/immersive/"+dir+"/index.html");
+  assert.match(html,/athena-demo-info-data\.js/);assert.match(html,/athena-demo-info\.css/);
+  assert.ok(html.includes('src="/athena-demo-info.js" data-slug="'+slug+'"'));
+  assert.doesNotMatch(html,/athena-(qrio|digital)-demo-info\.js/);
  }
+ assert.match(read("public/immersive/qrio/home.html"),/athena-demo-info\.js/);
  assert.match(chrome,/TemplateExperienceInfo slug=/);
  assert.match(popup,/window\.sessionStorage\.getItem\(key\)!=="collapsed"/);
- assert.match(popup,/Quay lại thư viện/);
- assert.match(popup,/toggle\(false\)/);
- assert.match(popup,/toggle\(true\)/);
- assert.doesNotMatch(digital,/get\("athenaInfo"\)/);
- assert.match(digital,/setExpanded\(window\.sessionStorage\.getItem\(key\)!=="collapsed"\)/);
- assert.match(qrio,/expand\(false\)/);
- assert.match(qrio,/expand\(true\)/);
- assert.match(qrio,/window\.self!==window\.top/);
+ assert.match(popup,/toggle\(false\)/);assert.match(popup,/toggle\(true\)/);
+ assert.match(shared,/window\.self!==window\.top/);
+ assert.match(shared,/q\.get\("embed"\)==="1"/);
+ assert.match(shared,/update\(false,true\)/);assert.match(shared,/update\(true,true\)/);
+ assert.match(shared,/sessionStorage\.getItem\(key\)!=="collapsed"/);
+ assert.match(shared,/entry\.price/);
 });
 test("Close X is borderless and MỘC/Poppy add strokes are centered",()=>{
  const modal=read("app/template-revamp.css");
