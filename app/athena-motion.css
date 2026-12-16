@@ -200,6 +200,22 @@ html:has(.athena-site-shell){scroll-behavior:smooth;scroll-padding-top:var(--ath
 .athena-site-shell .home-demo-facts>div>span{font-size:12px;line-height:1.5}
 @media(max-width:760px){.athena-site-shell .home-demo-facts>div>strong{font-size:36px}.athena-site-shell .home-demo-facts>div>span{font-size:11px}}
 
+/* Hero typography: preserve Vietnamese accents and whole phrases on phones. */
+.athena-site-shell #hero-title.ath-cinematic-title{container-type:inline-size;line-height:1.18;overflow:visible;letter-spacing:-.045em}
+.athena-site-shell #hero-title .ath-title-line{line-height:1.18;text-wrap:balance;overflow:visible}
+.athena-site-shell #hero-title .ath-title-accent{padding-inline-end:.16em;letter-spacing:-.035em}
+.athena-site-shell #hero-title .ath-word-mask{overflow:visible;vertical-align:baseline;padding:0;margin:0 .23em 0 0;line-height:inherit}
+.athena-site-shell #hero-title .ath-word-mask:last-child{margin-right:0}
+.athena-site-shell #hero-title .ath-word-mask>span{line-height:inherit}
+.athena-site-shell #hero-title.ath-title-ready .ath-word-mask>span{animation-name:athWordSafeEntrance}
+@keyframes athWordSafeEntrance{from{translate:0 .42em;opacity:0;clip-path:inset(65% -.35em -.4em -.35em)}to{translate:0 0;opacity:1;clip-path:inset(-.4em -.4em -.4em -.4em)}}
+@media(max-width:760px){
+ .athena-site-shell #hero-title .ath-title-line{white-space:nowrap;font-size:clamp(20px,7.4vw,44px);font-size:clamp(20px,8.15cqw,44px);letter-spacing:-.045em;line-height:1.2}
+ .athena-site-shell #hero-title .ath-title-accent{letter-spacing:-.035em;padding-inline-end:.16em}
+ .athena-site-shell #hero-title .ath-word-mask{margin-right:.21em}
+}
+@media(prefers-reduced-motion:reduce){.athena-site-shell #hero-title.ath-title-ready .ath-word-mask>span{animation:none!important;clip-path:none!important;translate:none!important;opacity:1!important}}
+
 /* Preserve complete Vietnamese phrases and glyph extents, including italic overhang. */
 .athena-site-shell #main-content .dna-home-hero h1.ath-cinematic-title{container-type:inline-size;width:100%;max-width:100%;letter-spacing:-.042em;line-height:1.23;margin-bottom:10px}
 .athena-site-shell #hero-title .ath-title-line{display:block;white-space:nowrap;overflow:visible;font-family:"Be Vietnam Pro",sans-serif;font-size:min(8.35cqi,1em);line-height:1.23;font-weight:700;letter-spacing:-.042em}
