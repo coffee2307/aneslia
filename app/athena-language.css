@@ -44,3 +44,9 @@
  .agency-header .agency-menu-toggle{margin-left:0}
 }
 
+
+/* Never paint a closed selector during stylesheet loading or hydration. */
+.athena-language-options[data-open="false"],.athena-language-options[hidden]{display:none!important}
+.athena-language-options[data-open="true"]{animation:athenaLanguageEnter .22s cubic-bezier(.22,.75,.25,1) both}
+@keyframes athenaLanguageEnter{from{opacity:0;transform:translateY(-5px) scale(.975)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.athena-language-options[data-open="true"]{animation:none}}

@@ -91,15 +91,18 @@ function translateSubtree(root:Node,lang:AthenaLanguage){
 }
 export function AthenaLanguageProvider({children}:{children:ReactNode}){
  const [language,setLanguage]=useState<AthenaLanguage>("vi");
+ const [languageReady,setLanguageReady]=useState(false);
  const languageRef=useRef<AthenaLanguage>("vi");
  const value=useMemo(()=>({language,setLanguage}),[language]);
  useEffect(()=>{
   try{const stored=window.localStorage.getItem(storageKey);if(stored==="en"||stored==="vi")setLanguage(stored);}catch{}
+  setLanguageReady(true);
   const sync=(event:StorageEvent)=>{if(event.key===storageKey&&(event.newValue==="en"||event.newValue==="vi"))setLanguage(event.newValue);};
   window.addEventListener("storage",sync);
   return()=>window.removeEventListener("storage",sync);
  },[]);
  useEffect(()=>{
+  if(!languageReady)return;
   languageRef.current=language;
   document.documentElement.lang=language;
   document.documentElement.dataset.athenaLanguage=language;
@@ -121,7 +124,7 @@ export function AthenaLanguageProvider({children}:{children:ReactNode}){
   });
   observer.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:[...attrNames]});
   return()=>{observer.disconnect();pending.clear();if(frame)cancelAnimationFrame(frame);};
- },[language]);
+ },[language,languageReady]);
  return <Context.Provider value={value}>{children}</Context.Provider>;
 }
 export function AthenaLanguageSwitch(){
@@ -141,9 +144,9 @@ export function AthenaLanguageSwitch(){
   <button type="button" className="athena-language-trigger" aria-label={language==="vi"?"Chọn ngôn ngữ":"Choose language"} aria-haspopup="menu" aria-controls={menuId} aria-expanded={open} onClick={()=>setOpen(value=>!value)}>
    <FontAwesomeIcon icon={faGlobe} aria-hidden="true"/><span className="athena-language-current">{language.toUpperCase()}</span>
   </button>
-  <div id={menuId} className="athena-language-options" data-open={open} inert={!open} aria-hidden={!open} role="menu" aria-label="Language">
+  {open&&<div id={menuId} className="athena-language-options" data-open="true" role="menu" aria-label="Language">
    <button type="button" role="menuitemradio" lang="vi" aria-checked={language==="vi"} onClick={()=>{setLanguage("vi");setOpen(false);}}>Tiếng Việt <span>VI</span></button>
    <button type="button" role="menuitemradio" lang="en" aria-checked={language==="en"} onClick={()=>{setLanguage("en");setOpen(false);}}>English <span>EN</span></button>
-  </div>
+  </div>}
  </div>;
 }
