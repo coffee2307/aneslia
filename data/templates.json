@@ -110,9 +110,9 @@
     "title": "MỘC — Vật dụng & nội thất",
     "category": "Thương mại điện tử",
     "industry": "Bán lẻ",
-    "style": "Didone Editorial / Scroll-driven",
+    "style": "Botanical Editorial / Olive & Natural Wood",
     "purpose": "Trưng bày sản phẩm và dẫn tới nền tảng thanh toán",
-    "description": "Cửa hàng vật dụng nội thất với ba phân cảnh cuộn, ảnh tĩnh nghệ thuật, bộ sưu tập, bảng giá, giỏ hàng và tư vấn minh họa.",
+    "description": "MỘC — cửa hàng vật dụng với sắc olive, kem ngà, ảnh chất liệu tự nhiên và trải nghiệm cuộn nhiều phân cảnh.",
     "variant": "commerce",
     "tags": [
       "E-commerce",
@@ -139,7 +139,7 @@
       "catalog",
       "commerce"
     ],
-    "version": "4.0.0",
+    "version": "5.0.0",
     "status": "interactive-demo",
     "compatibility": {
       "starter": "web-foundation@1",
