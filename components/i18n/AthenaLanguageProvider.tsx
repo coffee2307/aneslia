@@ -130,8 +130,6 @@ export function AthenaLanguageProvider({children}:{children:ReactNode}){
 export function AthenaLanguageSwitch(){
  const {language,setLanguage}=useAthenaLanguage();
  const [open,setOpen]=useState(false);
- const [ready,setReady]=useState(false);
- useEffect(()=>{setReady(true)},[]);
  const ref=useRef<HTMLDivElement>(null);
  const menuId=useId();
  useEffect(()=>{
@@ -143,10 +141,10 @@ export function AthenaLanguageSwitch(){
   return()=>{document.removeEventListener("pointerdown",close);document.removeEventListener("keydown",escape);};
  },[open]);
  return <div ref={ref} className="athena-language-switch" data-athena-no-translate>
-  <button type="button" className="athena-language-trigger" aria-label={language==="vi"?"Chọn ngôn ngữ":"Choose language"} aria-haspopup="menu" aria-controls={menuId} aria-expanded={open} onClick={event=>{if(ready&&event.nativeEvent.isTrusted)setOpen(value=>!value)}}>
+  <button type="button" className="athena-language-trigger" aria-label={language==="vi"?"Chọn ngôn ngữ":"Choose language"} aria-haspopup="menu" aria-controls={menuId} aria-expanded={open} onClick={()=>setOpen(value=>!value)}>
    <FontAwesomeIcon icon={faGlobe} aria-hidden="true"/><span className="athena-language-current">{language.toUpperCase()}</span>
   </button>
-  {ready&&open&&<div id={menuId} className="athena-language-options" data-open="true" role="menu" aria-label="Language">
+  {open&&<div id={menuId} className="athena-language-options" data-open="true" role="menu" aria-label="Language">
    <button type="button" role="menuitemradio" lang="vi" aria-checked={language==="vi"} onClick={()=>{setLanguage("vi");setOpen(false);}}>Tiếng Việt <span>VI</span></button>
    <button type="button" role="menuitemradio" lang="en" aria-checked={language==="en"} onClick={()=>{setLanguage("en");setOpen(false);}}>English <span>EN</span></button>
   </div>}
