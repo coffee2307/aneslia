@@ -18,5 +18,3 @@ p-11425855.webp https://www.pexels.com/photo/11425855/
 p-8281878.webp https://www.pexels.com/photo/8281878/
 p-32382389.webp https://www.pexels.com/photo/32382389/
 p-29986284.webp https://www.pexels.com/photo/29986284/
-Halora campaign media (user-supplied): https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/e6d15706-f42b-400d-beda-75840834e8bc.mp4
-Poster extracted from source; local H.264 crossfade loop, 1920x1084 at 24fps. UI fonts: Be Vietnam Pro and Outfit (SIL Open Font License, from installed Fontsource packages).
