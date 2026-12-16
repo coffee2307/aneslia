@@ -12,9 +12,9 @@ const MODELS=[
 ] as const;
 
 type ThreeEngine={switchModel:(index:number)=>void;rotateBy:(deltaX:number)=>void;releaseDrag:()=>void;dispose:()=>void};
-type Props={modelBase:string;collectionUrl:string};
+type Props={modelBase:string;collectionUrl:string;onProgress?:(loaded:number,failed?:boolean)=>void};
 
-export default function FashionHero3D({modelBase,collectionUrl}:Props){
+export default function FashionHero3D({modelBase,collectionUrl,onProgress}:Props){
  const canvas=useRef<HTMLCanvasElement>(null);
  const host=useRef<HTMLDivElement>(null);
  const engine=useRef<ThreeEngine|null>(null);
@@ -24,7 +24,7 @@ export default function FashionHero3D({modelBase,collectionUrl}:Props){
  const [status,setStatus]=useState<"loading"|"ready"|"unavailable">("loading");
  const [enabled,setEnabled]=useState(true);
  const [attempt,setAttempt]=useState(0);
- const fallbackImage=modelBase.replace(/\/models$/,"")+"/images/image-"+(active+2)+".jpg";
+ const fallbackImage=modelBase.replace(/\/models$/,"")+"/editorial/look-"+(active+2)+".webp";
 
 
  useEffect(()=>{
@@ -39,8 +39,8 @@ export default function FashionHero3D({modelBase,collectionUrl}:Props){
   if(!enabled||!canvas.current||!host.current)return;
   let destroyed=false,renderer:THREE.WebGLRenderer|null=null,raf=0;
   let deadline=0,failed=false;
-  const fallback=()=>{if(destroyed||failed)return;failed=true;window.clearTimeout(deadline);cancelAnimationFrame(raf);setStatus("unavailable");setEnabled(false);};
-  const armDeadline=()=>{window.clearTimeout(deadline);deadline=window.setTimeout(fallback,30000);};
+  const fallback=()=>{if(destroyed||failed)return;failed=true;window.clearTimeout(deadline);cancelAnimationFrame(raf);setStatus("unavailable");setEnabled(false);onProgress?.(0,true);};
+  const armDeadline=()=>{window.clearTimeout(deadline);deadline=window.setTimeout(fallback,60000);};
   armDeadline();
   let observer:IntersectionObserver|null=null,resize:ResizeObserver|null=null;
   let loaderDispose:(()=>void)|null=null;
@@ -134,41 +134,28 @@ export default function FashionHero3D({modelBase,collectionUrl}:Props){
     if(!destroyed&&!failed&&!document.hidden&&isVisible)raf=requestAnimationFrame(render);
    };
    function show(index:number){
-    activeModelIndex=index;
-    const serial=++requestId;
-    armDeadline();setStatus("loading");
-    function present(item:{group:THREE.Group;radius:number}){
-     if(destroyed||failed||serial!==requestId)return;
-     while(pivot.children.length)pivot.remove(pivot.children[0]);
-     pivot.add(item.group);currentRadius=item.radius;
-     pivot.rotation.z=0;dragging=false;freezeUntil=0;objectLoaded=true;fit();window.clearTimeout(deadline);setStatus("ready");syncLoop();
-    }
-    if(cache.has(index)){present(cache.get(index)!);return}
-    const beginLoad=()=>{
-    if(destroyed||serial!==requestId)return;
-    gltfLoader.load(modelBase+"/"+MODELS[index].file,gltf=>{
-     if(destroyed||failed){disposeScene(gltf.scene);return}
-     const group=new T.Group();
-     const subject=gltf.scene;
-     subject.updateMatrixWorld(true);
-     const bounds=new T.Box3().setFromObject(subject);
-     const size=bounds.getSize(new T.Vector3()),center=bounds.getCenter(new T.Vector3());
-     const longest=Math.max(size.x,size.y,size.z);
-     if(!isFinite(longest)||longest<=.001){disposeScene(subject);fallback();return}
-     subject.position.sub(center);
-     // GLTF is Y-up. Orient it once into our Z-up showroom coordinate system.
-     const orient=new T.Group();orient.rotation.x=Math.PI/2;orient.add(subject);
-     group.add(orient);
-     const scale=3.3/longest;group.scale.setScalar(scale);
-     const radius=Math.max(.7,Math.hypot(size.x,size.y,size.z)*scale/2);
-     cache.set(index,{group,radius});
-     present({group,radius});
-    },undefined,err=>{if(!destroyed&&serial===requestId){console.warn("FASHION_MODEL_LOAD",MODELS[index].id,err);fallback()}});
-    };
-    if(index===1)void ensureDraco().then(beginLoad).catch(error=>{
-     if(!destroyed&&serial===requestId){console.warn("FASHION_DRACO_INIT",error);fallback()}
-    });
-    else beginLoad();
+    activeModelIndex=index;const item=cache.get(index);if(!item)return;
+    while(pivot.children.length)pivot.remove(pivot.children[0]);
+    pivot.add(item.group);currentRadius=item.radius;pivot.rotation.z=0;dragging=false;freezeUntil=0;objectLoaded=true;fit();setStatus("ready");syncLoop();
+   }
+   async function preload(){
+    try{
+     for(const index of [0,1,2]){
+      if(destroyed||failed)return;
+      if(index===1)await ensureDraco();
+      const gltf=await gltfLoader.loadAsync(modelBase+"/"+MODELS[index].file);
+      if(destroyed||failed){disposeScene(gltf.scene);return}
+      const group=new T.Group(),subject=gltf.scene;subject.updateMatrixWorld(true);
+      const bounds=new T.Box3().setFromObject(subject),size=bounds.getSize(new T.Vector3()),center=bounds.getCenter(new T.Vector3()),longest=Math.max(size.x,size.y,size.z);
+      if(!isFinite(longest)||longest<=.001)throw new Error("Invalid model bounds");
+      subject.position.sub(center);const orient=new T.Group();orient.rotation.x=Math.PI/2;orient.add(subject);group.add(orient);const scale=3.3/longest;group.scale.setScalar(scale);
+      const radius=Math.max(.7,Math.hypot(size.x,size.y,size.z)*scale/2);cache.set(index,{group,radius});
+      if(host.current)host.current.dataset.modelsLoaded=String(cache.size);
+      if(cache.size<3)onProgress?.(cache.size);
+     }
+     if(destroyed||failed)return;
+     window.clearTimeout(deadline);show(activeRef.current);onProgress?.(3);
+    }catch(err){if(!destroyed){console.warn("FASHION_MODEL_LOAD",err);fallback()}}
    }
    engine.current={switchModel:show,rotateBy:(deltaX:number)=>{
     if(!objectLoaded)return;
@@ -191,7 +178,7 @@ export default function FashionHero3D({modelBase,collectionUrl}:Props){
     for(const entry of cache.values())disposeScene(entry.group);
     cache.clear();gl.dispose();gl.forceContextLoss();
    };
-   fit();show(activeRef.current);
+   fit();void preload();
   }
   initialize().catch(error=>{if(!destroyed){console.warn("FASHION_WEBGL_INIT",error);fallback()}});
   return()=>{
@@ -230,7 +217,7 @@ export default function FashionHero3D({modelBase,collectionUrl}:Props){
   engine.current?.releaseDrag();
  }
  function choose(index:number){
-  if(index===active)return;
+  if(index===active||status!=="ready")return;
   activeRef.current=index;setActive(index);engine.current?.switchModel(index);
  }
  return <section className={s.hero} aria-labelledby="fashion-hero-title" data-fashion-3d-hero>
@@ -257,7 +244,7 @@ export default function FashionHero3D({modelBase,collectionUrl}:Props){
     </div>
     <div className={s.modelFooter}>
      <div className={s.modelText}><span>SCULPTURAL STUDIES / {MODELS[active].id.toUpperCase()}</span><strong>{MODELS[active].title}</strong><p>{MODELS[active].caption}</p></div>
-     <div className={s.controls} role="group" aria-label="Chọn mô hình 3D">{MODELS.map((model,index)=><button type="button" key={model.id} onClick={()=>choose(index)} aria-label={`Mô hình ${index+1}: ${model.caption}`} aria-pressed={active===index} data-selected={active===index}><span/></button>)}</div>
+     <div className={s.controls} role="group" aria-label="Chọn mô hình 3D">{MODELS.map((model,index)=><button type="button" key={model.id} onClick={()=>choose(index)} aria-label={`Mô hình ${index+1}: ${model.caption}`} aria-pressed={active===index} disabled={status==="loading"} data-selected={active===index}><span/></button>)}</div>
     </div>
     <div className={s.attribution}><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">Models: CC BY 4.0</a><a href="https://sketchfab.com/3d-models/woman-posing-sitting-on-the-floor-d2cb341b9ff44f04ac5cb92ad69a1161" target="_blank" rel="noopener noreferrer">Pose: ustunmesut0</a><a href="https://sketchfab.com/3d-models/woman-picking-flowers-low-poly-f39b34790d464ad7ae84f504413ffc60" target="_blank" rel="noopener noreferrer">Flowers: Fadly.W</a><a href="https://sketchfab.com/3d-models/graceful-squatting-female-2c75128e56224662a5f27d613dd0f505" target="_blank" rel="noopener noreferrer">Squatting: Fadly.W</a></div>
    </div>

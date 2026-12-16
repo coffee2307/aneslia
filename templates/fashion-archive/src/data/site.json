@@ -26,10 +26,10 @@
   "brand": "Atelier Archive",
   "layout": "editorial",
   "images": [
-    "/images/image-1.jpg",
-    "/images/image-2.jpg",
-    "/images/image-3.jpg",
-    "/images/image-4.jpg",
-    "/images/image-5.jpg"
+    "/editorial/look-1.webp",
+    "/editorial/look-2.webp",
+    "/editorial/look-3.webp",
+    "/editorial/look-4.webp",
+    "/editorial/look-5.webp"
   ]
 }
