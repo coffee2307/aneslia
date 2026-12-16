@@ -15,3 +15,6 @@ button{font:inherit;border:1px solid #ddd;background:#fff;color:#171717;display:
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 
 :host(.asi-ready) .asi-panel{transform-origin:bottom left;will-change:transform,opacity}:host(.asi-ready:not(.is-expanded)) .asi-panel{transform:translate3d(0,32px,0) scale(.91)}:host(.asi-ready.is-expanded) .asi-panel{transform:translate3d(0,0,0) scale(1);transition:opacity .28s ease,transform .48s cubic-bezier(.2,1.2,.3,1),visibility 0s}@media(prefers-reduced-motion:reduce){:host(.asi-ready) .asi-panel{transition:none!important}}
+
+/* Compact mobile information and independently animated first mount. */
+@media(max-width:600px){:host{width:min(300px,calc(100vw - 24px))}.asi-panel{padding:13px 14px;max-height:55dvh;border-radius:14px;box-shadow:0 10px 35px #0002}.asi-head{font-size:10px}.asi-toggle{width:38px;height:38px;min-width:38px;min-height:38px}h2{margin:9px 0;font-size:16px;line-height:1.35}.asi-price{padding:9px 0;gap:2px}.asi-price strong{font-size:16px}.asi-links{margin-top:9px;gap:6px}.asi-links a{min-height:42px;padding:8px 10px;font-size:12px}.asi-note{margin:8px 0 0;font-size:10px}}

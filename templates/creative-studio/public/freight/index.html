@@ -4,7 +4,7 @@
   font-family: 'Anton';
   font-style: normal;
   font-weight: 400;
-  font-display: swap;
+  font-display: block;
   src: url(anton-vietnamese.woff2) format('woff2');
   unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
 }
@@ -12,7 +12,7 @@
   font-family: 'Anton';
   font-style: normal;
   font-weight: 400;
-  font-display: swap;
+  font-display: block;
   src: url(anton-latin-ext.woff2) format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
@@ -20,7 +20,7 @@
   font-family: 'Anton';
   font-style: normal;
   font-weight: 400;
-  font-display: swap;
+  font-display: block;
   src: url(anton-latin.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
@@ -29,7 +29,7 @@
   font-style: normal;
   font-weight: 400 600;
   font-stretch: 100%;
-  font-display: swap;
+  font-display: block;
   src: url(archivo-vietnamese.woff2) format('woff2');
   unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
 }
@@ -38,7 +38,7 @@
   font-style: normal;
   font-weight: 400 600;
   font-stretch: 100%;
-  font-display: swap;
+  font-display: block;
   src: url(archivo-latin-ext.woff2) format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
@@ -47,7 +47,7 @@
   font-style: normal;
   font-weight: 400 600;
   font-stretch: 100%;
-  font-display: swap;
+  font-display: block;
   src: url(archivo-latin.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
@@ -55,7 +55,7 @@
   font-family: 'JetBrains Mono';
   font-style: normal;
   font-weight: 400;
-  font-display: swap;
+  font-display: block;
   src: url(mono-vietnamese.woff2) format('woff2');
   unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
 }
@@ -63,7 +63,7 @@
   font-family: 'JetBrains Mono';
   font-style: normal;
   font-weight: 400;
-  font-display: swap;
+  font-display: block;
   src: url(mono-latin-ext.woff2) format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
@@ -71,7 +71,7 @@
   font-family: 'JetBrains Mono';
   font-style: normal;
   font-weight: 400;
-  font-display: swap;
+  font-display: block;
   src: url(mono-latin.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
@@ -175,15 +175,28 @@ html{overflow-anchor:none;scroll-behavior:auto}.scene{contain:layout paint style
 .scene{background:linear-gradient(to bottom,var(--film-top,#fff) 0 var(--current-edge),var(--film-bottom,#111) var(--current-edge) 100%)}
 .scene #handlingFilm,.scene #handling{border:0;outline:0;image-rendering:auto;backface-visibility:hidden;mask-image:linear-gradient(to bottom,transparent 0,#000 20px,#000 calc(100% - 20px),transparent 100%);-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 20px,#000 calc(100% - 20px),transparent 100%)}
 .scene .band,.scene .servicesPill{background:var(--film-bottom,#111)}
-</style><link rel="stylesheet" href="/athena-label-cleanup.css"><script defer src="/athena-label-cleanup.js"></script><link rel="stylesheet" href="../athena-template-motion.css"><script defer src="../athena-template-motion.js"></script><link rel="preload" as="image" href="motion-sharp/sheet-0.webp"><link rel="preload" as="image" href="scrub-hd/poster.webp"></head><body>
+
+
+/* SORA editorial V4. Retain original film and service track. */
+:root{--accent:#2f63ff}html[data-sora-font=loading] body{visibility:hidden}html[data-sora-font=fallback] body,html[data-sora-font=fallback] body *:not(svg):not(svg *){font-family:Arial,sans-serif!important}
+.sora-intro{position:absolute;top:15%;left:5%;z-index:2;max-width:min(38vw,550px);pointer-events:none;opacity:var(--intro-alpha,1);transform:translate3d(0,var(--intro-y,0px),0)}
+.sora-intro span{display:block;font-size:11px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:#2f63ff;margin-bottom:12px}.sora-intro strong{display:block;font-family:Archivo,Arial,sans-serif;font-size:clamp(32px,4.2vw,65px);font-weight:600;letter-spacing:-.065em;line-height:1.04;text-wrap:balance}.sora-intro p{font-size:clamp(12px,1vw,15px);line-height:1.5;max-width:27ch;color:#414141;margin:12px 0 0}
+.scene .scrollHint{font-size:clamp(10px,1vw,13px);padding:9px 14px;border:1px solid #ffffff65;border-radius:99px;letter-spacing:.055em}
+.sectionHeading h2{line-height:1.12;letter-spacing:-.045em;text-wrap:balance}.sectionHeading p{line-height:1.65}.serviceTile{padding:clamp(20px,2.7vw,36px) 18px;transition:background .25s}.serviceTile:hover{background:#f5f7fb}.serviceTile h3{line-height:1.2}.projectTile{overflow:hidden}.projectTile img{transition:transform .5s cubic-bezier(.2,.8,.3,1)}@media(hover:hover){.projectTile:hover img{transform:scale(1.035)}}
+@media(max-width:767px),(orientation:portrait){.sora-intro{top:12%;left:5.5%;max-width:89%}.sora-intro span{font-size:9px;margin-bottom:9px}.sora-intro strong{font-size:clamp(29px,8vw,45px);max-width:13ch}.sora-intro p{font-size:12px;margin-top:8px;max-width:31ch}.scene .scrollHint{bottom:max(18px,env(safe-area-inset-bottom));left:auto;right:14px;transform:none;font-size:10px}.sectionHeading{gap:12px;margin-bottom:26px}.serviceTile{padding:20px 10px}.serviceTile h3{font-size:20px}.serviceTile p{font-size:13px;line-height:1.6}}
+@media(max-height:650px) and (max-width:767px){.sora-intro{top:11%}.sora-intro strong{font-size:26px}.sora-intro p{display:none}}
+
+
+.sora-mobile-caption{display:none}.scene .scrollHint{display:flex;align-items:center;gap:8px}.scene .scrollHint:after{height:13px}@media(max-width:767px),(orientation:portrait){.sora-mobile-caption{display:block;position:absolute;top:max(calc(var(--current-edge) + 28px),60%);left:5.5%;right:7%;z-index:2;color:#fff;opacity:var(--intro-alpha,1);pointer-events:none;transform:translate3d(0,var(--intro-y,0px),0)}.sora-mobile-caption span{display:block;font-size:9px;color:#aabfff;letter-spacing:.11em;margin-bottom:8px}.sora-mobile-caption strong{display:block;font-size:clamp(21px,5.9vw,34px);font-weight:500;letter-spacing:-.04em;line-height:1.17}.scene .scrollHint{bottom:max(18px,calc(var(--hint-inset,0px) + 18px + env(safe-area-inset-bottom,0px)))}}
+</style><link rel="preload" as="font" type="font/woff2" crossorigin href="anton-latin.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="anton-latin-ext.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="anton-vietnamese.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="archivo-latin.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="archivo-latin-ext.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="archivo-vietnamese.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="mono-latin.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="mono-latin-ext.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="mono-vietnamese.woff2"><script>document.documentElement.dataset.soraFont="loading";(function(){var done=false;function finish(ok){if(done)return;done=true;document.documentElement.dataset.soraFont=ok?"ready":"fallback"}if(!document.fonts){finish(false);return}setTimeout(function(){finish(false)},1800);var sample="SORA VẬN TẢI KẾT NỐI ĐƯỜNG BIỂN 0123456789";Promise.all(["400 16px Archivo","400 16px Anton","400 16px \"JetBrains Mono\""].map(function(f){return document.fonts.load(f,sample)})).then(function(v){finish(v.every(function(x){return x.length>0}))},function(){finish(false)})})();</script><link rel="stylesheet" href="/athena-label-cleanup.css"><script defer src="/athena-label-cleanup.js"></script><link rel="stylesheet" href="../athena-template-motion.css"><script defer src="../athena-template-motion.js"></script><link rel="preload" as="image" href="motion-sharp/sheet-0.webp"><link rel="preload" as="image" href="scrub-hd/poster.webp"></head><body>
 <main class="track" id="track"><h1 class="sr-only">SORA Freight &amp; Logistics</h1><nav class="nav" aria-label="Main navigation"><a class="brand" href="#track" aria-label="SORA home"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#2f63ff" d="M4 5h34L26 17H4zM44 43H10l12-12h22z"/><path fill="#111" d="M44 5v12L4 43V31z"/></svg>SORA</a><div class="navlinks"><button type="button" id="menuBtn">→ Menu</button><button type="button" class="follow" id="followBtn">Follow</button><button class="pill" id="workBtn">Work with us</button></div></nav>
-<section class="scene" id="scene" aria-label="Scroll-driven freight handling and services"><video id="handling" muted playsinline preload="auto" poster="scrub-hd/poster.webp" aria-label="Container loading onto a truck" disablepictureinpicture></video><canvas id="handlingFilm" aria-hidden="true"></canvas><div class="giant" id="giant" aria-hidden="true">OUR SERVICES</div><output id="speed" class="speed" aria-label="Scroll speed">00 KM/H</output><div class="band" id="band"><div class="strip" id="strip"><div class="lead"><h2>EVERYTHING YOUR<br>FREIGHT NEEDS.<br><span>UNDER ONE GROUP.</span></h2><div class="leadcopy"><p>From air to sea, from customs clearance to the last mile, we bring decades of practice to every freight discipline.</p><p>One integrated network means one partner, one point of contact and full visibility from origin to destination.</p></div></div><div class="cards" id="cards"></div></div><button class="pill servicesPill" id="servicesBtn" type="button">Our services →</button></div><div class="scrollHint">Scroll to explore</div><div class="mediaError" id="mediaError">The handling video could not load. <button id="retryMedia">Retry</button></div></section>
+<section class="scene" id="scene" aria-label="Scroll-driven freight handling and services"><video id="handling" muted playsinline preload="auto" poster="scrub-hd/poster.webp" aria-label="Container loading onto a truck" disablepictureinpicture></video><canvas id="handlingFilm" aria-hidden="true"></canvas><div class="sora-intro" id="soraIntro"><span></span><strong></strong><p></p></div><div class="giant" id="giant" aria-hidden="true">OUR SERVICES</div><output id="speed" class="speed" aria-label="Scroll speed">00 KM/H</output><div class="band" id="band"><div class="strip" id="strip"><div class="lead"><h2>EVERYTHING YOUR<br>FREIGHT NEEDS.<br><span>UNDER ONE GROUP.</span></h2><div class="leadcopy"><p>From air to sea, from customs clearance to the last mile, we bring decades of practice to every freight discipline.</p><p>One integrated network means one partner, one point of contact and full visibility from origin to destination.</p></div></div><div class="cards" id="cards"></div></div><button class="pill servicesPill" id="servicesBtn" type="button">Our services →</button></div><div class="sora-mobile-caption" id="soraCaption"><span></span><strong></strong></div><div class="scrollHint">Scroll to explore</div><div class="mediaError" id="mediaError">The handling video could not load. <button id="retryMedia">Retry</button></div></section>
 </main>
 <dialog class="dialog" id="dialog" data-motion-owner><div class="panel"><header><a class="brand" href="#track"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#2f63ff" d="M4 5h34L26 17H4zM44 43H10l12-12h22z"/><path fill="#111" d="M44 5v12L4 43V31z"/></svg>SORA</a><button type="button" class="close" id="closeBtn" aria-label="Close">×</button></header><div id="panelContent"></div></div></dialog>
 <script src="/athena-motion-v2.js?v=3"></script><script>
 (()=>{"use strict";
 const $=id=>document.getElementById(id),clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
-const params=new URLSearchParams(location.search),lang=params.get("lang")==="vi"?"vi":"en",vi=lang==="vi",t=(en,v)=>vi?v:en;document.documentElement.lang=lang;
+const params=new URLSearchParams(location.search),lang=params.get("lang")==="vi"?"vi":"en",vi=lang==="vi",t=(en,v)=>vi?v:en;document.documentElement.lang=lang;const intro=document.getElementById("soraIntro");intro.querySelector("span").textContent=t("LOGISTICS / WORLDWIDE","VẬN TẢI / KẾT NỐI");intro.querySelector("strong").textContent=t("Connecting every journey.","Kết nối mọi hành trình.");intro.querySelector("p").textContent=t("Integrated freight, from origin to destination.","Vận tải đồng bộ, từ điểm xuất phát đến điểm giao hàng.");const caption=document.getElementById("soraCaption");caption.querySelector("span").textContent=t("ONE NETWORK / FIVE SERVICES","MỘT MẠNG LƯỚI / NĂM DỊCH VỤ");caption.querySelector("strong").textContent=t("One partner. Every step.","Một đối tác. Trọn hành trình.");
 const track=$("track"),scene=$("scene"),video=$("handling"),giant=$("giant"),strip=$("strip"),cards=$("cards"),speed=$("speed"),dialog=$("dialog"),panel=$("panelContent");
 const icons=[
 '<path d="M2 16l8-4 1-9 2-1 1 9 7 3v2l-7-1v4l2 2v1l-4-1-4 1v-1l2-2v-4l-8 3z"/>',
@@ -208,7 +221,7 @@ function syncHintViewport(){const v=window.visualViewport;scene.style.setPropert
 function layout(){if(document.body.classList.contains("innerPage"))return;vw=window.innerWidth;vh=scene.clientHeight||window.innerHeight;syncHintViewport();const portrait=vw<768||vw<=vh;const unit=portrait?Math.min(vw/430,1.4):Math.min(vw/1440,vh/960);document.documentElement.style.setProperty("--u",unit+"px");if(portrait){vwVideo=1.55*vw;vhVideo=vwVideo*1080/1920;top=.36*vh-.448*vhVideo;video.style.left=(vw*.5-.4*vwVideo)+"px"}else{const scale=Math.max(vw/1920,vh/1080);vwVideo=1920*scale;vhVideo=1080*scale;top=(vh-vhVideo)/2;video.style.left=((vw-vwVideo)/2)+"px"}video.style.width=vwVideo+"px";video.style.height=vhVideo+"px";video.style.top=top+"px";Object.assign(filmCanvas.style,{left:video.style.left,top:video.style.top,width:video.style.width,height:video.style.height});packed?.invalidate();edge=top+.448*vhVideo;scene.style.setProperty("--edge-px",edge+"px");stripW=strip.scrollWidth;lettersW=giant.scrollWidth;cardOffsets=[...cards.children].map(c=>c.getBoundingClientRect().left-strip.getBoundingClientRect().left);lastDrawY=-1;B=(stripW+.45*vw)/vw*(vw<=900?.95:1.1);track.style.height=((1+A+B)*vh)+"px";sourceForWidth();draw(performance.now(),true)}
 function duration(){return Number.isFinite(video.duration)&&video.duration>0?video.duration:4.04}
 function seek(){if(packed&&!recording&&params.get("rec")!=="1"&&packed.stats().drawn===Math.round(cur*24))return;const now=performance.now(),step=1/24,desired=Math.min(duration()-1/48,Math.round(cur/step)*step);if(video.readyState>=1&&!video.seeking&&Math.abs(video.currentTime-desired)>1/60&&(vw>900||now-lastSeekAt>=30)){try{lastSeekAt=now;video.currentTime=desired}catch{}}}
-function draw(now,snap=false){const y=clamp(window.scrollY-track.offsetTop,0,(A+B)*vh),q=clamp(y/(A*vh)),r=clamp((y-A*vh)/(B*vh));if(y>8&&!interacted){interacted=true;scene.dataset.interacted="true"}lastQ=q;target=q*(duration()-1/48);cur=snap||reduced.matches?target:cur+(target-cur)*.38;if(Math.abs(target-cur)<.006)cur=target;const packedOn=!!packed&&!recording&&params.get("rec")!=="1"&&packed.draw(cur*24);filmCanvas.classList.toggle("ready",packedOn);video.style.visibility=packedOn?"hidden":"";if(!packedOn&&!packed)seek();const p=clamp((cur-3.1)/.65),actual=packedOn?packed.stats().drawn:Math.round((video.currentTime||cur)*24),sample=packed?.edge(actual),end=packed?.edge(96);if(sample){scene.style.setProperty("--film-top","rgb("+sample.top.join(",")+")");scene.style.setProperty("--film-bottom","rgb("+sample.bottom.join(",")+")")}const fraction=sample?sample.edge/1080:(.829+(.448-.829)*p);scene.style.setProperty("--current-edge",(top+fraction*vhVideo)+"px");if(end){edge=top+end.edge/1080*vhVideo;scene.style.setProperty("--edge-px",edge+"px")}const settled=q>=.94&&cur>=duration()-.32;if(scene.dataset.settled!==String(settled)){scene.dataset.settled=String(settled);scene.style.setProperty("--ph",settled?"1":"0");lastDrawY=-1}if(y!==lastDrawY){const x=vw-r*(stripW+.45*vw);strip.style.transform="translate3d("+x+"px,0,0)";giant.style.transform="translate3d("+(vw-r*(lettersW+vw))+"px,0,0)";if(settled)for(let i=0;i<cards.children.length;i++){const v=Math.round(clamp((.98-(x+cardOffsets[i])/vw)/.3,-.4,1.6)*100);const el=cards.children[i],val=v+"%";if(el.style.getPropertyValue("--s")!==val)el.style.setProperty("--s",val)}lastDrawY=y}if(prevTime){const dt=Math.max(.001,(now-prevTime)/1000);const val=clamp(Math.abs(y-prevY)/dt/32,0,99);smoothSpeed+=(val-smoothSpeed)*.18}prevY=y;prevTime=now;speed.value=String(Math.round(smoothSpeed)).padStart(2,"0")+" KM/H";return target}
+function draw(now,snap=false){const y=clamp(window.scrollY-track.offsetTop,0,(A+B)*vh),q=clamp(y/(A*vh)),r=clamp((y-A*vh)/(B*vh));if(y>8&&!interacted){interacted=true;scene.dataset.interacted="true"}lastQ=q;const ia=clamp(1-q*5);scene.style.setProperty("--intro-alpha",String(ia));scene.style.setProperty("--intro-y",(-18*(1-ia))+"px");target=q*(duration()-1/48);cur=snap||reduced.matches?target:cur+(target-cur)*.38;if(Math.abs(target-cur)<.006)cur=target;const packedOn=!!packed&&!recording&&params.get("rec")!=="1"&&packed.draw(cur*24);filmCanvas.classList.toggle("ready",packedOn);video.style.visibility=packedOn?"hidden":"";if(!packedOn&&!packed)seek();const p=clamp((cur-3.1)/.65),actual=packedOn?packed.stats().drawn:Math.round((video.currentTime||cur)*24),sample=packed?.edge(actual),end=packed?.edge(96);if(sample){scene.style.setProperty("--film-top","rgb("+sample.top.join(",")+")");scene.style.setProperty("--film-bottom","rgb("+sample.bottom.join(",")+")")}const fraction=sample?sample.edge/1080:(.829+(.448-.829)*p);scene.style.setProperty("--current-edge",(top+fraction*vhVideo)+"px");if(end){edge=top+end.edge/1080*vhVideo;scene.style.setProperty("--edge-px",edge+"px")}const settled=q>=.94&&cur>=duration()-.32;if(scene.dataset.settled!==String(settled)){scene.dataset.settled=String(settled);scene.style.setProperty("--ph",settled?"1":"0");lastDrawY=-1}if(y!==lastDrawY){const x=vw-r*(stripW+.45*vw);strip.style.transform="translate3d("+x+"px,0,0)";giant.style.transform="translate3d("+(vw-r*(lettersW+vw))+"px,0,0)";if(settled)for(let i=0;i<cards.children.length;i++){const v=Math.round(clamp((.98-(x+cardOffsets[i])/vw)/.3,-.4,1.6)*100);const el=cards.children[i],val=v+"%";if(el.style.getPropertyValue("--s")!==val)el.style.setProperty("--s",val)}lastDrawY=y}if(prevTime){const dt=Math.max(.001,(now-prevTime)/1000);const val=clamp(Math.abs(y-prevY)/dt/32,0,99);smoothSpeed+=(val-smoothSpeed)*.18}prevY=y;prevTime=now;speed.value=String(Math.round(smoothSpeed)).padStart(2,"0")+" KM/H";return target}
 function tick(now){frame=0;if(recording||document.body.classList.contains("innerPage"))return;draw(now);if(Math.abs(target-cur)>.005||(filmCanvas.style.visibility!=="visible"&&!filmCanvas.classList.contains("ready")&&video.readyState>=1&&Math.abs(video.currentTime-cur)>.045)||smoothSpeed>.4)frame=requestAnimationFrame(tick)}function schedule(){if(!frame&&!recording&&!document.body.classList.contains("innerPage"))frame=requestAnimationFrame(tick)}window.addEventListener("scroll",schedule,{passive:true});
 video.addEventListener("seeked",()=>{seek();schedule()});video.addEventListener("loadedmetadata",()=>{cur=lastQ*(duration()-1/48);seek()});video.addEventListener("error",()=>{if(!packed?.stats().ready)$("mediaError").dataset.show="true"});video.addEventListener("loadeddata",()=>{$("mediaError").dataset.show="false"});$("retryMedia").onclick=()=>{video.load()};
 let resizeTimer;window.addEventListener("resize",()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(!document.body.classList.contains("innerPage")){layout();schedule()}},120)});Promise.all([document.fonts.load("400 64px Anton",vi?"MỌI NHU CẦU VẬN TẢI":"OUR SERVICES"),document.fonts.load("400 16px Archivo"),document.fonts.load("400 12px \"JetBrains Mono\"")]).then(layout).catch(layout);document.fonts.ready.then(layout);layout();frame=requestAnimationFrame(tick);
