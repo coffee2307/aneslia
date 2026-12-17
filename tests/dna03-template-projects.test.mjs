@@ -36,7 +36,11 @@ test("ATHENA-DNA-03: all 16 templates have independent source contracts",()=>{
   assert.equal(pkg.name,lock.packages[""].name);
   assert.ok(Array.isArray(site.images)&&site.images.length>0,item.slug+" missing images");
   for(const image of site.images){
-   assert.ok(image.startsWith("/images/"),item.slug+" nonlocal image "+image);
+   const directories={"architecture-studio":"atelier","creative-studio":"freight","modern-corporate":"restaurant","fashion-archive":"editorial","property-showcase":"meridian","wellness-clinic":"jewellery"};
+   const folder=directories[item.slug]??"images";
+   assert.ok(image.startsWith("/"+folder+"/"),item.slug+" nonlocal image "+image);
+   assert.match(image,/^\/[a-z0-9_-]+\/[a-zA-Z0-9_.-]+$/);
+   assert.ok(!image.includes(".."),item.slug+" invalid path "+image);
    assert.equal(existsSync(join(base,"public",image.slice(1))),true,item.slug+" missing "+image);
   }
  }

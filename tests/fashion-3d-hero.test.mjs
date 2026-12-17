@@ -26,8 +26,12 @@ test("FASHION_3D_CC_BY_ASSETS exactly match three user-supplied compressed GLBs 
  }
 });
 test("FASHION 3D hero: no lamp/poster, real Z rotation, bound camera, three buttons, pause and reduced motion",()=>{
- assert.match(site,/import FashionHero3D from/);
- assert.match(site,/<FashionHero3D modelBase=\{assetBase\+"\/models"\}/);
+ const editorial=read("templates/fashion-archive/src/components/EditorialLetter.tsx");
+ assert.match(site,/import EditorialLetter from/);
+ assert.match(site,/section==="home"&&<EditorialLetter/);
+ assert.match(editorial,/import FashionHero3D from/);
+ assert.match(editorial,/<FashionHero3D modelBase=\{assetBase\+"\/models"\}/);
+ assert.doesNotMatch(editorial,/LightStudio/);
  assert.doesNotMatch(site,/LightStudio/);
  assert.doesNotMatch(hero,/LightStudio|lamp|poster/i);
  assert.match(hero,/photoFallback/);

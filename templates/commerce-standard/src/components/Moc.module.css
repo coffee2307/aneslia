@@ -216,7 +216,7 @@
 @media(prefers-reduced-motion:reduce){ .moc :is(img,button,a){transition:none!important}}
 
 /* MỘC editorial identity v4 */
-.moc{--moc-paper:#f4f0e5;--moc-pink:#b38a56;--moc-ink:#283629;background:#f4f0e5!important;color:#283629!important;font-family:"Noto Serif",Georgia,serif!important;font-optical-sizing:auto}
+.moc{--moc-paper:#f4f0e5;--moc-pink:#b38a56;--moc-ink:#283629;background:#f4f0e5!important;color:#283629!important;font-family:"Noto Serif",serif!important;font-optical-sizing:auto}
 .moc :is(h1,h2,h3,p,small,span,strong,em,b,a,button,label,input,select,textarea,summary,figcaption,div){font-family:inherit!important}
 .moc :is(button,input,select,textarea,.browsePanel,.tileImage,.cartDrawer,.quick){border-radius:0!important;box-shadow:none!important}
 .moc .shippingNote{background:#eee8da;color:#283629;font-size:10px;font-weight:500;letter-spacing:.14em}
