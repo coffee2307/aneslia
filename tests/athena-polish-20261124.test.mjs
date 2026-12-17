@@ -13,27 +13,35 @@ test("Athena preserves template-specific popups and restores the native demo inf
  const lib=read("components/templates/TemplateGallery.tsx");
  assert.match(lib,/template-card-content/);
 });
-test("An Nhiên has a separate intentional wellness journal and reduced-motion alternative",()=>{
- const src=read("templates/wellness-clinic/src/components/Site.tsx");
- const journal=read("templates/wellness-clinic/src/components/WellnessJournal.tsx");
- const css=read("templates/wellness-clinic/src/components/WellnessJournal.module.css");
- assert.match(src,/WellnessJournal basePath/);
- assert.match(journal,/setSelected\(i\)/);
- assert.match(journal,/aria-pressed=\{selected===i\}/);
- assert.match(journal,/không thay thế tư vấn sức khỏe/);
- assert.match(css,/an-nhien-bloom/);
- assert.match(css,/prefers-reduced-motion:reduce/);
+test("AVJ replaces wellness with jewellery journal, honest appointment and reduced motion",()=>{
+ const route=read("templates/wellness-clinic/src/components/Site.tsx");
+ const js=read("public/immersive/an-nhien/app.js");
+ const html=read("public/immersive/an-nhien/index.html");
+ const mirror=read("templates/wellness-clinic/public/jewellery/app.js");
+ assert.match(route,/\/immersive\/an-nhien\/index\.html/);
+ assert.match(js,/const journal=/);
+ assert.match(js,/The language of ruby/);
+ assert.match(js,/Finding your ring size/);
+ assert.match(js,/Everyday jewellery care/);
+ assert.match(js,/Demo only; no real booking is confirmed/);
+ assert.match(js,/if\(f.id==="appointmentForm"\)\{e.preventDefault\(\)/);
+ assert.match(js,/prefers-reduced-motion: reduce/);
+ assert.match(html,/AVJ/);
+ assert.equal(js,mirror,"standalone and embedded jewellery implementation");
 });
-test("NEST has separate conceptual exploration with meaningful input, not fabricated listings",()=>{
+test("Meridian replaces NEST with an illustrative plan, interactive calculator and viewing draft",()=>{
  const src=read("templates/property-showcase/src/components/Site.tsx");
- const plan=read("templates/property-showcase/src/components/NESTWalkthrough.tsx");
- const css=read("templates/property-showcase/src/components/NESTWalkthrough.module.css");
- assert.match(src,/NESTWalkthrough basePath/);
- assert.match(plan,/setActive\(2\)/);
- assert.match(plan,/type="checkbox"/);
- assert.match(plan,/KHÔNG CÓ TỶ LỆ THỰ/);
- assert.match(css,/nest-reveal/);
- assert.match(css,/prefers-reduced-motion:reduce/);
+ const tools=read("templates/property-showcase/src/components/MeridianTools.tsx");
+ const html=read("public/immersive/meridian/index.html");
+ assert.match(src,/Walkthrough,FloorPlan,Calculator,InvestmentChart,Viewing/);
+ assert.match(tools,/Illustrative floor plan/);
+ assert.match(tools,/type="checkbox" required/);
+ assert.match(html,/id="planSvg"/);
+ assert.match(html,/id="planList"/);
+ assert.match(html,/id="dep"[^>]+aria-label=/);
+ assert.match(html,/id="vf" novalidate/);
+ assert.match(html,/kh\u00f4ng g\u1eedi th\u00f4ng tin c\u00e1 nh\u00e2n/);
+ assert.match(html,/e.preventDefault\(\)/);
 });
 test("Responsive touch targets and industry-specific motion use independent scoped styles",()=>{
  const school=read("templates/education-platform/src/components/Classroom.module.css");

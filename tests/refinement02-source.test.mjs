@@ -27,14 +27,15 @@ test("NORTH removes its obsolete decorative impact map",()=>{
  assert.match(css,/\.decisionPanel\{/);
 });
 
-test("All three distinct enhancements are source-owned, no shared visual object",()=>{
- const sora=load("templates/creative-studio/src/components/Site.tsx");
- const north=load("templates/modern-corporate/src/components/Site.tsx");
+test("Current SORA, Kayyy and MOC enhancements have independent source-owned UI",()=>{
+ const sora=load("public/immersive/sora/index.html");
+ const north=load("public/immersive/my-kayyy/index.html");
  const moc=load("templates/commerce-standard/src/components/Site.tsx");
- assert.match(sora,/setSlide/);
- assert.match(sora,/campaignBody/);
- assert.match(north,/decisionResult/);
+ assert.match(sora,/railStory\(\)/);
+ assert.match(sora,/projectSection\(\)/);
+ assert.match(north,/function renderMenu\(\)/);
+ assert.match(north,/function bag\(\)/);
  assert.match(moc,/brandName/);
  const mobile=load("components/templates/WorldSite.tsx");
- assert.match(mobile,/Đóng menu showroom/);
+ assert.match(mobile,/\u0110\u00f3ng menu showroom/);
 });

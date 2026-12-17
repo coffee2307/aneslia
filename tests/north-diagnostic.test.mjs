@@ -1,30 +1,35 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-const source=readFileSync(new URL("../templates/modern-corporate/src/components/Site.tsx",import.meta.url),"utf8");
-const css=readFileSync(new URL("../templates/modern-corporate/src/components/North.module.css",import.meta.url),"utf8");
-test("NORTH offers three actionable problems with live selected results",()=>{
- for(const item of ["Chưa rõ việc nào cần ưu tiên","Quy trình và công cụ rời rạc","Có kế hoạch nhưng khó triển khai"])assert.ok(source.includes(item),item);
- assert.match(source,/topics\.map\(\(item,i\)=>/);
- assert.match(source,/aria-pressed=\{selected===i\}/);
- assert.match(source,/aria-controls="north-decision-result"/);
- assert.match(source,/id="north-decision-result" aria-live="polite"/);
- assert.match(source,/current\.approach/);
- assert.match(source,/go\("\/work\/"\+\(selected\+1\)\)/);
+const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
+const route=read("templates/modern-corporate/src/components/Site.tsx");
+const source=read("public/immersive/my-kayyy/index.html");
+const mirror=read("templates/modern-corporate/public/restaurant/index.html");
+test("Kayyy replaces NORTH with a searchable menu and selectable results",()=>{
+ assert.match(route,/\/immersive\/my-kayyy\/index\.html/);
+ assert.match(source,/id="search"[^>]+aria-label=/);
+ assert.match(source,/function renderMenu\(\)/);
+ assert.match(source,/items\.filter\(/);
+ assert.match(source,/data-filter/);
+ assert.match(source,/setAttribute\("aria-pressed",String\(x===b\)\)/);
+ assert.match(source,/data-add=/);
+ // The standalone wrapper intentionally omits Athena's pricing popup and uses relative motion helpers.
+ const standalone=source.replace("<html ","<html data-athena-standalone=\"true\" ").replace('<script defer src="/athena-demo-info.js?v=5" data-slug="modern-corporate"></script>','').replace('href="/athena-template-motion.css"','href="../athena-template-motion.css"').replace('src="/athena-template-motion.js"','src="../athena-template-motion.js"');
+ assert.equal(standalone,mirror,"only approved integration differences");
 });
-test("NORTH has a three-step process and an honest user-sent email draft",()=>{
- for(const item of ["Hiểu vấn đề","Đề xuất hướng giải quyết","Kiểm tra hiệu quả"])assert.ok(source.includes(item),item);
- assert.match(source,/process\.map\(/);
- assert.match(source,/mailto:\?subject=/);
- assert.match(source,/Vui lòng tự chọn địa chỉ người nhận/);
- assert.doesNotMatch(source,/hello@example\.com/);
- assert.doesNotMatch(source,/fetch\(["']\/api\/inquiry/);
+test("Kayyy order and booking prepare local drafts, not live reservations",()=>{
+ assert.match(source,/id="bookingForm"/);
+ assert.match(source,/form.onsubmit=e=>\{e.preventDefault\(\)/);
+ assert.match(source,/when<=new Date\(\)/);
+ assert.match(source,/Demo reservation prepared \(not confirmed\)/);
+ assert.match(source,/Save order draft/);
+ assert.match(source,/sessionStorage\.setItem\("kayyy-cart"/);
+ assert.doesNotMatch(source,/fetch\s*\(["']\/api\/inquiry/);
 });
-test("NORTH honors accessibility and removes decorative effects",()=>{
- assert.match(css,/@media\(max-width:600px\)/);
- assert.match(css,/@media\(prefers-reduced-motion:reduce\)/);
- assert.match(css,/Be Vietnam Pro/);
- assert.match(css,/:focus-visible/);
- assert.doesNotMatch(css,/Times New Roman|Georgia|transition:\s*all/);
+test("Kayyy honors accessibility, reduced motion and local font families",()=>{
+ assert.match(source,/@media\(prefers-reduced-motion:reduce\)/);
+ assert.match(source,/@font-face\s*\{\s*font-family:\s*'KaySans'/);
+ assert.match(source,/aria-label="Menu" aria-expanded="false" aria-controls="drawer"/);
+ assert.doesNotMatch(source,/Times New Roman|\bGeorgia\b/);
  assert.doesNotMatch(source,/dna04Pointer|impactJourney|diagramNodes/);
 });

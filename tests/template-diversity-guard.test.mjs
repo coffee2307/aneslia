@@ -54,7 +54,8 @@ test("Template style metadata identifies different archetypes, not an interchang
  for(const slug of ["pet-store","architecture-studio","hospitality-booking"]){
   const item=registry.find(e=>e.slug===slug);
   assert.equal(item.version,slug==="pet-store"?"5.0.0":"4.0.0");
-  assert.equal(item.features.length,5);
+  assert.equal(item.features.length,slug==="hospitality-booking"?6:5);
+  assert.equal(new Set(item.features).size,item.features.length);
  }
 });
 

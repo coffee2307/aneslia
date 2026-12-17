@@ -25,13 +25,17 @@ test("Fashion optimized derivatives are valid, smaller and mirrored without touc
   assert.equal(createHash("sha256").update(embedded).digest("hex"),createHash("sha256").update(standalone).digest("hex"),id+" mirror mismatch");
  }
 });
-test("Default Fashion 3D uses priority Meshopt and loads Draco only for Flowers",()=>{
+test("Fashion sequentially preloads three models, Meshopt first and Draco only before Flowers",()=>{
  const hero=text("templates/fashion-archive/src/components/FashionHero3D.tsx");
  const site=text("templates/fashion-archive/src/components/Site.tsx");
  assert.match(hero,/pose-floor-fast\.glb/);
  assert.match(hero,/squat-fast\.glb/);
  assert.match(hero,/setMeshoptDecoder/);
- assert.match(hero,/if\(index===1\)void ensureDraco\(\)/);
+ assert.match(hero,/for\(const index of \[0,1,2\]\)/);
+ assert.match(hero,/if\(index===1\)await ensureDraco\(\);\s*const gltf=await gltfLoader.loadAsync/);
  assert.match(hero,/draco\.setDecoderPath\(modelBase\+"\/draco\/"\)/);
- assert.match(site,/rel="preload"[^>]+pose-floor-fast\.glb/);
+ const editorial=text("templates/fashion-archive/src/components/EditorialLetter.tsx");
+ assert.match(site,/section==="home"&&<EditorialLetter/);
+ assert.match(hero,/onProgress\?\.\(3\)/);
+ assert.match(editorial,/models===3&&globeReady&&mediaReady&&!modelFailed/);
 });
