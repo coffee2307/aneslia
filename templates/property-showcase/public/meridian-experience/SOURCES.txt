@@ -1,1 +1,3 @@
 Original Keys template by Belfry Blocks supplied by user. All 12 original images and README copied byte-for-byte. HTML uses original layout and scripts; only local fonts, Athena integration, demo wording and resize fix applied. No Meridian corporate chapters or elevator.
+
+Vietnamese olive/limestone redesign: architecture and interior photos from existing Meridian reference assets (Unsplash; see public/sovereign/property-showcase/meridian/SOURCES.txt). Night is simulated from day. Original door geometry retained and recolored. Images do not depict a single verified property.
