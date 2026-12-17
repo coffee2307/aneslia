@@ -7,7 +7,9 @@ test("Athena preserves template-specific popups and restores the native demo inf
  assert.match(chrome,/TemplateExperienceInfo/);
  const native=read("public/athena-demo-info.js");
  assert.doesNotMatch(native,/get\("athenaInfo"\)/);
- assert.match(native,/sessionStorage\.getItem\(key\)!=="collapsed"/);
+ assert.match(native,/sessionStorage\.getItem\(key\)/);
+ assert.match(native,/sessionStorage\.setItem\(key,v\)/);
+ assert.match(native,/update\(saved!=="collapsed",false,false\)/);
  const lib=read("components/templates/TemplateGallery.tsx");
  assert.match(lib,/template-card-content/);
 });

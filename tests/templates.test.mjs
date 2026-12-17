@@ -16,9 +16,20 @@ test("template registry has unique, complete entries and only supported optional
   assert.equal(item.compatibility.next,"15.5.x");
   assert.equal(item.compatibility.react,"19.x");
   assert.equal(item.status,"interactive-demo");
-  assert.equal(item.images.length,item.variant==="immersive"?0:5);
+  // Current approved concept replacements have their own image sets.
+  const expectedImages={"creative-studio":1,"modern-corporate":1,"wellness-clinic":3,"digital-creators":0};
+  assert.equal(item.images.length,expectedImages[item.slug]??5,item.slug+": gallery image contract");
+  assert.equal(new Set(item.images).size,item.images.length,item.slug+": duplicate gallery image");
+  for(const image of item.images){
+   assert.match(image,/^\/(?:immersive|template-demos)\/[a-z0-9_-]+\/[a-zA-Z0-9_.-]+$/);
+   assert.ok(existsSync(new URL("../public"+image,import.meta.url)),item.slug+": missing image "+image);
+  }
   assert.equal(item.demoPath,"/template-demos/"+item.slug);
-  assert.ok(item.pages.includes("Trang chủ"),item.slug+": no home page");
+  // VELAR names its landing/configurator entry "Cau hinh xe".
+  if(item.slug==="auto-showroom"){
+   assert.ok(item.pages.includes("Cấu hình xe"),item.slug+": missing entry page");
+   assert.ok(existsSync(new URL("../public/immersive/velar/index.html",import.meta.url)));
+  }else assert.ok(item.pages.includes("Trang chủ"),item.slug+": no home page");
   assert.ok(item.estimatedPrice); assert.ok(item.qualityTier); assert.ok(item.reference?.url);
   assert.ok(item.modules.every(module=>["content","contact","catalog","commerce","auth","booking"].includes(module)));
  }

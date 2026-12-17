@@ -4,10 +4,12 @@ import {readFileSync} from "node:fs";
 const read=f=>readFileSync(f,"utf8");
 test("All hosted static demos and Next demos preserve a reachable minimizable Athena panel",()=>{
  const chrome=read("components/layout/SiteChrome.tsx"),popup=read("components/templates/TemplateExperienceInfo.tsx"),shared=read("public/athena-demo-info.js");
- for(const [dir,slug] of Object.entries({"qrio":"saas-product","digital-creators":"digital-creators","an-nhien":"wellness-clinic","my-kayyy":"modern-corporate","sora":"creative-studio","velar":"auto-showroom","mellow":"mellow-cafe"})){
+ for(const [dir,slug] of Object.entries({"qrio":"saas-product","digital-creators":"digital-creators","an-nhien":"wellness-clinic","my-kayyy":"modern-corporate","sora":"creative-studio","velar":"auto-showroom","mellow":"mellow-cafe","meridian":"property-showcase","bep-chuyen":"hospitality-booking"})){
   const html=read("public/immersive/"+dir+"/index.html");
   assert.doesNotMatch(html,/athena-demo-info-data\.js/);
-  assert.ok(html.includes('src="/athena-demo-info.js" data-slug="'+slug+'"'));
+  const scripts=(html.match(/<script\b[^>]*>/gi)||[]).filter(tag=>/\bsrc=["']\/athena-demo-info\.js(?:\?v=\d+)?["']/i.test(tag));
+  assert.equal(scripts.length,1,dir+" must mount the shared script once");
+  assert.match(scripts[0],new RegExp('data-slug=["\x27]'+slug+'["\x27]'),dir+" must use the matching catalog entry");
   assert.doesNotMatch(html,/athena-(qrio|digital)-demo-info\.js/);
  }
  assert.match(read("public/immersive/qrio/home.html"),/athena-demo-info\.js/);
@@ -17,7 +19,10 @@ test("All hosted static demos and Next demos preserve a reachable minimizable At
  assert.match(shared,/window\.self!==window\.top/);
  assert.match(shared,/q\.get\("embed"\)==="1"/);
  assert.match(shared,/update\(false,true\)/);assert.match(shared,/update\(true,true\)/);
- assert.match(shared,/sessionStorage\.getItem\(key\)!=="collapsed"/);
+ assert.match(shared,/sessionStorage\.getItem\(key\)/);
+ assert.match(shared,/sessionStorage\.setItem\(key,v\)/);
+ assert.match(shared,/readPreference\(key\)/);
+ assert.match(shared,/savePreference\(key,next\)/);
  assert.match(shared,/entry\.price/);assert.match(shared,/attachShadow/);assert.match(shared,/\/api\/template-info/);assert.match(read("app/api/template-info/route.ts"),/t\.estimatedPrice/);
 });
 test("Close X is borderless and MỘC/Poppy add strokes are centered",()=>{

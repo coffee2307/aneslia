@@ -23,14 +23,19 @@ test("the reduced gallery has exactly 16 standalone demos and no removed exposur
 });
 
 test("all default and language-specific covers exist and match published SHA-256 versions",()=>{
- const expectedKeys=[
+ const mandatory=[
   ...registry.map(item=>item.slug),
   ...localized.flatMap(slug=>[slug+"-vi",slug+"-en"])
- ].sort();
+ ];
+ // The resolver explicitly prefers an optional fingerprinted WebP locale and
+ // uses a PNG default for Digital Creators. Verify every entry, not only JPG.
+ const optional=localized.flatMap(slug=>[slug+"-vi-webp",slug+"-en-webp"]);
+ const expectedKeys=[...mandatory,...optional.filter(key=>Object.hasOwn(versions,key))].sort();
  assert.deepEqual(Object.keys(versions).sort(),expectedKeys,"unaccounted locale or cover version");
  for(const key of expectedKeys){
-  const ext=".jpg";
-  const asset=join(root,"public/template-previews",key+ext);
+  const webp=key.endsWith("-webp");
+  const ext=webp?".webp":key==="digital-creators"?".png":".jpg";
+  const asset=join(root,"public/template-previews",(webp?key.slice(0,-5):key)+ext);
   assert.ok(existsSync(asset),key+" cover missing");
   const content=readFileSync(asset);
   assert.ok(content.length>10000,key+" appears truncated");
