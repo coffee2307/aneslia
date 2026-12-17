@@ -14,6 +14,7 @@ export async function generateMetadata({params}:Props):Promise<Metadata>{
 export default async function TemplateDemoPage({params,searchParams}:Props){
  const [{slug},{embed,lang,rec}]=await Promise.all([params,searchParams]);
  if(!getTemplate(slug))notFound();
+ if(slug==="hospitality-booking"){redirect("/immersive/bep-chuyen/index.html?"+new URLSearchParams({lang:"vi",...(embed==="1"?{embed:"1"}:{}),...(rec==="1"?{rec:"1"}:{})}));}
  if(slug==="property-showcase"){redirect("/immersive/meridian/index.html?"+new URLSearchParams({lang:lang==="en"?"en":"vi",...(embed==="1"?{embed:"1"}:{}),...(rec==="1"?{rec:"1"}:{})}));}
  if(slug==="mellow-cafe"){redirect("/immersive/mellow/index.html?"+new URLSearchParams({lang:lang==="en"?"en":"vi",...(embed==="1"?{embed:"1"}:{})}));}
  if(slug==="wellness-clinic"){redirect("/immersive/an-nhien/index.html?"+new URLSearchParams({lang:lang==="en"?"en":"vi",...(embed==="1"?{embed:"1"}:{})}));}

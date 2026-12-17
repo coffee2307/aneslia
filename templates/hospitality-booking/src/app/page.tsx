@@ -1,2 +1,2 @@
-import {Site} from "../components/Site";
-export default function Page(){return <Site section="home"/>;}
+import {redirect} from "next/navigation";
+export default function Page(){redirect("/bep-chuyen/index.html");}

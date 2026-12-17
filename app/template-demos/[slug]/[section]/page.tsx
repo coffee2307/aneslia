@@ -1,3 +1,4 @@
+import {Site as HospitalityBookingSite} from "@/templates/hospitality-booking/src/components/Site";
 import {VelarInlineModel} from "@/components/immersive/Velar3DStudio";
 import "@/app/velar-3d-studio.css";
 import {notFound,redirect} from "next/navigation";
@@ -12,7 +13,7 @@ const kaySections=["menu","booking","visit"] as const;
 const mellowSections=["menu","shop","visit","booking","favorites","checkout","faq"] as const;
 const soraSections=["pricing","process","journal","faq","booking","privacy","terms"] as const;
 type Props={params:Promise<{slug:string;section:string}>;searchParams:Promise<{lang?:string;embed?:string}>};
-export function generateStaticParams(){return templates.flatMap(t=>(t.slug==="commerce-standard"?[...sections,"pricing","menu"]:t.slug==="mellow-cafe"?[...sections,...mellowSections]:t.slug==="creative-studio"?[...sections,...soraSections]:t.slug==="modern-corporate"?[...sections,...kaySections]:t.slug==="wellness-clinic"?[...sections,...annSections]:t.slug==="auto-showroom"?[...sections,...velarSections]:sections).map(section=>({slug:t.slug,section})));}
+export function generateStaticParams(){return templates.flatMap(t=>(t.slug==="hospitality-booking"?[...sections,"booking"]:t.slug==="commerce-standard"?[...sections,"pricing","menu"]:t.slug==="mellow-cafe"?[...sections,...mellowSections]:t.slug==="creative-studio"?[...sections,...soraSections]:t.slug==="modern-corporate"?[...sections,...kaySections]:t.slug==="wellness-clinic"?[...sections,...annSections]:t.slug==="auto-showroom"?[...sections,...velarSections]:sections).map(section=>({slug:t.slug,section})));}
 export async function generateMetadata({params}:Props):Promise<Metadata>{
  const {slug,section}=await params;const item=getTemplate(slug);
  return {title:(sections.find(s=>s===section)??"Website")+" — "+(item?.title??"Demo"),robots:{index:false,follow:false}};
@@ -27,6 +28,7 @@ export default async function DemoSectionPage({params,searchParams}:Props){
  if(slug==="modern-corporate"&&[...sections,...kaySections].some(s=>s===section)){const p=await searchParams;redirect("/immersive/my-kayyy/index.html?"+new URLSearchParams({lang:p.lang==="en"?"en":"vi",view:section==="contact"?"visit":section,...(p.embed==="1"?{embed:"1"}:{})}));}
  if(slug==="creative-studio"&&[...sections,...soraSections].some(s=>s===section)){const p=await searchParams;redirect("/immersive/sora/index.html?"+new URLSearchParams({lang:p.lang==="en"?"en":"vi",view:section,...(p.embed==="1"?{embed:"1"}:{})}));}
  if(slug==="commerce-standard"&&(section==="pricing"||section==="menu"))return <SovereignDemoRoute slug={slug} section={section==="pricing"?"services":"work"}/>;
+ if(slug==="hospitality-booking"&&section==="booking")return <HospitalityBookingSite section="booking" basePath="/template-demos/hospitality-booking" assetBase="/sovereign/hospitality-booking"/>;
  if(!getTemplate(slug)||!sections.some(s=>s===section))notFound();
  return <SovereignDemoRoute slug={slug} section={section as SovereignSection}/>;
 }
