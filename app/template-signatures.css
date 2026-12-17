@@ -40,7 +40,7 @@
 .signature-finance-numbers span{display:grid;gap:11px;padding:15px 7px 0;border-right:1px solid #ffffff18;font-size:9px;letter-spacing:.07em}
 .signature-finance-numbers b{font-size:26px;font-weight:450;color:#66c4a7}
 .signature-finance-matrix{display:grid;grid-template-columns:repeat(3,1fr);gap:0;padding:88px clamp(25px,7vw,115px) 105px}
-.signature-section-head{grid-column:1/-1;display:flex;justify-content:space-between;align-items:end;gap:35px;padding-bottom:34px;border-bottom:2px solid #162c41;margin-bottom:17px}
+.signature-section-head{grid-column:1/-1;display:flex;justify-content:space-between;align-items:flex-end;gap:35px;padding-bottom:34px;border-bottom:2px solid #162c41;margin-bottom:17px}
 .signature-section-head>span{font-size:10px;letter-spacing:.16em}
 .signature-section-head h2{font-size:clamp(33px,4.3vw,65px);line-height:1.1;max-width:690px;margin:0}
 .signature-finance-matrix article{padding:26px 25px 25px 0;border-right:1px solid #c1ccd4;display:flex;flex-direction:column}
@@ -114,7 +114,7 @@
 .signature-auto-spec span{font-size:9px;letter-spacing:.15em;color:#b6b9b6}
 .signature-auto-spec strong{font-size:clamp(21px,3vw,46px);font-family:var(--w-serif);font-style:italic;font-weight:400}
 .signature-auto-models{padding:110px 7%;background:#111617}
-.signature-auto-models header{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:60px}
+.signature-auto-models header{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:60px}
 .signature-auto-models header span{font-size:11px;letter-spacing:.15em}
 .signature-auto-models header h2{font-size:clamp(42px,6vw,89px);line-height:1.05;margin:0}
 .signature-auto-model{display:grid;grid-template-columns:1.4fr .6fr;gap:5%;align-items:center;border-top:1px solid #4e5757;padding:55px 0}
@@ -132,7 +132,7 @@
 .world-site[data-world="engineering-industry"] .world-header{border-bottom:2px solid var(--w-ink);background:#f1f2ee}
 .world-site[data-world="engineering-industry"] .world-brand{font-size:18px;letter-spacing:.04em}
 .signature-industrial-hero{display:grid;grid-template-columns:1fr 1fr;min-height:790px;border-bottom:3px solid #292d2c}
-.signature-industrial-title{padding:75px 6vw;display:flex;flex-direction:column;align-items:start;background:repeating-linear-gradient(0deg,transparent,transparent 42px,#566c7110 43px),repeating-linear-gradient(90deg,transparent,transparent 42px,#566c7110 43px)}
+.signature-industrial-title{padding:75px 6vw;display:flex;flex-direction:column;align-items:flex-start;background:repeating-linear-gradient(0deg,transparent,transparent 42px,#566c7110 43px),repeating-linear-gradient(90deg,transparent,transparent 42px,#566c7110 43px)}
 .signature-industrial-id{font-size:11px;font-weight:800;letter-spacing:.12em;line-height:1.8}
 .signature-industrial-title h1{font-size:clamp(65px,8vw,125px);font-weight:950;line-height:.98;letter-spacing:-.09em;margin:auto 0 25px}
 .signature-industrial-title h1 b{color:#e66d35;font-weight:950}
@@ -144,11 +144,11 @@
 .signature-industrial-cross{position:absolute;top:15px;left:25px;color:#f47a30;font-size:48px}
 .signature-industrial-visual>span{position:absolute;bottom:25px;left:25px;font-size:10px;letter-spacing:.12em;background:#242b2e;color:#fff;padding:10px}
 .signature-industrial-process{padding:95px 7%}
-.signature-industrial-process>div:first-child{display:flex;justify-content:space-between;gap:30px;align-items:end;margin-bottom:42px}
+.signature-industrial-process>div:first-child{display:flex;justify-content:space-between;gap:30px;align-items:flex-end;margin-bottom:42px}
 .signature-industrial-process>div:first-child span{font-size:11px;letter-spacing:.15em}
 .signature-industrial-process h2{font-size:clamp(45px,5.5vw,82px);max-width:750px;line-height:1.08;margin:0}
 .signature-industrial-grid{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #879294}
-.signature-industrial-grid article{padding:37px;border-right:1px solid #879294;min-height:330px;display:flex;flex-direction:column;align-items:start}
+.signature-industrial-grid article{padding:37px;border-right:1px solid #879294;min-height:330px;display:flex;flex-direction:column;align-items:flex-start}
 .signature-industrial-grid article:last-child{border:0}
 .signature-industrial-grid article>span{color:#e56c32;font-size:22px;font-weight:800}
 .signature-industrial-grid h3{font-size:clamp(23px,2.7vw,40px);margin:36px 0 17px;line-height:1.18}
@@ -168,7 +168,7 @@
 .signature-build-hero{padding:40px 7% 0;background:#eae9e3}
 .signature-build-kicker{display:flex;justify-content:space-between;gap:15px;border-top:2px solid #323734;padding-top:15px;font-size:10px;letter-spacing:.15em;font-weight:800}
 .signature-build-main{display:grid;grid-template-columns:1fr 1fr;min-height:750px;gap:3%}
-.signature-build-main>div:first-child{padding:80px 0;display:flex;flex-direction:column;align-items:start}
+.signature-build-main>div:first-child{padding:80px 0;display:flex;flex-direction:column;align-items:flex-start}
 .signature-build-main>div:first-child>span{font-size:11px;font-weight:800;letter-spacing:.15em}
 .signature-build-main h1{font-size:clamp(73px,9.4vw,150px);line-height:.88;font-weight:850;margin:auto 0 34px;letter-spacing:-.11em}
 .signature-build-main h1 em{font-style:normal;color:#d06f40}
@@ -180,7 +180,7 @@
 .signature-build-counter{padding:25px 7%;display:grid;grid-template-columns:repeat(4,1fr);background:#343832;color:#ece9df}
 .signature-build-counter span{border-left:1px solid #ffffff4d;padding:14px;font-size:11px;letter-spacing:.12em;font-weight:800}
 .signature-build-projects{padding:95px 7%}
-.signature-build-projects header{display:flex;justify-content:space-between;gap:35px;align-items:end;margin-bottom:60px}
+.signature-build-projects header{display:flex;justify-content:space-between;gap:35px;align-items:flex-end;margin-bottom:60px}
 .signature-build-projects header small{font-size:11px;letter-spacing:.15em}
 .signature-build-projects h2{font-size:clamp(44px,6vw,85px);max-width:750px;line-height:1.05;margin:0}
 .signature-build-projects>div{display:grid;grid-template-columns:1.25fr .75fr;gap:30px}
@@ -208,7 +208,7 @@
 .signature-music-record{width:65%;aspect-ratio:1;position:absolute;right:0;top:12%;border-radius:50%;background:repeating-radial-gradient(circle at center,#212128 0 4px,#33303c 5px 6px,#19191c 7px 11px);box-shadow:10px 18px 33px #49303740;display:grid;place-items:center}
 .signature-music-record>span{border-radius:50%;width:30%;aspect-ratio:1;background:#f0a4a6;color:#4c1833;display:grid;place-content:center;text-align:center;font-size:13px;font-weight:900}
 .signature-music-shelf{padding:95px 7%}
-.signature-music-shelf header{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:45px}
+.signature-music-shelf header{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:45px}
 .signature-music-shelf header span{font-size:10px;letter-spacing:.15em}
 .signature-music-shelf h2{font-size:clamp(53px,7vw,105px);line-height:.94;margin:0}
 .signature-music-covers{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
@@ -235,7 +235,7 @@
 .signature-concert-poster>span{font-size:11px;letter-spacing:.16em;font-weight:900;color:#edff26}
 .signature-concert-poster h1{font-size:clamp(124px,23vw,360px);font-weight:1000;letter-spacing:-.115em;line-height:.74;transform:rotate(-5deg);margin:150px 0 70px;text-shadow:15px 17px 0 #831be0}
 .signature-concert-poster h1 em{color:#edff26;font-style:normal}
-.signature-concert-headline{margin-top:auto;display:flex;align-items:end;justify-content:space-between;gap:20px}
+.signature-concert-headline{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
 .signature-concert-headline>span{font-size:clamp(27px,3.8vw,60px);font-weight:950;line-height:1.05}
 .signature-concert-headline a{background:#edff26;color:#180e2d;padding:20px 25px;font-weight:900;font-size:12px;letter-spacing:.06em}
 .signature-concert-side{position:absolute;z-index:2;right:22px;top:40%;writing-mode:vertical-rl;font-size:10px;letter-spacing:.22em;color:white}
@@ -248,7 +248,7 @@
 .signature-concert-lineup>div:last-child a>span:first-child{color:#edff26;font-size:13px}
 .signature-concert-lineup>div:last-child a strong{font-size:clamp(20px,3vw,44px);letter-spacing:-.06em}
 .signature-concert-lineup>div:last-child a small{font-size:11px;color:#b5a5cb}
-.signature-concert-cta{display:flex;align-items:end;justify-content:space-between;gap:30px;padding:95px 7%;background:#cc54ec;color:#1b0a2c}
+.signature-concert-cta{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;padding:95px 7%;background:#cc54ec;color:#1b0a2c}
 .signature-concert-cta span{font-size:11px;letter-spacing:.14em}
 .signature-concert-cta h2{font-size:clamp(79px,12vw,187px);line-height:.9;font-weight:1000;margin:25px 0 0}
 .signature-concert-cta a{background:#1b0a2c;color:white;padding:18px 23px;font-size:12px;font-weight:800;white-space:nowrap}

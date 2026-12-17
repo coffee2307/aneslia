@@ -37,7 +37,7 @@
 .dna04-desk-tabs button{flex:1;min-height:46px;border:1px solid #bdbec1;background:#e6e6e7;display:flex;align-items:center;justify-content:center;gap:7px;font-weight:750;font-size:12px;color:#373a44;cursor:pointer;transition:transform .2s ease,background .2s ease}
 .dna04-desk-tabs button span{font-size:10px;color:#4f535d}.dna04-desk-tabs button[aria-pressed="true"]{background:#373a44;color:#fff}.dna04-desk-tabs button[aria-pressed="true"] span{color:#d4d5d9}
 .dna04-desk-tabs button:hover{transform:translateY(-3px)}
-.dna04-desk-description{display:flex;justify-content:space-between;align-items:end;gap:22px;padding-top:22px}
+.dna04-desk-description{display:flex;justify-content:space-between;align-items:flex-end;gap:22px;padding-top:22px}
 .dna04-desk-description>div{max-width:360px}
 .dna04-desk-description small{font-size:10px;letter-spacing:.06em;color:#484d59;font-weight:800}
 .dna04-desk-description h2{font-size:clamp(21px,2vw,28px);line-height:1.3;margin:6px 0 9px}
@@ -65,7 +65,7 @@
 .dna04-about-proof{background:#dfdfe1;padding:115px 0}
 .dna04-about-proof-head{display:grid;grid-template-columns:.6fr 1.6fr;margin-bottom:40px;gap:25px}
 .dna04-about-proof-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
-.dna04-about-proof-card,.dna04-about-proof-note{padding:30px;min-height:300px;display:flex;flex-direction:column;align-items:start;border:1px solid #b3b4b5;position:relative;overflow:hidden}
+.dna04-about-proof-card,.dna04-about-proof-note{padding:30px;min-height:300px;display:flex;flex-direction:column;align-items:flex-start;border:1px solid #b3b4b5;position:relative;overflow:hidden}
 .dna04-about-proof-card{background:#f2f3f4;color:#333538;transition:transform .25s,box-shadow .25s}
 .dna04-about-proof-card:before{content:"";position:absolute;height:160px;width:160px;border-radius:50%;border:1px solid #bebfc1;right:-50px;bottom:-60px;transition:transform .3s}
 .dna04-about-proof-card:hover{transform:translateY(-6px);box-shadow:8px 8px 0 #b1b2b4}
@@ -78,7 +78,7 @@
 .dna04-about-proof-note h3{font-size:clamp(22px,2.2vw,31px);line-height:1.3}
 .dna04-about-proof-note p{font-size:13px;line-height:1.8}
 .dna04-about-ending{background:#292a2f;color:#f1f2f3;padding:110px 0}
-.dna04-about-ending .container{display:flex;flex-direction:column;align-items:start}
+.dna04-about-ending .container{display:flex;flex-direction:column;align-items:flex-start}
 .dna04-about-ending span{font-size:11px;letter-spacing:.11em;color:#c8c9cd}
 .dna04-about-ending h2{font-size:clamp(40px,5.5vw,82px);line-height:1.15;margin:30px 0}
 .dna04-about-ending h2 em{color:#c4c9d8}

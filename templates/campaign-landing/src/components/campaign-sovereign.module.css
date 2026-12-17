@@ -56,7 +56,7 @@
 .manifesto a{display:inline-flex;gap:14px;margin-top:25px;font-weight:900;font-size:12px;border-bottom:2px solid var(--night);padding-bottom:8px}
 .manifestoGlyph{font:900 100px/.7 "Segoe UI",Arial;color:var(--signal)}
 .chapterSection{background:var(--night);color:var(--paper);padding:100px clamp(20px,5vw,85px) 120px}
-.sectionHeading{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:55px}
+.sectionHeading{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:55px}
 .sectionHeading h2{font:900 clamp(54px,7vw,124px)/.88 "Segoe UI",Arial,sans-serif;letter-spacing:-.045em;margin:19px 0 0}
 .sectionHeading>p{max-width:32ch;font-size:15px;line-height:1.8}
 .chapterLayout{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:clamp(30px,5vw,85px);align-items:stretch}
@@ -77,10 +77,10 @@
 .runningLine{background:var(--signal);color:var(--night);overflow:hidden;border-block:2px solid var(--night)}
 .runningLine div{font:900 clamp(18px,2.4vw,35px)/1.2 "Segoe UI",Arial,sans-serif;letter-spacing:-.04em;padding:22px 3vw;white-space:normal}
 .runningLine span{margin:0 22px}
-.closingInvitation{min-height:610px;padding:100px clamp(20px,6vw,95px);background:var(--acid);display:flex;flex-direction:column;align-items:start;justify-content:space-between}
+.closingInvitation{min-height:610px;padding:100px clamp(20px,6vw,95px);background:var(--acid);display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between}
 .closingInvitation h2{font:900 clamp(70px,11vw,200px)/.8 "Segoe UI",Arial,sans-serif;letter-spacing:-.1em;margin:30px 0 55px}
 .closingInvitation h2 span{color:#b53e18}
-.closingInvitation>div{display:flex;align-items:end;justify-content:space-between;gap:40px;width:100%}
+.closingInvitation>div{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;width:100%}
 .closingInvitation p{font-size:16px;font-weight:600;max-width:42ch;line-height:1.65}
 .footer{background:var(--night);color:var(--paper);padding:70px clamp(20px,5vw,85px) 26px;overflow:hidden}
 .footerUpper{display:flex;justify-content:space-between;gap:50px}.footerUpper p{max-width:42ch;font-size:15px;margin-top:20px}
@@ -136,7 +136,7 @@
 .aboutArt span{position:absolute;top:-70px;right:0;font:900 500px/1 "Segoe UI",Arial;color:var(--acid)}
 .aboutArt b{z-index:1;font:900 clamp(100px,15vw,240px)/.9 "Segoe UI",Arial;letter-spacing:-.045em;transform:rotate(-15deg)}
 .aboutArt small{position:absolute;left:22px;bottom:22px;font-weight:900;font-size:11px}
-.aboutText{padding:35px 0;display:flex;flex-direction:column;align-items:start;justify-content:center;gap:25px}
+.aboutText{padding:35px 0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:25px}
 .aboutText h2{font:900 clamp(36px,4.5vw,76px)/.95 "Segoe UI",Arial;letter-spacing:-.06em}
 .aboutText p{max-width:54ch;font-size:17px;line-height:1.75}
 .contactPage{display:grid;grid-template-columns:1fr 1fr;gap:6vw;padding:95px clamp(20px,5vw,85px) 125px;background:var(--acid)}
@@ -251,7 +251,7 @@
 .posterHeadline>span{display:block;white-space:nowrap}
 .posterHeadline>span:last-child{font-size:.83em}
 .posterHeadline em{font-style:normal;color:var(--acid);text-shadow:0 12px 35px #1c151a52}
-.posterIntro{display:flex;align-items:end;gap:clamp(28px,6vw,105px);margin-top:32px}
+.posterIntro{display:flex;align-items:flex-end;gap:clamp(28px,6vw,105px);margin-top:32px}
 .posterIntro>p{max-width:43ch;line-height:1.75;font-size:clamp(13px,1.12vw,16px);color:#e8e7e0;letter-spacing:.01em}
 .posterActions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;flex:0 0 auto}
 .posterPrimary,.posterView{display:inline-flex;align-items:center;justify-content:space-between;gap:28px;min-height:54px;padding:16px 19px;font-size:10px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;border-radius:0;transition:background .2s,color .2s,transform .2s}

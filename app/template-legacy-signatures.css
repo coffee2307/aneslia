@@ -22,7 +22,7 @@
 .legacy-creative-hero-image:after{content:"";position:absolute;inset:0;border:12px solid #ffffff15;pointer-events:none}
 .legacy-creative-side{position:absolute;right:3%;top:13%;writing-mode:vertical-rl;font-size:9px;color:#c6caba;letter-spacing:.2em}
 .legacy-creative-work{padding:105px 6%}
-.legacy-creative-work>div:first-child{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:60px}
+.legacy-creative-work>div:first-child{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:60px}
 .legacy-creative-work h2{max-width:700px;font:400 clamp(42px,6vw,83px)/1.1 var(--w-serif);margin:0}
 .legacy-creative-work>div:last-child{display:grid;grid-template-columns:1.2fr .8fr;gap:40px}
 .legacy-creative-work a{display:block}
@@ -80,7 +80,7 @@
 .legacy-fashion-cover-no{position:absolute;z-index:3;right:4%;bottom:35px;font-size:10px;letter-spacing:.13em}
 .legacy-fashion-belt{display:flex;justify-content:space-between;align-items:center;gap:22px;padding:25px 7%;background:#b67c70;color:#291217;font-size:10px;font-weight:800;letter-spacing:.12em}
 .legacy-fashion-collection{padding:115px 7%}
-.legacy-fashion-collection header{display:flex;align-items:end;justify-content:space-between;gap:40px;margin-bottom:60px}
+.legacy-fashion-collection header{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;margin-bottom:60px}
 .legacy-fashion-collection header>span{font-size:10px;letter-spacing:.15em;color:#d9b19e}
 .legacy-fashion-collection h2{font:italic 400 clamp(50px,6vw,90px)/1.05 var(--w-serif);margin:0}
 .legacy-fashion-collection>div{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
@@ -114,13 +114,13 @@
 .legacy-saas-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .legacy-saas-metrics span{display:grid;gap:8px;background:#eef2f9;padding:15px;font-size:8px;color:#73829e}
 .legacy-saas-metrics b{font-size:28px;letter-spacing:-.07em;color:#303f5d}
-.legacy-saas-graph{height:145px;margin:28px 0;display:flex;align-items:end;gap:9px;border-bottom:1px solid #a6b7d2}
+.legacy-saas-graph{height:145px;margin:28px 0;display:flex;align-items:flex-end;gap:9px;border-bottom:1px solid #a6b7d2}
 .legacy-saas-graph i{display:block;flex:1;background:#8e9aef;border-radius:4px 4px 0 0;height:45%}
 .legacy-saas-graph i:nth-child(2){height:70%}.legacy-saas-graph i:nth-child(3){height:58%}.legacy-saas-graph i:nth-child(4){height:82%}.legacy-saas-graph i:nth-child(5){height:66%}.legacy-saas-graph i:nth-child(6){height:96%}.legacy-saas-graph i:nth-child(7){height:78%}.legacy-saas-graph i:nth-child(8){height:90%}
 .legacy-saas-row{display:flex;justify-content:space-between;border-top:1px solid #dde3f0;padding:14px 0;font-size:10px}
 .legacy-saas-row span{color:#6a7bb4}
 .legacy-saas-features{padding:95px 7%;background:#eef1fc;color:#24324f}
-.legacy-saas-features header{display:flex;align-items:end;justify-content:space-between;gap:25px;margin-bottom:45px}
+.legacy-saas-features header{display:flex;align-items:flex-end;justify-content:space-between;gap:25px;margin-bottom:45px}
 .legacy-saas-features header span{font-size:10px;letter-spacing:.14em;color:#6a75bc}
 .legacy-saas-features h2{font-size:clamp(43px,5.5vw,81px);max-width:800px;line-height:1.1;margin:0}
 .legacy-saas-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
@@ -163,7 +163,7 @@
 .legacy-architecture-hero a{display:inline-block;border-bottom:1px solid currentColor;padding:14px 0;margin-top:28px;font-size:11px;font-weight:800}
 .legacy-architecture-hero-image{position:relative;min-height:730px;margin-top:60px}
 .legacy-architecture-index{padding:110px 7%;background:#f5f1e9}
-.legacy-architecture-index>div:first-child{display:flex;justify-content:space-between;gap:22px;align-items:end;margin-bottom:50px}
+.legacy-architecture-index>div:first-child{display:flex;justify-content:space-between;gap:22px;align-items:flex-end;margin-bottom:50px}
 .legacy-architecture-index>div:first-child>span{font-size:10px;letter-spacing:.14em}
 .legacy-architecture-index h2{font-size:clamp(46px,5.5vw,85px);font-weight:450;max-width:680px;line-height:1.1;margin:0}
 .legacy-architecture-index>div:last-child{display:grid;grid-template-columns:1fr 1fr;gap:30px}
@@ -215,7 +215,7 @@
 .legacy-property-slide-nav button{background:#151e1c80;color:#fff;border:1px solid #ffffff60;padding:15px 18px;font-size:10px;text-align:left;flex:1}
 .legacy-property-slide-nav button[aria-pressed="true"]{background:#d5bb87;border-color:#d5bb87;color:#121a16}
 .legacy-property-listings{padding:100px 7%;background:#222b28}
-.legacy-property-listings header{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:50px}
+.legacy-property-listings header{display:flex;justify-content:space-between;align-items:flex-end;gap:25px;margin-bottom:50px}
 .legacy-property-listings header span{font-size:10px;letter-spacing:.16em;color:#d5bb87}
 .legacy-property-listings h2{font-size:clamp(47px,6vw,91px);font-weight:400;margin:0;line-height:1.08;max-width:770px}
 .legacy-property-listings>div{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}

@@ -21,7 +21,7 @@
 .phase0-portfolio-grid .case-card-info h3{font-size:clamp(32px,4.6vw,66px)!important;line-height:1.1;letter-spacing:-.08em}
 .phase0-portfolio-grid .case-card-summary{font-size:13px;line-height:1.8;color:#666;max-width:560px}
 .phase0-portfolio-grid .case-index{font-size:10px;letter-spacing:.12em}
-.phase0-projects-cta{background:#171717;color:#fff;display:flex;justify-content:space-between;align-items:end;gap:30px;padding:clamp(25px,6vw,85px);margin:0 var(--gutter) 70px}
+.phase0-projects-cta{background:#171717;color:#fff;display:flex;justify-content:space-between;align-items:flex-end;gap:30px;padding:clamp(25px,6vw,85px);margin:0 var(--gutter) 70px}
 .phase0-projects-cta h2{font-size:clamp(35px,5vw,78px);line-height:1.05;margin:22px 0;letter-spacing:-.07em}
 .phase0-projects-cta p{max-width:440px;color:#aaa;line-height:1.8}
 .phase0-projects-cta a{background:#fff;color:#111;padding:15px 22px;font-size:12px;font-weight:700;white-space:nowrap}
@@ -45,10 +45,10 @@
 .ix-hero-photograph{object-fit:cover;object-position:center center;transform:scale(1.065) translate3d(var(--ix-x),var(--ix-y),0);transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
 .ix-visual-vignette{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,#0005 0%,transparent 22%,transparent 55%,#0009 100%)}
 .ix-visual-coordinate{position:absolute;z-index:3;top:22px;left:28px;right:28px;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:9px;font-weight:750;letter-spacing:.14em;text-shadow:0 1px 12px #0008}
-.ix-scene-footer{position:absolute;z-index:4;left:clamp(16px,3vw,45px);right:clamp(16px,3vw,45px);bottom:24px;display:flex;align-items:end;justify-content:space-between;gap:20px}
+.ix-scene-footer{position:absolute;z-index:4;left:clamp(16px,3vw,45px);right:clamp(16px,3vw,45px);bottom:24px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
 .ix-scene-caption{display:flex;flex-direction:column;gap:8px;color:white;text-shadow:0 1px 10px #0008;min-width:0}
 .ix-scene-caption span{font-size:10px;letter-spacing:.14em}.ix-scene-caption strong{font-size:clamp(13px,1.2vw,18px);font-weight:650;line-height:1.2}
-.ix-mode-list{display:flex;align-items:center;gap:5px;max-width:470px;flex-wrap:wrap;justify-content:end}
+.ix-mode-list{display:flex;align-items:center;gap:5px;max-width:470px;flex-wrap:wrap;justify-content:flex-end}
 .ix-mode-list button{appearance:none;border:1px solid #fff7;border-radius:0;background:#16161691;color:#fff;backdrop-filter:blur(10px);padding:12px 14px;font-size:10px;line-height:1.3;font-weight:680;min-height:43px;cursor:pointer;transition:background .25s,color .25s}
 .ix-mode-list button span{font-weight:700;opacity:.6;margin-right:8px}
 .ix-mode-list button[aria-pressed=true]{color:#161616;background:#fff;border-color:#fff}
@@ -102,7 +102,7 @@
 .ix-series{padding:70px clamp(22px,6vw,100px) clamp(110px,11vw,175px);background:#fff;color:#111}
 .ix-architecture-studio .ix-series{background:#eeeae3}
 .ix-auto-showroom .ix-series{background:#15181d;color:#fff}
-.ix-series-heading{display:flex;align-items:end;justify-content:space-between;gap:22px;margin-bottom:47px}
+.ix-series-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:22px;margin-bottom:47px}
 .ix-series-heading h2{font-size:clamp(48px,6vw,99px);line-height:1.1;letter-spacing:-.09em;font-weight:640;margin-top:15px}
 .ix-period{color:#a8a8a8}
 .ix-series-heading>a{flex-shrink:0;font-size:12px;font-weight:750;text-decoration:underline;text-underline-offset:8px}
@@ -115,7 +115,7 @@
 .ix-work-item h3{font-size:clamp(21px,2.3vw,37px);line-height:1.12;letter-spacing:-.06em;margin:12px 0}
 .ix-work-item p{font-size:12px;line-height:1.9;color:#777}
 .ix-auto-showroom .ix-work-meta,.ix-auto-showroom .ix-work-item p{color:#aaa}
-.ix-ending{padding:clamp(95px,11vw,170px) clamp(25px,7vw,115px);background:#161616;color:#fff;display:flex;flex-direction:column;align-items:start;gap:24px}
+.ix-ending{padding:clamp(95px,11vw,170px) clamp(25px,7vw,115px);background:#161616;color:#fff;display:flex;flex-direction:column;align-items:flex-start;gap:24px}
 .ix-ending h2{font-size:clamp(46px,6.8vw,105px);letter-spacing:-.09em;line-height:1.05;max-width:1100px}
 .ix-ending>p{font-size:13px;line-height:1.8;color:#bbb;max-width:640px}
 .ix-ending>a{padding:18px 22px;background:#fff;color:#161616;font-size:12px;font-weight:760;margin-top:10px;display:flex;gap:30px}
@@ -163,11 +163,11 @@
 /* Phase 1.1: all interactions live outside the visual stacking context.
    The cinematic hero may overlap its background, never its controls. */
 .ix-scene-rail{position:relative;isolation:isolate;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:22px;background:#17191c;color:#fff;padding:22px clamp(20px,5vw,80px);border-top:1px solid #ffffff30}
-.ix-scene-rail-copy{display:flex;flex-direction:column;align-items:start;gap:6px;min-width:160px}
+.ix-scene-rail-copy{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:160px}
 .ix-scene-rail-copy>span{font-size:10px;font-weight:750;letter-spacing:.13em;color:#b8c1cc}
 .ix-scene-rail-copy strong{font-size:clamp(13px,1.2vw,17px);font-weight:700;line-height:1.4}
 .ix-scene-rail-copy p{color:#c0c6ce;font-size:11px;line-height:1.65;max-width:460px}
-.ix-rail-actions{display:flex;align-items:center;justify-content:end;gap:14px;flex-wrap:wrap}
+.ix-rail-actions{display:flex;align-items:center;justify-content:flex-end;gap:14px;flex-wrap:wrap}
 .ix-scene-rail .ix-mode-list button{min-height:44px;min-width:44px;background:#262c34;border-color:#a9b1bb;color:#fff}
 .ix-scene-rail .ix-mode-list button[aria-pressed=true]{background:#fff;color:#17191c;border-color:#fff}
 .ix-scene-rail .ix-mode-list button:focus-visible,.ix-scene-rail .ix-render-toggle:focus-visible{outline:3px solid #fff;outline-offset:3px}

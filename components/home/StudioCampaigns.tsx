@@ -1,5 +1,5 @@
 "use client";
-import {useEffect,useRef,useState} from "react";
+import {useCallback,useEffect,useRef,useState} from "react";
 import Link from "next/link";
 import {useAthenaLanguage} from "@/components/i18n/AthenaLanguageProvider";
 const slides=[
@@ -23,11 +23,11 @@ export function StudioCampaigns({inLibrary=false}:{inLibrary?:boolean}){
  },[active,language]);
  const mouse=useRef<{id:number;x:number;started:boolean}|null>(null);
  const lastManual=useRef(0),lastSwipe=useRef(0),touch=useRef<{x:number;y:number}|null>(null);
- const move=(delta:number)=>setMotion(m=>{
+ const move=useCallback((delta:number)=>setMotion(m=>{
   if(m.position===0||m.position===slides.length+1)return m;
   const position=m.position+delta;
   return reduced?{position:logicalIndex(position)+1,animate:false}:{position,animate:true};
- });
+ }),[reduced]);
  const go=(index:number)=>{lastManual.current=Date.now();setMotion(m=>{
   if(m.position===0||m.position===slides.length+1)return m;
   const current=logicalIndex(m.position);
@@ -53,7 +53,7 @@ export function StudioCampaigns({inLibrary=false}:{inLibrary?:boolean}){
   if(!visible||reduced||dragging||focused||hovered||!documentVisible)return;
   const timer=window.setInterval(()=>{if(!mouse.current&&!touch.current)move(1);},5000);
   return()=>window.clearInterval(timer);
- },[visible,reduced,dragging,focused,hovered,documentVisible,active]);
+ },[visible,reduced,dragging,focused,hovered,documentVisible,active,move]);
  return <section ref={section} data-campaign-language={language} className={"studio-campaigns campaign-full-image-edition"+(inLibrary?" campaign-billboard":"")} aria-label="Ưu đãi và trải nghiệm nổi bật" onMouseEnter={()=>setHovered(true)} onMouseLeave={()=>setHovered(false)} onFocusCapture={e=>{if(e.target.matches(":focus-visible"))setFocused(true);}} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget as Node))setFocused(false);}}>
   <div className={inLibrary?"campaign-billboard-inner":"container"}>
    <div className="studio-campaign-viewport" data-dragging={dragging}
