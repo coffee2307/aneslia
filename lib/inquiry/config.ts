@@ -6,6 +6,7 @@ export interface InquirySettings{
 const complete=(value:string|undefined)=>typeof value==="string"&&value.trim().length>0;
 export function getInquirySettings():InquirySettings|null{
  const e=process.env;
+ if(e.NEXT_PUBLIC_ATHENA_STUDIO_ONLY==="true")return null;
  const data={
   databaseUrl:e.SUPABASE_URL||"",databaseKey:e.SUPABASE_SERVICE_ROLE_KEY||"",
   resendKey:e.RESEND_API_KEY||"",recipient:e.CONTACT_EMAIL||"",sender:e.CONTACT_FROM_EMAIL||"",

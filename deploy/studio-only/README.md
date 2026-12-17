@@ -1,0 +1,17 @@
+# STUDIO_ONLY ? local Foundation candidate
+
+Status: isolated source/configuration candidate, not a built or released artifact. ATH-ARCH-001 A03, no G1/G2 approval. The existing Studio/VPS, identity, Cloud and production deployments remain untouched.
+
+This stack has exactly two declared services: standalone Next.js and Caddy. Only 127.0.0.1:3189 is published; the network is internal. No Cloud app, database, identity, queue, mail provider, model or worker is required. Existing legacy packages are retained in source; no provider is activated. This is not a proof of OS-level or container network behavior until runtime QA.
+
+NEXT_PUBLIC_ATHENA_STUDIO_ONLY=true prevents the session provider from fetching Identity and disables legacy/local/VPS identity and inquiry settings. Middleware permits public reads and three informational API routes, denies other APIs and mutation methods, redirects private pages to the unavailable login screen. Existing contact mailto/phone fallback remains. Candidate is forced noindex/local canonical origin with no provider secrets. The broader middleware matcher needs performance measurement before merge. The original non-Studio profile retains the prior auth route behavior. Production STUDIO_ONLY needs separate approved configuration and rights/security review; do not reuse the local port or bypass the noindex guard.
+
+## Reproducible candidate workflow (local only, after RAM gate)
+1. Review the candidate commit and create a fresh tracked-source archive with git archive; extract into a new directory. Do not build from the dirty main worktree or include local env files, QA assets, DBs or secrets. Use only the lockfile and reviewed source; Dockerfile-specific ignore adds defense in depth.
+2. From the clean source root, render the Compose JSON with an empty env file outside the repo, and pipe it to node deploy/studio-only/preflight.mjs. It checks the exact declared service/network/port/mount/flag contract; never print real env values.
+3. After sufficient memory and separately verified local runtime permission, build the candidate and run only on loopback. No public exposure, real DNS, payment or provider activation. No production deploy command is provided. Do not run against real customer data.
+4. Verify with node scripts/studio-only-smoke.mjs and optionally --browser. The script refuses to continue without the STUDIO_ONLY health marker and fixed loopback port. Negative synthetic POSTs test the candidate's denial, not a live submission. Then complete real interaction/3D/video/desktop-mobile QA, resource measurement and artifact inventory, including content-level secret check.
+5. Rollback is the parent source 57f75c52 or removal of the isolated candidate deployment, if ever started. Do not reset or clean the active Studio tree.
+
+## Actual evidence
+33/33 selected unit/policy/legacy auth/contact/preview tests pass (including synthetic valid legacy auth rejected by Studio-only); 9/9 changed TS/TSX transpilation checks pass; Next.js config loader accepted standalone; Docker Compose v5.1.4 rendered candidate accepted by preflight. Previous synthetic VPS fixture omitted a required provider field; corrected test fixture, not production policy. No full TypeScript project check, production build, Docker image/container runtime, or new artifact browser smoke has been completed. Available RAM was under 1 GiB; heavy build deferred. Existing Cloud is independent and stays running.

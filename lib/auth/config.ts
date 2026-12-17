@@ -8,7 +8,7 @@ export function authSettings(){
   const u=new URL(url),s=new URL(origin);
   valid=u.protocol==="https:"&&(s.protocol==="https:"||(s.hostname==="localhost"||s.hostname==="127.0.0.1"))&&key.length>20;
  }catch{valid=false;}
- return {url,key,origin,enabled:process.env.NEXT_PUBLIC_ATHENA_AUTH_ENABLED==="true"&&valid};
+ return {url,key,origin,enabled:process.env.NEXT_PUBLIC_ATHENA_STUDIO_ONLY!=="true"&&process.env.NEXT_PUBLIC_ATHENA_AUTH_ENABLED==="true"&&valid};
 }
 export function allowedDestination(candidate:string|null|undefined){
  if(candidate==="/account/change-password")return candidate;

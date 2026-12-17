@@ -1,0 +1,27 @@
+# Local candidate only. No database, provider, worker or external port.
+services:
+  studio:
+    build:
+      context: ../..
+      dockerfile: deploy/studio-only/Dockerfile
+    environment:
+      NODE_ENV: production
+      NEXT_PUBLIC_SITE_URL: http://127.0.0.1:3189
+      NEXT_PUBLIC_ATHENA_STUDIO_ONLY: "true"
+      NEXT_PUBLIC_ATHENA_READ_ONLY_PREVIEW: "true"
+      NEXT_PUBLIC_ATHENA_AUTH_ENABLED: "false"
+      NEXT_PUBLIC_ATHENA_GOOGLE_ENABLED: "false"
+    networks: [private]
+  proxy:
+    image: caddy:2
+    ports:
+      - "127.0.0.1:3189:8080"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+    depends_on:
+      studio:
+        condition: service_healthy
+    networks: [private]
+networks:
+  private:
+    internal: true

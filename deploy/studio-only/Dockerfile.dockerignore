@@ -1,0 +1,25 @@
+# Defense in depth; operator must use a reviewed git archive as context.
+.git
+.git/**
+.github
+**/node_modules
+**/.next*
+**/.qa*
+**/.env*
+**/.dev.vars*
+**/.wrangler
+**/secrets
+**/backups
+**/*.sqlite*
+**/*.db
+**/*.pem
+**/*.key
+**/*.pfx
+**/*.dump
+**/*.backup
+**/*.age
+**/*.log
+**/test-results
+**/playwright-report
+**/.lighthouse
+**/.local*

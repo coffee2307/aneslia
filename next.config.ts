@@ -1,4 +1,7 @@
 import type {NextConfig} from "next";
+import {studioOnlyBuildIssues} from "./lib/release/studio-only";
+const studioOnlyIssues=studioOnlyBuildIssues(process.env);
+if(studioOnlyIssues.length)throw Error("Studio-only candidate rejected: "+studioOnlyIssues.join("; "));
 
 const site=process.env.NEXT_PUBLIC_SITE_URL||"";
 const httpsOrigin=/^https:\/\//i.test(site);

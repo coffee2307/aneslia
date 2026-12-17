@@ -33,6 +33,7 @@ function pair(env:NodeJS.ProcessEnv,which:"GOOGLE"|"GITHUB",path:string):VpsOAut
  return {clientId:id,clientSecretFile:file};
 }
 export function parseVpsIdentityConfig(env:NodeJS.ProcessEnv=process.env):VpsIdentityConfig|null{
+ if(env.NEXT_PUBLIC_ATHENA_STUDIO_ONLY==="true")return null;
  if(env.ATHENA_VPS_IDENTITY_ENABLED!=="true"||env.ATHENA_VPS_RELEASE_APPROVED!=="true")return null;
  // The existing Supabase Auth and local-only proof-of-concept must stay separate.
  if(env.NEXT_PUBLIC_ATHENA_AUTH_ENABLED!=="false"||

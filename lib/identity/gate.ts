@@ -14,6 +14,7 @@ function provider(id:string,secret:string){
  return {clientId:id,clientSecret:secret};
 }
 export function standaloneIdentityConfig(env:NodeJS.ProcessEnv=process.env):IndependentIdentityConfig|null{
+ if(env.NEXT_PUBLIC_ATHENA_STUDIO_ONLY==="true")return null;
  if(env.ATHENA_INDEPENDENT_AUTH_ENABLED!=="true"||env.ATHENA_IDENTITY_LOCAL_ONLY!=="true")return null;
  if(env.NODE_ENV!=="development"||env.CI==="true")return null;
  const origin=env.NEXT_PUBLIC_SITE_URL||"";

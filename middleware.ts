@@ -1,7 +1,15 @@
 import {createServerClient} from "@supabase/ssr";
 import {NextResponse,type NextRequest} from "next/server";
 import {authSettings,allowedDestination} from "@/lib/auth/config";
+import {studioOnlyRequest} from "@/lib/release/studio-only";
 export async function middleware(request:NextRequest){
+ if(process.env.NEXT_PUBLIC_ATHENA_STUDIO_ONLY==="true"){
+  const decision=studioOnlyRequest(request.nextUrl.pathname,request.method);
+  if(decision==="private"&&(request.method==="GET"||request.method==="HEAD"))return NextResponse.redirect(new URL("/login?notice=unavailable",request.url));
+  if(decision!=="allow")return NextResponse.json({ok:false,code:"STUDIO_ONLY"},{status:decision==="method"||decision==="private"?405:503,headers:{"Cache-Control":"no-store"}});
+  return NextResponse.next();
+ }
+ if(!/^\/(account|admin|auth)(\/|$)/.test(request.nextUrl.pathname))return NextResponse.next();
  const settings=authSettings();
  const privateArea=request.nextUrl.pathname.startsWith("/account")||request.nextUrl.pathname.startsWith("/admin");
  if(!settings.enabled){
@@ -33,4 +41,4 @@ export async function middleware(request:NextRequest){
  }
  return response;
 }
-export const config={matcher:["/account/:path*","/admin/:path*","/auth/:path*"]};
+export const config={matcher:["/:path*"]};
