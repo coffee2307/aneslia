@@ -1,0 +1,210 @@
+{
+  "release": "Athena 1.0 Foundation local RC 1",
+  "versionTag": "v1.0.0-foundation.rc.1",
+  "date": "2026-12-17",
+  "masterPlan": {
+    "id": "ATH-ARCH-001",
+    "revision": "1.1",
+    "sha256": "78b5fcc6af8cc130f1f8e934070634683e58399f4476b26db53684bd5f6bf5bb"
+  },
+  "gates": {
+    "G0": "PASS",
+    "G1_LOCAL": "PASS",
+    "G2": "BLOCKED",
+    "G3": "BLOCKED",
+    "G4": "LOCKED",
+    "G5": "LOCKED",
+    "G6": "LOCKED",
+    "A07-S": "DEFERRED_TO_A07",
+    "A07-C": "DEFERRED_TO_A07"
+  },
+  "approval": {
+    "localOnly": true,
+    "production": false,
+    "deploy": false,
+    "dns": false,
+    "newSpend": false,
+    "realAI": false,
+    "liveBilling": false
+  },
+  "studio": {
+    "testedSourceCommit": "16edbede387dc04d8cd7dde513fd01610f5233dc",
+    "documentedCandidate": "08b91555300f7ce7ed4e10ddb9a36469cb5a9ee9",
+    "profile": "STUDIO_ONLY",
+    "buildId": "XJLpz5zbaq2jwvN97pu4t",
+    "lockSha256": "5fd0db55445895307816d463a0d213b36162567721d9d0aafb5d5a73e79383ac",
+    "artifactManifestSha256": "2cb3f975346c0d88155f7e0786f64baa6e87c2f0c19049af1bd7fa095a077864",
+    "selectedRegression": {
+      "passed": 112,
+      "total": 112
+    },
+    "templateSmoke": {
+      "passed": 38,
+      "total": 38
+    },
+    "websiteBrowser": {
+      "passed": 8,
+      "total": 8
+    },
+    "buildsPreviouslyVerified": 3,
+    "normalMotionEvidence": "checkpoint14 same artifact; VELAR 4 scenarios / 14 poses; not rerun in A06",
+    "assetRights": "OPEN_RELEASE_HOLD"
+  },
+  "cloud": {
+    "testedSourceCommit": "cfe1dbfcbb7ee5961fbb362322ccc55b993d76de",
+    "packageVersion": "0.10.0",
+    "profile": "LOCAL_DEV",
+    "deploymentCandidate": "CLOUD_LEAN (configuration only)",
+    "apiMajor": 1,
+    "schemaBaselineRevision": 1,
+    "schemaManifestSha256": "f27f7148c6ce2c40efb3937b1c2a37f3b9753cd79bbc93cc609693ac9f075568",
+    "lockSha256": "ca352034200b19cc340f703bfcbbfb1fe0c437addd036853d646937f9f74d08e",
+    "node": "v24.14.0",
+    "unit": {
+      "passed": 11,
+      "total": 11
+    },
+    "regressionRuns": {
+      "restoredDisabledBrowser": "PASS",
+      "restoredMockAPI": "PASS",
+      "freshDisabledAPI": "PASS"
+    },
+    "loadRequestsEach": 40,
+    "loadConcurrency": 4,
+    "loadFailuresEach": 0,
+    "qaPortSet": [
+      3291,
+      3292,
+      3293,
+      3294
+    ],
+    "supplementalQRDeleteAudit": "NOT_EXECUTED",
+    "sourceTextScan": {
+      "files": 80,
+      "patternMatches": 0,
+      "scope": "five narrow high-confidence patterns; not comprehensive"
+    }
+  },
+  "packages": [
+    {
+      "name": "cloud-a05-before-rc.bundle",
+      "bytes": 206330,
+      "sha256": "a31443649123be3c1f174aad4363b9c469eea5f1939b267dcda93ec95ee972c3"
+    },
+    {
+      "name": "studio-a03-before-rc.bundle",
+      "bytes": 353888982,
+      "sha256": "323f76adec164664b7ddbabb342256bffdcee8244b8e41bdec41aed20148ab21"
+    },
+    {
+      "name": "cloud-source-cfe1dbf.tar",
+      "bytes": 542720,
+      "sha256": "36ecf01a55b873e1b108ca3446eca7543587b2800fa617f564aba590114b964b"
+    },
+    {
+      "name": "studio-standalone-16edbede.tar",
+      "bytes": 314961920,
+      "sha256": "cd9d3bb1a2119f9ee31bba989852f9bf21b4d591410a936be15eb9d4ea39099c"
+    }
+  ],
+  "backup": {
+    "type": "historical verified offline PGlite snapshot, copied to QA; no new live data snapshot claimed",
+    "snapshotId": "snapshot-3be64d49-395e-434c-be90-9f5e7dcc060c",
+    "manifestSha256": "396ddf79702a66a5d0d35df89895cdecf306f9db13e32b3798779df6bec935df",
+    "originalSnapshotPath": "F:\\Athena Cloud Backups\\a02-offline-20261217-131123\\snapshot-3be64d49-395e-434c-be90-9f5e7dcc060c",
+    "localOnly": true,
+    "offHostEncrypted": false,
+    "sourceBundles": "verified complete history, separate from runtime archives"
+  },
+  "rollback": {
+    "studioSource": "08b91555",
+    "studioPreviousBuild": "4e7d36c4",
+    "cloudSource": "cfe1dbf",
+    "cloudPreviousAccepted": "d5da70f",
+    "liveCloud": "77eb775",
+    "liveStudio": "57f75c52",
+    "rule": "no destructive reset, no live DB overwrite, no automatic deployment; rehearse on separate restore target"
+  },
+  "configuration": {
+    "studio": {
+      "bind": "127.0.0.1:3189",
+      "readOnlyPreview": true,
+      "auth": false,
+      "google": false,
+      "publicReleaseApproved": false
+    },
+    "cloudQA": {
+      "bind": "127.0.0.1",
+      "aiDefault": "disabled",
+      "mock": "explicit local test only",
+      "billing": "sandbox test only",
+      "mail": "local outbox only",
+      "monitor": false
+    },
+    "liveUnchanged": true
+  },
+  "openHolds": [
+    "A03 commercial rights and Qrio public exposure not cleared",
+    "A04 supplemental QR-over-quota/current-target/delete-audit check not executed",
+    "No independent security certification or full regression coverage claim",
+    "A07 external environment checks and legal/customer policy approvals",
+    "No real AI activation or infrastructure purchase authorization"
+  ],
+  "evidence": [
+    {
+      "name": "cloud-fresh-disabled.txt",
+      "bytes": 2782,
+      "sha256": "60bec1cae80b7f590e48085e5b144a77127cc7d818f17604f39741ac6ee6f13d"
+    },
+    {
+      "name": "cloud-npm-ci.txt",
+      "bytes": 30,
+      "sha256": "2ffdd995f1898a95bd070951288932ef13a1100cfa3e506415948172aae39cb8"
+    },
+    {
+      "name": "cloud-policy-tests.txt",
+      "bytes": 1041,
+      "sha256": "d1d41d04e0e4fe797b46f8cbd053de6690638bb603863bcdb0546a70485ce7f0"
+    },
+    {
+      "name": "cloud-restored-browser.txt",
+      "bytes": 3405,
+      "sha256": "d8caddf92cebeec59ed55fd60a91acb01b882c4673766fefe04b496fb0ea7052"
+    },
+    {
+      "name": "cloud-restored-mock.txt",
+      "bytes": 2627,
+      "sha256": "02325e643bd2c9f26c81677381f173bce12f7ed2c2ee5e03fc0e56faae67bebe"
+    },
+    {
+      "name": "package-verification.json",
+      "bytes": 790,
+      "sha256": "e9411b065e8bc6d2f26f58433a443c2ada956be963343fa08be7a00937e92fb2"
+    },
+    {
+      "name": "studio-artifact-verify.json",
+      "bytes": 268,
+      "sha256": "02d1589c9b3509d8ab1a798af39aca229a5b4b5805ff190be97578c63862f2a9"
+    },
+    {
+      "name": "studio-http-browser.txt",
+      "bytes": 548,
+      "sha256": "ce817572f3d531034e2b2f475dec5402790bbb213a5d96918d593d0eb7fb5782"
+    },
+    {
+      "name": "studio-regression.txt",
+      "bytes": 10569,
+      "sha256": "0fedf7b3b67ea4a9b59463d78be9b0cecabd4d3deff3d50fd4802bfc76ba1f7e"
+    },
+    {
+      "name": "studio-server.txt",
+      "bytes": 312,
+      "sha256": "9982fdae260efd51d8569e2d51ddd65c5641e73fe442ef5f8216d84b291839a8"
+    },
+    {
+      "name": "studio-template-browser.jsonl",
+      "bytes": 2586,
+      "sha256": "f3976595f3d13561e85185899132d1b2d71f5b6eed34cc00cf4462d14296813e"
+    }
+  ]
+}
