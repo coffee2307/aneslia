@@ -98,7 +98,7 @@ export function Site({section="home",itemIndex=1,basePath="",assetBase=""}:Props
   setContactNotice("Đã yêu cầu mở ứng dụng email. Bạn cần tự nhập người nhận và gửi.");
  }
  return <div className={s.root} id="hospitality-booking-top" ref={rootRef}>
-  <link rel="stylesheet" href={themeBase+"/fonts.css"}/>
+  <link rel="stylesheet" href={themeBase+"/editorial-fonts.css"}/>
   <header className={s.header}>
    <Link href={go("/")} className={s.logo} aria-label="Bếp & Chuyện — về trang chủ"><svg width="44" height="22" viewBox="0 0 46 22" fill="currentColor" aria-hidden="true"><rect width="15" height="22"/><rect x="15" y="10" width="7" height="2"/><path d="M22 22 A12 22 0 0 1 46 22 Z"/></svg>{site.brand}</Link>
    <nav aria-label="Điều hướng nhà hàng">{nav.map(([label,path])=><Link key={path} href={go(path)}>{label}</Link>)}</nav>

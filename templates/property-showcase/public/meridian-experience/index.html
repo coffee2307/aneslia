@@ -39,8 +39,8 @@ section{position:relative}
 #door{position:fixed;inset:0;z-index:100;background:#151210;overflow:hidden;perspective:1600px}
 #door .scene{position:absolute;left:50%;top:50%;transform-origin:var(--ox,50%) var(--oy,50%);will-change:transform}
 #door .wall{position:absolute;inset:0;background:url(img/door.webp) center/100% 100% no-repeat}
-#door .hole{position:absolute;overflow:hidden;background:#2a2016}
-#door .hole-in{position:absolute;inset:-6%;background:url(img/living.webp) 50% 55%/cover no-repeat;transform:scale(1.15);transition:transform 2.4s var(--ease)}
+#door .hole{position:absolute;overflow:hidden;background:#25251e}
+#door .hole-in{position:absolute;inset:0;background:url(img/living.webp) 50% 50%/cover no-repeat;transform:scale(1);transition:transform 2.4s var(--ease)}
 #door .hole .glow{position:absolute;inset:0;background:radial-gradient(90% 70% at 50% 60%,rgba(255,214,150,.0),rgba(20,14,8,.65));transition:opacity 1.6s}
 #door .leaf{position:absolute;transform-origin:0 50%;transform-style:preserve-3d;will-change:transform;box-shadow:0 0 0 rgba(0,0,0,0);transition:box-shadow 1s}
 #door .leaf .f{position:absolute;inset:0;background-image:url(img/door.webp);background-repeat:no-repeat;backface-visibility:hidden}
@@ -415,11 +415,11 @@ window.SITE = {
   layout(); addEventListener("resize", layout);
   const finish = () => { opened=true; removeEventListener("resize",layout); door.classList.add("gone"); document.documentElement.classList.remove("intro"); document.documentElement.classList.add("ready"); $("#heroH").classList.add("in"); $$(".hero .rv").forEach(e => e.classList.add("in")); setTimeout(() => door.remove(), 1000); };
   const openDoor = () => { if (opened) return; opened = true; door.classList.add("open"); thud(); click(420, .09, .2);
-    const t0 = performance.now(), T = 2600;
+    const t0 = performance.now(), T = 2100;
     const step = now => { const k = cl((now - t0) / T), a = ease(cl(k / .55)), z = cl((k - .35) / .65), zz = z * z * (3 - 2 * z);
-      leaf.style.transform = `rotateY(${-104 * a}deg)`; spill.style.opacity = a; $("#holeGlow").style.opacity = 1 - a; $("#holeIn").style.transform = `scale(${1.15 - .1 * a})`;
-      scene.style.transform = `scale(${1 + zz * 5.2})`; door.style.background = `rgba(21,18,16,${1 - zz})`;
-      if (k < 1) requestAnimationFrame(step); else finish(); };
+      leaf.style.transform = `rotateY(${-104 * a}deg)`; spill.style.opacity = a; $("#holeGlow").style.opacity = 1 - a; $("#holeIn").style.transform = `scale(${1})`;
+      scene.style.transform = `scale(${1 + zz * .38})`; door.style.background = `rgba(21,18,16,${1 - zz})`;
+      if(k>=.66){door.style.opacity=String(1-ease(cl((k-.66)/.34)));} if (k < 1 && door.isConnected && !door.classList.contains("gone")) requestAnimationFrame(step); else if(!door.classList.contains("gone")) finish(); };
     requestAnimationFrame(step); };
   if (reduce || ["embed","rec"].some(k=>new URLSearchParams(location.search).get(k)==="1") || new URLSearchParams(location.search).get("view")==="listing") { finish(); } else {
     document.documentElement.classList.add("intro");
