@@ -1,0 +1,2 @@
+﻿# CP15 partial Studio motion fallback repair
+ResizeObserver fallback to resize listener; optional MutationObserver; MotionCount static value when IntersectionObserver unavailable or reduced motion enabled. Nine existing source contract tests passed. These tests do not directly exercise the new fallback branches. No build or browser acceptance: candidate lacks node_modules and resource constraints remain. No deployment or original worktree changes.

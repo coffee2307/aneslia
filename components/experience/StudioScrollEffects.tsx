@@ -7,7 +7,7 @@ export function StudioScrollEffects(){
  useEffect(()=>{
   const header=document.querySelector<HTMLElement>(".agency-header");if(!header)return;
   const update=()=>document.documentElement.style.setProperty("--athena-header-height",header.getBoundingClientRect().height+"px");
-  update();const observer=new ResizeObserver(update);observer.observe(header);return()=>observer.disconnect();
+  update();if(typeof ResizeObserver==="undefined"){window.addEventListener("resize",update,{passive:true});return()=>window.removeEventListener("resize",update)}const observer=new ResizeObserver(update);observer.observe(header);return()=>observer.disconnect();
  },[path]);
  useEffect(()=>{
   const shell=document.querySelector<HTMLElement>(".athena-site-shell"),main=document.getElementById("main-content");if(!shell||!main)return;
@@ -29,10 +29,10 @@ export function StudioScrollEffects(){
    if(campaign&&innerWidth>760){const r=campaign.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)campaign.style.setProperty("--ath-campaign-glow",Math.max(0,Math.min(1,1-Math.abs(r.top+r.height/2-innerHeight/2)/innerHeight)).toFixed(3))}if(stage&&innerWidth>760){const r=stage.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)stage.style.setProperty("--ath-parallax",Math.max(0,Math.min(24,scrollY*.065))+"px")}
   };
   const request=()=>{if(!frame)frame=requestAnimationFrame(paint)};
-  const mutations=new MutationObserver(()=>{if(!scanFrame)scanFrame=requestAnimationFrame(scan)});
-  mutations.observe(main,{childList:true,subtree:true});scan();paint();
+  const mutations=typeof MutationObserver==="undefined"?null:new MutationObserver(()=>{if(!scanFrame)scanFrame=requestAnimationFrame(scan)});
+  mutations?.observe(main,{childList:true,subtree:true});scan();paint();
   window.addEventListener("scroll",request,{passive:true});window.addEventListener("resize",request,{passive:true});
-  return()=>{observer.disconnect();mutations.disconnect();cancelAnimationFrame(scanFrame);cancelAnimationFrame(frame);window.removeEventListener("scroll",request);window.removeEventListener("resize",request);bar.remove();stage?.style.removeProperty("--ath-parallax");campaign?.style.removeProperty("--ath-campaign-glow");active.forEach(el=>{el.classList.remove("ath-motion-ready","ath-motion-in","ath-motion-image","ath-motion-title");el.style.removeProperty("--ath-delay")})};
+  return()=>{observer.disconnect();mutations?.disconnect();cancelAnimationFrame(scanFrame);cancelAnimationFrame(frame);window.removeEventListener("scroll",request);window.removeEventListener("resize",request);bar.remove();stage?.style.removeProperty("--ath-parallax");campaign?.style.removeProperty("--ath-campaign-glow");active.forEach(el=>{el.classList.remove("ath-motion-ready","ath-motion-in","ath-motion-image","ath-motion-title");el.style.removeProperty("--ath-delay")})};
  },[path]);
  return null;
 }
