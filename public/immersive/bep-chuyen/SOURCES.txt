@@ -1,5 +1,5 @@
 Source layout: 8B florist-website-template, MIT license, exact SHA256 match with user archive.
-Illustrative food and restaurant photos from Unsplash; existing Athena restaurant photos reused.
+Illustrative food and restaurant photos from Unsplash; existing Aneslia restaurant photos reused.
 dining: https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1800&q=88
 table: https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1800&q=88
 kitchen: https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1800&q=88

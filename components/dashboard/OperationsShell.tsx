@@ -31,7 +31,7 @@ export function EmptyState({title,description,action}:{title:string;description:
  return <div className="ops-empty"><span aria-hidden="true" className="ops-empty-orbit"/><p className="small-index">CHƯA CÓ DỮ LIỆU</p><h2>{title}</h2><p>{description}</p>{action&&<div className="ops-empty-action">{action}</div>}</div>;
 }
 export function ErrorState(){
- return <div role="alert" className="ops-error"><strong>Chưa tải được dữ liệu.</strong><p>Vui lòng thử tải lại hoặc liên hệ Athena. Không có nội dung minh họa thay cho dữ liệu khách hàng thật.</p></div>;
+ return <div role="alert" className="ops-error"><strong>Chưa tải được dữ liệu.</strong><p>Vui lòng thử tải lại hoặc liên hệ Aneslia. Không có nội dung minh họa thay cho dữ liệu khách hàng thật.</p></div>;
 }
 export function SectionTitle({index,title,detail}:{index:string;title:string;detail?:string}){
  return <div className="ops-section-title"><p className="small-index">{index}</p><h2>{title}</h2>{detail&&<p>{detail}</p>}</div>;

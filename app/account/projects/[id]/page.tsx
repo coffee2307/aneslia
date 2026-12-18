@@ -27,7 +27,7 @@ export default async function ProjectDetail({params,searchParams}:Props){
   db!.from("athena_audit_events").select("id,event_type,old_value,new_value,created_at").eq("project_id",id).order("created_at",{ascending:false}).limit(40)
  ]);
  const failed=milestones.error||tickets.error||documents.error||audit.error;
- return <OperationsShell title={project.name} subtitle={project.summary||"Theo dõi tiến độ được cập nhật bởi Athena."} admin={isAdmin} notice={notice}>
+ return <OperationsShell title={project.name} subtitle={project.summary||"Theo dõi tiến độ được cập nhật bởi Aneslia."} admin={isAdmin} notice={notice}>
   <div className="ops-meta"><div><span>TRẠNG THÁI</span><StatusPill value={project.status} label={projectStatus[project.status as keyof typeof projectStatus]||"Chưa xác định"}/></div>
    <div><span>BẮT ĐẦU</span><strong>{formatDate(project.start_date)}</strong></div><div><span>DỰ KIẾN</span><strong>{formatDate(project.due_date)}</strong></div></div>
   {failed?<ErrorState/>:<>

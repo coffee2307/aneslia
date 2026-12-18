@@ -7,7 +7,7 @@ import Image from "next/image";
 import {isInquiryEnabled} from "@/lib/inquiry/config";
 
 export const dynamic="force-dynamic";
-export const metadata=createMetadata("Yêu cầu tư vấn","Gửi địa chỉ website, vấn đề cần xử lý và mục tiêu của doanh nghiệp tới Athena. Liên hệ trực tiếp qua email hoặc biểu mẫu khi được kích hoạt.","/contact");
+export const metadata=createMetadata("Yêu cầu tư vấn","Gửi địa chỉ website, vấn đề cần xử lý và mục tiêu của doanh nghiệp tới Aneslia. Liên hệ trực tiếp qua email hoặc biểu mẫu khi được kích hoạt.","/contact");
 
 export default function ContactPage(){
  const configured=isInquiryEnabled();
@@ -20,7 +20,7 @@ export default function ContactPage(){
   <section className="page-section athena-contact-section"><div className="container contact-area">
    <div className="athena-mobile-contact-entry" aria-labelledby="athena-mobile-contact-title">
 
-    <h1 id="athena-mobile-contact-title">Trao đổi với Athena.</h1>
+    <h1 id="athena-mobile-contact-title">Trao đổi với Aneslia.</h1>
     <nav className="athena-mobile-contact-channels" aria-label="Liên hệ nhanh với Aneslia">
      <a href={contactChannels.zalo} target="_blank" rel="noopener noreferrer"><Image src="/branding/zalo-provided.svg" alt="" aria-hidden="true" width={24} height={24}/><span>Zalo</span></a>
      <a href={contactChannels.whatsapp} target="_blank" rel="noopener noreferrer"><Image src="/branding/whatsapp-provided.svg" alt="" aria-hidden="true" width={24} height={24}/><span>WhatsApp</span></a>

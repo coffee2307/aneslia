@@ -4,7 +4,7 @@ function encode64(input:string){return Buffer.from(input,"utf8").toString("base6
 function safeEmail(input:string):boolean{
  return /^[^\s@<>]+@[^\s@<>]+\.[A-Za-z]{2,}$/.test(input)&&input.length<=254;
 }
-/** Gmail only transfers a code; Athena/Better Auth validates it. Never log OTP. */
+/** Gmail only transfers a code; Aneslia/Better Auth validates it. Never log OTP. */
 export function gmailOtpTransport(settings:GmailSecrets,http:typeof fetch=fetch):AuthMailTransport{
  let tokenCache:{value:string;expiresAt:number}|null=null;
  let tokenRefresh:Promise<string>|null=null;

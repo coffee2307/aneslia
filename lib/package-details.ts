@@ -1,8 +1,8 @@
 import {websitePackages,websitePricingNote,businessAiNote,signatureAiNote} from "@/lib/website-packages";
 import {maintenancePackages,aiPackages,careNote,aiNote} from "@/lib/service-packages";
-export const completionPayment="Không đặt cọc phí dịch vụ Athena. Chỉ thanh toán sau khi công việc hoàn thành, được nghiệm thu và bàn giao.";
+export const completionPayment="Không đặt cọc phí dịch vụ Aneslia. Chỉ thanh toán sau khi công việc hoàn thành, được nghiệm thu và bàn giao.";
 export const recurringPayment="Phí lượt gọi AI được thanh toán sau khi kết thúc kỳ dịch vụ và bàn giao báo cáo công việc theo thỏa thuận.";
-export const externalCosts="Tên miền, hosting, giấy phép và chi phí nhà cung cấp bên ngoài (nếu cần) được thống nhất trước. Khách hàng có thể thanh toán trực tiếp cho nhà cung cấp; đây không phải khoản đặt cọc cho Athena.";
+export const externalCosts="Tên miền, hosting, giấy phép và chi phí nhà cung cấp bên ngoài (nếu cần) được thống nhất trước. Khách hàng có thể thanh toán trực tiếp cho nhà cung cấp; đây không phải khoản đặt cọc cho Aneslia.";
 export const packageIds=[...websitePackages,...maintenancePackages,...aiPackages].map(p=>p.id);
 const specific:Record<string,{work:string[];accept:string[];limit:string}>={
  starter:{work:["Thiết kế riêng theo thương hiệu, dựa trên logo, màu sắc và nhận diện; không bắt buộc dùng mẫu có sẵn.","Lập trình 1–3 trang theo danh sách đã chốt; ví dụ trang chủ, giới thiệu và liên hệ.","Tối ưu giao diện desktop/mobile, liên kết điện thoại, Zalo hoặc email theo yêu cầu."],accept:["Đủ 1–3 trang theo thỏa thuận; nội dung và nhận diện đúng bản đã duyệt.","Điều hướng và liên hệ hoạt động trên thiết bị kiểm thử."],limit:"Không bao gồm hệ thống bán hàng phức tạp, chatbot AI, 3D hoặc chức năng riêng ngoài phạm vi."},

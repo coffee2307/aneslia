@@ -23,7 +23,7 @@ function ServiceScene({slug}:{slug:string}){
  </div>;
 }
 
-export function AthenaServiceShowcase({mode="home"}:{mode?:Mode}){
+export function AnesliaServiceShowcase({mode="home"}:{mode?:Mode}){
  return <div className={"dna-services-grid dna-services-grid-"+mode}>
   {services.map(service=><article className={"dna-service-card dna-service-"+service.slug} key={service.slug}>
    <div className="dna-service-scene"><ServiceScene slug={service.slug}/></div>

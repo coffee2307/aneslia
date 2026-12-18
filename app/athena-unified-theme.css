@@ -1,4 +1,4 @@
-/* Shared Athena identity: black, white and neutral gray. */
+/* Shared Aneslia identity: black, white and neutral gray. */
 .athena-site-shell{--ink:#151515;--text:#303030;--secondary:#595959;--light:#ffffff;--paper:#f3f3f3;--panel:#e7e7e7;--border:#d4d4d4;--studio-ink:#151515;--studio-accent:#181818;--studio-dark:#171717;--studio-paper:#f7f7f7;--studio-surface:#ffffff;--studio-line:#d4d4d4;background:var(--studio-surface);color:var(--studio-ink);min-height:100vh}
 .athena-site-shell .agency-header{background:#f7f7f7;border-color:#d4d4d4;color:#151515;backdrop-filter:none}
 .athena-site-shell .agency-topline{background:#171717;color:#ffffff}
@@ -118,7 +118,7 @@
  .athena-site-shell .athena-ticker-group[aria-hidden=true],.athena-site-shell .athena-ticker-repeat{display:none}
 }
 
-/* Package service documents: shared Athena editorial composition. */
+/* Package service documents: shared Aneslia editorial composition. */
 .athena-site-shell .package-editorial{background:#f7f7f7;color:#171717;padding:26px 0 70px}
 .package-editorial .package-breadcrumb{margin-bottom:24px;flex-wrap:wrap;font-size:12px}
 .athena-site-shell .package-editorial .package-doc-header{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(290px,.65fr);gap:clamp(32px,6vw,90px);align-items:center;border:0;padding:clamp(24px,4vw,48px);background:#fff;border:1px solid #ddd;border-radius:18px}

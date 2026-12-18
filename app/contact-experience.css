@@ -1,4 +1,4 @@
-/* Athena interaction layer: accessible contact sheet and moving editorial ribbon */
+/* Aneslia interaction layer: accessible contact sheet and moving editorial ribbon */
 .athena-ticker{position:relative;overflow:hidden;background:#171717;color:#f7f7f7;padding:18px 0;border-block:1px solid #303030;isolation:isolate}
 .athena-ticker::before,.athena-ticker::after{position:absolute;top:0;bottom:0;width:6%;content:"";z-index:2;pointer-events:none}
 .athena-ticker::before{left:0;background:linear-gradient(to right,#171717,transparent)}

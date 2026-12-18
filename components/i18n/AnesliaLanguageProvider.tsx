@@ -4,13 +4,13 @@ import translations from "@/lib/athena-language-en.json";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {faGlobe} from "@fortawesome/free-solid-svg-icons";
 
-export type AthenaLanguage="vi"|"en";
+export type AnesliaLanguage="vi"|"en";
 const storageKey="athena-studio-language";
-type LanguageContext={language:AthenaLanguage;setLanguage:(next:AthenaLanguage)=>void};
+type LanguageContext={language:AnesliaLanguage;setLanguage:(next:AnesliaLanguage)=>void};
 const Context=createContext<LanguageContext|null>(null);
-export function useAthenaLanguage(){
+export function useAnesliaLanguage(){
  const ctx=useContext(Context);
- if(!ctx)throw new Error("AthenaLanguageProvider required");
+ if(!ctx)throw new Error("AnesliaLanguageProvider required");
  return ctx;
 }
 const en=translations as Record<string,string>;
@@ -46,14 +46,14 @@ function translateDynamicLabel(key:string):string|undefined{
  }
  return undefined;
 }
-function translateLiteral(raw:string,lang:AthenaLanguage){
+function translateLiteral(raw:string,lang:AnesliaLanguage){
  const key=raw.trim();
  if(!key)return raw;
  const translated=lang==="en"?(en[key]??translateDynamicLabel(key)):undefined;
  if(!translated||translated===key)return raw;
  return raw.slice(0,raw.indexOf(key))+translated+raw.slice(raw.indexOf(key)+key.length);
 }
-function translateNode(text:Text,lang:AthenaLanguage){
+function translateNode(text:Text,lang:AnesliaLanguage){
  const parent=text.parentElement;
  if(!parent||parent.closest("script,style,noscript,pre,code,svg,[data-athena-no-translate],.template-demo-main"))return;
  const current=text.data,previous=textMemo.get(text);
@@ -62,7 +62,7 @@ function translateNode(text:Text,lang:AthenaLanguage){
  if(next!==current)text.data=next;
  textMemo.set(text,{source,last:next});
 }
-function translateElement(element:Element,lang:AthenaLanguage){
+function translateElement(element:Element,lang:AnesliaLanguage){
  if(element.closest("[data-athena-no-translate],.template-demo-main"))return;
  let cache=attrMemo.get(element);
  if(!cache){cache=new Map();attrMemo.set(element,cache);}
@@ -76,7 +76,7 @@ function translateElement(element:Element,lang:AthenaLanguage){
   cache.set(key,{source,last:next});
  }
 }
-function translateSubtree(root:Node,lang:AthenaLanguage){
+function translateSubtree(root:Node,lang:AnesliaLanguage){
  if(root.nodeType===Node.TEXT_NODE){translateNode(root as Text,lang);return;}
  if(root.nodeType!==Node.ELEMENT_NODE&&root.nodeType!==Node.DOCUMENT_NODE)return;
  const element=root as Element;
@@ -89,10 +89,10 @@ function translateSubtree(root:Node,lang:AthenaLanguage){
   else translateElement(node as Element,lang);
  }
 }
-export function AthenaLanguageProvider({children}:{children:ReactNode}){
- const [language,setLanguage]=useState<AthenaLanguage>("vi");
+export function AnesliaLanguageProvider({children}:{children:ReactNode}){
+ const [language,setLanguage]=useState<AnesliaLanguage>("vi");
  const [languageReady,setLanguageReady]=useState(false);
- const languageRef=useRef<AthenaLanguage>("vi");
+ const languageRef=useRef<AnesliaLanguage>("vi");
  const value=useMemo(()=>({language,setLanguage}),[language]);
  useEffect(()=>{
   try{const stored=window.localStorage.getItem(storageKey);if(stored==="en"||stored==="vi")setLanguage(stored);}catch{}
@@ -127,8 +127,8 @@ export function AthenaLanguageProvider({children}:{children:ReactNode}){
  },[language,languageReady]);
  return <Context.Provider value={value}>{children}</Context.Provider>;
 }
-export function AthenaLanguageSwitch(){
- const {language,setLanguage}=useAthenaLanguage();
+export function AnesliaLanguageSwitch(){
+ const {language,setLanguage}=useAnesliaLanguage();
  const [open,setOpen]=useState(false);
  const ref=useRef<HTMLDivElement>(null);
  const menuId=useId();

@@ -2,8 +2,8 @@ import {StudioCampaigns} from "@/components/home/StudioCampaigns";
 import {ServiceTicker} from "@/components/experience/ServiceTicker";
 import {HomeTemplateShowcase} from "@/components/home/HomeTemplateShowcase";
 import {CinematicTitle} from "@/components/experience/CinematicTitle";
-import {AthenaHeroStage} from "@/components/home/AthenaHeroStage";
-import {AthenaServiceShowcase} from "@/components/home/AthenaServiceShowcase";
+import {AnesliaHeroStage} from "@/components/home/AnesliaHeroStage";
+import {AnesliaServiceShowcase} from "@/components/home/AnesliaServiceShowcase";
 import {WebsitePackageCards} from "@/components/home/WebsitePackageCards";
 import {websitePackages} from "@/lib/website-packages";
 import {PackageOffer} from "@/components/home/PackageValue";
@@ -34,7 +34,7 @@ export default function HomePage(){
      <div className="athena-hero-price"><span>Website theo thương hiệu · Ưu đãi mở bán</span><PackageOffer id={websitePackages[0].id} price={websitePackages[0].price}/><HomeHeroAmount price={websitePackages[0].price}/><small>1–3 trang · chưa gồm tên miền và hosting</small><p className="athena-pay-after">Không đặt cọc. Thanh toán sau bàn giao.</p></div><div className="dna-hero-actions"><Link className="dna-button dna-button-primary" href="/pricing/starter">Chọn gói 990.000đ</Link><Link className="dna-button dna-button-quiet" href="/services/web-development/templates">Xem mẫu website</Link></div>
 
     </div>
-    <AthenaHeroStage/>
+    <AnesliaHeroStage/>
    </div>
   </section>
 
@@ -47,7 +47,7 @@ export default function HomePage(){
   <section id="giai-phap" className="dna-home-services" aria-labelledby="solutions-title">
    <div className="container">
     <div className="dna-section-intro"><h2 id="solutions-title">Dịch vụ Aneslia</h2></div>
-    <AthenaServiceShowcase/>
+    <AnesliaServiceShowcase/>
 
    </div>
   </section>

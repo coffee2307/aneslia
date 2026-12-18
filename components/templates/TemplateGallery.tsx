@@ -5,10 +5,10 @@ import translations from "@/lib/athena-language-en.json";
 import type {Template} from "@/lib/templates";
 import {TemplatePreview} from "@/components/templates/TemplatePreview";
 import {TemplateDemoModal} from "@/components/templates/TemplateDemoModal";
-import {useAthenaLanguage} from "@/components/i18n/AthenaLanguageProvider";
+import {useAnesliaLanguage} from "@/components/i18n/AnesliaLanguageProvider";
 
 export function TemplateGallery({templates,industries,styles}:{templates:Template[];industries:string[];styles:string[]}){
- const {language}=useAthenaLanguage();
+ const {language}=useAnesliaLanguage();
  const [query,setQuery]=useState("");
  const [group,setGroup]=useState("all");
  const [advanced,setAdvanced]=useState(false);

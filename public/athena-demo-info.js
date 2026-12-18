@@ -1,5 +1,5 @@
 (()=>{"use strict";
-if(window.AthenaDemoInfo)return;
+if(window.AnesliaDemoInfo)return;
 let active=null,request=null,serial=0;
 const preferences=new Map();
 function readPreference(key){if(preferences.has(key))return preferences.get(key);try{const v=sessionStorage.getItem(key);if(v==="expanded"||v==="collapsed"){preferences.set(key,v);return v}}catch{}return null}
@@ -26,5 +26,5 @@ function update(next,focus=false,persist=true){if(entrance){entrance.cancel();en
 close.onclick=()=>update(false,true);handle.onclick=()=>update(true,true);document.addEventListener("keydown",e=>{if(e.key==="Escape"&&expanded&&!document.querySelector("dialog[open]"))update(false,shadow.activeElement!==null)},{signal:abort.signal});
 update(saved!=="collapsed",false,false);root.style.visibility="hidden";const reveal=()=>{if(!root.isConnected)return;root.classList.add("asi-initial");update(saved!=="collapsed",false,false);if(saved===null)savePreference(key,true);root.style.removeProperty("visibility");root.classList.add("asi-ready");if(saved===null&&expanded&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&panel.animate){entrance=panel.animate([{opacity:0,transform:"translate3d(0,18px,0) scale(.98)"},{opacity:1,transform:"translate3d(0,0,0) scale(1)"}],{duration:420,easing:"cubic-bezier(.16,1,.3,1)"});entrance.onfinish=()=>{entrance=null;root.classList.remove("asi-initial")}}else{requestAnimationFrame(()=>root.classList.remove("asi-initial"))}};style.addEventListener("load",reveal,{once:true});style.addEventListener("error",()=>{root.remove()},{once:true});document.body.append(root);
 }
-window.AthenaDemoInfo={mount,unmount};const slug=document.currentScript?.dataset.slug;if(slug){if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>mount(slug),{once:true});else mount(slug)}
+window.AnesliaDemoInfo={mount,unmount};const slug=document.currentScript?.dataset.slug;if(slug){if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>mount(slug),{once:true});else mount(slug)}
 })();

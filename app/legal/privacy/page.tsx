@@ -26,5 +26,5 @@ export default function Privacy(){return <LegalArticle label="Thông tin nào đ
  <p>Aneslia lưu tên repository, nhánh mặc định, trạng thái riêng tư, tài khoản cài đặt và thời điểm chia sẻ trong cơ sở dữ liệu danh tính. Token truy cập chỉ dùng trong thời gian ngắn và không được lưu. Nhân sự Aneslia nằm trong danh sách được phép mới có thể yêu cầu tải gói mã nguồn tối đa 50 MB; gói được truyền trực tiếp từ GitHub và không lưu trên máy chủ ứng dụng.</p>
  <p>Bạn có thể thu hồi chia sẻ theo từng repository trong hồ sơ hoặc gỡ GitHub App tại GitHub. Tính năng chỉ hoạt động sau khi GitHub App được cấu hình.</p>
  <h2 id="thay-doi">10. Thay đổi và liên hệ</h2>
- <p>Chính sách được cập nhật nếu Aneslia kích hoạt thêm đăng nhập, lưu trữ hồ sơ, phân tích hành vi hoặc nhà cung cấp xử lý dữ liệu. Phiên bản mới sẽ hiển thị ngày cập nhật và phạm vi thay đổi. Yêu cầu liên quan thông tin đã gửi: <a href="mailto:coffee2307@gmail.com?subject=Yeu%20cau%20quyen%20rieng%20tu%20Athena">coffee2307@gmail.com</a>.</p>
+ <p>Chính sách được cập nhật nếu Aneslia kích hoạt thêm đăng nhập, lưu trữ hồ sơ, phân tích hành vi hoặc nhà cung cấp xử lý dữ liệu. Phiên bản mới sẽ hiển thị ngày cập nhật và phạm vi thay đổi. Yêu cầu liên quan thông tin đã gửi: <a href="mailto:coffee2307@gmail.com?subject=Yeu%20cau%20quyen%20rieng%20tu%20Aneslia">coffee2307@gmail.com</a>.</p>
  </LegalArticle>}

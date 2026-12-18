@@ -2,7 +2,7 @@
 import {useState} from "react";
 import {MotionLabel} from "@/components/experience/MotionLabel";
 import {LocalizedTemplateImage} from "@/components/templates/LocalizedTemplateImage";
-import {useAthenaLanguage} from "@/components/i18n/AthenaLanguageProvider";
+import {useAnesliaLanguage} from "@/components/i18n/AnesliaLanguageProvider";
 import Link from "next/link";
 
 const previews=[
@@ -10,9 +10,9 @@ const previews=[
  {slug:"pet-store",name:"Pet Store"}
 ] as const;
 
-export function AthenaHeroStage(){
+export function AnesliaHeroStage(){
  const [active,setActive]=useState(0);
- const {language}=useAthenaLanguage();
+ const {language}=useAnesliaLanguage();
  const en=language==="en";
  return <section className="athena-hero-windows-v24" data-athena-no-translate aria-label={en?"Explore website templates":"Kh\u00e1m ph\u00e1 m\u1eabu website"}>
   <div className="hero-windows-stage" data-active={active}>

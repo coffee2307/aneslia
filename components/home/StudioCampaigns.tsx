@@ -1,7 +1,7 @@
 "use client";
 import {useEffect,useRef,useState} from "react";
 import Link from "next/link";
-import {useAthenaLanguage} from "@/components/i18n/AthenaLanguageProvider";
+import {useAnesliaLanguage} from "@/components/i18n/AnesliaLanguageProvider";
 const slides=[
  {id:"opening",label:"Ưu đãi khai trương",title:"Website riêng. Giá dễ bắt đầu.",text:"1–3 trang theo yêu cầu. Thanh toán sau bàn giao.",cta:"Chọn gói Starter",href:"/pricing/starter"},
  {id:"commerce",label:"Website bán hàng",title:"Mở cửa hàng. Mở rộng cơ hội.",text:"Website bán hàng riêng, tối ưu điện thoại.",cta:"Xem website mẫu",href:"/services/web-development/templates"},
@@ -11,7 +11,7 @@ const slides=[
 const loopSlides=[slides[slides.length-1],...slides,slides[0]];
 const logicalIndex=(position:number)=>(position+slides.length-1)%slides.length;
 export function StudioCampaigns({inLibrary=false}:{inLibrary?:boolean}){
- const {language}=useAthenaLanguage();
+ const {language}=useAnesliaLanguage();
  const section=useRef<HTMLElement>(null);
  const [motion,setMotion]=useState({position:1,animate:false});
  const active=logicalIndex(motion.position);

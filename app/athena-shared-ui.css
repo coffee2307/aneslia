@@ -1,5 +1,5 @@
 
-/* Shared Athena public-site foundations, intentionally scoped away from client demos. */
+/* Shared Aneslia public-site foundations, intentionally scoped away from client demos. */
 .athena-site-shell{--athena-ui-bg:#fff;--athena-ui-soft:#f4f4f4;--athena-ui-ink:#171717;--athena-ui-muted:#595959;--athena-ui-line:#d9d9d9;--athena-ui-radius:12px;--athena-ui-space:clamp(38px,5.2vw,78px)}
 .athena-site-shell #main-content :is(.page-hero,.dna-services-hero,.dna04-about-intro,.dna04-process-intro,.dna-work-hero,.dna-library-hero,.launch-hero,.athena-products-intro){background:var(--athena-ui-soft);color:var(--athena-ui-ink);padding-block:var(--athena-ui-space)}
 .athena-site-shell #main-content :is(.page-hero,.dna-services-hero,.dna04-about-intro,.dna04-process-intro,.dna-work-hero,.dna-library-hero,.launch-hero,.athena-products-intro) h1{font-size:clamp(40px,5.2vw,72px);line-height:1.12;letter-spacing:-.045em;font-weight:700;color:var(--athena-ui-ink)}

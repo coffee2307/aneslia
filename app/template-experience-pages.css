@@ -1,4 +1,4 @@
-/* Athena subpages V4 — sector-led layouts: editorial, commerce, menu, event, enterprise & product. */
+/* Aneslia subpages V4 — sector-led layouts: editorial, commerce, menu, event, enterprise & product. */
 .experience-sub{width:100%;min-height:55vh;overflow:hidden;background:var(--w-bg);color:var(--w-ink)}
 .experience-sub *{box-sizing:border-box}
 .experience-sub :where(h1,h2,h3,p){margin-top:0}

@@ -9,7 +9,7 @@ type FactoryConfig=IndependentIdentityConfig & {
  mail:AuthMailTransport|null;
 };
 /**
- * Real Athena-managed identity: credentials/sessions/hashed OTP in Aneslia DB.
+ * Real Aneslia-managed identity: credentials/sessions/hashed OTP in Aneslia DB.
  * Google/GitHub validate external identity only. GitHub repository access
  * requires a separate GitHub App installation consent, not login OAuth.
  */

@@ -15,7 +15,7 @@ const rows=[
 ] as const;
 const questions=[
  ["990.000đ đã bao gồm những gì?","Thiết kế riêng theo thương hiệu, lập trình 1–3 trang, tối ưu máy tính và điện thoại, tích hợp liên hệ, kiểm thử và bàn giao theo thỏa thuận. Tên miền, hosting, thuế và phí bên thứ ba (nếu có) tính riêng."],
- ["Tôi có phải trả tiền trước không?","Không đặt cọc phí dịch vụ Athena. Hai bên chốt báo giá và tiêu chí nghiệm thu trước khi làm; thanh toán phí Aneslia sau nghiệm thu và bàn giao. Chi phí nhà cung cấp bên ngoài, nếu cần, được thống nhất riêng."],
+ ["Tôi có phải trả tiền trước không?","Không đặt cọc phí dịch vụ Aneslia. Hai bên chốt báo giá và tiêu chí nghiệm thu trước khi làm; thanh toán phí Aneslia sau nghiệm thu và bàn giao. Chi phí nhà cung cấp bên ngoài, nếu cần, được thống nhất riêng."],
  ["Nếu chưa biết chọn gói nào thì sao?","Bạn có thể gửi nhu cầu để trao đổi phạm vi, ngân sách và thời gian trước khi quyết định. Gửi yêu cầu tư vấn không phải đặt hàng."],
  ["Tôi nhận được gì khi bàn giao?","Website theo phạm vi đã chốt, quyền quản trị, mã nguồn hoặc thiết kế theo thỏa thuận sở hữu, và hướng dẫn vận hành. Điều kiện hỗ trợ được ghi trong báo giá."]
 ] as const;

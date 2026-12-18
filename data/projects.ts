@@ -7,7 +7,7 @@ export const projects:Project[]=[
   slug:"pham",title:"PHAM",kicker:"THƯƠNG HIỆU / TRẢI NGHIỆM THƯƠNG MẠI ĐIỆN TỬ",
   category:"Website thời trang",kind:"founder",status:"đang phát triển",visibility:"published",featured:true,
   summary:"Website thời trang có giao diện biên tập đặc trưng, trang sản phẩm tương tác và hệ thống trình bày đợt phát hành giới hạn.",
-  introduction:"PHAM là thương hiệu riêng của founder Athena. Trang web công khai được phát triển theo hướng thương mại điện tử cao cấp, ưu tiên việc khám phá sản phẩm, kể câu chuyện thiết kế và điều hướng từ cảm nhận thị giác đến thông tin đặt hàng.",
+  introduction:"PHAM là thương hiệu riêng của founder Aneslia. Trang web công khai được phát triển theo hướng thương mại điện tử cao cấp, ưu tiên việc khám phá sản phẩm, kể câu chuyện thiết kế và điều hướng từ cảm nhận thị giác đến thông tin đặt hàng.",
   challenge:"Kết hợp bản sắc thời trang độc lập với trải nghiệm web hoạt động trên desktop và điện thoại; giới thiệu một sản phẩm có nhiều lớp nội dung mà không gây rối cho người xem.",
   approach:"Tổ chức hero chuyển động tương tác, khu vực khám phá PHAM-001, ảnh và màn hình thông tin sản phẩm, lựa chọn kích cỡ, cùng cách trình bày trạng thái đợt phát hành. Thiết kế nhấn mạnh tính nhất quán trên những điểm chạm chính.",
   outcome:"Trang chủ và trang chi tiết PHAM-001 đang hiển thị công khai. Ảnh chụp bên dưới ghi lại giao diện thực tại thời điểm đối chiếu; không đồng nghĩa hệ thống thanh toán đã mở bán hoặc đã có doanh thu.",

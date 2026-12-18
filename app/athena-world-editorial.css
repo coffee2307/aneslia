@@ -1,4 +1,4 @@
-/* Athena Design Engineering: distinct editorial interludes for three immersive worlds.
+/* Aneslia Design Engineering: distinct editorial interludes for three immersive worlds.
    Photo-first; no new GPU contexts or runtime animation loops. */
 .ix-editorial{--editorial-ink:#191919;--editorial-surface:#f0eee9;--editorial-muted:#65635d;background:var(--editorial-surface);color:var(--editorial-ink);padding:clamp(72px,9vw,140px) clamp(22px,6vw,100px) clamp(78px,10vw,150px);overflow:clip}
 .ix-editorial-heading{display:grid;grid-template-columns:minmax(120px,.55fr) minmax(0,1.75fr) minmax(200px,.8fr);gap:24px clamp(22px,3vw,58px);align-items:start;margin-bottom:clamp(40px,6vw,90px)}

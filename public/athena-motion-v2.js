@@ -1,5 +1,5 @@
 (()=>{"use strict";
-window.AthenaMotionV2=function(canvas,site,onReady){
+window.AnesliaMotionV2=function(canvas,site,onReady){
 const sora=site==="sora",count=sora?97:250,ctx=canvas.getContext("2d",{alpha:false}),base=new URL("motion-v2/",location.href),sharpBase=new URL("motion-sharp/",location.href),pages=new Map(),sharpPages=new Map(),sharpBlobs=new Map(),sharpFailed=new Set(),prefetchFailed=new Set();
 let m=null,sm=null,edges=null,overview=null,high=null,highPage=-1,highPending=-1,aim=0,drawn=-1,quality="",key="",timer=0,settled=false,loading=0,failed=false,sharpLoading=-1,sharpFetch=-1,dir=1,sourceWidth=0,sourceHeight=0,sharpHits=0,baseHits=0,highFailed=new Set();
 async function blob(url){const r=await fetch(url,{cache:"force-cache"});if(!r.ok)throw Error(r.status);return r.blob()}

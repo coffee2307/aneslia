@@ -70,7 +70,7 @@ export async function notifyOwner(settings:InquirySettings,item:InquiryPayload,i
   body:JSON.stringify({from:settings.sender,to:[settings.recipient],reply_to:item.email,
    subject:"Aneslia | Yêu cầu mới "+id.slice(0,8)+" | "+item.service,
    html:formatMail(item,id),
-   headers:{"X-Athena-Inquiry":id}}),
+   headers:{"X-Aneslia-Inquiry":id}}),
   cache:"no-store",signal:AbortSignal.timeout(10000)
  });
  if(!response.ok)return false;

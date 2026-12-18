@@ -3,11 +3,11 @@ import Link from "next/link";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {faUser, faKey} from "@fortawesome/free-solid-svg-icons";
 import {useAuthSession} from "@/components/auth/AuthSessionProvider";
-import {useAthenaLanguage} from "@/components/i18n/AthenaLanguageProvider";
+import {useAnesliaLanguage} from "@/components/i18n/AnesliaLanguageProvider";
 
 export function SessionNavigation({mobile=false}:{mobile?:boolean}){
  const session=useAuthSession();
- const {language}=useAthenaLanguage();
+ const {language}=useAnesliaLanguage();
  const en=language==="en";
  if(session.status==="loading")
   return <span className={mobile?"agency-auth-loading mobile":"agency-auth-loading"} role="status"

@@ -1,7 +1,7 @@
 "use client";
 import {useEffect} from "react";
 const selectors=".template-card-preview,.home-demo-picture,.dna-library-frame-media";
-export function AthenaPointerResponse(){
+export function AnesliaPointerResponse(){
  useEffect(()=>{
   if(matchMedia("(prefers-reduced-motion: reduce)").matches||matchMedia("(pointer: coarse)").matches)return;
   let frame=0;let pending:{node:HTMLElement;x:number;y:number}|null=null;

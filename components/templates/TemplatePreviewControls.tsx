@@ -1,10 +1,10 @@
 "use client";
 import {useState} from "react";
 import type {Template} from "@/lib/templates";
-import {useAthenaLanguage} from "@/components/i18n/AthenaLanguageProvider";
+import {useAnesliaLanguage} from "@/components/i18n/AnesliaLanguageProvider";
 export function TemplatePreviewControls({template}:{template:Template}){
  const [device,setDevice]=useState<"desktop"|"mobile">("desktop");
- const {language}=useAthenaLanguage();
+ const {language}=useAnesliaLanguage();
  const demo=template.demoPath+("?lang="+language);
  return <div className="template-live-preview">
   <div className="template-preview-controls" role="group" aria-label="Kích thước bản xem trước">

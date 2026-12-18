@@ -1,6 +1,6 @@
 "use client";
 import {useState} from "react";
-import {useAthenaLanguage} from "@/components/i18n/AthenaLanguageProvider";
+import {useAnesliaLanguage} from "@/components/i18n/AnesliaLanguageProvider";
 import {localizedPackageAmount} from "@/lib/package-merchandising";
 import {createInquiryEmailDraft} from "@/lib/contact-email-draft";
 import {briefBudgets,briefTimelines} from "@/lib/project-brief";
@@ -18,7 +18,7 @@ const services=[
 const stages=["Dịch vụ","Phạm vi","Thông tin liên hệ"] as const;
 
 export function LaunchIntake({initialPackage,initialService,addonSummary}:{initialService?:"website-care"|"ai-integration"|"web-development";addonSummary?:string;initialPackage?:{id?:string;name:string;price:string;scope:string;service?:"website-care"|"ai-integration"|"web-development";aiNote?:string}}={}){
- const {language}=useAthenaLanguage();
+ const {language}=useAnesliaLanguage();
  const packagePrice=initialPackage?localizedPackageAmount(initialPackage.id||"",initialPackage.price,language):"";
  const [step,setStep]=useState(initialPackage?1:initialService?1:0);
  const [service,setService]=useState(initialPackage?(initialPackage.service||"web-development"):initialService||"");

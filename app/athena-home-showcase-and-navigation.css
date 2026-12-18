@@ -95,7 +95,7 @@
 
 /* ATHENA-DNA-01 / approved creative engineering direction.
  * Isolated visual components: no cascade patches against old .client-* services.
- * Mobile-first, screenshots from Athena's real template gallery.
+ * Mobile-first, screenshots from Aneslia's real template gallery.
  */
 .dna-home-hero,.dna-home-services,.dna-services-page{--dna-cream:#f5f5f5;--dna-ink:#191b1b;--dna-coral:#6071a1;--dna-muted:#5c5d5f;--dna-line:#dbdbdc;color:var(--dna-ink)}
 .dna-home-hero,.dna-services-hero{background:var(--dna-cream);overflow:clip}

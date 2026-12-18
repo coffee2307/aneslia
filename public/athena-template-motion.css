@@ -1,4 +1,4 @@
-/* Athena Motion 3: progressive, non-blocking, independent of native cinematic scenes. */
+/* Aneslia Motion 3: progressive, non-blocking, independent of native cinematic scenes. */
 *,*::before,*::after{-webkit-tap-highlight-color:transparent!important}
 :where(button,a,summary,[role=button],[role=tab],[role=menuitem],label):not([contenteditable=true]){-webkit-user-select:none;user-select:none}
 :where(button,a,summary,[role=button],[role=tab],[role=menuitem]):focus:not(:focus-visible){outline:none!important}

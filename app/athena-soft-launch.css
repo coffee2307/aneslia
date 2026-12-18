@@ -1,4 +1,4 @@
-/* Athena soft-launch project intake; no network writes or automatic submission. */
+/* Aneslia soft-launch project intake; no network writes or automatic submission. */
 .launch-page{background:#f5f5f2;color:#1a1b1a}
 .launch-page *{box-sizing:border-box}
 .launch-page :is(h1,h2,h3,p){margin-top:0}

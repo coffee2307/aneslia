@@ -1,5 +1,5 @@
 import Link from "next/link";
-import {AthenaServiceShowcase} from "@/components/home/AthenaServiceShowcase";
+import {AnesliaServiceShowcase} from "@/components/home/AnesliaServiceShowcase";
 import {createMetadata} from "@/lib/metadata";
 export const metadata=createMetadata("Dịch vụ","Aneslia Studio thiết kế website, chăm sóc hệ thống và ứng dụng AI cho quy trình thực tế.","/services");
 
@@ -9,7 +9,7 @@ export default function ServicesPage(){
    <div><h1>Dịch vụ Aneslia</h1></div>
    <div><p>Thiết kế website, bảo trì và ứng dụng AI theo nhu cầu.</p><Link className="dna-button dna-button-primary" href="/start">Gửi yêu cầu</Link></div>
   </div></section>
-  <section className="dna-services-catalog"><div className="container"><div className="dna-section-intro dna-services-catalog-heading"><div><h2>Chọn dịch vụ</h2></div><p>Xem công việc và hạng mục bàn giao.</p></div><AthenaServiceShowcase mode="catalog"/></div></section>
+  <section className="dna-services-catalog"><div className="container"><div className="dna-section-intro dna-services-catalog-heading"><div><h2>Chọn dịch vụ</h2></div><p>Xem công việc và hạng mục bàn giao.</p></div><AnesliaServiceShowcase mode="catalog"/></div></section>
   <section className="dna-services-closing"><div className="container dna-services-closing-inner">
    <div><h2>Bạn cần tư vấn?</h2><p>Trao đổi nhu cầu trước khi chọn phương án.</p></div>
    <Link href="/contact" className="dna-button dna-button-secondary">Liên hệ Aneslia</Link>
