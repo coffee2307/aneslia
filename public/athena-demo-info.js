@@ -5,10 +5,10 @@ const preferences=new Map();
 function readPreference(key){if(preferences.has(key))return preferences.get(key);try{const v=sessionStorage.getItem(key);if(v==="expanded"||v==="collapsed"){preferences.set(key,v);return v}}catch{}return null}
 function savePreference(key,expanded){const v=expanded?"expanded":"collapsed";preferences.set(key,v);try{sessionStorage.setItem(key,v)}catch{}}
 function unmount(){serial++;if(active){active.abort.abort();active.root.remove();active=null}}
-function catalog(){return request??=(fetch("/api/template-info",{credentials:"same-origin",cache:"no-cache"}).then(r=>{if(!r.ok)throw Error("Template catalog unavailable");return r.json()}).catch(e=>{request=null;throw e}))}
+function catalog(){if(request)return request;const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),8000);return request=fetch("/api/template-info",{credentials:"same-origin",cache:"no-cache",signal:controller.signal}).then(r=>{if(!r.ok)throw Error("Template catalog unavailable");return r.json()}).then(data=>{if(!data||typeof data!=="object"||Array.isArray(data))throw Error("Invalid template catalog");return data}).catch(e=>{request=null;throw e}).finally(()=>clearTimeout(timeout))}
 async function mount(slug){unmount();const token=serial,q=new URLSearchParams(location.search);
 if(!slug||window.self!==window.top||q.get("embed")==="1"||q.get("rec")==="1")return;
-let entry;try{entry=(await catalog())[slug]}catch(e){console.warn("Athena template information:",e);return}if(token!==serial||!entry)return;
+let entry;try{entry=(await catalog())[slug]}catch(e){console.warn("Athena template information:",e);return}if(token!==serial||!entry||typeof entry.title!=="string"||typeof entry.price!=="string")return;
 const en=q.get("lang")==="en",t=(vi,english)=>en?english:vi,key="athena-demo-info:"+slug;
 const root=document.createElement("aside");root.className="athena-static-info";root.dataset.athenaDemoInfo=slug;root.dataset.athenaNoTranslate="true";root.setAttribute("aria-label",t("Thông tin mẫu","Template information"));
 const shadow=root.attachShadow({mode:"open"});const style=document.createElement("link");style.rel="stylesheet";style.href="/athena-demo-info.css?v=5";shadow.append(style);
