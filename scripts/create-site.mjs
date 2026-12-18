@@ -38,12 +38,17 @@ if(staticEntry){
  const html=await readFile(htmlPath,"utf8");
  const escaped=brand.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
  if(!/<title>[^<]*<\/title>/i.test(html))throw Error("Static entry has no title");
- await writeFile(htmlPath,html.replace(/<title>[^<]*<\/title>/i,()=>"<title>"+escaped+"</title>"),"utf8");
+ const configScript="globalThis.athenaExportBrand="+JSON.stringify(brand)+";";
+ await writeFile(join(output,"public",staticEntry,"athena-export-brand.js"),configScript,"utf8");
+ const brandingScript=String.raw`(()=>{const brand=globalThis.athenaExportBrand;if(typeof brand!=="string")return;const original=document.documentElement.dataset.athenaOriginalBrand;if(!original)return;const replace=value=>value.split(original).join(brand);function refresh(){document.title=brand;const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode(node){return node.parentElement?.closest("script,style,textarea,input,select,[contenteditable]")?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}});let node;while(node=walker.nextNode()){if(node.nodeValue.includes(original))node.nodeValue=replace(node.nodeValue)}for(const el of document.querySelectorAll("img[alt],[aria-label]")){for(const attr of ["alt","aria-label"]){const value=el.getAttribute(attr);if(value?.includes(original))el.setAttribute(attr,replace(value))}}}let pending=false;const observer=new MutationObserver(()=>{if(pending)return;pending=true;queueMicrotask(()=>{pending=false;observer.disconnect();refresh();observer.observe(document.body,{childList:true,subtree:true,characterData:true})})});refresh();observer.observe(document.body,{childList:true,subtree:true,characterData:true})})();`;
+ await writeFile(join(output,"public",staticEntry,"athena-export-brand-runtime.js"),brandingScript,"utf8");
+ const original={"creative-studio":"SORA","modern-corporate":"M\u1ef3 Kayyy","wellness-clinic":"AVJ"}[template.slug];
+ await writeFile(htmlPath,html.replace(/<title>[^<]*<\/title>/i,()=>"<title>"+escaped+"</title>").replace(/<html\b/i,()=>'<html data-athena-original-brand="'+original+'"').replace(/<\/body>/i,()=>'<script src="athena-export-brand.js"></script><script src="athena-export-brand-runtime.js"></script></body>'),"utf8");
 }
 const manifestPath=join(output,"template.manifest.json");
 const manifest=JSON.parse(await readFile(manifestPath,"utf8"));
 Object.assign(manifest,{projectSlug:input.name,brand,modules:selected,database:"not-configured",variant:template.variant});
-if(staticEntry)manifest.branding={status:"manual-review-required",applied:["site-config","document-title"],remaining:["visible-copy","logo-assets","localized-content"]};
+if(staticEntry)manifest.branding={status:"manual-review-required",applied:["site-config","document-title","visible-text-runtime"],remaining:["logo-assets","localized-content-review"]};
 await writeFile(manifestPath,JSON.stringify(manifest,null,2)+"\n","utf8");
 const pkgPath=join(output,"package.json");
 const pkg=JSON.parse(await readFile(pkgPath,"utf8"));pkg.name=input.name;
