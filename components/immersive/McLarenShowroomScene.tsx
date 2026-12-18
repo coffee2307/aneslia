@@ -136,6 +136,7 @@ export function McLarenShowroomScene({preset,enabled=true,scrollRootId,onRequest
     powerPreference:isMobile?"low-power":"high-performance",preserveDrawingBuffer:false
    });
   }catch(error){
+   (window as Window & {AthenaAnalytics?:{reportResourceError?(kind:string):void}}).AthenaAnalytics?.reportResourceError?.("model");
    console.warn("Athena McLaren: WebGL unavailable",error);
    setStatus("fallback");finishLoading();
    mobileQuery.removeEventListener("change",onBreakpointChange);
@@ -190,6 +191,7 @@ export function McLarenShowroomScene({preset,enabled=true,scrollRootId,onRequest
   const manager=new THREE.LoadingManager();
   manager.onError=url=>{
    assetErrors+=1;
+   (window as Window & {AthenaAnalytics?:{reportResourceError?(kind:string):void}}).AthenaAnalytics?.reportResourceError?.("model");
    console.warn("Athena McLaren asset failed:",url.startsWith("blob:")?"embedded texture":url);
   };
   const loader=new GLTFLoader(manager);
@@ -464,7 +466,7 @@ export function McLarenShowroomScene({preset,enabled=true,scrollRootId,onRequest
    schedule();
   };
   const onVisibility=()=>{if(document.hidden){cancelAnimationFrame(request);request=0;}else schedule();};
-  const onLost=(event:Event)=>{event.preventDefault();finishLoading();setStatus("fallback");cancelAnimationFrame(request);request=0;visible=false;};
+  const onLost=(event:Event)=>{event.preventDefault();(window as Window & {AthenaAnalytics?:{reportResourceError?(kind:string):void}}).AthenaAnalytics?.reportResourceError?.("model");finishLoading();setStatus("fallback");cancelAnimationFrame(request);request=0;visible=false;};
   const onMotion=()=>{if(motion.matches){finishLoading();setStatus("fallback");visible=false;cancelAnimationFrame(request);request=0;}};
   const intersection=new IntersectionObserver(entries=>{
    visible=entries.some(item=>item.isIntersecting);

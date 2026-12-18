@@ -156,10 +156,10 @@ export default function FashionHero3D({modelBase,collectionUrl}:Props){
      const radius=Math.max(.7,Math.hypot(size.x,size.y,size.z)*scale/2);
      cache.set(index,{group,radius});
      present({group,radius});
-    },undefined,err=>{if(!destroyed&&serial===requestId){console.error("FASHION_MODEL_LOAD",MODELS[index].id,err);setStatus("unavailable")}});
+    },undefined,err=>{if(!destroyed&&serial===requestId){console.error("FASHION_MODEL_LOAD",MODELS[index].id,err);(window as Window & {AthenaAnalytics?:{reportResourceError?:(kind:string)=>void}}).AthenaAnalytics?.reportResourceError?.("model");setStatus("unavailable")}});
     };
     if(index===1)void ensureDraco().then(beginLoad).catch(error=>{
-     if(!destroyed&&serial===requestId){console.error("FASHION_DRACO_INIT",error);setStatus("unavailable")}
+     if(!destroyed&&serial===requestId){console.error("FASHION_DRACO_INIT",error);(window as Window & {AthenaAnalytics?:{reportResourceError?:(kind:string)=>void}}).AthenaAnalytics?.reportResourceError?.("model");setStatus("unavailable")}
     });
     else beginLoad();
    }
@@ -186,7 +186,7 @@ export default function FashionHero3D({modelBase,collectionUrl}:Props){
    };
    fit();show(activeRef.current);
   }
-  initialize().catch(error=>{if(!destroyed){console.error("FASHION_WEBGL_INIT",error);setStatus("unavailable")}});
+  initialize().catch(error=>{if(!destroyed){console.error("FASHION_WEBGL_INIT",error);(window as Window & {AthenaAnalytics?:{reportResourceError?:(kind:string)=>void}}).AthenaAnalytics?.reportResourceError?.("model");setStatus("unavailable")}});
   return()=>{
    destroyed=true;engine.current=null;cancelAnimationFrame(raf);
    loaderDispose?.();watchedCanvas.removeEventListener("webglcontextlost",onContextLost);

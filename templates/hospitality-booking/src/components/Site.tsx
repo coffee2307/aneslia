@@ -48,8 +48,22 @@ export function Site({section="home",itemIndex=1,basePath="",assetBase=""}:Props
  const [occasion,setOccasion]=useState("Bữa tối");
  const [request,setRequest]=useState("");
  const [bookingDraft,setBookingDraft]=useState(false);
+ const [bookingConsent,setBookingConsent]=useState(false);
+ const [bookingBusy,setBookingBusy]=useState(false);
+ const bookingLock=useRef(false);
+ const bookingRetry=useRef<{id:string;payload:string}|null>(null);
+ const bookingKey=process.env.NEXT_PUBLIC_CLOUD_BOOKING_KEY||'';
+ const bookingOrigin=process.env.NEXT_PUBLIC_CLOUD_ORIGIN||'';
+ const bookingLive=Boolean(!basePath&&/^[a-f0-9]{64}$/i.test(bookingKey)&&bookingOrigin);
  const [bookingNotice,setBookingNotice]=useState("");
  const [contactName,setContactName]=useState("");
+ const [contactEmail,setContactEmail]=useState("");
+ const [contactConsent,setContactConsent]=useState(false);
+ const [contactBusy,setContactBusy]=useState(false);
+ const contactLock=useRef(false);
+ const contactRetry=useRef<{id:string;payload:string}|null>(null);
+ const formKey=process.env.NEXT_PUBLIC_CLOUD_FORM_KEY||'';
+ const formLive=Boolean(!basePath&&/^[a-f0-9]{64}$/i.test(formKey)&&bookingOrigin);
  const [contactMessage,setContactMessage]=useState("");
  const [contactNotice,setContactNotice]=useState("");
  const rootRef=useRef<HTMLDivElement>(null);
@@ -80,9 +94,23 @@ export function Site({section="home",itemIndex=1,basePath="",assetBase=""}:Props
   });
   return()=>observer.disconnect();
  },[section]);
- function makeBooking(e:FormEvent<HTMLFormElement>){
+ async function makeBooking(e:FormEvent<HTMLFormElement>){
   e.preventDefault();
   if(!date||date<minDate||!guestName.trim()||!guestEmail.trim()){setBookingNotice("Vui lòng điền đủ các trường hợp lệ.");return;}
+  if(bookingLive){
+   if(!bookingConsent||bookingLock.current)return;
+   bookingLock.current=true;setBookingBusy(true);setBookingDraft(false);
+   try{
+    const u=new URL(bookingOrigin);
+    if(u.protocol!=='https:'&&!(u.protocol==='http:'&&['localhost','127.0.0.1'].includes(u.hostname)))throw Error('Invalid origin');
+    const data={name:guestName.trim(),contact:guestEmail.trim(),service:'Restaurant booking',requested_at:new Date(date+'T'+time+':00+07:00').toISOString(),notes:guests+' guests; '+occasion+'; '+request,consent:true};const fingerprint=JSON.stringify(data);if(bookingRetry.current&&bookingRetry.current.payload!==fingerprint)throw Error('Request changed; retry only the same request');const retry=bookingRetry.current??{id:crypto.randomUUID(),payload:fingerprint};bookingRetry.current=retry;
+    const r=await fetch(new URL('/v1/booking/'+encodeURIComponent(bookingKey),u),{method:'POST',credentials:'omit',headers:{'Content-Type':'application/json'},body:JSON.stringify({...data,request_id:retry.id}),signal:AbortSignal.timeout(15000)});
+    if(r.status!==202)throw Error('Booking rejected');
+    setBookingNotice('Yêu cầu đã gửi, đang chờ xác nhận.');
+   }catch{bookingLock.current=false;setBookingNotice('Không thể xác minh kết quả gửi. Vui lòng liên hệ nhà hàng trước khi gửi lại.');}
+   finally{setBookingBusy(false);}
+   return;
+  }
   setBookingDraft(true);setBookingNotice("Đã tạo bản nháp trên thiết bị. Chưa gửi yêu cầu hoặc giữ bàn.");
  }
  const bookingText="BẾP & CHUYỆN — YÊU CẦU ĐẶT BÀN (BẢN NHÁP)\nNgày: "+date+"\nGiờ mong muốn: "+time+"\nSố khách: "+guests+"\nDịp: "+occasion+"\nTên: "+guestName.trim()+"\nEmail: "+guestEmail.trim()+"\nGhi chú: "+(request.trim()||"Không có")+"\n\nBản demo, chưa xác nhận tình trạng bàn.";
@@ -90,8 +118,22 @@ export function Site({section="home",itemIndex=1,basePath="",assetBase=""}:Props
   try{await navigator.clipboard.writeText(bookingText);setBookingNotice("Đã sao chép bản nháp. Vẫn chưa gửi yêu cầu đặt bàn.");}
   catch{setBookingNotice("Không thể sao chép tự động trên thiết bị này. Bạn có thể chọn và sao chép phần tóm tắt.");}
  }
- function draftContact(e:FormEvent<HTMLFormElement>){
+ async function draftContact(e:FormEvent<HTMLFormElement>){
   e.preventDefault();
+  if(formLive){
+   if(!contactConsent||contactLock.current)return;
+   contactLock.current=true;setContactBusy(true);
+   try{
+    const u=new URL(bookingOrigin);
+    if(u.protocol!=='https:'&&!(u.protocol==='http:'&&['localhost','127.0.0.1'].includes(u.hostname)))throw Error('Invalid origin');
+    const data={name:contactName.trim(),email:contactEmail.trim(),message:contactMessage.trim(),consent:true};const fingerprint=JSON.stringify(data);if(contactRetry.current&&contactRetry.current.payload!==fingerprint)throw Error('Request changed; retry only the same request');const retry=contactRetry.current??{id:crypto.randomUUID(),payload:fingerprint};contactRetry.current=retry;
+    const r=await fetch(new URL('/v1/forms/'+encodeURIComponent(formKey),u),{method:'POST',credentials:'omit',headers:{'Content-Type':'application/json'},body:JSON.stringify({...data,request_id:retry.id}),signal:AbortSignal.timeout(15000)});
+    if(r.status!==202)throw Error('Rejected');
+    setContactNotice('Đã gửi lời nhắn.');
+   }catch{contactLock.current=false;setContactNotice('Không thể xác minh kết quả gửi. Vui lòng liên hệ trước khi gửi lại.');}
+   finally{setContactBusy(false);}
+   return;
+  }
   const subject="Bếp & Chuyện · Trao đổi từ website mẫu";
   const body="Người gửi: "+contactName.trim()+"\n\n"+contactMessage.trim()+"\n\n(Được soạn từ template demo, không gửi dữ liệu lên máy chủ.)";
   window.location.href="mailto:?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
@@ -101,7 +143,7 @@ export function Site({section="home",itemIndex=1,basePath="",assetBase=""}:Props
   <header className={s.header}>
    <Link href={go("/")} className={s.logo} aria-label="Bếp & Chuyện — về trang chủ">{site.brand}</Link>
    <nav aria-label="Điều hướng nhà hàng">{nav.map(([label,path])=><Link key={path} href={go(path)}>{label}</Link>)}</nav>
-   <Link className={s.actionHead} href={go("/booking")}>ĐẶT BÀN <span aria-hidden="true">›</span></Link>
+   <Link data-athena-event="click" className={s.actionHead} href={go("/booking")}>ĐẶT BÀN <span aria-hidden="true">›</span></Link>
    <button type="button" className={s.hamburger} aria-label={menuOpen?"Đóng menu":"Mở menu"} aria-controls="hospitality-mobile-menu" aria-expanded={menuOpen} onClick={()=>setMenuOpen(v=>!v)}><i/><i/><i/></button>
   </header>
   {menuOpen&&<button className={s.menuScrim} type="button" aria-label="Đóng menu điều hướng" onClick={()=>setMenuOpen(false)}/>}
@@ -128,7 +170,7 @@ export function Site({section="home",itemIndex=1,basePath="",assetBase=""}:Props
       <small>SEASONAL TABLE · AN ATHENA STUDIO CONCEPT</small>
       <h1>Ngồi lại. <em>Chuyện sẽ tới.</em></h1>
       <p>Một không gian vừa đủ yên, một bữa ăn vừa đủ ngon, và thật nhiều điều để kể cùng nhau.</p>
-      <div className={s.heroActions}><Link href={go("/booking")}>CHỌN BÀN <span aria-hidden="true">›</span></Link><Link href={go("/work")}>KHÁM PHÁ THỰC ĐƠN</Link></div>
+      <div className={s.heroActions}><Link data-athena-event="click" href={go("/booking")}>CHỌN BÀN <span aria-hidden="true">›</span></Link><Link href={go("/work")}>KHÁM PHÁ THỰC ĐƠN</Link></div>
       <span className={s.demoHint}>Không gian và thực đơn minh họa. Chưa nhận đặt chỗ thực tế.</span>
      </div>
     </section>
@@ -143,28 +185,28 @@ export function Site({section="home",itemIndex=1,basePath="",assetBase=""}:Props
      <div className={s.featuredGrid}>{dishes.slice(0,3).map((d,i)=><Link href={go("/work/"+(i+1))} key={d.id} className={s.featuredDish}><img src={media[d.image]} alt={"Hình minh họa "+d.name}/><div><span>{d.english}</span><h3>{d.name}</h3><p>{d.note}</p><strong>XEM MÓN <span aria-hidden="true">›</span></strong></div></Link>)}</div>
      <p className={s.demoFootnote}>Tên món, hình ảnh và giá là nội dung mô phỏng để trình diễn giao diện.</p>
     </section>
-    <section className={s.homeInvitation} data-reveal><div><small>MỘT CHỖ NGỒI · A MOMENT TO STAY</small><h2>Chừa lại <em>một chiếc ghế</em> cho câu chuyện.</h2><p>Chọn ngày, khung giờ mong muốn và số người trong hành trình đặt bàn thử nghiệm.</p><Link href={go("/booking")}>KHÁM PHÁ ĐẶT BÀN ›</Link></div><img src={media[1]} alt="Không gian nhà hàng minh họa nhìn từ bàn ăn"/></section>
+    <section className={s.homeInvitation} data-reveal><div><small>MỘT CHỖ NGỒI · A MOMENT TO STAY</small><h2>Chừa lại <em>một chiếc ghế</em> cho câu chuyện.</h2><p>Chọn ngày, khung giờ mong muốn và số người trong hành trình đặt bàn thử nghiệm.</p><Link data-athena-event="click" href={go("/booking")}>KHÁM PHÁ ĐẶT BÀN ›</Link></div><img src={media[1]} alt="Không gian nhà hàng minh họa nhìn từ bàn ăn"/></section>
    </>}
    {section==="work"&&<section className={s.menuPage}>
     <div className={s.menuIntro} data-reveal><small>THE MENU — MENU MINH HỌA</small><h1>Hương vị <em>để kể lại.</em></h1><p>Những lựa chọn lấy cảm hứng từ bàn ăn theo mùa. Chọn một nhóm món, chạm vào tên món để xem câu chuyện phía sau.</p></div>
     <div className={s.menuExperience}>
      <div className={s.menuListPanel} data-reveal>
       <div className={s.menuFilters} role="group" aria-label="Lọc danh mục thực đơn">{categories.map(c=><button type="button" key={c} aria-pressed={category===c} onClick={()=>{setCategory(c);const next=dishes.find(d=>c==="Tất cả"||d.category===c);if(next)setDishId(next.id)}}>{c}</button>)}</div>
-      <div className={s.menuEntries}>{visible.map(d=><button type="button" className={s.menuEntry} key={d.id} aria-pressed={chosen.id===d.id} onClick={()=>setDishId(d.id)}><span className={s.menuNumber}>{String(d.id).padStart(2,"0")}</span><span><small>{d.english}</small><strong>{d.name}</strong><span className={s.menuDescription}>{d.note}</span></span><span className={s.menuPrice}>{d.price}</span></button>)}</div>
+      <div className={s.menuEntries}>{visible.map(d=><button data-athena-event="click" type="button" className={s.menuEntry} key={d.id} aria-pressed={chosen.id===d.id} onClick={()=>setDishId(d.id)}><span className={s.menuNumber}>{String(d.id).padStart(2,"0")}</span><span><small>{d.english}</small><strong>{d.name}</strong><span className={s.menuDescription}>{d.note}</span></span><span className={s.menuPrice}>{d.price}</span></button>)}</div>
       <p className={s.menuNotice}>Giá và mô tả chỉ mang tính minh họa, không phải thực đơn kinh doanh thật.</p>
      </div>
      <aside className={s.menuSpotlight} data-reveal><figure><img key={chosen.id} src={media[chosen.image]} alt={"Ảnh món ăn minh họa: "+chosen.name}/><figcaption>{chosen.english}</figcaption></figure><small>MÓN ĐANG XEM</small><h2>{chosen.name}</h2><p>{chosen.note}</p><div><span>{chosen.price} / GIÁ MẪU</span>{chosen.id<=3&&<Link href={go("/work/"+chosen.id)}>CÂU CHUYỆN MÓN ›</Link>}</div></aside>
     </div>
-    <div className={s.menuEnding}><span>THE LAST BITE IS NEVER THE LAST STORY</span><Link href={go("/booking")}>CHỌN BÀN CHO BỮA TỐI ›</Link></div>
+    <div className={s.menuEnding}><span>THE LAST BITE IS NEVER THE LAST STORY</span><Link data-athena-event="click" href={go("/booking")}>CHỌN BÀN CHO BỮA TỐI ›</Link></div>
    </section>}
    {section==="detail"&&<article className={s.dishDetail}>
     <Link className={s.backLink} href={go("/work")}>← TRỞ LẠI THỰC ĐƠN</Link>
-    <div className={s.dishDetailGrid}><div><small>MÓN TỪ THỰC ĐƠN</small><h1>{detail.name}</h1><p>{detail.note}</p><p>Một bản diễn giải ẩm thực dành cho website mẫu Bếp & Chuyện. Tên món, hình ảnh và giá chỉ minh họa.</p><div className={s.dishDetailActions}><strong>{detail.price}</strong><Link href={go("/booking")}>CHỌN BÀN ›</Link></div></div><figure><img src={media[detail.image]} alt={"Ảnh minh họa "+detail.name}/><figcaption>{detail.english} / TASTE STUDY</figcaption></figure></div>
+    <div className={s.dishDetailGrid}><div><small>MÓN TỪ THỰC ĐƠN</small><h1>{detail.name}</h1><p>{detail.note}</p><p>Một bản diễn giải ẩm thực dành cho website mẫu Bếp & Chuyện. Tên món, hình ảnh và giá chỉ minh họa.</p><div className={s.dishDetailActions}><strong>{detail.price}</strong><Link data-athena-event="click" href={go("/booking")}>CHỌN BÀN ›</Link></div></div><figure><img src={media[detail.image]} alt={"Ảnh minh họa "+detail.name}/><figcaption>{detail.english} / TASTE STUDY</figcaption></figure></div>
    </article>}
    {section==="services"&&<section className={s.kitchenPage}>
     <div className={s.kitchenOpening} data-reveal><div><small>OUR KITCHEN</small><h1>Điều tinh tế <em>nằm ở cách làm.</em></h1><p>Một căn bếp không cần kể quá nhiều về mình. Từ nguyên liệu, nhịp chuẩn bị tới cách đặt món ăn lên bàn — mọi chi tiết đều góp phần tạo cảm giác.</p><Link href={go("/work")}>XEM THỰC ĐƠN ›</Link></div><img src={media[4]} alt="Không khí phục vụ món ăn tại bàn"/></div>
     <div className={s.kitchenSequence} data-reveal>{[["01","Chọn đúng mùa.","Ưu tiên sự phù hợp của nguyên liệu và vị giác."],["02","Làm có chủ đích.","Sự cân bằng đến từ những lựa chọn giản dị."],["03","Phục vụ có nhịp.","Món ăn được đặt trong một trải nghiệm đủ thư thả."]].map(([n,title,description])=><article key={n}><small>{n} / THE PROCESS</small><h2>{title}</h2><p>{description}</p></article>)}</div>
-    <div className={s.kitchenEnd} data-reveal><img src={media[2]} alt="Món nướng và rau củ minh họa"/><div><small>AN INVITATION TO SLOW DOWN</small><h2>Không chỉ là một chiếc đĩa.</h2><p>Bữa ăn là lý do để mọi người ngồi gần nhau hơn.</p><Link href={go("/booking")}>TRẢI NGHIỆM ĐẶT BÀN ›</Link></div></div>
+    <div className={s.kitchenEnd} data-reveal><img src={media[2]} alt="Món nướng và rau củ minh họa"/><div><small>AN INVITATION TO SLOW DOWN</small><h2>Không chỉ là một chiếc đĩa.</h2><p>Bữa ăn là lý do để mọi người ngồi gần nhau hơn.</p><Link data-athena-event="click" href={go("/booking")}>TRẢI NGHIỆM ĐẶT BÀN ›</Link></div></div>
    </section>}
    {section==="about"&&<section className={s.aboutPage}>
     <div className={s.aboutCopy} data-reveal><small>BẾP & CHUYỆN</small><h1>Chuyện ngon bắt đầu <em>khi ta ngồi lại.</em></h1><p>Bếp & Chuyện là một ý niệm về nhà hàng nơi bữa ăn được kể bằng ánh sáng ấm, chất liệu tự nhiên và những khoảng dừng đủ dài.</p><p>Không phải một chuỗi dịch vụ hay một thương hiệu nhà hàng đang vận hành. Đây là concept được phát triển để minh họa khả năng thiết kế trải nghiệm nhà hàng của Athena Studio.</p><Link href={go("/contact")}>KỂ CHUYỆN CÙNG CHÚNG TÔI ›</Link></div>
@@ -182,7 +224,7 @@ export function Site({section="home",itemIndex=1,basePath="",assetBase=""}:Props
       <div className={s.formIntro}><span>THÔNG TIN BẢN NHÁP</span><p>Thông tin không được lưu trên máy chủ Athena.</p></div>
       <div className={s.personalFields}><label>NGƯỜI ĐẠI DIỆN<input placeholder="Tên của bạn" required maxLength={90} value={guestName} onChange={e=>{setGuestName(e.target.value);setBookingDraft(false)}}/></label><label>EMAIL LIÊN HỆ<input type="email" required placeholder="you@example.com" value={guestEmail} onChange={e=>{setGuestEmail(e.target.value);setBookingDraft(false)}}/></label></div>
       <label className={s.fieldRow}>GHI CHÚ (KHÔNG BẮT BUỘC)<textarea rows={3} maxLength={500} value={request} onChange={e=>{setRequest(e.target.value);setBookingDraft(false)}} placeholder="Yêu cầu món chay, lời nhắn cho buổi gặp mặt..."/></label>
-      <button className={s.bookingSubmit} type="submit">TẠO BẢN NHÁP YÊU CẦU <span aria-hidden="true">›</span></button>
+      {bookingLive&&<label><input type="checkbox" checked={bookingConsent} onChange={e=>setBookingConsent(e.target.checked)} required/> Đồng ý gửi thông tin đặt bàn</label>}<button className={s.bookingSubmit} disabled={bookingBusy||(bookingLive&&(!bookingConsent||bookingLock.current))} type="submit">{bookingLive?(bookingBusy?"Đang gửi...":"Gửi yêu cầu đặt bàn"):"TẠO BẢN NHÁP YÊU CẦU"} <span aria-hidden="true">›</span></button>
       <p className={s.bookingWarning}>Đây không phải thao tác đặt bàn thật. Không có bàn nào được giữ hoặc yêu cầu được gửi đi.</p>
       <p className={s.bookingStatus} role="status" aria-live="polite">{bookingNotice}</p>
      </form>
@@ -190,8 +232,8 @@ export function Site({section="home",itemIndex=1,basePath="",assetBase=""}:Props
     </div>
    </section>}
    {section==="contact"&&<section className={s.contactPage}>
-    <div className={s.contactIntro} data-reveal><small>SAY HELLO</small><h1>Một câu hỏi cũng <em>mở đầu câu chuyện.</em></h1><p>Trao đổi về thực đơn, không gian hoặc một dịp đặc biệt. Mẫu liên hệ này chỉ tạo email nháp, không gửi hoặc lưu dữ liệu.</p><div className={s.contactFacts}><div><small>ĐỊA CHỈ</small><strong>Địa điểm minh họa, chưa công bố cơ sở thực tế.</strong></div><div><small>ĐẶT BÀN</small><Link href={go("/booking")}>THỬ QUY TRÌNH ĐẶT BÀN ›</Link></div></div></div>
-    <form className={s.contactForm} onSubmit={draftContact}><span>YOUR NOTE · LỜI NHẮN</span><label>HỌ VÀ TÊN<input required maxLength={90} placeholder="Bạn muốn được gọi là gì?" value={contactName} onChange={e=>setContactName(e.target.value)}/></label><label>LỜI NHẮN<textarea minLength={10} maxLength={3000} rows={6} required placeholder="Hãy để lại điều bạn đang quan tâm..." value={contactMessage} onChange={e=>setContactMessage(e.target.value)}/></label><button type="submit">MỞ BẢN NHÁP EMAIL ›</button><p role="status" aria-live="polite">{contactNotice||"Bạn cần nhập địa chỉ người nhận trong ứng dụng email để gửi."}</p></form>
+    <div className={s.contactIntro} data-reveal><small>SAY HELLO</small><h1>Một câu hỏi cũng <em>mở đầu câu chuyện.</em></h1><p>Trao đổi về thực đơn, không gian hoặc một dịp đặc biệt. Mẫu liên hệ này chỉ tạo email nháp, không gửi hoặc lưu dữ liệu.</p><div className={s.contactFacts}><div><small>ĐỊA CHỈ</small><strong>Địa điểm minh họa, chưa công bố cơ sở thực tế.</strong></div><div><small>ĐẶT BÀN</small><Link data-athena-event="click" href={go("/booking")}>THỬ QUY TRÌNH ĐẶT BÀN ›</Link></div></div></div>
+    <form className={s.contactForm} onSubmit={draftContact}><span>YOUR NOTE · LỜI NHẮN</span><label>HỌ VÀ TÊN<input required maxLength={90} placeholder="Bạn muốn được gọi là gì?" value={contactName} onChange={e=>setContactName(e.target.value)}/></label><label>LỜI NHẮN<textarea minLength={10} maxLength={3000} rows={6} required placeholder="Hãy để lại điều bạn đang quan tâm..." value={contactMessage} onChange={e=>setContactMessage(e.target.value)}/></label>{formLive&&<><label>Email<input type="email" required value={contactEmail} onChange={e=>setContactEmail(e.target.value)}/></label><label><input type="checkbox" required checked={contactConsent} onChange={e=>setContactConsent(e.target.checked)}/> Đồng ý gửi thông tin liên hệ</label></>}<button type="submit" disabled={contactBusy||(formLive&&(!contactConsent||contactLock.current))}>{formLive?(contactBusy?"Đang gửi...":"Gửi lời nhắn"):"MỞ BẢN NHÁP EMAIL ›"}</button><p role="status" aria-live="polite">{contactNotice||"Bạn cần nhập địa chỉ người nhận trong ứng dụng email để gửi."}</p></form>
     <div className={s.faqSection} data-reveal><div><small>NHỮNG ĐIỀU CẦN BIẾT · FAQ</small><h2>Trước khi ghé bàn.</h2></div><div>{faqs.map(([q,a])=><details key={q}><summary>{q}<span aria-hidden="true">+</span></summary><p>{a}</p></details>)}</div></div>
    </section>}
   </main>
