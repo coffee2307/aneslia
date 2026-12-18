@@ -52,3 +52,15 @@ test("scaffolder safely serializes a configured contact email as a source litera
   assert.throws(()=>execFileSync(process.execPath,[cli,"--template","creative-studio","--name","bad-email","--brand","Email Studio","--out",join(folder,"bad"),"--email",'coffee";process.exit(1);//@example.com'],{cwd:root,stdio:"pipe"}));
  }finally{await rm(folder,{recursive:true,force:true});}
 });
+
+ test("static export titles escape brand text and disclose remaining branding work",async()=>{
+ const folder=await mkdtemp(join(tmpdir(),"athena-static-brand-"));
+ try{for(const [slug,entry] of [["creative-studio","freight"],["modern-corporate","restaurant"],["wellness-clinic","jewellery"]]){
+ const output=join(folder,slug);
+ execFileSync(process.execPath,[cli,"--template",slug,"--name",slug,"--brand","A & <B>","--out",output],{cwd:root,stdio:"pipe"});
+ const html=await readFile(join(output,"public",entry,"index.html"),"utf8");
+ assert.ok(html.includes("<title>A &amp; &lt;B&gt;</title>"));
+ const manifest=JSON.parse(await readFile(join(output,"template.manifest.json"),"utf8"));
+ assert.equal(manifest.branding.status,"manual-review-required");
+ }}finally{await rm(folder,{recursive:true,force:true});}
+ });

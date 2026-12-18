@@ -32,9 +32,18 @@ const sitePath=join(output,"src/data/site.json");
 const site=JSON.parse(await readFile(sitePath,"utf8"));
 site.brand=brand;site.projectName=input.name;site.contactEmail=email;site.modules=selected;
 await writeFile(sitePath,JSON.stringify(site,null,2)+"\n","utf8");
+const staticEntry={"creative-studio":"freight","modern-corporate":"restaurant","wellness-clinic":"jewellery"}[template.slug];
+if(staticEntry){
+ const htmlPath=join(output,"public",staticEntry,"index.html");
+ const html=await readFile(htmlPath,"utf8");
+ const escaped=brand.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+ if(!/<title>[^<]*<\/title>/i.test(html))throw Error("Static entry has no title");
+ await writeFile(htmlPath,html.replace(/<title>[^<]*<\/title>/i,()=>"<title>"+escaped+"</title>"),"utf8");
+}
 const manifestPath=join(output,"template.manifest.json");
 const manifest=JSON.parse(await readFile(manifestPath,"utf8"));
 Object.assign(manifest,{projectSlug:input.name,brand,modules:selected,database:"not-configured",variant:template.variant});
+if(staticEntry)manifest.branding={status:"manual-review-required",applied:["site-config","document-title"],remaining:["visible-copy","logo-assets","localized-content"]};
 await writeFile(manifestPath,JSON.stringify(manifest,null,2)+"\n","utf8");
 const pkgPath=join(output,"package.json");
 const pkg=JSON.parse(await readFile(pkgPath,"utf8"));pkg.name=input.name;
