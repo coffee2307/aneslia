@@ -85,8 +85,8 @@ fontAwesomeConfig.autoAddCss = false;
 export const metadata: Metadata = {
   ...createMetadata(),
   icons: {
-    icon: [{url:"/branding/logo-symbol-black.svg",type:"image/svg+xml"},{url:"/branding/favicon.ico",sizes:"any"}],
-    shortcut: "/branding/logo-symbol-black.svg",
+    icon: [{url:"/branding/favicon.svg?v=2",type:"image/svg+xml"},{url:"/branding/favicon.ico",sizes:"any"}],
+    shortcut: "/branding/favicon.svg?v=2",
     apple: "/apple-touch-icon.png",
   },
 };
