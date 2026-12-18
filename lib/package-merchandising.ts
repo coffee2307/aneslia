@@ -6,7 +6,7 @@ const approvedPromotions:Record<string,Promotion>={
  starter:{standardPrice:1400000,offerPrice:990000},
  essential:{standardPrice:4200000,offerPrice:2990000},
  business:{standardPrice:8500000,offerPrice:5990000},
- signature:{standardPrice:17000000,offerPrice:11990000},
+ signature:{standardPrice:17000000,offerPrice:8990000},
  "care-basic":{standardPrice:390000,offerPrice:290000},
  "care-plus":{standardPrice:790000,offerPrice:590000},
  "care-pro":{standardPrice:1390000,offerPrice:990000},
