@@ -31,11 +31,12 @@ test("Digital Creators standalone demo restores information overlay, excluding i
  const html=read("public/immersive/digital-creators/index.html");
  const js=read("public/athena-demo-info.js");
  const css=read("public/athena-demo-info.css");
- assert.match(js,/style.href="\/athena-demo-info\.css"/);
+ assert.match(js,/style.href="\/athena-demo-info\.css(?:\?v=\d+)?"/);
  assert.match(html,/athena-demo-info\.js/);
  assert.match(js,/window\.self!==window\.top/);
  assert.doesNotMatch(js,/get\("athenaInfo"\)/);
- assert.match(js,/sessionStorage\.getItem\(key\)!=="collapsed"/);
+ assert.match(js,/sessionStorage\.getItem\(key\)/);
+ assert.match(js,/update\(saved!=="collapsed",false,false\)/);
  assert.match(js,/sessionStorage/);
  assert.match(css,/safe-area-inset-bottom/);
  assert.match(css,/min-width:44px/);
