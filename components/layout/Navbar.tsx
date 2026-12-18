@@ -73,7 +73,7 @@ export function Navbar(){
   <div className="container agency-nav-shell">
    <Link href="/" className="brand-lockup" aria-label="Aneslia Studio — Trang chủ">
     <span className="brand-symbol"><AnesliaBrandMark/></span>
-    <span className="brand-wordmark">ANESLIA{" "}<span>STUDIO</span></span>
+    <span className="brand-wordmark"><img src="/branding/logo-wordmark-black.svg" alt="Aneslia" style={{width:108,height:18,objectFit:"contain",filter:"var(--aneslia-wordmark-filter, none)"}}/><span>STUDIO</span></span>
    </Link>
    <nav className="agency-desktop-nav" aria-label="Điều hướng chính">
     <details className="agency-service-menu" ref={desktopServices}>

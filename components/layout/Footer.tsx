@@ -21,7 +21,7 @@ export function Footer(){
     <div className="agency-footer-brand">
      <Link href="/" className="agency-footer-brand-lockup">
       <Image src="/branding/logo-symbol-black.svg" width={52} height={52} alt=""/>
-      <span>ANESLIA <small>STUDIO</small></span>
+      <span><img src="/branding/logo-wordmark-black.svg" alt="Aneslia" style={{width:108,height:18,objectFit:"contain"}}/> <small>STUDIO</small></span>
      </Link>
      <p>Thiết kế website, chăm sóc vận hành và thử nghiệm ứng dụng AI cho quy trình doanh nghiệp. Một đầu mối để trao đổi từ khảo sát đến bàn giao.</p>
      <div className="agency-footer-contact">
