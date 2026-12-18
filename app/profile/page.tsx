@@ -2,7 +2,7 @@ import {headers} from "next/headers";
 import {redirect,notFound} from "next/navigation";
 import Link from "next/link";
 import {standaloneAuth} from "@/lib/identity/server";
-import {standaloneIdentityConfig} from "@/lib/identity/gate";
+import {activeVpsAuth} from "@/lib/identity/vps/runtime";
 import {ProfileEditor} from "@/components/auth/ProfileEditor";
 import {GitHubRepositoryPanel} from "@/components/auth/GitHubRepositoryPanel";
 import {LocalSignOut} from "@/components/auth/LocalSignOut";
@@ -16,8 +16,7 @@ function formattedDate(value:Date|string|undefined){
  return new Intl.DateTimeFormat("vi-VN",{day:"2-digit",month:"2-digit",year:"numeric"}).format(d);
 }
 export default async function Profile(){
- if(!standaloneIdentityConfig())notFound();
- const auth=standaloneAuth();
+ const auth=activeVpsAuth()?.auth??standaloneAuth();
  if(!auth)notFound();
  const session=await auth.api.getSession({headers:await headers()});
  if(!session?.user)redirect("/login?next=%2Fprofile");

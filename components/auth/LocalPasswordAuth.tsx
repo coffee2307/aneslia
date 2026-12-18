@@ -29,7 +29,7 @@ export function LocalPasswordAuth({mode,googleEnabled=false,githubEnabled=false,
   }
   setBusy(true);setError("");setInfo("");
   try{
-   const result=await auth().signIn.social({provider,callbackURL:"/profile",errorCallbackURL:"/login"});
+   const result=await auth().signIn.social({provider,callbackURL:"/profile",errorCallbackURL:mode==="signup"?"/signup":"/login",requestSignUp:mode==="signup"});
    if(result.error)setError("Không thể kết nối "+(provider==="google"?"Google":"GitHub")+". Hãy thử lại hoặc dùng email và mật khẩu.");
   }catch{setError("Không khởi tạo được đăng nhập "+(provider==="google"?"Google":"GitHub")+".");}
   finally{setBusy(false);}
@@ -70,7 +70,7 @@ export function LocalPasswordAuth({mode,googleEnabled=false,githubEnabled=false,
     </button>;
    })}
   </div>
-  {(!googleEnabled||!githubEnabled)&&<p className="athena-oauth-pending">Kết nối Google/GitHub chỉ hoạt động sau khi cấu hình ứng dụng OAuth. Bạn vẫn có thể sử dụng email và mật khẩu để kiểm thử.</p>}
+  {(!googleEnabled||!githubEnabled)&&<p className="athena-oauth-pending">Kết nối Google/GitHub chỉ hoạt động sau khi cấu hình ứng dụng OAuth. {passwordEnabled?"Bạn vẫn có thể sử dụng email và mật khẩu.":"Hãy sử dụng phương thức đã được kích hoạt."}</p>}
   {passwordEnabled&&<><div className="athena-auth-separator"><span>HOẶC TIẾP TỤC BẰNG EMAIL</span></div>
   <form method="post" className="auth-form" onSubmit={submit} aria-busy={busy}>
    {mode==="signup"&&<label>Họ tên<input name="name" autoComplete="name" required minLength={2} maxLength={80} placeholder="Tên của bạn"/></label>}
@@ -81,7 +81,7 @@ export function LocalPasswordAuth({mode,googleEnabled=false,githubEnabled=false,
   {error&&<p className="auth-notice is-error" role="alert">{error}</p>}
   {info&&<p className="auth-notice" role="status">{info}</p>}
   {githubEnabled&&error&&<p className="auth-footnote">Callback GitHub dự kiến: <code>{expectedOAuthCallback(expectedOrigin,"github")}</code>. Chỉ thay đổi URL trong GitHub OAuth App nếu URL thực tế chưa khớp. Không gửi Client Secret hoặc mã <code>code</code> cho bất kỳ ai.</p>}
-  <p className="auth-alternate">{mode==="login"?<>Chưa có tài khoản thử nghiệm? <Link href="/signup">Đăng ký</Link></>:<>Đã có tài khoản thử nghiệm? <Link href="/login">Đăng nhập</Link></>}</p>
-  <p className="auth-footnote">Bản thử nghiệm cục bộ. Đăng nhập GitHub không tự cấp quyền repository. {passwordEnabled?"Không sử dụng mật khẩu đang dùng trên dịch vụ khác.":"Mật khẩu cục bộ chưa được bật."}</p>
+  <p className="auth-alternate">{mode==="login"?<>Chưa có tài khoản? <Link href="/signup">Đăng ký</Link></>:<>Đã có tài khoản? <Link href="/login">Đăng nhập</Link></>}</p>
+  <p className="auth-footnote">Đăng nhập không tự cấp quyền truy cập dự án. {passwordEnabled?"Không sử dụng mật khẩu đang dùng trên dịch vụ khác.":"Mật khẩu cục bộ chưa được bật."}</p>
  </div>;
 }
