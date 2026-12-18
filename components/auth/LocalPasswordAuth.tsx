@@ -16,7 +16,7 @@ export function LocalPasswordAuth({mode,googleEnabled=false,githubEnabled=false,
   setReady(true);
   const errorCode=new URLSearchParams(window.location.search).get("error");
   if(!matchesIdentityOrigin(expectedOrigin,window.location.origin)){
-   setError("Địa chỉ đang mở không trùng origin mà Athena đã cấu hình. Hãy mở trang đăng nhập tại "+expectedOrigin+"/login rồi thử lại; không đổi giữa localhost và 127.0.0.1.");
+   setError("Địa chỉ đang mở không trùng origin mà Aneslia đã cấu hình. Hãy mở trang đăng nhập tại "+expectedOrigin+"/login rồi thử lại; không đổi giữa localhost và 127.0.0.1.");
    return;
   }
   if(errorCode)setError(oauthErrorAdvice(errorCode));
@@ -57,7 +57,7 @@ export function LocalPasswordAuth({mode,googleEnabled=false,githubEnabled=false,
  return <div className="auth-panel">
 
   <h1>{mode==="login"?"Đăng nhập":"Tạo tài khoản"}<em>.</em></h1>
-  <p className="auth-description">{mode==="login"?"Đăng nhập để tiếp tục làm việc với Athena Studio.":"Tạo tài khoản để quản lý dự án và trao đổi cùng Athena Studio."}</p>
+  <p className="auth-description">{mode==="login"?"Đăng nhập để tiếp tục làm việc với Aneslia Studio.":"Tạo tài khoản để quản lý dự án và trao đổi cùng Aneslia Studio."}</p>
   <div className="athena-oauth-providers" role="group" aria-label="Đăng nhập bằng tài khoản khác">
    {(["google","github"] as const).map(provider=>{
     const enabled=provider==="google"?googleEnabled:githubEnabled;

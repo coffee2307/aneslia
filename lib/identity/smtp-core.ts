@@ -28,10 +28,10 @@ export function smtpOtpTransport(
   disableUrlAccess:true
  });
  const subjects:Record<OtpPurpose,string>={
-  "sign-in":"Mã đăng nhập Athena",
-  "email-verification":"Xác minh email Athena",
-  "forget-password":"Khôi phục tài khoản Athena",
-  "change-email":"Xác minh đổi email Athena"
+  "sign-in":"Mã đăng nhập Aneslia",
+  "email-verification":"Xác minh email Aneslia",
+  "forget-password":"Khôi phục tài khoản Aneslia",
+  "change-email":"Xác minh đổi email Aneslia"
  };
  const validEmail=(e:string)=>e.length<=254&&/^[^\s@<>]+@[^\s@<>]+\.[A-Za-z]{2,}$/.test(e);
  return {
@@ -41,7 +41,7 @@ export function smtpOtpTransport(
    const intro=subjects[purpose];
    try{
     const info=await transport.sendMail({
-     from:{name:"Athena Studio",address:config.sender},
+     from:{name:"Aneslia Studio",address:config.sender},
      to:email,
      subject:intro,
      text:intro+"\n\nMã của bạn: "+otp+

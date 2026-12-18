@@ -41,8 +41,8 @@ function translateDynamicLabel(key:string):string|undefined{
  if((match=/^Tiếp tục với (Google|GitHub)( \(chưa kết nối\))?$/.exec(key)))return "Continue with "+match[1]+(match[2]?" (not connected)":"");
  if((match=/^Tiếp tục bằng (Google|GitHub)$/.exec(key)))return "Continue with "+match[1];
  if((match=/^Chưa cấu hình ứng dụng OAuth (Google|GitHub)$/.exec(key)))return match[1]+" OAuth app not configured";
- if((match=/^(.+?) (—|[|]) Athena Studio$/.exec(key))){
-  const title=en[match[1].trim()];if(title)return title+" "+match[2]+" Athena Studio";
+ if((match=/^(.+?) (—|[|]) Aneslia Studio$/.exec(key))){
+  const title=en[match[1].trim()];if(title)return title+" "+match[2]+" Aneslia Studio";
  }
  return undefined;
 }

@@ -16,7 +16,7 @@ export function CampaignChatPreview(){
   setSample({label:"",question:q,answer});setDraft("");
  }
  return <div className="campaign-chat-preview" aria-label="Minh họa chatbot tương tác">
-  <div className="campaign-chat-head"><span className="campaign-chat-avatar" aria-hidden="true"><Image src="/branding/logo-symbol-black.svg" alt="" width={24} height={24} unoptimized/></span><div><strong>Athena Assistant</strong><small>Bản demo · Phản hồi mẫu</small></div><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M4 5h12v8H9l-4 3v-3H4z"/></svg></div>
+  <div className="campaign-chat-head"><span className="campaign-chat-avatar" aria-hidden="true"><Image src="/branding/logo-symbol-black.svg" alt="" width={24} height={24} unoptimized/></span><div><strong>Aneslia Assistant</strong><small>Bản demo · Phản hồi mẫu</small></div><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M4 5h12v8H9l-4 3v-3H4z"/></svg></div>
   <div className="campaign-chat-body" aria-live="polite">
    <p className="campaign-chat-customer">{sample.question}</p>
    <div className="campaign-chat-reply"><span className="campaign-chat-mini-avatar" aria-hidden="true"><Image src="/branding/logo-symbol-white.svg" alt="" width={14} height={14} unoptimized/></span><p>{sample.answer}</p></div>

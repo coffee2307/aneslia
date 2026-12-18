@@ -25,7 +25,7 @@ export default async function TemplateDetailPage({params}:Props){
     <div className="template-scope-metrics"><div><span>NGÂN SÁCH DỰ KIẾN</span><strong>{item.estimatedPrice}</strong></div><div><span>HƯỚNG CHẤT LƯỢNG</span><strong>{item.qualityTier}</strong></div></div>
     <h3>Phạm vi tham khảo</h3><ul>{item.pages.map(page=><li key={page}>{page}</li>)}</ul>
     <h3>Điểm nổi bật</h3><ul>{item.features.slice(0,4).map(feature=><li key={feature}>{feature}</li>)}</ul>
-    <p className="template-reference-note">Hướng thiết kế được phát triển lại bởi Athena, có tham khảo mẫu mã nguồn mở {item.reference.name} theo giấy phép MIT.</p>
+    <p className="template-reference-note">Hướng thiết kế được phát triển lại bởi Aneslia, có tham khảo mẫu mã nguồn mở {item.reference.name} theo giấy phép MIT.</p>
     <div className="template-detail-actions"><Link href={requestHref} className="pill-link pill-dark">Yêu cầu tùy biến mẫu này <Icon name="arrow-right" size={18}/></Link><Link href="/services/web-development/templates" className="underlined-link">Quay lại thư viện <Icon name="arrow-right" size={17}/></Link></div>
    </aside>
   </div></section>

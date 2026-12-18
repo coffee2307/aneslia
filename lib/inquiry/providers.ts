@@ -68,7 +68,7 @@ export async function notifyOwner(settings:InquirySettings,item:InquiryPayload,i
   method:"POST",
   headers:{"Authorization":"Bearer "+settings.resendKey,"Content-Type":"application/json","Idempotency-Key":id},
   body:JSON.stringify({from:settings.sender,to:[settings.recipient],reply_to:item.email,
-   subject:"Athena | Yêu cầu mới "+id.slice(0,8)+" | "+item.service,
+   subject:"Aneslia | Yêu cầu mới "+id.slice(0,8)+" | "+item.service,
    html:formatMail(item,id),
    headers:{"X-Athena-Inquiry":id}}),
   cache:"no-store",signal:AbortSignal.timeout(10000)

@@ -1,5 +1,5 @@
 /**
- * Athena Core identity boundary: vendor-neutral and offline-testable.
+ * Aneslia Core identity boundary: vendor-neutral and offline-testable.
  * No SDK imports, secrets, persistence, or browser globals.
  */
 export type IdentityAction =

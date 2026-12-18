@@ -1,6 +1,6 @@
 import Link from "next/link";
 import {createMetadata} from "@/lib/metadata";
-export const metadata=createMetadata("SitePulse — Nguyên mẫu giám sát website","Một công cụ đang được Athena thử nghiệm nội bộ cho dịch vụ Website Care: kiểm tra HTTP, lưu bằng chứng và lập báo cáo. Chưa mở đăng ký hoặc thanh toán.","/products/sitepulse");
+export const metadata=createMetadata("SitePulse — Nguyên mẫu giám sát website","Một công cụ đang được Aneslia thử nghiệm nội bộ cho dịch vụ Website Care: kiểm tra HTTP, lưu bằng chứng và lập báo cáo. Chưa mở đăng ký hoặc thanh toán.","/products/sitepulse");
 const phases=[
  {n:"01",title:"Kiểm tra có kiểm soát",desc:"Chỉ kiểm tra các tên miền HTTPS được chủ sở hữu cho phép. Ghi nhận mã HTTP, thời gian phản hồi và thời điểm kiểm tra."},
  {n:"02",title:"Lưu kết quả kiểm chứng",desc:"Lưu từng phép đo dạng JSON Lines riêng tư để người vận hành đối chiếu. Phân biệt sự cố, chuyển hướng và phản hồi bình thường."},
@@ -37,7 +37,7 @@ export default function SitePulsePage(){
   <section className="page-section"><div className="container">
    <div className="sitepulse-feedback"><div><h2>Website của bạn cần<br/><em>được theo dõi thế nào?</em></h2>
     <p>Chúng tôi muốn trao đổi với các chủ website, cửa hàng và doanh nghiệp nhỏ về việc phát hiện sự cố, chi phí downtime và nhu cầu nhận báo cáo bằng tiếng Việt. Cuộc trao đổi này không phải đăng ký gói dịch vụ.</p></div>
-    <div><p>Ba điều Athena muốn tìm hiểu:</p><ol><li>Bạn đang kiểm tra website và phát hiện sự cố bằng cách nào?</li><li>Sự cố gần nhất ảnh hưởng công việc của bạn như thế nào?</li><li>Báo cáo hay hành động hỗ trợ nào thật sự đáng trả phí?</li></ol>
+    <div><p>Ba điều Aneslia muốn tìm hiểu:</p><ol><li>Bạn đang kiểm tra website và phát hiện sự cố bằng cách nào?</li><li>Sự cố gần nhất ảnh hưởng công việc của bạn như thế nào?</li><li>Báo cáo hay hành động hỗ trợ nào thật sự đáng trả phí?</li></ol>
     <Link className="pill-link pill-dark" href="/contact?service=micro-saas">Chia sẻ trải nghiệm </Link></div></div>
   </div></section>
  </div>;

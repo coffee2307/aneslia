@@ -10,7 +10,7 @@ import {
 
 type Mode="login"|"signup"|"forgot"|"password";
 
-/** Customer-facing state and recovery belong to Athena, not to a vendor SDK. */
+/** Customer-facing state and recovery belong to Aneslia, not to a vendor SDK. */
 export function AuthPanel({mode,googleEnabled=false}:{mode:Mode;googleEnabled?:boolean}){
  const [pending,setPending]=useState(false);
  const [message,setMessage]=useState("");
@@ -101,7 +101,7 @@ export function AuthPanel({mode,googleEnabled=false}:{mode:Mode;googleEnabled?:b
     <p>Việc tạm dừng nút gửi chỉ tránh thao tác lặp lại trên thiết bị này; không bảo đảm nhà cung cấp đã hết giới hạn sau khi đếm ngược kết thúc.</p>
     {(mode==="signup"||mode==="login")&&googleEnabled
      ?<p>Nếu muốn, bạn có thể dùng nút đăng nhập Google bên dưới. Hai phương thức không tự động liên kết tài khoản.</p>
-     :<p>Bạn có thể <Link href="/contact">liên hệ Athena</Link> nếu cần được hỗ trợ.</p>}
+     :<p>Bạn có thể <Link href="/contact">liên hệ Aneslia</Link> nếu cần được hỗ trợ.</p>}
    </div>}
   </form>
   {(mode==="login"||mode==="signup")&&<>
@@ -110,6 +110,6 @@ export function AuthPanel({mode,googleEnabled=false}:{mode:Mode;googleEnabled?:b
    {!googleEnabled&&<p className="auth-footnote">Google OAuth sẽ khả dụng sau khi hoàn tất cấu hình và xác minh ứng dụng.</p>}
    <p className="auth-alternate">{mode==="login"?<>Chưa có tài khoản? <Link href="/signup">Đăng ký</Link></>:<>Đã có tài khoản? <Link href="/login">Đăng nhập</Link></>}</p>
   </>}
-  <p className="auth-footnote">Athena không bao giờ yêu cầu bạn chia sẻ mật khẩu qua email hoặc tin nhắn. Xem <Link href="/legal/privacy">chính sách quyền riêng tư</Link>.</p>
+  <p className="auth-footnote">Aneslia không bao giờ yêu cầu bạn chia sẻ mật khẩu qua email hoặc tin nhắn. Xem <Link href="/legal/privacy">chính sách quyền riêng tư</Link>.</p>
  </div>;
 }

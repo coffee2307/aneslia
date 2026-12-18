@@ -2,14 +2,14 @@
 import {browserAuthClient} from "@/lib/auth/browser";
 import type {IdentityPort} from "@/lib/core/auth/core";
 
-/** Supabase is an adapter, not Athena's business/UX contract. */
+/** Supabase is an adapter, not Aneslia's business/UX contract. */
 export function supabaseIdentityAdapter():IdentityPort{
  const client=browserAuthClient();
  return {
   async login(email,password){
    const {data,error}=await client.auth.signInWithPassword({email,password});
    if(error)throw error;
-   // A provider session without a confirmed email does not satisfy Athena's gate.
+   // A provider session without a confirmed email does not satisfy Aneslia's gate.
    if(!data.session||!data.user||!data.user.email_confirmed_at){
     if(data.session)await client.auth.signOut({scope:"local"});
     throw {code:"email_not_confirmed"};
@@ -20,7 +20,7 @@ export function supabaseIdentityAdapter():IdentityPort{
     data:{full_name:fullName},emailRedirectTo:redirectTo
    }});
    if(error)throw error;
-   // Autoconfirm must never silently override Athena's explicit verification policy.
+   // Autoconfirm must never silently override Aneslia's explicit verification policy.
    if(data.session){
     await client.auth.signOut({scope:"local"});
     throw {code:"identity_policy_block"};

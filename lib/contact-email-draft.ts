@@ -19,9 +19,9 @@ export function createInquiryEmailDraft(fields:EmailBriefFields,recipient:string
   "micro-saas":"Phát triển công cụ Micro-SaaS",
   other:"Trao đổi dịch vụ"
  };
- const subject="Yêu cầu tư vấn Athena — "+options[service];
+ const subject="Yêu cầu tư vấn Aneslia — "+options[service];
  const body=[
-  "Xin chào Athena Studio,",
+  "Xin chào Aneslia Studio,",
   "",
   "Họ tên: "+name,
   "Email liên hệ: "+email,

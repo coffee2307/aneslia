@@ -8,7 +8,7 @@ import {GitHubRepositoryPanel} from "@/components/auth/GitHubRepositoryPanel";
 import {LocalSignOut} from "@/components/auth/LocalSignOut";
 
 export const dynamic="force-dynamic";
-export const metadata={title:"Hồ sơ của tôi — Athena Studio",robots:{index:false,follow:false}};
+export const metadata={title:"Hồ sơ của tôi — Aneslia Studio",robots:{index:false,follow:false}};
 function formattedDate(value:Date|string|undefined){
  if(!value)return null;
  const d=new Date(value);
@@ -26,7 +26,7 @@ export default async function Profile(){
  const memberSince=formattedDate(user.createdAt);
  return <div className="athena-profile-page">
   <div className="container athena-profile-wrap">
-   <div className="athena-profile-breadcrumb"><Link href="/">ATHENA STUDIO</Link><span aria-hidden="true">/</span><span>Tài khoản của tôi</span></div>
+   <div className="athena-profile-breadcrumb"><Link href="/">ANESLIA STUDIO</Link><span aria-hidden="true">/</span><span>Tài khoản của tôi</span></div>
    <section className="athena-profile-hero" aria-labelledby="athena-profile-title">
     <div className="athena-profile-hero-top">
      <span className="athena-profile-eyebrow"><span className="athena-profile-led" aria-hidden="true"/> KHÔNG GIAN CÁ NHÂN</span>
@@ -42,7 +42,7 @@ export default async function Profile(){
     </div>
     <div className="athena-profile-hero-bottom">
      <span><span aria-hidden="true">◈</span> Tài khoản cá nhân</span>
-     <span>{memberSince?"Tham gia ngày "+memberSince:"Athena Studio"}</span>
+     <span>{memberSince?"Tham gia ngày "+memberSince:"Aneslia Studio"}</span>
     </div>
    </section>
    <nav className="athena-profile-tabs" aria-label="Mục hồ sơ">
@@ -53,7 +53,7 @@ export default async function Profile(){
     <section className="athena-profile-card" id="personal-information" aria-labelledby="personal-heading">
      <p className="athena-profile-section-number">01 / THÔNG TIN CÁ NHÂN</p>
      <h2 id="personal-heading">Chỉnh sửa hồ sơ<span>.</span></h2>
-     <p className="athena-profile-card-lead">Thông tin này giúp Athena nhận diện bạn khi trao đổi và hỗ trợ.</p>
+     <p className="athena-profile-card-lead">Thông tin này giúp Aneslia nhận diện bạn khi trao đổi và hỗ trợ.</p>
      <ProfileEditor name={user.name}/>
     </section>
     <section className="athena-profile-card athena-profile-card-muted" id="account-security" aria-labelledby="security-heading">
@@ -68,8 +68,8 @@ export default async function Profile(){
       <div className="athena-profile-support-icon" aria-hidden="true"></div>
       <p className="athena-profile-section-number">03 / DỰ ÁN VÀ HỖ TRỢ</p>
       <h2 id="project-heading">Bắt đầu một<br/>dự án mới?</h2>
-      <p>Không gian dự án khách hàng chưa được kích hoạt trên bản thử nghiệm. Bạn vẫn có thể trao đổi trực tiếp với Athena về nhu cầu của mình.</p>
-      <Link href="/contact">Trao đổi với Athena <span aria-hidden="true"></span></Link>
+      <p>Không gian dự án khách hàng chưa được kích hoạt trên bản thử nghiệm. Bạn vẫn có thể trao đổi trực tiếp với Aneslia về nhu cầu của mình.</p>
+      <Link href="/contact">Trao đổi với Aneslia <span aria-hidden="true"></span></Link>
      </section>
    </div>
    <div className="athena-profile-disclaimer"><span aria-hidden="true">●</span> Môi trường thử nghiệm nội bộ · Chưa mở quyền truy cập dự án khách hàng</div>

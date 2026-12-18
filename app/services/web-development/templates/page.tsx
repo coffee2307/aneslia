@@ -4,7 +4,7 @@ import {TemplateGallery} from "@/components/templates/TemplateGallery";
 import {templates,templateIndustries,templateStyles} from "@/lib/templates";
 
 export const metadata={
- title:"Thư viện mẫu website | Athena Studio",
+ title:"Thư viện mẫu website | Aneslia Studio",
  description:"Khám phá các website mẫu tương tác theo ngành nghề, phong cách và trải nghiệm. Xem trước trực tiếp trước khi thiết kế riêng."
 };
 

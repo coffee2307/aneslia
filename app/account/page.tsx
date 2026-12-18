@@ -39,7 +39,7 @@ export default async function Account({searchParams}:Props){
     <form action={signOutEverywhere} className="account-signout-all"><button type="submit" className="auth-signout">Đăng xuất khỏi mọi thiết bị </button></form>
    </section>
    <section className="account-section account-status"><h2>Không gian làm việc</h2>
-    <div className="role-chip">{role==="admin"?"Quản trị viên Athena":role==="client"?"Khách hàng được mời":"Chưa được phân quyền dự án"}</div>
+    <div className="role-chip">{role==="admin"?"Quản trị viên Aneslia":role==="client"?"Khách hàng được mời":"Chưa được phân quyền dự án"}</div>
     <p>Quyền truy cập được kiểm tra từ bảng thành viên, không dựa vào thông tin mà người dùng tự chỉnh sửa.</p>
     {role==="admin"&&<Link href="/admin" className="auth-text-link">Đến bảng điều hành </Link>}
     <div className="account-pending"><span>HỆ THỐNG DỰ ÁN</span><strong>Dự án và hỗ trợ</strong>

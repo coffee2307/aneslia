@@ -79,7 +79,7 @@ function useTemplateLocale(slug:string){
    if(queue.size&&!raf)raf=requestAnimationFrame(flush);
   });
   observer.observe(root,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:[...attrs]});
-  // If Athena changes language in another window, synchronize this preview.
+  // If Aneslia changes language in another window, synchronize this preview.
   const onStorage=(event:StorageEvent)=>{
    if(event.key!==storageKey||!["vi","en"].includes(event.newValue??""))return;
    const next=event.newValue as Locale;

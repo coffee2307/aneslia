@@ -8,12 +8,12 @@ function unmount(){serial++;if(active){active.abort.abort();active.root.remove()
 function catalog(){return request??=(fetch("/api/template-info",{credentials:"same-origin",cache:"no-cache"}).then(r=>{if(!r.ok)throw Error("Template catalog unavailable");return r.json()}).catch(e=>{request=null;throw e}))}
 async function mount(slug){unmount();const token=serial,q=new URLSearchParams(location.search);
 if(!slug||window.self!==window.top||q.get("embed")==="1"||q.get("rec")==="1")return;
-let entry;try{entry=(await catalog())[slug]}catch(e){console.warn("Athena template information:",e);return}if(token!==serial||!entry)return;
+let entry;try{entry=(await catalog())[slug]}catch(e){console.warn("Aneslia template information:",e);return}if(token!==serial||!entry)return;
 const en=q.get("lang")==="en",t=(vi,english)=>en?english:vi,key="athena-demo-info:"+slug;
 const root=document.createElement("aside");root.className="athena-static-info";root.dataset.athenaDemoInfo=slug;root.dataset.athenaNoTranslate="true";root.setAttribute("aria-label",t("Thông tin mẫu","Template information"));
 const shadow=root.attachShadow({mode:"open"});const style=document.createElement("link");style.rel="stylesheet";style.href="/athena-demo-info.css?v=5";shadow.append(style);
 const panel=document.createElement("div");panel.className="asi-panel";panel.id="athena-static-info-panel";
-const head=document.createElement("div");head.className="asi-head";const label=document.createElement("span");label.textContent="ATHENA STUDIO";head.append(label);
+const head=document.createElement("div");head.className="asi-head";const label=document.createElement("span");label.textContent="ANESLIA STUDIO";head.append(label);
 const button=(cls,aria,minus)=>{const b=document.createElement("button");b.type="button";b.className=cls;b.setAttribute("aria-label",aria);b.setAttribute("aria-controls",panel.id);b.innerHTML='<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5M7 10h6"/>'+(minus?"":'<path d="M10 7v6"/>')+'</svg>';return b};
 const close=button("asi-toggle",t("Thu nhỏ thông tin mẫu","Minimize template information"),true);head.append(close);
 const title=document.createElement("h2");title.textContent=entry.title;

@@ -8,7 +8,7 @@ function result(payload:Record<string,unknown>,status:number){
  return NextResponse.json(payload,{status,headers:HEADERS});
 }
 export async function GET(request:NextRequest){
- if(!parseVpsIdentityConfig())return result({ok:false,error:"Athena Identity chưa được kích hoạt."},503);
+ if(!parseVpsIdentityConfig())return result({ok:false,error:"Aneslia Identity chưa được kích hoạt."},503);
  try{
   const {activeVpsAuth}=await import("@/lib/identity/vps/runtime");
   const active=activeVpsAuth();
