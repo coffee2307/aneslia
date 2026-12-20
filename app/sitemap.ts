@@ -1,10 +1,9 @@
 import type {MetadataRoute} from "next";
-import {packageIds} from "@/lib/package-details";
-import {offerings} from "@/lib/offerings";
-import {publicProjects} from "@/data/projects";
-import {siteConfig} from "@/lib/constants";
-import {templates} from "@/lib/templates";
+import {publicSeoPaths} from "@/lib/public-seo-paths";
+import {publicReleaseDecision} from "@/lib/release/public";
+import {canonicalPage} from "@/lib/seo-policy";
 export default function sitemap():MetadataRoute.Sitemap {
- const paths=["/","/services",...offerings.map(x=>"/services/"+x.slug),"/services/web-development/templates",...templates.map(x=>"/templates/"+x.slug),"/projects",...publicProjects.map(x=>"/projects/"+x.slug),"/products","/products/sitepulse","/about","/process","/pricing",...packageIds.map(id=>"/pricing/"+id),"/start","/contact","/legal","/legal/privacy","/legal/terms","/legal/cookies","/legal/service-policy"];
- return paths.map(path=>({url:new URL(path,siteConfig.url).toString(),changeFrequency:"monthly",priority:path==="/"?1:path==="/projects"||path==="/services"?.8:.5}));
+ const gate=publicReleaseDecision();
+ if(!gate.approved||!gate.origin)return [];
+ return publicSeoPaths.flatMap(path=>{const url=canonicalPage(gate.origin,path,publicSeoPaths);return url?[{url}]:[]});
 }
