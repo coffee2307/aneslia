@@ -3,7 +3,8 @@ import Link from "next/link";
 import {PortfolioDirectory} from "@/components/portfolio/PortfolioDirectory";
 import {publicProjects} from "@/data/projects";
 
-export const metadata={title:"Dự án đã xây dựng | Aneslia Studio",description:"Khám phá PHAM, ECONITH và Digital Creators: các dự án do người sáng lập Aneslia Studio phát triển. Hình ảnh công khai và hồ sơ từng dự án."};
+import {createMetadata} from "@/lib/metadata";
+export const metadata=createMetadata("Dự án đã xây dựng","Khám phá PHAM, ECONITH và Digital Creators: các dự án do người sáng lập Aneslia Studio phát triển. Hình ảnh công khai và hồ sơ từng dự án.","/projects");
 
 export default function ProjectsPage(){
  return <div className="ae-projects dna-work-page athena-projects-refined">

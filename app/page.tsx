@@ -10,6 +10,7 @@ import {PackageOffer} from "@/components/home/PackageValue";
 import {HomeHeroAmount} from "@/components/home/HomeHeroAmount";
 import Link from "next/link";
 import {createMetadata} from "@/lib/metadata";
+import {BrandSchema} from "@/components/seo/BrandSchema";
 
 export const metadata=createMetadata(
  undefined,
@@ -25,6 +26,7 @@ const steps=[
 
 export default function HomePage(){
  return <>
+  <BrandSchema/>
   <section className="dna-home-hero" aria-labelledby="hero-title">
    <div className="container dna-home-hero-grid">
     <div className="dna-home-hero-copy">
@@ -79,5 +81,5 @@ export default function HomePage(){
    <Link href="/start" className="pill-link pill-light">Gửi yêu cầu làm website</Link>
 
   </div></section>
- </>;
+ <section className="container" style={{paddingBlock:"2rem"}}><h2>Công cụ website</h2><Link href="/tools/seo">Kiểm tra HTML và tạo metadata SEO</Link></section></>;
 }

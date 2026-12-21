@@ -3,10 +3,11 @@ import Link from "next/link";
 import {TemplateGallery} from "@/components/templates/TemplateGallery";
 import {templates,templateIndustries,templateStyles} from "@/lib/templates";
 
-export const metadata={
- title:"Thư viện mẫu website | Aneslia Studio",
- description:"Khám phá các website mẫu tương tác theo ngành nghề, phong cách và trải nghiệm. Xem trước trực tiếp trước khi thiết kế riêng."
-};
+import {createMetadata} from "@/lib/metadata";
+export const metadata=createMetadata(
+ "Thư viện mẫu website",
+ "Khám phá các website mẫu tương tác theo ngành nghề, phong cách và trải nghiệm. Xem trước trực tiếp trước khi thiết kế riêng.",
+ "/services/web-development/templates");
 
 export default function TemplatesPage(){
  return <div className="templates-page dna-library-page library-redesign-v20">
