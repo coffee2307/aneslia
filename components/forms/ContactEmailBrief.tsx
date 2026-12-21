@@ -41,7 +41,7 @@ export function ContactEmailBrief({template,defaultService=""}:{template?:Pick<T
  return <div className="athena-email-brief">
   <div className="athena-email-brief-heading">
    <span>SOẠN NỘI DUNG CỤ THỂ</span>
-   <p>Bạn có thể chuẩn bị thư ngay tại đây. Athena không nhận hoặc lưu dữ liệu từ biểu mẫu này.</p>
+   <p>Bạn có thể chuẩn bị thư ngay tại đây. Aneslia không nhận hoặc lưu dữ liệu từ biểu mẫu này.</p>
   </div>
   <form className="inquiry-form athena-email-brief-form" onSubmit={prepare} onChange={()=>{setDraft(null);setCopied(false);setError("");}}>
    <div className="field-pair">

@@ -6,7 +6,7 @@ export const runtime="nodejs";
 export const dynamic="force-dynamic";
 const HEADERS={"Cache-Control":"no-store","X-Content-Type-Options":"nosniff"};
 function unavailable(){
- return NextResponse.json({ok:false,error:"Athena Identity chưa được kích hoạt."},
+ return NextResponse.json({ok:false,error:"Aneslia Identity chưa được kích hoạt."},
   {status:503,headers:HEADERS});
 }
 function denied(status:number){

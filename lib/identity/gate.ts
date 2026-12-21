@@ -1,5 +1,5 @@
 /**
- * Standalone Athena identity: no Supabase Auth and no frontend provider secrets.
+ * Standalone Aneslia identity: no Supabase Auth and no frontend provider secrets.
  * Phase 8C.2 is LOCAL-ONLY. Production explicitly fails closed until persistent
  * database/host migrations, security tests and owner approval are complete.
  */

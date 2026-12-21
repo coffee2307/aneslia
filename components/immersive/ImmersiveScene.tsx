@@ -11,7 +11,7 @@ const fragmentSource="#version 300 es\nprecision highp float;\nprecision highp i
 function compile(gl:WebGL2RenderingContext,kind:number,source:string){
  const s=gl.createShader(kind);if(!s)return null;
  gl.shaderSource(s,source);gl.compileShader(s);
- if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){console.warn("Athena shader",gl.getShaderInfoLog(s));gl.deleteShader(s);return null;}
+ if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){console.warn("Aneslia shader",gl.getShaderInfoLog(s));gl.deleteShader(s);return null;}
  return s;
 }
 function link(gl:WebGL2RenderingContext){
@@ -20,7 +20,7 @@ function link(gl:WebGL2RenderingContext){
  const p=gl.createProgram();if(!p){gl.deleteShader(a);gl.deleteShader(b);return null;}
  gl.attachShader(p,a);gl.attachShader(p,b);gl.linkProgram(p);
  gl.detachShader(p,a);gl.detachShader(p,b);gl.deleteShader(a);gl.deleteShader(b);
- if(!gl.getProgramParameter(p,gl.LINK_STATUS)){console.warn("Athena program",gl.getProgramInfoLog(p));gl.deleteProgram(p);return null;}
+ if(!gl.getProgramParameter(p,gl.LINK_STATUS)){console.warn("Aneslia program",gl.getProgramInfoLog(p));gl.deleteProgram(p);return null;}
  return p;
 }
 export function ImmersiveScene({slug,preset,enabled=true,scrollRootId,onRequestFallback}:{

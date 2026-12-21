@@ -13,7 +13,7 @@ import {createMetadata} from "@/lib/metadata";
 
 export const metadata=createMetadata(
  undefined,
- "Athena Studio giúp doanh nghiệp thiết kế website, cải thiện website hiện có và tích hợp AI vào công việc. Xem vấn đề chúng tôi hỗ trợ, phạm vi bàn giao và cách gửi yêu cầu.",
+ "Aneslia Studio giúp doanh nghiệp thiết kế website, cải thiện website hiện có và tích hợp AI vào công việc. Xem vấn đề chúng tôi hỗ trợ, phạm vi bàn giao và cách gửi yêu cầu.",
  "/"
 );
 
@@ -46,7 +46,7 @@ export default function HomePage(){
   <HomeTemplateShowcase/>
   <section id="giai-phap" className="dna-home-services" aria-labelledby="solutions-title">
    <div className="container">
-    <div className="dna-section-intro"><h2 id="solutions-title">Dịch vụ Athena</h2></div>
+    <div className="dna-section-intro"><h2 id="solutions-title">Dịch vụ Aneslia</h2></div>
     <AthenaServiceShowcase/>
 
    </div>
@@ -63,11 +63,11 @@ export default function HomePage(){
    </div>
   </div></section>
 
-  <section className="dna-product-lab" aria-label="Phòng nghiên cứu sản phẩm Athena">
+  <section className="dna-product-lab" aria-label="Phòng nghiên cứu sản phẩm Aneslia">
    <div className="container athena-lab-inline">
 
     <div><h2>Phòng nghiên cứu sản phẩm</h2>
-     <p>Product Lab là nơi Athena thử nghiệm công cụ số của riêng mình. SitePulse là nguyên mẫu hỗ trợ theo dõi website; chưa mở bán hoặc cung cấp dịch vụ giám sát tự động.</p>
+     <p>Product Lab là nơi Aneslia thử nghiệm công cụ số của riêng mình. SitePulse là nguyên mẫu hỗ trợ theo dõi website; chưa mở bán hoặc cung cấp dịch vụ giám sát tự động.</p>
     </div>
     <Link href="/products" className="dna-button dna-button-quiet">Khám phá phòng nghiên cứu</Link>
    </div>

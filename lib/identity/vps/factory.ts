@@ -17,7 +17,7 @@ export type VpsIdentityRuntime={
  */
 export function createVpsIdentityAuth(config:VpsIdentityRuntime){
  return betterAuth({
-  appName:"Athena Studio",
+  appName:"Aneslia Studio",
   baseURL:config.origin,
   basePath:"/api/identity",
   secret:config.secret,

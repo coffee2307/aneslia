@@ -54,7 +54,7 @@ export function ContactForm({configured,siteKey}:Props){
    <ProjectBriefFields/>
    <label>Vấn đề cần giải quyết <span>*</span><textarea name="message" required rows={5} minLength={20} maxLength={4000} placeholder="Website/quy trình hiện tại đang gặp vấn đề gì? Bạn muốn cải thiện điều gì?"/></label>
    <div className="trap-field" aria-hidden="true"><label>Trang web<input name="website" tabIndex={-1} autoComplete="off"/></label></div>
-   <label className="privacy-consent"><input type="checkbox" name="consent" required value="yes"/><span>Tôi đồng ý để Athena sử dụng thông tin này nhằm phản hồi yêu cầu. Xem <Link href="/legal/privacy" target="_blank" rel="noopener noreferrer">thông tin quyền riêng tư</Link>.</span></label>
+   <label className="privacy-consent"><input type="checkbox" name="consent" required value="yes"/><span>Tôi đồng ý để Aneslia sử dụng thông tin này nhằm phản hồi yêu cầu. Xem <Link href="/legal/privacy" target="_blank" rel="noopener noreferrer">thông tin quyền riêng tư</Link>.</span></label>
    <TurnstileField siteKey={siteKey} onToken={updateCaptcha}/>
    <button className="pill-link pill-dark form-submit" type="submit" disabled={status==="sending"||!captcha}>{status==="sending"?"Đang ghi nhận…":"Gửi yêu cầu"} <Icon name="arrow-right" size={18}/></button>
    {message&&<div className={status==="error"?"form-status form-error":"form-status"} role={status==="error"?"alert":"status"}><p>{message}</p>{reference&&<p>Mã tham chiếu: <strong>{reference}</strong></p>}</div>}

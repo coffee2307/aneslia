@@ -4,7 +4,7 @@ import {createMetadata} from "@/lib/metadata";
 
 export const metadata=createMetadata(
  "Quy trình làm việc",
- "Quy trình hợp tác với Athena Studio: tiếp nhận yêu cầu, khảo sát, thống nhất phạm vi, triển khai, kiểm thử, bàn giao và hỗ trợ sau bàn giao.",
+ "Quy trình hợp tác với Aneslia Studio: tiếp nhận yêu cầu, khảo sát, thống nhất phạm vi, triển khai, kiểm thử, bàn giao và hỗ trợ sau bàn giao.",
  "/process"
 );
 const stages=[
@@ -16,11 +16,11 @@ const stages=[
  {n:"06",title:"Bàn giao và hỗ trợ",description:"Bàn giao tài sản và tài khoản theo quyền sở hữu đã thống nhất; cung cấp hướng dẫn sử dụng và phạm vi hỗ trợ sau bàn giao.",deliverable:"Tài khoản/quyền truy cập, tài liệu bàn giao và hướng dẫn.",customer:"Xác nhận việc tiếp nhận và đầu mối vận hành.",studio:"Bàn giao đầy đủ trước khi nhận phí triển khai; hỗ trợ theo thỏa thuận."}
 ];
 const faqs=[
- ["Tôi chưa biết chọn dịch vụ nào?","Bạn có thể gửi tình trạng hiện tại và mục tiêu. Athena sẽ trao đổi xem nên làm website mới, nâng cấp website cũ hay chỉ cải thiện một bước trong quy trình."],
+ ["Tôi chưa biết chọn dịch vụ nào?","Bạn có thể gửi tình trạng hiện tại và mục tiêu. Aneslia sẽ trao đổi xem nên làm website mới, nâng cấp website cũ hay chỉ cải thiện một bước trong quy trình."],
  ["Có cần chuẩn bị tài liệu kỹ thuật không?","Không. Một mô tả ngắn về vấn đề, URL website (nếu có), thời hạn mong muốn và ngân sách dự kiến là đủ để bắt đầu trao đổi."],
- ["Bao lâu có báo giá và khi nào triển khai?","Thời gian phụ thuộc độ rõ của yêu cầu và mức độ khảo sát cần thiết. Athena chỉ xác nhận thời hạn sau khi đã trao đổi phạm vi, không công bố thời gian cố định khi chưa có cơ sở."],
+ ["Bao lâu có báo giá và khi nào triển khai?","Thời gian phụ thuộc độ rõ của yêu cầu và mức độ khảo sát cần thiết. Aneslia chỉ xác nhận thời hạn sau khi đã trao đổi phạm vi, không công bố thời gian cố định khi chưa có cơ sở."],
  ["Tôi có được quản lý website sau bàn giao không?","Quyền quản trị, tài liệu, tài khoản hosting/domain và quyền sở hữu mã nguồn hoặc thiết kế phải được ghi rõ trong thỏa thuận trước triển khai."],
- ["Athena có bảo trì sau khi hoàn thành không?","Có thể trao đổi gói bảo trì hoặc hỗ trợ sau bàn giao. Thời hạn, nội dung hỗ trợ và chi phí phụ thuộc từng thỏa thuận; không ngầm bao gồm mọi yêu cầu tương lai."],
+ ["Aneslia có bảo trì sau khi hoàn thành không?","Có thể trao đổi gói bảo trì hoặc hỗ trợ sau bàn giao. Thời hạn, nội dung hỗ trợ và chi phí phụ thuộc từng thỏa thuận; không ngầm bao gồm mọi yêu cầu tương lai."],
  ["Tôi cần bảo mật dữ liệu dự án?","Không gửi mật khẩu hoặc khóa API qua biểu mẫu. Các cách chia sẻ thông tin, quyền truy cập giới hạn, NDA (nếu cần) và lưu trữ chỉ triển khai sau khi được hai bên đồng ý."],
 ];
 export default function WorkflowPage(){
@@ -29,7 +29,7 @@ export default function WorkflowPage(){
    <div className="dna04-process-intro-grid"><div><h1>Quy trình làm website</h1></div><div className="dna04-process-intro-aside"><p>Sáu bước từ tư vấn đến bàn giao. Mỗi bước ghi rõ việc cần làm và kết quả bạn nhận được.</p></div></div>
   </div></section>
   <section id="journey" className="dna04-process-journey"><div className="container"><ProcessBlueprint stages={stages}/></div></section>
-  <section className="dna04-process-commercial"><div className="container"><div><h2>Chi phí và thanh toán</h2><p>Mỗi báo giá dựa trên phạm vi, mức độ phức tạp, tích hợp, nội dung, tiêu chí nghiệm thu và phương án hỗ trợ. Không tự phát sinh công việc có phí khi chưa được xác nhận. Không đặt cọc phí dịch vụ Athena; thanh toán sau nghiệm thu và bàn giao. Phí định kỳ thanh toán sau khi hoàn thành kỳ dịch vụ.</p><Link href="/pricing">Cách Athena xây dựng báo giá <svg className="athena-arrow-icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{display:"inline-block",verticalAlign:"-.16em",flexShrink:0}}><path d="M5 12h14m-6-6 6 6-6 6"/></svg></Link></div></div></section>
+  <section className="dna04-process-commercial"><div className="container"><div><h2>Chi phí và thanh toán</h2><p>Mỗi báo giá dựa trên phạm vi, mức độ phức tạp, tích hợp, nội dung, tiêu chí nghiệm thu và phương án hỗ trợ. Không tự phát sinh công việc có phí khi chưa được xác nhận. Không đặt cọc phí dịch vụ Aneslia; thanh toán sau nghiệm thu và bàn giao. Phí định kỳ thanh toán sau khi hoàn thành kỳ dịch vụ.</p><Link href="/pricing">Cách Aneslia xây dựng báo giá <svg className="athena-arrow-icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{display:"inline-block",verticalAlign:"-.16em",flexShrink:0}}><path d="M5 12h14m-6-6 6 6-6 6"/></svg></Link></div></div></section>
   <section className="dna04-process-questions"><div className="container"><div className="dna04-section-heading"><h2>Câu hỏi thường gặp</h2></div><div className="dna04-process-accordion">{faqs.map(([q,a])=><details key={q}><summary>{q}<b aria-hidden="true">+</b></summary><p>{a}</p></details>)}</div></div></section>
   <section className="dna04-process-ending"><div className="container"><h2>Gửi yêu cầu làm website</h2><Link href="/contact">Bắt đầu bằng cuộc trao đổi <svg className="athena-arrow-icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{display:"inline-block",verticalAlign:"-.16em",flexShrink:0}}><path d="M5 12h14m-6-6 6 6-6 6"/></svg></Link></div></section>
  </main>;

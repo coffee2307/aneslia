@@ -5,7 +5,7 @@ import {createMetadata} from "@/lib/metadata";
 
 export const metadata=createMetadata(
  "Sản phẩm số đang nghiên cứu",
- "Khám phá SitePulse và các sản phẩm số Athena đang nghiên cứu. Thông tin rõ ràng về tiến độ, phạm vi và điều chưa được triển khai.",
+ "Khám phá SitePulse và các sản phẩm số Aneslia đang nghiên cứu. Thông tin rõ ràng về tiến độ, phạm vi và điều chưa được triển khai.",
  "/products"
 );
 const capabilities=[
@@ -20,7 +20,7 @@ export default function ProductsPage(){
     <div className="athena-product-breadcrumb"><Link href="/">Trang chủ</Link><span aria-hidden="true">/</span><span>Sản phẩm</span></div>
     <div className="athena-products-heading">
      <div><h1 id="products-heading">Product Lab.<br/><span>Phòng nghiên cứu sản phẩm.</span></h1></div>
-     <div className="athena-products-intro-aside"><p>Nơi Athena biến vấn đề thực tế của doanh nghiệp thành ý tưởng, nguyên mẫu và thử nghiệm công cụ số. Đây không phải danh mục dịch vụ đã mở bán.</p></div>
+     <div className="athena-products-intro-aside"><p>Nơi Aneslia biến vấn đề thực tế của doanh nghiệp thành ý tưởng, nguyên mẫu và thử nghiệm công cụ số. Đây không phải danh mục dịch vụ đã mở bán.</p></div>
     </div>
    </div>
   </section>
@@ -54,6 +54,6 @@ export default function ProductsPage(){
    </div>
   </section>
 
-  <section className="athena-products-next"><div className="container athena-products-next-inner"><div><h2>Một vấn đề thực tế<br/>đáng để giải quyết?</h2><p>SitePulse chưa mở đăng ký công khai hoặc thu phí. Nếu website của bạn cần được theo dõi và kiểm tra có hệ thống, hãy chia sẻ vấn đề để Athena cân nhắc hướng phát triển phù hợp.</p></div><Link href="/contact" className="athena-product-primary">Trao đổi ý tưởng sản phẩm <Icon name="arrow-right" size={18}/></Link></div></section>
+  <section className="athena-products-next"><div className="container athena-products-next-inner"><div><h2>Một vấn đề thực tế<br/>đáng để giải quyết?</h2><p>SitePulse chưa mở đăng ký công khai hoặc thu phí. Nếu website của bạn cần được theo dõi và kiểm tra có hệ thống, hãy chia sẻ vấn đề để Aneslia cân nhắc hướng phát triển phù hợp.</p></div><Link href="/contact" className="athena-product-primary">Trao đổi ý tưởng sản phẩm <Icon name="arrow-right" size={18}/></Link></div></section>
  </div>;
 }

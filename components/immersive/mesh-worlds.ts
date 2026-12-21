@@ -1,5 +1,5 @@
 /**
- * Original low-poly, material-colored triangle meshes for Athena's demo worlds.
+ * Original low-poly, material-colored triangle meshes for Aneslia's demo worlds.
  * Built once per WebGL context; no SDF ray marching or external 3D assets.
  * Coordinates: X horizontal, Y up, Z depth. Vehicle front faces +X.
  */

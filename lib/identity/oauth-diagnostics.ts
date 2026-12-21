@@ -13,7 +13,7 @@ const errors:Record<string,string>={
  email_not_verified:"Email tài khoản GitHub/Google chưa được nhà cung cấp xác minh.",
  "email_doesn't_match":"Email nhận được từ nhà cung cấp không trùng email dự kiến.",
  unable_to_get_user_info:"Không lấy được hồ sơ tài khoản từ GitHub/Google.",
- unable_to_link_account:"Tài khoản hiện tại chưa được liên kết với nhà cung cấp này. Athena không tự động ghép danh tính vì lý do bảo mật.",
+ unable_to_link_account:"Tài khoản hiện tại chưa được liên kết với nhà cung cấp này. Aneslia không tự động ghép danh tính vì lý do bảo mật.",
  account_not_linked:"Email đã thuộc một tài khoản dùng phương thức khác. Đăng nhập bằng phương thức ban đầu; chưa hỗ trợ liên kết tự động.",
  account_already_linked_to_different_user:"Tài khoản GitHub đã được liên kết với người dùng khác.",
  unable_to_create_user:"Chưa tạo được hồ sơ người dùng trên máy chủ; cần kiểm tra database và schema.",

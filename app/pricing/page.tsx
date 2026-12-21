@@ -8,7 +8,7 @@ import {aiOperationNote} from "@/lib/website-packages";
 import {WebsiteAddons} from "@/components/home/WebsiteAddons";
 import {PricingSections} from "@/components/home/PricingSections";
 
-export const metadata=createMetadata("Báo giá dịch vụ","Cách Athena Studio xác định phạm vi và báo giá website, bảo trì và AI; các yếu tố ảnh hưởng chi phí, hạng mục bàn giao và cách gửi yêu cầu.","/pricing");
+export const metadata=createMetadata("Báo giá dịch vụ","Cách Aneslia Studio xác định phạm vi và báo giá website, bảo trì và AI; các yếu tố ảnh hưởng chi phí, hạng mục bàn giao và cách gửi yêu cầu.","/pricing");
 const groups=[
  {name:"Thiết kế website",need:"Mục đích website, số trang/mẫu trang, nội dung, mức tùy biến, đa ngôn ngữ và các tích hợp bán hàng hoặc liên hệ.",scope:"Thiết kế/triển khai giao diện, responsive, quản trị nội dung và những chức năng được ghi trong báo giá."},
  {name:"Chăm sóc website",need:"Nền tảng hiện tại, số trang, mức lỗi, quyền truy cập, mục tiêu kiểm tra và nâng cấp.",scope:"Bảo trì, sửa lỗi hoặc phát triển tính năng mới theo phạm vi từng đợt."},

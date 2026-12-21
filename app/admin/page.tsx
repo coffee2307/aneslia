@@ -6,7 +6,7 @@ import {requireOperations} from "@/lib/operations/access";
 import {OperationsShell,ErrorState,EmptyState,SectionTitle,StatusPill} from "@/components/dashboard/OperationsShell";
 import {projectStatus,ticketStatus,formatDate} from "@/lib/operations/models";
 export const dynamic="force-dynamic";
-export const metadata={...createMetadata("Bảng điều hành Athena"),robots:{index:false,follow:false}};
+export const metadata={...createMetadata("Bảng điều hành Aneslia"),robots:{index:false,follow:false}};
 type Props={searchParams:Promise<{notice?:string}>};
 export default async function AdminDashboard({searchParams}:Props){
  await requireAdmin();requireOperations();const db=await serverAuthClient(),{notice}=await searchParams;

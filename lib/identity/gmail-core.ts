@@ -13,24 +13,24 @@ export function gmailOtpTransport(settings:GmailSecrets,http:typeof fetch=fetch)
    if(!safeEmail(email)||!safeEmail(settings.sender)||!/^\d{6}$/.test(otp))
     throw new Error("ATHENA_MAIL_INVALID_INPUT");
    const labels:Record<OtpPurpose,string>={
-    "sign-in":"Mã đăng nhập Athena","email-verification":"Xác minh email Athena",
-    "forget-password":"Khôi phục tài khoản Athena","change-email":"Xác minh đổi email Athena"
+    "sign-in":"Mã đăng nhập Aneslia","email-verification":"Xác minh email Aneslia",
+    "forget-password":"Khôi phục tài khoản Aneslia","change-email":"Xác minh đổi email Aneslia"
    };
    const title=labels[purpose],plain=title+"\n\nMã của bạn: "+otp+
     "\n\nMã có thời hạn 5 phút. Không cung cấp mã cho người khác. Nếu không yêu cầu, hãy bỏ qua email.";
    const html='<!doctype html><html lang="vi"><head><meta charset="utf-8"></head>'+
     '<body style="font-family:Arial,sans-serif;background:#f7f7f5;padding:32px">'+
     '<main style="max-width:540px;margin:auto;background:white;padding:34px;border:1px solid #ddd">'+
-    '<p style="font-size:11px;letter-spacing:.16em">ATHENA STUDIO / BẢO MẬT</p>'+
+    '<p style="font-size:11px;letter-spacing:.16em">ANESLIA STUDIO / BẢO MẬT</p>'+
     '<h1 style="font-size:26px;line-height:1.4">'+title+'</h1>'+
-    '<p style="font-size:14px">Nhập mã sau để tiếp tục thao tác trong Athena Studio:</p>'+
+    '<p style="font-size:14px">Nhập mã sau để tiếp tục thao tác trong Aneslia Studio:</p>'+
     '<p style="font-size:32px;font-weight:700;letter-spacing:.18em">'+otp+'</p>'+
-    '<p style="font-size:12px;color:#555;line-height:1.8">Mã hết hạn sau 5 phút. Nếu không yêu cầu, hãy bỏ qua email. Athena không yêu cầu chia sẻ mã qua tin nhắn.</p>'+
+    '<p style="font-size:12px;color:#555;line-height:1.8">Mã hết hạn sau 5 phút. Nếu không yêu cầu, hãy bỏ qua email. Aneslia không yêu cầu chia sẻ mã qua tin nhắn.</p>'+
     '</main></body></html>';
    const boundary="athena-otp-"+crypto.randomUUID();
    const subject="=?UTF-8?B?"+encode64(title)+"?=";
    const mime=[
-    "From: Athena Studio <"+settings.sender+">","To: <"+email+">","Subject: "+subject,
+    "From: Aneslia Studio <"+settings.sender+">","To: <"+email+">","Subject: "+subject,
     "MIME-Version: 1.0","Content-Type: multipart/alternative; boundary=\""+boundary+"\"","","--"+boundary,
     "Content-Type: text/plain; charset=UTF-8","Content-Transfer-Encoding: base64","",encode64(plain),"--"+boundary,
     "Content-Type: text/html; charset=UTF-8","Content-Transfer-Encoding: base64","",encode64(html),

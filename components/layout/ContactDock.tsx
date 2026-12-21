@@ -85,7 +85,7 @@ export function ContactDock(){
    <div className="agency-contact-shortcuts" data-contact-attention={attention?"true":undefined}>
     {channels.filter(c=>c.id!=="email").map(c=><a key={c.id} href={c.href}
       className={"agency-contact-action agency-contact-action-"+c.id}
-      aria-label={c.id==="phone"?"Gọi điện trực tiếp cho Athena":"Mở "+c.label+" với số liên hệ Athena"}
+      aria-label={c.id==="phone"?"Gọi điện trực tiếp cho Aneslia":"Mở "+c.label+" với số liên hệ Aneslia"}
       target={c.id==="phone"?undefined:"_blank"} rel={c.id==="phone"?undefined:"noopener noreferrer"}
       onClick={e=>openChannel(e,c.id)}>
      {c.icon?<Image src={c.icon} width={31} height={31} alt="" aria-hidden="true"/>:<Icon name="phone" size={22}/>}
@@ -102,7 +102,7 @@ export function ContactDock(){
      {channels.map(c=><button key={c.id} type="button" className={active===c.id?"is-active":""}
        onClick={()=>{setCopied(false);setActive(c.id);}} aria-pressed={active===c.id}>{c.label}</button>)}
     </div>
-    <h2 id="athena-contact-title">{active==="email"?"Soạn yêu cầu tư vấn":active==="phone"?"Gọi Athena trực tiếp":"Liên hệ qua "+choice.label}</h2>
+    <h2 id="athena-contact-title">{active==="email"?"Soạn yêu cầu tư vấn":active==="phone"?"Gọi Aneslia trực tiếp":"Liên hệ qua "+choice.label}</h2>
     {active==="email"?<>
      <p>Chọn Gmail hoặc Outlook để mở thư đã điền sẵn nội dung. Bạn có thể chỉnh sửa trước khi gửi.</p>
      <div className="athena-email-address">coffee2307@gmail.com</div>

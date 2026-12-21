@@ -13,5 +13,5 @@ export function MotionIntro(){
   Promise.allSettled(tasks).then(()=>{if(alive){window.clearTimeout(timeout);finish()}});
   return()=>{alive=false;window.clearTimeout(timeout)};
  },[]);
- return shown?<div className="ath-intro" aria-hidden="true"><Image src="/branding/logo-symbol-black.svg" alt="" width={38} height={38}/><span>ATHENA STUDIO</span><div><i style={{transform:"scaleX("+progress/100+")"}}/></div><small>{progress}%</small></div>:null
+ return shown?<div className="ath-intro" aria-hidden="true"><Image src="/branding/logo-symbol-black.svg" alt="" width={38} height={38}/><span>ANESLIA STUDIO</span><div><i style={{transform:"scaleX("+progress/100+")"}}/></div><small>{progress}%</small></div>:null
 }

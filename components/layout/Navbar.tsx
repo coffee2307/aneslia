@@ -71,9 +71,9 @@ export function Navbar(){
    <div className="agency-topline-contacts"><a href={contactChannels.phone}><Icon name="phone" size={13}/>{siteConfig.phone}</a><a href={contactChannels.email}><Icon name="mail" size={13}/>{siteConfig.email}</a></div>
   </div></div>
   <div className="container agency-nav-shell">
-   <Link href="/" className="brand-lockup" aria-label="Athena Studio — Trang chủ">
+   <Link href="/" className="brand-lockup" aria-label="Aneslia Studio — Trang chủ">
     <span className="brand-symbol"><AthenaBrandMark/></span>
-    <span className="brand-wordmark">ATHENA{" "}<span>STUDIO</span></span>
+    <span className="brand-wordmark">ANESLIA{" "}<span>STUDIO</span></span>
    </Link>
    <nav className="agency-desktop-nav" aria-label="Điều hướng chính">
     <details className="agency-service-menu" ref={desktopServices}>
@@ -99,7 +99,7 @@ export function Navbar(){
   <nav ref={panel} id="athena-mobile-menu" aria-label="Điều hướng trên điện thoại"
    className={open?"agency-mobile-panel is-open":"agency-mobile-panel"} inert={!open} onClick={event=>{if((event.target as HTMLElement).closest("a"))setOpen(false);}}>
    <div className="agency-mobile-scroll">
-    <div className="agency-mobile-menu-heading"><span>KHÁM PHÁ ATHENA</span></div>
+    <div className="agency-mobile-menu-heading"><span>KHÁM PHÁ ANESLIA</span></div>
     <p className="agency-mobile-section-label">ĐIỀU HƯỚNG</p>
     <div className="agency-mobile-main-links">
      <Link href="/services" className="agency-mobile-primary"><span>Dịch vụ</span><Icon name="arrow-right" size={19}/></Link>
