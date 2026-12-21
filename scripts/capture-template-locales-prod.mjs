@@ -84,6 +84,9 @@ async function processNext(){
     // A rendered 3D figure is mandatory in the cover: wait for Meshopt + WebGL,
     // not just DOM hydration. Never publish a screenshot of the loading state.
     await page.locator('[data-active-model="pose-floor"][data-model-state="ready"]').waitFor({timeout:45000});
+    await page.locator('[data-fashion-editorial][data-entered="true"]').waitFor({timeout:65000});
+    await page.locator('[data-fashion-globe="ready"]').waitFor({timeout:20000});
+    await page.locator("[data-fashion-3d-hero]").scrollIntoViewIfNeeded();
     await page.waitForFunction(()=>{
      const canvas=document.querySelector("[data-fashion-3d-hero] canvas");
      return canvas instanceof HTMLCanvasElement&&canvas.width>100&&canvas.height>100;

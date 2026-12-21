@@ -8,7 +8,7 @@ import "./GeistLocal.module.css";
 import s from "./FormaFrame.module.css";
 type Section="home"|"work"|"services"|"about"|"contact"|"detail";
 const nav=[["Projects","/work"],["Services","/services"],["Studio","/about"]] as const;
-function Logo(){return <span className={s.brand} data-forma-brand data-template-no-translate>FORMA</span>}
+function Logo(){return <span className={s.brand} data-forma-brand data-template-no-translate>{site.brand}</span>}
 export function Site({section="home",itemIndex=1,basePath="/template-demos/architecture-studio",assetBase="/sovereign/architecture-studio"}:{section?:Section;itemIndex?:number;basePath?:string;assetBase?:string;embedded?:boolean}){
  const [open,setOpen]=useState(false);
  const opener=useRef<HTMLButtonElement>(null),close=useRef<HTMLButtonElement>(null),drawer=useRef<HTMLElement>(null);

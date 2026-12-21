@@ -30,9 +30,11 @@ test("Auto Showroom owns its full site renderer and cinematic controls",()=>{
  const own=load("templates/auto-showroom/src/components/Site.tsx");
  assert.doesNotMatch(route,/LegacyWorldSiteAdapter/);
  assert.match(implementation,/AutoShowroomSite/);
- assert.match(own,/CinematicExperience/);
- assert.match(own,/AutoShowroomSubpages/);
- assert.match(own,/BlackVelocityMotion/);
+ assert.match(own,/location.replace/);
+ const hosted=load("public/immersive/velar/app.js");
+ assert.match(hosted,/setupInlineModel/);assert.match(hosted,/waitForModel/);assert.match(hosted,/data-step/);
+ const section=load("app/template-demos/[slug]/[section]/page.tsx");
+ assert.match(section,/section==="model-frame"\)return <VelarInlineModel\/>/);
  assert.doesNotMatch(own,/@\/components\/templates\//);
 });
 test("P0/P1 structural audit reports existing design debt without falsely claiming 21 designs",()=>{

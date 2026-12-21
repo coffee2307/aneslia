@@ -7,6 +7,7 @@ import {spawnSync} from "node:child_process";
 import {createHash} from "node:crypto";
 const root=resolve(import.meta.dirname,"..");
 const slugs=JSON.parse(readFileSync(join(root,"data/templates.json"),"utf8")).map(x=>x.slug);
+import {staticTemplates,verifyStaticTemplate} from "../scripts/static-template-contract.mjs";
 const migrated=slugs.filter(x=>x!=="digital-creators"&&x!=="auto-showroom");
 const read=path=>readFileSync(join(root,path),"utf8");
 test("All migrated Next.js website exports own scoped visual components and editable brand identities",()=>{
@@ -17,6 +18,7 @@ test("All migrated Next.js website exports own scoped visual components and edit
   const body=read(path+"components/Site.tsx");
   const config=JSON.parse(read(path+"data/site.json"));
   assert.ok(config.brand&&config.brand.length>=2,slug+" must have a real design-identity default");
+  if(staticTemplates[slug]){verifyStaticTemplate(root,slug);digests.push(createHash("sha256").update(body).digest("hex"));continue;}
   assert.match(body,/site\.brand/,slug+" must display the configured brand");
   assert.doesNotMatch(body,/from\s+["']@\/components\/templates\/(?:WorldSite|WorldExperiencePages|WorldMotion)["']/,slug+" must not reuse Athena shared UI");
   const css=body.match(/import\s+\w+\s+from\s+["']\.\/([^"']+\.module\.css)["']/)?.[1];

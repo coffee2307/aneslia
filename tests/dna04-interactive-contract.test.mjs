@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync,existsSync,readdirSync} from "node:fs";
+import {staticTemplates,verifyStaticTemplate} from "../scripts/static-template-contract.mjs";
 const read=path=>readFileSync(path,"utf8");
 const list=JSON.parse(read("data/templates.json"));
 const slugs=list.map(x=>x.slug);
@@ -19,6 +20,7 @@ test("About presents studio services, direction and values, separate from Proces
 });
 test("all independent templates keep stable panels without cursor-driven tilt",()=>{
  for(const slug of slugs.filter(x=>x!=="digital-creators"&&x!=="auto-showroom")){
+  if(staticTemplates[slug]){verifyStaticTemplate(process.cwd(),slug);continue;}
   const base="templates/"+slug+"/src/components/";
   const site=read(base+"Site.tsx");
   const imported=site.match(/import\s+\w+\s+from\s+["\u0027]\.\/([^"\u0027]+\.module\.css)["\u0027]/);
@@ -29,12 +31,16 @@ test("all independent templates keep stable panels without cursor-driven tilt",(
   assert.doesNotMatch(css,/--dna04-(?:shift|tilt|small-rotate|point)|transform:[^;{}]*rotate[XY]?\(var\(--dna04/,"Cursor-driven transforms must be absent in "+slug);
   const newExperience={
    "mellow-cafe":["heroVisual","options","stepper"],
-   "property-showcase":["stage","photoNavigation"],
+
    "wellness-clinic":["finder","answer"],
    "education-platform":["classroom","exercise"],
    "construction-firm":["timeline","logDetail"]
   };
-  if(slug==="modern-corporate"){
+  if(slug==="property-showcase"){
+   assert.match(site,/FloorPlan/);assert.match(site,/Calculator/);assert.match(site,/Viewing/);assert.match(site,/Walkthrough/);assert.match(css,/focus-visible|prefers-reduced-motion/);
+  }else if(slug==="pet-store"){
+   assert.match(site,/data-dna04-artifact="pet-store-poppyScene"/);assert.match(css,/\.productCard/);assert.match(css,/:focus-visible/);assert.match(css,/:hover/);
+  }else if(slug==="modern-corporate"){
    assert.match(site,/className=\{s\.decisionPanel\}/);
    assert.match(css,/\.decisionPanel\{/);
   }else if(newExperience[slug]){
@@ -50,8 +56,9 @@ test("all independent templates keep stable panels without cursor-driven tilt",(
  }
 });
 
-test("NORTH and MỘC own their dropdown components",()=>{
- for(const [slug,component] of [["modern-corporate","NorthSelector"],["commerce-standard","MocSelector"]]){
+test("Mỳ Kayyy owns its menu controls and MỘC owns its dropdown",()=>{
+ verifyStaticTemplate(process.cwd(),"modern-corporate");
+ for(const [slug,component] of [["commerce-standard","MocSelector"]]){
   assert.ok(existsSync("templates/"+slug+"/src/components/"+component+".tsx"));
   const source=read("templates/"+slug+"/src/components/Site.tsx");
   assert.ok(source.includes("import "+component));

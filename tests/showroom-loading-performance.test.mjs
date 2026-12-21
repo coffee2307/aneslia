@@ -61,8 +61,11 @@ test("full-quality GLB is unchanged and preloaded with immutable shared assets",
  const page=readFileSync(new URL("../app/template-demos/[slug]/page.tsx",import.meta.url),"utf8");
  const config=readFileSync(new URL("../next.config.ts",import.meta.url),"utf8");
  const scene=readFileSync(new URL("../components/immersive/McLarenShowroomScene.tsx",import.meta.url),"utf8");
- assert.match(page,/mclaren\.glb\?v=20261029-p1-vecarz/);
- assert.match(page,/rel="preload"/);
+ assert.match(page,/immersive\/velar\/index\.html/);
+ const staticApp=readFileSync(new URL("../public/immersive/velar/app.js",import.meta.url),"utf8");
+ assert.match(staticApp,/data-src="\/template-demos\/auto-showroom\/model-frame"/);
+ assert.match(staticApp,/waitForModel/);
+ assert.match(scene,/mclaren\.glb\?v=20261029-p1-vecarz/);
  assert.match(config,/max-age=31536000, immutable/);
  assert.match(scene,/draco\.preload\(\)/);
  assert.match(scene,/tunedMaterials\.has\(mat\)/);

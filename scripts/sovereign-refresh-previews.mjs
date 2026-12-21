@@ -38,6 +38,9 @@ for(const slug of slugs){
   // Never overwrite the Fashion cover with a blank "loading" placeholder.
   if(slug==="fashion-archive"){
    await page.locator('[data-active-model="pose-floor"][data-model-state="ready"]').waitFor({timeout:35000});
+   await page.locator('[data-fashion-editorial][data-entered="true"]').waitFor({timeout:65000});
+   await page.locator('[data-fashion-globe="ready"]').waitFor({timeout:20000});
+   await page.locator("[data-fashion-3d-hero]").scrollIntoViewIfNeeded();
    await page.waitForTimeout(250);
   }else{
    await page.waitForTimeout(slug==="auto-showroom"?6500:isDigital?950:300);

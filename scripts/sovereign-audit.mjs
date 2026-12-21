@@ -8,6 +8,7 @@ import {readFileSync,existsSync,readdirSync,mkdirSync,writeFileSync} from "node:
 import {createHash} from "node:crypto";
 import {spawnSync} from "node:child_process";
 import {resolve,join,relative,dirname} from "node:path";
+import {staticTemplates,verifyStaticTemplate} from "./static-template-contract.mjs";
 const root=resolve(import.meta.dirname,"..");
 const mode=process.argv.includes("--strict")?"strict":"check";
 const outputArg=process.argv.find(x=>x.startsWith("--out="));
@@ -47,7 +48,9 @@ const rows=known.map(site=>{
  const isNative=site.slug==="digital-creators"&&site.stage==="sovereign";
  const src=isNative?join(path,"src/App.tsx"):join(path,"src/components/Site.tsx");
  const scopedCss=existsSync(src)?readFileSync(src,"utf8").match(/import\s+\w+\s+from\s+["']\.\/([^"']+\.module\.css)["']/)?.[1]:undefined;
- const css=isNative?join(path,"src/digital-navigation.css"):scopedCss?join(path,"src/components",scopedCss):join(path,"src/app/globals.css");
+ const staticSpec=staticTemplates[site.slug];
+ const css=staticSpec?join(path,"public",staticSpec.entry,existsSync(join(path,"public",staticSpec.entry,"style.css"))?"style.css":"index.html"):isNative?join(path,"src/digital-navigation.css"):scopedCss?join(path,"src/components",scopedCss):join(path,"src/app/globals.css");
+ if(staticSpec){try{verifyStaticTemplate(root,site.slug)}catch(error){failures.push(String(error.message))}}
  const present=existsSync(src)&&existsSync(css)&&existsSync(join(path,"package.json"))&&existsSync(join(path,"template.manifest.json"));
  if(!present)failures.push("Template missing export essentials: "+site.slug);
  if(isNative){
