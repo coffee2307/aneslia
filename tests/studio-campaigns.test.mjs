@@ -57,10 +57,11 @@ test("All eight English posters exist with separate language-aware fallbacks",()
  assert.ok(source.includes('language+":"+s.id'));
 });
 
-test("New English desktop posters use their native 3:1 viewport; Vietnamese mobile AI is updated",()=>{
+test("English and Vietnamese desktop posters share 14:5; Vietnamese mobile AI is updated",()=>{
  const source=read("components/home/StudioCampaigns.tsx");
  const css=read("app/athena-campaigns.css");
  assert.ok(source.includes('data-campaign-language={language}'));
- assert.ok(css.includes('[data-campaign-language="en"] .studio-campaign-viewport{aspect-ratio:3/1}'));
+ assert.ok(css.includes('[data-campaign-language="en"] .studio-campaign-viewport{aspect-ratio:14/5}'));
+ assert.ok(css.includes('[data-campaign-language="en"] .campaign-full-link img{object-fit:cover}'));
  assert.ok(existsSync("public/campaigns/ai-full-v16.webp"));
 });
