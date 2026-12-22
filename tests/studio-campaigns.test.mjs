@@ -5,7 +5,7 @@ const read=p=>readFileSync(p,"utf8");
 test("Four complete poster images link to actual routes",()=>{
  const source=read("components/home/StudioCampaigns.tsx");
  assert.match(read("app/page.tsx"),/<StudioCampaigns\/>/);
- for(const id of ["opening","commerce","experience","ai"])for(const layout of ["full","wide"])for(const ext of ["webp","jpg"])assert.ok(existsSync("public/campaigns/"+id+"-"+layout+"-"+(id==="experience"?"v6":id==="ai"?(layout==="wide"?"v10":"v16"):layout==="wide"?"v7":"v3")+"."+ext));
+ for(const id of ["opening","commerce","experience","ai"])for(const layout of ["full","wide"])for(const ext of ["webp","jpg"])assert.ok(existsSync("public/campaigns/"+id+"-"+layout+"-"+(id==="experience"?"v6":id==="ai"?(layout==="wide"?"v18":"v16"):layout==="wide"?"v7":"v3")+"."+ext));
  for(const path of ["/pricing/starter","/pricing/signature","/projects/pham","/services/web-development/templates"])assert.ok(source.includes(path));
  assert.match(source,/prefers-reduced-motion/);assert.match(source,/IntersectionObserver/);assert.match(source,/clearInterval/);
  assert.match(source,/onTouchEnd=/);assert.match(source,/setFailedImages/);
@@ -52,16 +52,20 @@ test("PHAM uses its own updated mobile and desktop artwork",()=>{const source=re
 test("All eight English posters exist with separate language-aware fallbacks",()=>{
  const source=read("components/home/StudioCampaigns.tsx");
  assert.match(source,/useAthenaLanguage/);
- assert.equal((source.match(/s\.id==="opening"\?"en-v17":"en-v16"/g)||[]).length,2);
- for(const id of ["opening","commerce","experience","ai"])for(const layout of ["full","wide"])for(const ext of ["webp","jpg"])assert.ok(existsSync("public/campaigns/"+id+"-"+layout+"-"+(id==="opening"?"en-v17":"en-v16")+"."+ext));
+ assert.equal((source.match(/s\.id==="opening"\?"en-v17":"en-v16"/g)||[]).length,1);
+ assert.ok(source.includes('language==="en"?"en-v18"'));
+ for(const id of ["opening","commerce","experience","ai"])for(const layout of ["full","wide"])for(const ext of ["webp","jpg"])assert.ok(existsSync("public/campaigns/"+id+"-"+layout+"-"+(layout==="wide"?"en-v18":id==="opening"?"en-v17":"en-v16")+"."+ext));
  assert.ok(source.includes('language+":"+s.id'));
 });
 
-test("English and Vietnamese desktop posters share 14:5; Vietnamese mobile AI is updated",()=>{
+test("Both languages share desktop and mobile sizing without cropping",()=>{
  const source=read("components/home/StudioCampaigns.tsx");
  const css=read("app/athena-campaigns.css");
  assert.ok(source.includes('data-campaign-language={language}'));
- assert.ok(css.includes('[data-campaign-language="en"] .studio-campaign-viewport{aspect-ratio:14/5}'));
- assert.ok(css.includes('[data-campaign-language="en"] .campaign-full-link img{object-fit:cover}'));
+ assert.ok(!css.includes('object-fit:cover'));
+ assert.ok(css.includes('aspect-ratio:14/5'));
+ assert.ok(css.includes('aspect-ratio:4/5'));
  assert.ok(existsSync("public/campaigns/ai-full-v16.webp"));
 });
+
+ test("All five updated wide banners have WebP and JPG fallbacks",()=>{for(const stem of ["opening-wide-en-v18","commerce-wide-en-v18","experience-wide-en-v18","ai-wide-en-v18","ai-wide-v18"])for(const ext of ["webp","jpg"])assert.ok(existsSync("public/campaigns/"+stem+"."+ext));});
