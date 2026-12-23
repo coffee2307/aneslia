@@ -13,12 +13,14 @@ test("Fashion 3D covers for default, VI and EN are fresh and consistent",async()
   const bytes=read(file);
   const hash=createHash("sha256").update(bytes).digest("hex").slice(0,16);
   assert.equal(versions[key],hash,key+" stale browser cache version");
-  const {data,info}=await sharp(bytes).extract({left:1050,top:350,width:650,height:500}).raw().toBuffer({resolveWithObject:true});
+  const {width,height}=await sharp(bytes).metadata();
+  assert.ok(width>=1440&&height>=900,key+" cover resolution too small");
+  const {data,info}=await sharp(bytes).extract({left:Math.floor(width*1050/1920),top:Math.floor(height*350/1200),width:Math.floor(width*650/1920),height:Math.floor(height*500/1200)}).raw().toBuffer({resolveWithObject:true});
   let figurePixels=0;
   for(let i=0;i<data.length;i+=info.channels){
    if(data[i]<215&&data[i+1]<205&&data[i+2]<195)figurePixels++;
   }
-  assert.ok(figurePixels>30000,key+" missing rendered fashion model in hero cover ("+figurePixels+")");
+  assert.ok(figurePixels/(info.width*info.height)>30000/(650*500),key+" missing rendered fashion model in hero cover ("+figurePixels+")");
  }
  assert.deepEqual(read("public/template-previews/fashion-archive.jpg"),read("public/template-previews/fashion-archive-vi.jpg"),"Default cover should mirror VI model cover");
 });
