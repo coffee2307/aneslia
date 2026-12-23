@@ -157,6 +157,10 @@
  .aneslia-contact-page .contact-box .aneslia-email-brief-details>summary{
   display:none;
  }
+ .aneslia-contact-page .contact-box .aneslia-email-brief-details:not([open])::details-content{
+  content-visibility:visible;
+  display:block;
+ }
  .aneslia-contact-page .contact-box .aneslia-email-brief{
   padding:0;
  }

@@ -443,6 +443,7 @@ em{font-family:"Noto Serif",Georgia,serif;font-weight:400;letter-spacing:-.025em
 .footer-legal a,.result-count,.filter-chip:not(.is-active),
 .pv-top,.pv-bottom,.pv-card-mini,.pv-card>span,
 .pill-link.pill-light,.underlined-link {color:#535353}
+.page-section.detail-dark .lead-text{color:#c6c6c6}
 .aneslia-footer .footer-bottom a{color:#484848}
 .aneslia-footer .footer-upper .eyebrow{color:#595959}
 .footer-statement h2 span{color:#666}

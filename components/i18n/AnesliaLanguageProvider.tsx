@@ -129,7 +129,7 @@ export function AnesliaLanguageSwitch(){
   return()=>{document.removeEventListener("pointerdown",close);document.removeEventListener("keydown",escape);};
  },[open]);
  return <div ref={ref} className="aneslia-language-switch" data-aneslia-no-translate>
-  <button type="button" className="aneslia-language-trigger" aria-label={language==="vi"?"Chọn ngôn ngữ":"Choose language"} aria-haspopup="menu" aria-controls="aneslia-language-options" aria-expanded={open} onClick={()=>setOpen(value=>!value)}>
+  <button type="button" className="aneslia-language-trigger" aria-label={language.toUpperCase()+" – "+(language==="vi"?"Chọn ngôn ngữ":"Choose language")} aria-haspopup="menu" aria-controls="aneslia-language-options" aria-expanded={open} onClick={()=>setOpen(value=>!value)}>
    <FontAwesomeIcon icon={faGlobe} aria-hidden="true"/><span className="aneslia-language-current">{language.toUpperCase()}</span>
   </button>
   {open&&<div id="aneslia-language-options" className="aneslia-language-options" role="menu" aria-label="Language">

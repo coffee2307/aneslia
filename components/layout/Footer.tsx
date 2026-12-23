@@ -31,15 +31,15 @@ export function Footer(){
       {contactChannels.whatsapp&&<a href={contactChannels.whatsapp} target="_blank" rel="noopener noreferrer"><Icon name="message" size={18}/>WhatsApp</a>}
      </div>
     </div>
-    <div className="agency-footer-column"><h3>KHÁM PHÁ</h3>
+    <div className="agency-footer-column"><h2>KHÁM PHÁ</h2>
      {navigation.map(item=><Link key={item.href} href={item.href}>{item.label}</Link>)}
      <Link href="/contact">Liên hệ</Link>
     </div>
-    <div className="agency-footer-column"><h3>GIẢI PHÁP</h3>
+    <div className="agency-footer-column"><h2>GIẢI PHÁP</h2>
      {offerings.filter(s=>s.slug!=="micro-saas").map(s=><Link key={s.slug} href={"/services/"+s.slug}>{s.shortTitle}</Link>)}
      <Link href="/products">Product Lab · Đang nghiên cứu</Link>
     </div>
-    <div className="agency-footer-column"><h3>HỖ TRỢ</h3>
+    <div className="agency-footer-column"><h2>HỖ TRỢ</h2>
      <Link href="/process">Quy trình hợp tác</Link>
      <Link href="/pricing">Cách lập báo giá</Link>
      <SessionNavigation mobile/>
