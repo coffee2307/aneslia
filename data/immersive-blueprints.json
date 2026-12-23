@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "project": "Athena Immersive Worlds",
+  "project": "Aneslia Immersive Worlds",
   "sourceOfTruth": "data/templates.json",
   "implementation": "Phase 1: original self-hosted WebGL2 shader engine; Three.js/R3F + GLB pipeline requires a separately verified dependency-lock migration.",
   "universalRules": [

@@ -27,6 +27,6 @@ export function escapeHtml(value:string){
 }
 export function formatMail(item:InquiryPayload,reference:string){
  const fields=[["Mã yêu cầu",reference],["Họ tên",item.name],["Email",item.email],["Đơn vị",item.company||"—"],["Dịch vụ",item.service],["Nội dung",item.message]];
- return "<h2>Yêu cầu tư vấn mới — Athena Studio</h2>"+fields.map(([key,val])=>
+ return "<h2>Yêu cầu tư vấn mới — Aneslia Studio</h2>"+fields.map(([key,val])=>
  `<p><strong>${escapeHtml(key)}:</strong> ${escapeHtml(val).replace(/\n/g,"<br>")}</p>`).join("");
 }

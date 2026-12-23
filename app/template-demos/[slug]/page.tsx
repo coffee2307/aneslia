@@ -9,7 +9,7 @@ export async function generateMetadata({params}:Props):Promise<Metadata>{
  const {slug}=await params;
  const item=getTemplate(slug);
  if(!item)return {title:"Không tìm thấy demo"};
- return {title:"Demo "+item.title+" — Athena Studio",description:item.description,robots:{index:false,follow:false}};
+ return {title:"Demo "+item.title+" — Aneslia Studio",description:item.description,robots:{index:false,follow:false}};
 }
 export default async function TemplateDemoPage({params,searchParams}:Props){
  const [{slug},{embed}]=await Promise.all([params,searchParams]);

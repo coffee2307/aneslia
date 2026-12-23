@@ -5,7 +5,7 @@ import {Icon} from "@/components/ui/Icon";
 export function ProjectGallery({project}:{project:Project}){
  const items=project.gallery.filter(item=>item.rightsVerified);
  if(!items.length)return <div className="ae-article-no-image" role="note">
-  <Icon name="shield" size={24}/><div><h3>Chưa có ảnh giao diện được phép công bố</h3><p>Hồ sơ chỉ giới thiệu phạm vi và tiến độ nghiên cứu. Athena không công bố dashboard hay dữ liệu nội bộ chưa được duyệt.</p></div>
+  <Icon name="shield" size={24}/><div><h3>Chưa có ảnh giao diện được phép công bố</h3><p>Hồ sơ chỉ giới thiệu phạm vi và tiến độ nghiên cứu. Aneslia không công bố dashboard hay dữ liệu nội bộ chưa được duyệt.</p></div>
  </div>;
  return <div className="ae-article-gallery">
   {items.map((item,i)=>{

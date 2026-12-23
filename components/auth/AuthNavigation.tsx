@@ -15,9 +15,9 @@ export function AuthNavigation(){
  const next=path==="/signup"?{href:"/login",label:"Đăng nhập"}:{href:"/signup",label:"Tạo tài khoản"};
  return <header className="auth-navigation">
   <div className="container auth-navigation-inner">
-   <Link href="/" className="auth-navigation-brand" aria-label="Athena Studio — Trang chủ">
+   <Link href="/" className="auth-navigation-brand" aria-label="Aneslia Studio — Trang chủ">
     <Image src="/branding/logo-symbol-black.svg" width={38} height={38} alt=""/>
-    <span>ATHENA <b>STUDIO</b></span>
+    <span>ANESLIA <b>STUDIO</b></span>
    </Link>
    <nav className="auth-navigation-links" aria-label="Điều hướng trên trang tài khoản">
     {pages.map(page=><Link key={page.href} href={page.href}>{page.label}</Link>)}

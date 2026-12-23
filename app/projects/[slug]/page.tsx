@@ -19,7 +19,7 @@ export function generateStaticParams(){return publicProjects.map(p=>({slug:p.slu
 export async function generateMetadata({params}:Props){
  const {slug}=await params;
  const p=getProjectBySlug(slug);
- return p?createMetadata(p.title+" | Hồ sơ dự án Athena",p.summary,`/projects/${p.slug}`):createMetadata("Không tìm thấy dự án");
+ return p?createMetadata(p.title+" | Hồ sơ dự án Aneslia",p.summary,`/projects/${p.slug}`):createMetadata("Không tìm thấy dự án");
 }
 
 export default async function ProjectArticle({params}:Props){
@@ -48,13 +48,13 @@ export default async function ProjectArticle({params}:Props){
     </header>
     <figure className="ae-article-feature">
      <ProjectArtwork project={p}/>
-     <figcaption>{hasScreenshots?"Hình đại diện: giao diện dự án đã được phép công bố.":"Đồ họa nhận diện dự án; không phải ảnh chụp sản phẩm."}<span>ATHENA / {p.slug.toUpperCase()}</span></figcaption>
+     <figcaption>{hasScreenshots?"Hình đại diện: giao diện dự án đã được phép công bố.":"Đồ họa nhận diện dự án; không phải ảnh chụp sản phẩm."}<span>ANESLIA / {p.slug.toUpperCase()}</span></figcaption>
     </figure>
     <details className="ae-article-mobile-toc"><summary>Mục lục bài viết <span aria-hidden="true">⌄</span></summary><nav aria-label="Mục lục trên điện thoại">{sections.map((s,i)=><a key={s.id} href={"#"+s.id}>{String(i+1).padStart(2,"0")} — {s.label}</a>)}</nav></details>
     <section id="tong-quan" className="ae-article-section">
      <h2>Tổng quan</h2>
      <p>{p.introduction}</p>
-     <p className="ae-article-notice">Dự án được thực hiện bởi người sáng lập Athena Studio. Không phải dự án hợp đồng hoặc sản phẩm đã bàn giao cho khách hàng.</p>
+     <p className="ae-article-notice">Dự án được thực hiện bởi người sáng lập Aneslia Studio. Không phải dự án hợp đồng hoặc sản phẩm đã bàn giao cho khách hàng.</p>
     </section>
     <section id="boi-canh" className="ae-article-section"><h2>Bối cảnh & mục tiêu</h2><p>{p.challenge}</p></section>
     <section id="huong-giai-quyet" className="ae-article-section"><h2>Hướng triển khai</h2><p>{p.approach}</p></section>
@@ -76,14 +76,14 @@ export default async function ProjectArticle({params}:Props){
      {p.websiteUrl&&<a className="ae-article-website" href={p.websiteUrl} target="_blank" rel="noopener noreferrer">Truy cập website dự án <span aria-hidden="true"></span></a>}
     </section>
     <section id="du-an-khac" className="ae-article-section ae-article-related"><h2>Dự án liên quan</h2><ul>{others.map(item=><li key={item.slug}><Link href={"/projects/"+item.slug}><strong>{item.title}</strong><span>{item.category}</span><span aria-hidden="true"></span></Link></li>)}</ul></section>
-    <footer className="ae-article-end"><Link href="/projects">← Quay lại thư viện dự án</Link><Link href="/contact">Liên hệ Athena </Link></footer>
+    <footer className="ae-article-end"><Link href="/projects">← Quay lại thư viện dự án</Link><Link href="/contact">Liên hệ Aneslia </Link></footer>
    </article>
    <aside className="ae-article-info" aria-label="Thông tin nhanh"><div className="ae-article-sticky">
     <span className="ae-article-info-label">THÔNG TIN DỰ ÁN</span>
     <dl>
      <div><dt>Tên</dt><dd>{p.title}</dd></div>
      <div><dt>Lĩnh vực</dt><dd>{p.category}</dd></div>
-     <div><dt>Thực hiện</dt><dd>Người sáng lập Athena</dd></div>
+     <div><dt>Thực hiện</dt><dd>Người sáng lập Aneslia</dd></div>
      <div><dt>Tình trạng</dt><dd>{p.status}</dd></div>
      <div><dt>Minh họa</dt><dd>{hasScreenshots?"Ảnh giao diện đã duyệt":"Chưa công bố ảnh giao diện"}</dd></div>
     </dl>

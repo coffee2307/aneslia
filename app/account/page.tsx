@@ -26,7 +26,7 @@ export default async function Account({searchParams}:Props){
   read:"Đã đánh dấu thông báo là đã đọc."
  };
  return <div className="page-shell account-page"><div className="container">
-  <div className="account-top"><span className="page-kicker">ATHENA / TÀI KHOẢN ĐÃ XÁC MINH</span><form action={signOut}><button type="submit" className="auth-signout">Đăng xuất </button></form></div>
+  <div className="account-top"><span className="page-kicker">ANESLIA / TÀI KHOẢN ĐÃ XÁC MINH</span><form action={signOut}><button type="submit" className="auth-signout">Đăng xuất </button></form></div>
   <h1>Không gian<br/><em>của bạn.</em></h1>
   <p className="account-lede">Hồ sơ cá nhân, dự án và trao đổi hỗ trợ được giới hạn theo quyền truy cập thực tế của tài khoản.</p>
   {notice&&state[notice]&&<p className="auth-notice" role="status">{state[notice]}</p>}
@@ -39,7 +39,7 @@ export default async function Account({searchParams}:Props){
     <form action={signOutEverywhere} className="account-signout-all"><button type="submit" className="auth-signout">Đăng xuất khỏi mọi thiết bị </button></form>
    </section>
    <section className="account-section account-status"><p className="small-index">02 / QUYỀN TRUY CẬP</p><h2>Không gian làm việc</h2>
-    <div className="role-chip">{role==="admin"?"Quản trị viên Athena":role==="client"?"Khách hàng được mời":"Chưa được phân quyền dự án"}</div>
+    <div className="role-chip">{role==="admin"?"Quản trị viên Aneslia":role==="client"?"Khách hàng được mời":"Chưa được phân quyền dự án"}</div>
     <p>Quyền truy cập được kiểm tra từ bảng thành viên, không dựa vào thông tin mà người dùng tự chỉnh sửa.</p>
     {role==="admin"&&<Link href="/admin" className="auth-text-link">Đến bảng điều hành </Link>}
     <div className="account-pending"><span>HỆ THỐNG DỰ ÁN</span><strong>Dự án và hỗ trợ</strong>

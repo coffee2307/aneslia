@@ -1,8 +1,8 @@
 import {siteConfig} from "@/lib/constants";
 const digits=siteConfig.phone.replace(/\D/g,"");
 const international="84"+digits.replace(/^0/,"");
-const emailSubject="Yêu cầu tư vấn Athena Studio";
-const emailBody="Xin chào Athena,\n\n1. Website hiện tại (nếu có):\n\n2. Vấn đề cần giải quyết:\n\n3. Mục tiêu ưu tiên và thời hạn dự kiến:\n\n4. Họ tên / số điện thoại liên hệ:\n\n";
+const emailSubject="Yêu cầu tư vấn Aneslia Studio";
+const emailBody="Xin chào Aneslia,\n\n1. Website hiện tại (nếu có):\n\n2. Vấn đề cần giải quyết:\n\n3. Mục tiêu ưu tiên và thời hạn dự kiến:\n\n4. Họ tên / số điện thoại liên hệ:\n\n";
 export const contactChannels={
  email:"mailto:"+siteConfig.email,
  phone:"tel:+"+international,

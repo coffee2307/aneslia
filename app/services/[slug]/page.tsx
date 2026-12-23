@@ -22,7 +22,7 @@ export default async function ServiceDetail({params}:PageProps){
  const related=offerings.filter(o=>o.slug!==slug&&o.slug!=="micro-saas").slice(0,2);
  return <div className="page-shell">
   <section className={"page-hero dna03-service-hero dna03-service-"+item.slug}><div className="container">
-   <p className="page-kicker"><span className="eyebrow-dot"/> {research?"NGHIÊN CỨU · CHƯA MỞ BÁN":"DỊCH VỤ ATHENA / "+item.index}</p>
+   <p className="page-kicker"><span className="eyebrow-dot"/> {research?"NGHIÊN CỨU · CHƯA MỞ BÁN":"DỊCH VỤ ANESLIA / "+item.index}</p>
    <h1>{item.shortTitle}<br/><em>{research?"đang nghiên cứu.":"cho nhu cầu thực tế."}</em></h1>
    <div className="page-hero-lede"><p>{item.challenge}</p><Link href={research?"/products":"/contact?service="+encodeURIComponent(item.slug)} className="dna-button dna-button-primary">{research?"Xem trạng thái nghiên cứu":"Trao đổi nhu cầu"}</Link></div>
    {!research&&<ServiceVisualStage slug={item.slug}/>}
@@ -60,7 +60,7 @@ export default async function ServiceDetail({params}:PageProps){
    <p className="section-index"><span className="index-circle">04</span> NHU CẦU LIÊN QUAN</p>
    <h2>Bạn cũng có thể<br/><em>cần những dịch vụ này.</em></h2>
    <div className="offer-list">{related.map(o=><Link className="offer-card" href={"/services/"+o.slug} key={o.slug}>
-    <div className="service-meta"><span>{o.index} / ATHENA</span><span>{o.eyebrow}</span></div>
+    <div className="service-meta"><span>{o.index} / ANESLIA</span><span>{o.eyebrow}</span></div>
     <h3>{o.shortTitle}</h3><p>{o.challenge}</p>
     <div className="card-bottom"><span>Xem dịch vụ</span><Icon name="arrow-right" size={18}/></div>
    </Link>)}</div>

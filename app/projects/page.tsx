@@ -3,7 +3,7 @@ import Link from "next/link";
 import {PortfolioDirectory} from "@/components/portfolio/PortfolioDirectory";
 import {publicProjects} from "@/data/projects";
 
-export const metadata={title:"Dự án đã xây dựng | Athena Studio",description:"Khám phá PHAM, ECONITH và Digital Creators: các dự án do người sáng lập Athena Studio phát triển. Hình ảnh công khai và hồ sơ từng dự án."};
+export const metadata={title:"Dự án đã xây dựng | Aneslia Studio",description:"Khám phá PHAM, ECONITH và Digital Creators: các dự án do người sáng lập Aneslia Studio phát triển. Hình ảnh công khai và hồ sơ từng dự án."};
 
 export default function ProjectsPage(){
  return <div className="ae-projects dna-work-page">
@@ -19,7 +19,7 @@ export default function ProjectsPage(){
   </header>
   <section id="selected-projects" className="ae-projects-work dna-work-list">
    <div className="container">
-    <div className="dna-section-intro"><div><p className="dna-eyebrow">THỰC HIỆN BỞI NGƯỜI SÁNG LẬP ATHENA</p><h2>Chọn một dự án.<br/><em>Đi sâu vào câu chuyện.</em></h2></div>
+    <div className="dna-section-intro"><div><p className="dna-eyebrow">THỰC HIỆN BỞI NGƯỜI SÁNG LẬP ANESLIA</p><h2>Chọn một dự án.<br/><em>Đi sâu vào câu chuyện.</em></h2></div>
      <p>Hình ảnh và nội dung được phép công bố, kèm phạm vi công việc và tình trạng triển khai.</p></div>
     <PortfolioDirectory items={publicProjects}/>
    </div>

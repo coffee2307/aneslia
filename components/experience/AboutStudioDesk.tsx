@@ -21,14 +21,14 @@ export function AboutStudioDesk(){
   <div className="dna04-desk-top"><span>WORKSPACE / 001</span><span>THỬ CHỌN MỘT LỚP</span></div>
   <div className="dna04-desk-visual" data-discipline={current.tone}>
    <span className="dna04-desk-orbit" aria-hidden="true"/>
-   <div className="dna04-desk-paper dna04-desk-under" aria-hidden="true"><span>ATHENA / FIELD NOTES</span><strong>FORM<br/>FOLLOWS<br/>PURPOSE.</strong></div>
+   <div className="dna04-desk-paper dna04-desk-under" aria-hidden="true"><span>ANESLIA / FIELD NOTES</span><strong>FORM<br/>FOLLOWS<br/>PURPOSE.</strong></div>
    <div className="dna04-desk-paper dna04-desk-main" key={current.name}>
     <div className="dna04-desk-window"><Image alt={"Giao diện nghiên cứu "+current.name} src={current.image} fill sizes="(max-width: 700px) 75vw, 410px" priority={active===0}/></div>
-    <span className="dna04-desk-photo-credit">ATHENA / {current.type}</span>
+    <span className="dna04-desk-photo-credit">ANESLIA / {current.type}</span>
    </div>
    <div className="dna04-desk-slip" aria-hidden="true"><small>MAKE IT<br/>WORK.</small><strong>0{active+1}</strong></div>
   </div>
-  <div className="dna04-desk-tabs" role="group" aria-label="Khám phá ba lĩnh vực của Athena">
+  <div className="dna04-desk-tabs" role="group" aria-label="Khám phá ba lĩnh vực của Aneslia">
    {disciplines.map((item,i)=><button type="button" key={item.name} aria-pressed={i===active} onClick={()=>setActive(i)}><span>0{i+1}</span>{item.name}</button>)}
   </div>
   <div className="dna04-desk-description" aria-live="polite"><div><small>{current.type}</small><h2>{current.headline}</h2><p>{current.description}</p></div><Link href={current.href}>Xem cách thực hiện <span aria-hidden="true">→</span></Link></div>

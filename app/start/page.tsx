@@ -2,12 +2,12 @@ import Link from "next/link";
 import {LaunchIntake} from "@/components/forms/LaunchIntake";
 import {Icon} from "@/components/ui/Icon";
 import {createMetadata} from "@/lib/metadata";
-export const metadata=createMetadata("Bắt đầu dự án","Chọn hướng dịch vụ, mô tả nhu cầu và chuẩn bị email tư vấn với Athena Studio. Không cần tạo tài khoản hoặc gửi dữ liệu lên máy chủ.","/start");
+export const metadata=createMetadata("Bắt đầu dự án","Chọn hướng dịch vụ, mô tả nhu cầu và chuẩn bị email tư vấn với Aneslia Studio. Không cần tạo tài khoản hoặc gửi dữ liệu lên máy chủ.","/start");
 export default function StartProjectPage(){
  return <div className="page-shell launch-page">
   <section className="launch-hero"><div className="container launch-hero-grid">
    <div><p className="section-index"><span className="index-circle">01</span> KHỞI ĐẦU MỘT DỰ ÁN</p><h1>Cho chúng tôi biết<br/><em>điều bạn cần.</em></h1><p>Không cần bản mô tả kỹ thuật. Chỉ cần ba bước để xác định lĩnh vực, phạm vi và chuẩn bị một email tư vấn rõ ràng.</p></div>
-   <div className="launch-hero-side"><span>ATHENA / NEW INQUIRY</span><strong>01—03</strong><p>Trước khi báo giá, Athena sẽ khảo sát công việc và làm rõ những điều có thể bàn giao. Đây không phải đơn đặt hàng.</p></div>
+   <div className="launch-hero-side"><span>ANESLIA / NEW INQUIRY</span><strong>01—03</strong><p>Trước khi báo giá, Aneslia sẽ khảo sát công việc và làm rõ những điều có thể bàn giao. Đây không phải đơn đặt hàng.</p></div>
   </div></section>
   <section className="launch-workspace"><div className="container launch-workspace-grid">
    <LaunchIntake/>

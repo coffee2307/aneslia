@@ -33,7 +33,7 @@ export function ProcessBlueprint({stages}:{stages:Stage[]}){
    <div className="dna04-blueprint-sticky">
     <div className="dna04-blueprint-stage" data-chapter={active}>
      <div className="dna04-blueprint-grid" aria-hidden="true"/>
-     <div className="dna04-blueprint-toolbar"><span>ATHENA / PROJECT WORKSPACE</span><span>{stage.n} — 06</span></div>
+     <div className="dna04-blueprint-toolbar"><span>ANESLIA / PROJECT WORKSPACE</span><span>{stage.n} — 06</span></div>
      <div className="dna04-blueprint-art" aria-hidden="true">
       <div className="dna04-blueprint-page">
        <span>PROJECT DOCUMENT / REV {stage.n}</span>
@@ -50,7 +50,7 @@ export function ProcessBlueprint({stages}:{stages:Stage[]}){
    <div className="dna04-blueprint-chapters">
     {stages.map((s,i)=><article className="dna04-blueprint-chapter" data-stage-index={i} ref={node=>{cards.current[i]=node}} key={s.n}>
       <span>BƯỚC {s.n} / 06</span><h3>{s.title}</h3><p>{s.description}</p>
-      <div className="dna04-blueprint-responsibility"><div><small>BẠN CHUẨN BỊ</small><p>{s.customer}</p></div><div><small>ATHENA THỰC HIỆN</small><p>{s.studio}</p></div></div>
+      <div className="dna04-blueprint-responsibility"><div><small>BẠN CHUẨN BỊ</small><p>{s.customer}</p></div><div><small>ANESLIA THỰC HIỆN</small><p>{s.studio}</p></div></div>
       <div className="dna04-blueprint-mobile-output"><small>ĐẦU RA</small><strong>{s.deliverable}</strong></div>
      </article>)}
    </div>

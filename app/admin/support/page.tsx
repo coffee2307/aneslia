@@ -12,7 +12,7 @@ export default async function AdminTickets({searchParams}:Props){
  await requireAdmin();requireOperations();const db=await serverAuthClient(),{notice}=await searchParams;
  const {data,error}=await db!.from("athena_tickets")
   .select("id,title,status,created_at").order("created_at",{ascending:false}).limit(100);
- return <OperationsShell admin title="Hỗ trợ khách hàng" subtitle="Các yêu cầu thuộc dự án đang được Athena quản lý, với quyền truy cập theo workspace và audit log." notice={notice}>
+ return <OperationsShell admin title="Hỗ trợ khách hàng" subtitle="Các yêu cầu thuộc dự án đang được Aneslia quản lý, với quyền truy cập theo workspace và audit log." notice={notice}>
   <SectionTitle index="01 / YÊU CẦU GẦN ĐÂY" title="Danh sách hỗ trợ."/>
   {error?<ErrorState/>:data?.length?<div className="ops-simple-list">{data.map(t=><Link href={"/account/support/"+t.id} key={t.id}>
    <div><strong>{t.title}</strong><small>{formatDate(t.created_at)}</small></div>

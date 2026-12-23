@@ -14,7 +14,7 @@ const safeAuthClient=()=>createAuthClient({
 
 /**
  * Standalone local-only proof of the customer journey, independent of Supabase.
- * A verified Athena Identity session does NOT yet grant access to legacy portal.
+ * A verified Aneslia Identity session does NOT yet grant access to legacy portal.
  */
 export function IndependentIdentityLab({
  googleEnabled,githubEnabled,otpEnabled
@@ -90,7 +90,7 @@ export function IndependentIdentityLab({
    }
    setStage("authenticated");
    setOtp("");
-   setStatus("Phiên Athena Identity đã được xác nhận. Đây là môi trường thử nghiệm cục bộ.");
+   setStatus("Phiên Aneslia Identity đã được xác nhận. Đây là môi trường thử nghiệm cục bộ.");
   }catch{failure();}
   finally{setPending(false);}
  }
@@ -110,12 +110,12 @@ export function IndependentIdentityLab({
    const client=safeAuthClient();
    const result=await client.signOut();
    if(result.error){failure(result.error.code);return;}
-   setStage("email");setOtp("");setStatus("Đã kết thúc phiên Athena Identity trên trình duyệt này.");
+   setStage("email");setOtp("");setStatus("Đã kết thúc phiên Aneslia Identity trên trình duyệt này.");
   }catch{failure();}
   finally{setPending(false);}
  }
  return <div className="identity-lab">
-  <p className="small-index">ATHENA CORE / IDENTITY LAB</p>
+  <p className="small-index">ANESLIA CORE / IDENTITY LAB</p>
   <h1>Truy cập <em>đơn giản.</em></h1>
   <p className="identity-lab-caption">Thử nghiệm đăng nhập độc lập: Google, GitHub hoặc email OTP. Không kết nối với tài khoản Supabase, chưa mở cho khách hàng.</p>
   {stage==="authenticated"?<>

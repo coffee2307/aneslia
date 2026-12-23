@@ -109,7 +109,7 @@ export async function uploadDocument(form:FormData){
  }catch{uploaded=false;}
  if(!uploaded){
   const {data:cleaned,error:cleanupError}=await client.rpc("athena_discard_failed_document",{p_document_id:doc.id});
-  if(cleanupError||cleaned!==true)console.error("Athena failed upload may need private operator reconciliation");
+  if(cleanupError||cleaned!==true)console.error("Aneslia failed upload may need private operator reconciliation");
   finish("/account/projects/"+project,"error");
  }
  revalidatePath("/account/projects/"+project);finish("/account/projects/"+project,"uploaded");

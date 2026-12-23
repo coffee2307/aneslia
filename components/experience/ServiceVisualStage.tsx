@@ -11,7 +11,7 @@ export function ServiceVisualStage({slug}:{slug:string}){
  const [active,setActive]=useState(0);
  const data=cases[mode];
  return <div className={"dna03-service-stage dna03-stage-"+mode}>
-  <div className="dna03-stage-header"><span>ATHENA / INTERACTIVE CONCEPT</span><span>0{active+1} / 03</span></div>
+  <div className="dna03-stage-header"><span>ANESLIA / INTERACTIVE CONCEPT</span><span>0{active+1} / 03</span></div>
   {mode==="web-development"?<div className="dna03-browser" aria-hidden="true">
    <div className="dna03-browser-head"><span>● ● ●</span><span>concept.website / preview</span></div>
    <div className="dna03-browser-hero"><small>CREATIVE ENGINEERING</small><strong>{["Own your story.","Shop your way.","Designed to move."][active]}</strong><span className="dna03-browser-chip">EXPLORE</span></div>
