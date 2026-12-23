@@ -39,3 +39,8 @@ deploy/vps/.athena-migration.lock
 # Third-party agent skill packages are installed locally from skills-lock.json.
 # Do not vendor unreviewed executable scripts or upstream copies into the public repository.
 .agents/skills/
+
+# Aneslia workspace policy: agent/QA artifacts and local tool state are never tracked.
+.artifacts/
+.qa-*/
+*.tsbuildinfo
