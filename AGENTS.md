@@ -19,13 +19,26 @@
 
 - Official brand: **Aneslia** (Aneslia Studio, Aneslia Cloud, Aneslia Foundation). Do not add new
   `Athena` identifiers.
-- New files/components/assets use `Aneslia` / `aneslia-`.
-- Keep for compatibility (see `F:\Aneslia\docs\qa\LEGACY_COMPATIBILITY_REGISTER.md`):
-  `ATHENA_*` and `NEXT_PUBLIC_ATHENA_*` environment variables, `athena_*` database tables/roles,
-  `athena-*` CSS classes/data attributes/localStorage keys that pages and public scripts share,
-  and public asset URLs that external pages may reference.
+- Official namespaces: env `ANESLIA_*` / `NEXT_PUBLIC_ANESLIA_*`; CSS classes, custom properties,
+  `@keyframes`, ids and `data-aneslia-*` attributes use `aneslia-`; localStorage keys use `aneslia-*`;
+  API routes use `/api/aneslia/*`; JS globals use `window.Aneslia*`.
+- Environment compatibility: code reads the new name first and falls back to the legacy name through
+  `lib/env-compat.mjs` (`normalizeAnesliaEnv()`; deprecation warning without values). New entrypoints
+  and scripts must call it; update `.env.example` before renaming a variable in deployment config.
+  Never print secret values.
+- Storage compatibility: use `lib/storage-compat.ts` (`readMigratedStorage`): read `aneslia-*`, fall
+  back to the legacy `athena-*` key, copy the value to the new key, keep the old key. Reads must stay
+  idempotent and must never overwrite a newer value.
+- API compatibility: `/api/aneslia/workspaces` is the official handler; `/api/athena/workspaces`
+  re-exports the same GET handler (no redirect). Keep both under test (`tests/namespace-compat.test.mjs`).
+- Kept for compatibility (details in `F:\Aneslia\docs\qa\LEGACY_COMPATIBILITY_REGISTER.md`):
+  `athena_*` database tables/roles, the `athena-project-files` storage bucket, systemd unit names,
+  `.athena-migration.lock`, public URLs (`athena-studio-staging.onrender.com`), the health service id
+  `athena-public-site`, legacy `athena-*` storage keys (read-only fallback) and the legacy
+  `/api/athena/*` aliases.
 - Files locked by `config/showroom-protection.json` (BLACK VELOCITY showroom) must not be edited
-  without a new explicit owner approval and an updated protection contract.
+  without a new explicit owner approval and an updated protection contract. Remaining `Athena`
+  strings inside them are registered exceptions, not a pattern to copy.
 - Historical docs keep their original file names (`docs/ATHENA-*.md`, `docs/ATHENA_*.md`).
 
 ## Mandatory interaction design rule
@@ -37,3 +50,7 @@ All hosted demo info popups must mount `public/aneslia-demo-info.css` and the sh
 ## Verification
 `npm run typecheck`, `npm run test:unit`, `npm run build` (Node.js 24). Run focused tests only for the
 changed logic; report what was checked and what was not.
+Reusable browser smoke: `node scripts/qa/browser-smoke.mjs http://127.0.0.1:<port>` against a local
+production server (`next start`); it writes screenshots to `.artifacts/screenshots/namespace-smoke`
+and a report to `.artifacts/reports/namespace-browser-smoke.json`.
+Before any deploy: build PASS, browser smoke PASS, `git status` reviewed, rollback path known.
