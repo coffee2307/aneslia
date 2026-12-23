@@ -1,6 +1,6 @@
 import {chromium} from "@playwright/test";
 import {mkdirSync,writeFileSync} from "node:fs";
-const folder=".qa/athena-pham-service-qa";
+const folder=".qa/aneslia-pham-service-qa";
 mkdirSync(folder,{recursive:true});
 const b=await chromium.launch({channel:process.platform==="win32"?"chrome":undefined,headless:true});
 const cases=[[320,680],[390,844],[428,926],[1440,900]];

@@ -34,8 +34,8 @@ for(const folder of folders)for(const file of collect(folder)){
  if(count)files.push({file:file.replace(root+path.sep,""),missing:count});
 }
 const data={counts:{unique:candidates.size,files:files.length},files:files.sort((a,b)=>b.missing-a.missing),strings:Object.fromEntries(candidates)};
-fs.mkdirSync(".qa/athena-i18n-audit",{recursive:true});
-fs.writeFileSync(".qa/athena-i18n-audit/source.json",JSON.stringify(data,null,2));
+fs.mkdirSync(".qa/aneslia-i18n-audit",{recursive:true});
+fs.writeFileSync(".qa/aneslia-i18n-audit/source.json",JSON.stringify(data,null,2));
 console.log("SOURCE_AUDIT",JSON.stringify(data.counts));
 console.log("TOP_FILES",JSON.stringify(data.files.slice(0,38)));
 console.log("AUTH_MISSING",JSON.stringify(Object.entries(data.strings).filter(([k,loc])=>loc.some(x=>x.file.includes("auth/"))).slice(0,45)));

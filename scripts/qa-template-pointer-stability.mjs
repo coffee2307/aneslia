@@ -1,3 +1,4 @@
+import {normalizeAnesliaEnv as __anEnvCompat} from "../lib/env-compat.mjs";__anEnvCompat();
 import {chromium} from "playwright";
 import assert from "node:assert/strict";
 import {readFileSync,mkdirSync,writeFileSync} from "node:fs";
@@ -5,7 +6,7 @@ import {readFileSync,mkdirSync,writeFileSync} from "node:fs";
 const items=JSON.parse(readFileSync(new URL("../data/templates.json",import.meta.url),"utf8"));
 const slugs=items.map(x=>x.slug).filter(x=>!["auto-showroom","digital-creators","modern-corporate"].includes(x));
 const browser=await chromium.launch({headless:true,channel:process.platform==="win32"?"chrome":undefined});
-const origin=process.env.ATHENA_QA_ORIGIN||"http://127.0.0.1:3182";
+const origin=process.env.ANESLIA_QA_ORIGIN||"http://127.0.0.1:3182";
 const results=[],failures=[];
 for(const slug of slugs){
  const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:"reduce"});

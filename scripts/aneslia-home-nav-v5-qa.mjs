@@ -2,7 +2,7 @@ import {chromium} from "@playwright/test";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 const base="http://127.0.0.1:3182";
-await fs.mkdir(".qa/athena-home-nav-v5",{recursive:true});
+await fs.mkdir(".qa/aneslia-home-nav-v5",{recursive:true});
 const browser=await chromium.launch({headless:true,executablePath:"C:/Program Files/Google/Chrome/Application/chrome.exe"});
 const errors=[];
 for(const width of [1440,1200,1024,768,390]){
@@ -35,14 +35,14 @@ for(const width of [1440,1200,1024,768,390]){
   const images=await page.locator(".home-demo-picture img").evaluateAll(els=>els.map(e=>({complete:e.complete,naturalWidth:e.naturalWidth})));
   console.log("HOME_IMAGES",width,images);
   assert.ok(images.every(x=>x.complete&&x.naturalWidth>0),"broken preview images");
-  await page.locator(".home-demo-section").screenshot({path:".qa/athena-home-nav-v5/home-"+width+".png",animations:"disabled"});
+  await page.locator(".home-demo-section").screenshot({path:".qa/aneslia-home-nav-v5/home-"+width+".png",animations:"disabled"});
  }
  for(const route of ["/login","/signup"]){
   const res=await page.goto(base+route,{waitUntil:"load",timeout:45000});
   assert.equal(res?.status(),200,route);
   assert.equal(await page.locator(".auth-navigation").count(),1,"auth nav missing");
   assert.equal(await page.locator(".agency-header").count(),0,"duplicate marketing nav");
-  await page.locator(".athena-auth-card").waitFor();
+  await page.locator(".aneslia-auth-card").waitFor();
   const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);
   assert.ok(overflow<=2,"auth horizontal overflow "+width+" "+route);
   if(width>=901){
@@ -53,7 +53,7 @@ for(const width of [1440,1200,1024,768,390]){
    assert.ok(await page.locator(".auth-navigation-mobile nav").isVisible());
    assert.equal(await page.locator(".auth-navigation-mobile nav a").count(),6);
   }
-  if(width===1440||width===390)await page.screenshot({path:".qa/athena-home-nav-v5/auth-"+route.slice(1)+"-"+width+".png",fullPage:false,animations:"disabled"});
+  if(width===1440||width===390)await page.screenshot({path:".qa/aneslia-home-nav-v5/auth-"+route.slice(1)+"-"+width+".png",fullPage:false,animations:"disabled"});
   console.log("AUTH",route,width,"PASS");
  }
  await page.close();

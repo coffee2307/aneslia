@@ -1,3 +1,4 @@
+import {normalizeAnesliaEnv as __anEnvCompat} from "../lib/env-compat.mjs";__anEnvCompat();
 /**
  * Aneslia Phase 8B — offline staging configuration preflight.
  * This DOES NOT contact Supabase, Google, email, Redis, Turnstile or hosting.
@@ -43,11 +44,11 @@ export function stageHostIsolated(site,declaredOrigin){
 export function stagingReadiness(env,files=[]){
  const e={...env};
  const publicOrigin=e.NEXT_PUBLIC_SITE_URL||"";
- const marker=e.ATHENA_STAGING_ORIGIN||"";
+ const marker=e.ANESLIA_STAGING_ORIGIN||"";
  const dbUrl=e.SUPABASE_URL||"";
  const browserUrl=e.NEXT_PUBLIC_SUPABASE_URL||"";
  const conditions=[
-  ["owner_approved_staging",e.ATHENA_STAGING_APPROVED==="true"],
+  ["owner_approved_staging",e.ANESLIA_STAGING_APPROVED==="true"],
   ["isolated_https_origin",stageHostIsolated(publicOrigin,marker)],
   ["supabase_api_https",privateUrl(dbUrl)&&privateUrl(browserUrl)&&dbUrl===browserUrl],
   ["supabase_publishable",isConfigured(e.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY)&&
@@ -59,12 +60,12 @@ export function stagingReadiness(env,files=[]){
   ["redis_token",isConfigured(e.UPSTASH_REDIS_REST_TOKEN)],
   ["rate_salt",isConfigured(e.INQUIRY_RATE_SALT)&&e.INQUIRY_RATE_SALT.length>=24],
   ["turnstile_pair",isConfigured(e.TURNSTILE_SECRET_KEY)&&isConfigured(e.NEXT_PUBLIC_TURNSTILE_SITE_KEY)],
-  ["staging_project_reference",isConfigured(e.ATHENA_STAGING_PROJECT_REF)],
+  ["staging_project_reference",isConfigured(e.ANESLIA_STAGING_PROJECT_REF)],
   ["public_features_disabled_before_acceptance",
-   e.NEXT_PUBLIC_ATHENA_AUTH_ENABLED!=="true"&&
-   e.NEXT_PUBLIC_ATHENA_GOOGLE_ENABLED!=="true"&&
-   e.ATHENA_OPERATIONS_ENABLED!=="true"&&
-   e.ATHENA_SITEPULSE_ENABLED!=="true"],
+   e.NEXT_PUBLIC_ANESLIA_AUTH_ENABLED!=="true"&&
+   e.NEXT_PUBLIC_ANESLIA_GOOGLE_ENABLED!=="true"&&
+   e.ANESLIA_OPERATIONS_ENABLED!=="true"&&
+   e.ANESLIA_SITEPULSE_ENABLED!=="true"],
   ["migration_files_present",REQUIRED_MIGRATIONS.every(f=>files.some(x=>x.path===f&&/^[a-f0-9]{64}$/.test(x.sha256)))]
  ];
  const missing=conditions.filter(([,ready])=>!ready).map(([id])=>id);

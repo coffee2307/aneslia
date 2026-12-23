@@ -1,7 +1,8 @@
+import {normalizeAnesliaEnv as __anEnvCompat} from "../lib/env-compat.mjs";__anEnvCompat();
 import {chromium} from "@playwright/test";
 import {mkdirSync,writeFileSync,readFileSync} from "node:fs";
 import {join,resolve} from "node:path";
-const ORIGIN=process.env.ATHENA_QA_ORIGIN||"http://127.0.0.1:3182";
+const ORIGIN=process.env.ANESLIA_QA_ORIGIN||"http://127.0.0.1:3182";
 const root=resolve(import.meta.dirname,"..");
 const dir=join(root,".qa/sovereign-p8");
 mkdirSync(dir,{recursive:true});

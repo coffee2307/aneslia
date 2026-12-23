@@ -12,7 +12,7 @@ if(selected&&!registry.some(item=>item.slug===selected))throw Error("Unknown tem
 const templates=selected?[selected]:["creative-studio","modern-corporate","commerce-standard"];
 function run(command,args,cwd){const result=spawnSync(command,args,{cwd,stdio:"inherit",shell:false});if(result.status!==0)throw Error(command+" failed: "+result.status);}
 async function freePort(){const server=createServer();await new Promise((ok,fail)=>{server.once("error",fail);server.listen(0,"127.0.0.1",ok);});const {port}=server.address();await new Promise(ok=>server.close(ok));return port;}
-const workspace=await mkdtemp(join(tmpdir(),"athena-starter-verify-"));
+const workspace=await mkdtemp(join(tmpdir(),"aneslia-starter-verify-"));
 try{
  for(const slug of templates){
   const output=resolve(workspace,slug);

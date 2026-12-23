@@ -34,7 +34,7 @@ if(apply){
  }
  for(const name of ["next-env.d.ts","next.config.ts"])rmSync(join(target,name),{force:true});
  const pkgFile=join(target,"package.json"),pkg=JSON.parse(readFileSync(pkgFile,"utf8"));
- pkg.name="athena-template-digital-creators";
+ pkg.name="aneslia-template-digital-creators";
  writeFileSync(pkgFile,JSON.stringify(pkg,null,2)+"\n");
  const manifestFile=join(target,"template.manifest.json");
  const manifest=JSON.parse(readFileSync(manifestFile,"utf8"));

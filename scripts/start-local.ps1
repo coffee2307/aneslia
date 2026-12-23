@@ -24,7 +24,7 @@ Write-Host "Node: $nodeVersion"
 $branch = (& git branch --show-current).Trim()
 if ($LASTEXITCODE -ne 0) { throw "Khong doc duoc branch Git." }
 Write-Host "Git branch: $branch"
-if ($branch -ne "feat/athena-template-gallery-20261022") {
+if ($branch -ne "feat/aneslia-template-gallery-20261022") {
  Write-Warning "Dang o nhanh khac. Kiem tra git status va git switch truoc khi chay de xem ban Soft Launch moi."
 }
 $dirty = @(& git status --porcelain --untracked-files=no)

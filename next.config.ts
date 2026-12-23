@@ -1,10 +1,12 @@
 import type {NextConfig} from "next";
+import {normalizeAnesliaEnv} from "./lib/env-compat.mjs";
+normalizeAnesliaEnv();
 
 const site=process.env.NEXT_PUBLIC_SITE_URL||"";
 const httpsOrigin=/^https:\/\//i.test(site);
 const supabaseOrigin=(()=>{
  try{
-  if(process.env.NEXT_PUBLIC_ATHENA_AUTH_ENABLED!=="true")return "";
+  if(process.env.NEXT_PUBLIC_ANESLIA_AUTH_ENABLED!=="true")return "";
   const origin=new URL(process.env.NEXT_PUBLIC_SUPABASE_URL||"");
   return origin.protocol==="https:"?origin.origin:"";
  }catch{return "";}
@@ -36,13 +38,13 @@ const headers=[
 ];
 const nextConfig:NextConfig={
  // Dedicated, isolated Next.js build directory for authenticated local preview.
- ...(process.env.ATHENA_NEXT_DIST_DIR?{distDir:process.env.ATHENA_NEXT_DIST_DIR}:{}),
+ ...(process.env.ANESLIA_NEXT_DIST_DIR?{distDir:process.env.ANESLIA_NEXT_DIST_DIR}:{}),
  // Build a minimal single-process image for small VPS hosts only when requested.
- ...(process.env.ATHENA_VPS_STANDALONE_BUILD==="true"?{output:"standalone" as const}:{}),
+ ...(process.env.ANESLIA_VPS_STANDALONE_BUILD==="true"?{output:"standalone" as const}:{}),
  poweredByHeader:false,
  devIndicators:false,
  // Private project documents allow up to 8 MiB; request envelope has bounded overhead.
- experimental:{serverActions:{bodySizeLimit:"9mb"},...(process.env.ATHENA_LOW_MEMORY_BUILD==="1"?{cpus:1}:{})},
+ experimental:{serverActions:{bodySizeLimit:"9mb"},...(process.env.ANESLIA_LOW_MEMORY_BUILD==="1"?{cpus:1}:{})},
  async redirects(){return [
   {source:"/templates",destination:"/services/web-development/templates",permanent:true},
   {source:"/dich-vu/:path*",destination:"/services/:path*",permanent:true},

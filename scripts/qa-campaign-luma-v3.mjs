@@ -1,9 +1,10 @@
+import {normalizeAnesliaEnv as __anEnvCompat} from "../lib/env-compat.mjs";__anEnvCompat();
 import {chromium} from "@playwright/test";
 import assert from "node:assert/strict";
 import {mkdirSync,writeFileSync} from "node:fs";
 import {execSync} from "node:child_process";
 
-const origin=process.env.ATHENA_QA_ORIGIN||"http://127.0.0.1:3182";
+const origin=process.env.ANESLIA_QA_ORIGIN||"http://127.0.0.1:3182";
 const widths=[[320,680],[390,760],[390,844],[428,926],[768,1024],[1440,900]];
 const brands=["campaign-landing","saas-product"];
 const routes=["","work","services","about","contact","work/1","work/2","work/3"];

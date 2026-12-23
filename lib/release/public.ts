@@ -1,3 +1,4 @@
+import {normalizeAnesliaEnv} from "../env-compat.mjs";
 /**
  * Public marketing release gate.
  * HTTPS by itself does NOT constitute approval for indexing.
@@ -9,9 +10,10 @@ export type PublicReleaseDecision = {
  origin:string|null;
 };
 export function publicReleaseDecision(env:Readonly<Record<string,string|undefined>>=process.env):PublicReleaseDecision{
- if(env.ATHENA_PUBLIC_SITE_RELEASE_APPROVED!=="true")
+ env=normalizeAnesliaEnv(env as Record<string,string|undefined>);
+ if(env.ANESLIA_PUBLIC_SITE_RELEASE_APPROVED!=="true")
   return {approved:false,reason:"not_approved",origin:null};
- if(env.NEXT_PUBLIC_ATHENA_READ_ONLY_PREVIEW==="true")
+ if(env.NEXT_PUBLIC_ANESLIA_READ_ONLY_PREVIEW==="true")
   return {approved:false,reason:"preview_mode",origin:null};
  const candidate=env.NEXT_PUBLIC_SITE_URL||"";
  let url:URL;

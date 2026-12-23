@@ -1,7 +1,7 @@
 import fs from "node:fs";
 const p="lib/aneslia-language-en.json";
 const dict=JSON.parse(fs.readFileSync(p,"utf8"));
-const generated=JSON.parse(fs.readFileSync(".qa/athena-i18n-audit/translated-admin.json","utf8"));
+const generated=JSON.parse(fs.readFileSync(".qa/aneslia-i18n-audit/translated-admin.json","utf8"));
 let count=0;
 for(const [key,value] of Object.entries(generated))if(!dict[key]){dict[key]=value;count++;}
 const reviewed={

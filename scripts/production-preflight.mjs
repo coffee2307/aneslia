@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import {normalizeAnesliaEnv as __anEnvCompat} from "../lib/env-compat.mjs";__anEnvCompat();
 /**
  * Aneslia production-A preflight. Read-only: no deployment, DNS, DB, secrets,
  * paid services or provider changes. Exit 0 means automated checks passed,
@@ -39,12 +40,12 @@ if(production){
  check("clean_worktree",clean,"No unstaged or untracked sources in release");
  check("owner_approved_indexing",origin.approved,
   "Explicit owner-approved indexing plus exact HTTPS canonical origin required");
- check("not_preview",process.env.NEXT_PUBLIC_ATHENA_READ_ONLY_PREVIEW!=="true",
+ check("not_preview",process.env.NEXT_PUBLIC_ANESLIA_READ_ONLY_PREVIEW!=="true",
   "A preview build is not a production release");
  check("marketing_without_unverified_identity",
-  process.env.ATHENA_VPS_IDENTITY_ENABLED!=="true"&&
-  process.env.ATHENA_VPS_RELEASE_APPROVED!=="true"&&
-  process.env.NEXT_PUBLIC_ATHENA_AUTH_ENABLED!=="true",
+  process.env.ANESLIA_VPS_IDENTITY_ENABLED!=="true"&&
+  process.env.ANESLIA_VPS_RELEASE_APPROVED!=="true"&&
+  process.env.NEXT_PUBLIC_ANESLIA_AUTH_ENABLED!=="true",
   "Production A must not activate unverified customer accounts");
  const enabledFlags=enabledNonMarketingFlags(process.env);
  check("marketing_only_feature_flags_disabled",enabledFlags.length===0,
@@ -57,16 +58,16 @@ if(production){
  const modelRights=modelPublicationRights({
   asset:existsSync(modelPath)?readFileSync(modelPath):null,
   attribution:existsSync(attributionPath)?readFileSync(attributionPath,"utf8"):"",
-  ownerApproved:process.env.ATHENA_OWNER_MODEL_RIGHTS_APPROVED==="true"
+  ownerApproved:process.env.ANESLIA_OWNER_MODEL_RIGHTS_APPROVED==="true"
  });
  check("immersive_model_rights",modelRights.allowed,
   "Model hash, rights holder, public redistribution basis, evidence reference and separate owner approval are required");
  for(const [id,key] of [
-  ["legal_review","ATHENA_OWNER_LEGAL_REVIEWED"],
-  ["portfolio_permissions","ATHENA_OWNER_PORTFOLIO_APPROVED"],
-  ["contact_channel_test","ATHENA_OWNER_CONTACT_VERIFIED"],
-  ["offsite_restore_drill","ATHENA_OWNER_RESTORE_VERIFIED"],
-  ["release_sha_approval","ATHENA_OWNER_PRODUCTION_GO"]
+  ["legal_review","ANESLIA_OWNER_LEGAL_REVIEWED"],
+  ["portfolio_permissions","ANESLIA_OWNER_PORTFOLIO_APPROVED"],
+  ["contact_channel_test","ANESLIA_OWNER_CONTACT_VERIFIED"],
+  ["offsite_restore_drill","ANESLIA_OWNER_RESTORE_VERIFIED"],
+  ["release_sha_approval","ANESLIA_OWNER_PRODUCTION_GO"]
  ]){
   check(id,process.env[key]==="true",
    "External evidence and explicit owner sign-off required; this env attestation alone is not evidence");
@@ -74,7 +75,7 @@ if(production){
 }else{
  check("candidate_remains_noindex",!origin.approved,
   "Unapproved staging and CI must stay noindex");
- check("production_requires_separate_go",process.env.ATHENA_OWNER_PRODUCTION_GO!=="true",
+ check("production_requires_separate_go",process.env.ANESLIA_OWNER_PRODUCTION_GO!=="true",
   "No production approval should be active in the candidate build");
 }
 const report={

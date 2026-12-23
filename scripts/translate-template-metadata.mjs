@@ -48,6 +48,6 @@ const reviewed={
 Object.assign(generated,reviewed);
 for(const [k,v] of Object.entries(generated))if(!d[k])d[k]=v;
 fs.writeFileSync("lib/aneslia-language-en.json",JSON.stringify(d,null,2)+"\n");
-fs.writeFileSync(".qa/athena-i18n-audit/template-metadata.json",JSON.stringify({generated,failed},null,2));
+fs.writeFileSync(".qa/aneslia-i18n-audit/template-metadata.json",JSON.stringify({generated,failed},null,2));
 console.log("TEMPLATE_DETAILS_TRANSLATED",JSON.stringify({keys:keys.length,generated:Object.keys(generated).length,failed:failed.length,totalDict:Object.keys(d).length}));
 if(failed.length)process.exitCode=1;

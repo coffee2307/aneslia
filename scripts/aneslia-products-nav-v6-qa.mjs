@@ -3,7 +3,7 @@ import fs from "node:fs/promises";
 import {chromium} from "@playwright/test";
 const base="http://127.0.0.1:3182";
 const browser=await chromium.launch({headless:true,executablePath:"C:/Program Files/Google/Chrome/Application/chrome.exe"});
-await fs.mkdir(".qa/athena-products-nav-v6",{recursive:true});
+await fs.mkdir(".qa/aneslia-products-nav-v6",{recursive:true});
 const errors=[];
 for(const width of [1440,1200,1024,768,390,320]){
  const page=await browser.newPage({viewport:{width,height:900},deviceScaleFactor:1});
@@ -23,9 +23,9 @@ for(const width of [1440,1200,1024,768,390,320]){
     assert.ok(delta<=2,"header drift "+width+" "+path+" "+delta);
   }
   if(path==="/products"){
-    const intro=await page.locator(".athena-products-intro").boundingBox();
-    const card=await page.locator(".athena-product-card").boundingBox();
-    const child=await page.locator(".athena-product-copy").boundingBox();
+    const intro=await page.locator(".aneslia-products-intro").boundingBox();
+    const card=await page.locator(".aneslia-product-card").boundingBox();
+    const child=await page.locator(".aneslia-product-copy").boundingBox();
     assert.ok(intro&&intro.height>270,"product hero not styled "+width);
     assert.ok(card&&card.height>450,"product card not styled "+width);
     assert.ok(child&&child.width<width,"product card full bleed "+width);
@@ -33,10 +33,10 @@ for(const width of [1440,1200,1024,768,390,320]){
     await page.waitForURL("**/products/sitepulse",{timeout:10000});
     assert.ok(await page.getByRole("heading",{level:1}).isVisible(),"SitePulse missing");
     await page.goBack({waitUntil:"load"});
-    await page.locator(".athena-products-page").waitFor();
+    await page.locator(".aneslia-products-page").waitFor();
   }
   if(path==="/login"||path==="/signup"){
-    assert.equal(await page.locator(".athena-auth-card").count(),1,"auth card "+path);
+    assert.equal(await page.locator(".aneslia-auth-card").count(),1,"auth card "+path);
     if(width>=981){
       assert.ok(await page.locator(".agency-desktop-nav").isVisible(),"same desktop menu missing "+path);
     }else{
@@ -45,11 +45,11 @@ for(const width of [1440,1200,1024,768,390,320]){
       assert.ok(await page.locator(".agency-mobile-panel.is-open").isVisible(),"mobile nav not open "+path);
       await page.getByRole("button",{name:"Đóng menu",exact:true}).click();
     }
-    const f=await page.locator(".athena-auth-card input").count();
+    const f=await page.locator(".aneslia-auth-card input").count();
     assert.ok(f>=2,"auth fields unavailable "+path);
   }
   if((path==="/products"||path==="/login"||path==="/signup")&&(width===1440||width===390)){
-   await page.screenshot({path:".qa/athena-products-nav-v6/"+path.replaceAll("/","-").slice(1)+"-"+width+".png",animations:"disabled"});
+   await page.screenshot({path:".qa/aneslia-products-nav-v6/"+path.replaceAll("/","-").slice(1)+"-"+width+".png",animations:"disabled"});
   }
   console.log("OK",width,path);
  }

@@ -1,9 +1,9 @@
 import fs from "node:fs";
-const info=JSON.parse(fs.readFileSync(".qa/athena-i18n-audit/source.json","utf8"));
+const info=JSON.parse(fs.readFileSync(".qa/aneslia-i18n-audit/source.json","utf8"));
 const dict=JSON.parse(fs.readFileSync("lib/aneslia-language-en.json","utf8"));
 const omit=/components[\\/]templates[\\/]|components[\\/]immersive[\\/]|IndependentIdentityLab|app[\\/]templates[\\/]/;
 const keys=Object.entries(info.strings).filter(([s,loc])=>loc.some(v=>!omit.test(v.file))).map(([k])=>k).filter(k=>!dict[k]);
-const cachePath=".qa/athena-i18n-audit/translated-admin.json";
+const cachePath=".qa/aneslia-i18n-audit/translated-admin.json";
 let cache={};try{cache=JSON.parse(fs.readFileSync(cachePath,"utf8"))}catch{}
 const missing=keys.filter(k=>!cache[k]),failures=[];
 const marker=i=>"ATHENASENTINEL"+String(i).padStart(4,"0")+"END";

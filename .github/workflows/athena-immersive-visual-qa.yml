@@ -65,7 +65,7 @@ jobs:
           exit 1
       - name: Capture real scene frames and interactions
         env:
-          ATHENA_QA_BASE_URL: http://127.0.0.1:3189
+          ANESLIA_QA_BASE_URL: http://127.0.0.1:3189
         run: node scripts/immersive-visual-qa.mjs
       - name: Upload visual QA screenshots and report
         if: always()

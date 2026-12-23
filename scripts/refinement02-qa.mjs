@@ -1,6 +1,7 @@
+import {normalizeAnesliaEnv as __anEnvCompat} from "../lib/env-compat.mjs";__anEnvCompat();
 import {chromium} from "@playwright/test";
 import {mkdirSync,writeFileSync} from "node:fs";
-const base=process.env.ATHENA_QA_ORIGIN||"http://127.0.0.1:3182";
+const base=process.env.ANESLIA_QA_ORIGIN||"http://127.0.0.1:3182";
 const dir=".qa/refinement02";mkdirSync(dir,{recursive:true});
 const browser=await chromium.launch({channel:process.platform==="win32"?"chrome":undefined,headless:true});
 const sites=[

@@ -13,7 +13,7 @@ const {Client}=require("pg");
 const timeoutMs=2500;
 async function run(){
  const root=process.env;
- const secretFile=root.ATHENA_VPS_PG_PASSWORD_FILE;
+ const secretFile=root.ANESLIA_VPS_PG_PASSWORD_FILE;
  if(secretFile!=="/run/secrets/athena_pg_password")return false;
  let password;
  try{
@@ -21,10 +21,10 @@ async function run(){
   if(password.length<20)return false;
  }catch{return false;}
  const client=new Client({
-  host:root.ATHENA_VPS_PG_HOST||"postgres",
-  port:Number(root.ATHENA_VPS_PG_PORT)||5432,
-  database:root.ATHENA_VPS_PG_DATABASE||"athena_identity",
-  user:root.ATHENA_VPS_PG_USER||"athena_app",
+  host:root.ANESLIA_VPS_PG_HOST||"postgres",
+  port:Number(root.ANESLIA_VPS_PG_PORT)||5432,
+  database:root.ANESLIA_VPS_PG_DATABASE||"athena_identity",
+  user:root.ANESLIA_VPS_PG_USER||"athena_app",
   password,
   connectionTimeoutMillis:timeoutMs,
   query_timeout:timeoutMs,

@@ -1,3 +1,4 @@
+import {normalizeAnesliaEnv as __anEnvCompat} from "../lib/env-compat.mjs";__anEnvCompat();
 import http from "node:http";
 import {readFileSync} from "node:fs";
 import {timingSafeEqual,createHash} from "node:crypto";
@@ -5,7 +6,7 @@ import {timingSafeEqual,createHash} from "node:crypto";
 const PASSWORD=readFileSync(new URL("../.qa/preview-password.txt",import.meta.url),"utf8").trim();
 const USER="athena";
 const PORT=3184;
-const UPSTREAM_PORT=Number(process.env.ATHENA_PREVIEW_UPSTREAM_PORT||3182);
+const UPSTREAM_PORT=Number(process.env.ANESLIA_PREVIEW_UPSTREAM_PORT||3182);
 const failed=new Map();
 const matches=(auth)=>{
  if(typeof auth!=="string"||!auth.startsWith("Basic "))return false;
@@ -53,4 +54,4 @@ const server=http.createServer((req,res)=>{
  forward.on("error",()=>{if(!res.headersSent){res.writeHead(502,{"Cache-Control":"no-store"});res.end("Preview temporarily unavailable");}else{res.destroy();}});
  req.pipe(forward);
 });
-server.listen(PORT,"127.0.0.1",()=>console.log("ATHENA_AUTHENTICATED_PREVIEW_READY http://127.0.0.1:"+PORT));
+server.listen(PORT,"127.0.0.1",()=>console.log("ANESLIA_AUTHENTICATED_PREVIEW_READY http://127.0.0.1:"+PORT));

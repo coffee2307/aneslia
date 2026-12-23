@@ -1,3 +1,4 @@
+import {normalizeAnesliaEnv as __anEnvCompat} from "../lib/env-compat.mjs";__anEnvCompat();
 /**
  * Manually invoked only. Each external target must have a dated, narrowly
  * scoped local authorization record, plus the explicit enabled flag.
@@ -29,14 +30,14 @@ async function historyFromFile(report){
 export async function run({env=process.env,probe=checkTarget,writer=appendFile,
  authorizationLoader=loadPilotAuthorization,historyLoader=historyFromFile,
  clock=()=>new Date(),lockEnabled=true}={}){
- if(env.ATHENA_SITEPULSE_ENABLED!=="true")
+ if(env.ANESLIA_SITEPULSE_ENABLED!=="true")
   return {enabled:false,targets:0,checks:[],reason:"disabled"};
- const targets=parseTargets(env.ATHENA_SITEPULSE_TARGETS_JSON,env.ATHENA_SITEPULSE_APPROVED_HOSTS,true);
+ const targets=parseTargets(env.ANESLIA_SITEPULSE_TARGETS_JSON,env.ANESLIA_SITEPULSE_APPROVED_HOSTS,true);
  // Do NOT interpret a reference string as proof of authorization. The operator
  // must independently review and retain the owner's approval outside Git.
- const manifest=await authorizationLoader(env.ATHENA_SITEPULSE_CONSENT_FILE);
+ const manifest=await authorizationLoader(env.ANESLIA_SITEPULSE_CONSENT_FILE);
  const approved=validatePilotAuthorization(manifest,targets,clock());
- const report=privateReportPath(env.ATHENA_SITEPULSE_REPORT_FILE);
+ const report=privateReportPath(env.ANESLIA_SITEPULSE_REPORT_FILE);
  await mkdir(path.dirname(report),{recursive:true});
  let lock;
  const lockFile=path.join(privateRoot,"sitepulse-run.lock");

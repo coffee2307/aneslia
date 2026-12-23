@@ -1,3 +1,4 @@
+import {normalizeAnesliaEnv as __anEnvCompat} from "../lib/env-compat.mjs";__anEnvCompat();
 /**
  * True browser screenshot pipeline for the active template catalog.
  * node scripts/sovereign-refresh-previews.mjs --apply [--slugs=comma-separated|all]
@@ -9,7 +10,7 @@ import {readFileSync,mkdirSync,writeFileSync,copyFileSync,existsSync} from "node
 import {resolve,join} from "node:path";
 import {createHash} from "node:crypto";
 const root=resolve(import.meta.dirname,"..");
-const origin=process.env.ATHENA_QA_ORIGIN||"http://127.0.0.1:3182";
+const origin=process.env.ANESLIA_QA_ORIGIN||"http://127.0.0.1:3182";
 const apply=process.argv.includes("--apply");
 const all=JSON.parse(readFileSync(join(root,"data/templates.json"),"utf8")).map(x=>x.slug);
 const arg=process.argv.find(x=>x.startsWith("--slugs="));
@@ -26,7 +27,7 @@ for(const slug of slugs){
  const page=await browser.newPage({viewport:{width:1440,height:900},deviceScaleFactor:1,reducedMotion:slug==="auto-showroom"?"no-preference":"reduce"});
  const url=origin+(slug==="saas-product"?"/immersive/qrio/index.html":"/template-demos/"+slug);
  const isDigital=slug==="digital-creators";
- const filename=slug+(isDigital?".png":".jpg");
+ const filename=slug+".jpg";
  try{
   const errors=[];page.on("pageerror",e=>errors.push(e.message));
   const response=await page.goto(url,{waitUntil:"load",timeout:60000});
@@ -56,8 +57,8 @@ for(const slug of slugs){
   }));
   if(!state.heading||state.overflow>4||state.images.some(i=>!i.ready)||errors.length)throw Error("Invalid render "+JSON.stringify({state,errors}));
   const imagePath=join(temp,filename);
-  await page.screenshot({path:imagePath,type:isDigital?"png":"jpeg",quality:isDigital?undefined:85,animations:"disabled",timeout:30000});
-  const companion=["creative-studio","architecture-studio","auto-showroom"].includes(slug)?slug+".png":null;
+  await page.screenshot({path:imagePath,type:"jpeg",quality:85,animations:"disabled",timeout:30000});
+  const companion=["creative-studio","architecture-studio","auto-showroom","digital-creators"].includes(slug)?slug+".png":null;
   if(companion)await page.screenshot({path:join(temp,companion),type:"png",animations:"disabled",timeout:30000});
   const bytes=readFileSync(imagePath);
   if(bytes.length<10000)throw Error("Screenshot too small: "+bytes.length);

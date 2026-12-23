@@ -1,3 +1,4 @@
+import {normalizeAnesliaEnv as __anEnvCompat} from "../lib/env-compat.mjs";__anEnvCompat();
 /**
  * Browser baseline for P0. Captures *actual* current demo, not generated mockups.
  * The local .qa screenshots are never committed or deployed.
@@ -5,8 +6,8 @@
 import {chromium} from "@playwright/test";
 import {readFileSync,mkdirSync,writeFileSync} from "node:fs";
 const items=JSON.parse(readFileSync(new URL("../data/templates.json",import.meta.url),"utf8"));
-const base=process.env.ATHENA_QA_ORIGIN||"http://127.0.0.1:3182";
-const dir=".qa/athena-21-sovereign/baseline";
+const base=process.env.ANESLIA_QA_ORIGIN||"http://127.0.0.1:3182";
+const dir=".qa/aneslia-21-sovereign/baseline";
 mkdirSync(dir,{recursive:true});
 const browser=await chromium.launch({headless:true,channel:process.platform==="win32"?"chrome":undefined});
 const results=[];

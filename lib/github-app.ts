@@ -10,14 +10,14 @@ type AppConfig={id:string;slug:string;privateKey:string};
 type Identity=NonNullable<ReturnType<typeof standaloneIdentityConfig>>;
 type User={id:string;email:string;name:string};
 type Installation={userId:string;installationId:string;accountLogin:string;accountType:string};
-const INSTALL_COOKIE="athena_github_install_state";
+const INSTALL_COOKIE="aneslia_github_install_state";
 const API="https://api.github.com";
 const MAX_ARCHIVE_BYTES=50*1024*1024;
 
 export function githubAppConfig():AppConfig|null{
- const id=process.env.ATHENA_GITHUB_APP_ID||"";
- const slug=process.env.ATHENA_GITHUB_APP_SLUG||"";
- const privateKey=(process.env.ATHENA_GITHUB_APP_PRIVATE_KEY||"").replace(/\\n/g,"\n");
+ const id=process.env.ANESLIA_GITHUB_APP_ID||"";
+ const slug=process.env.ANESLIA_GITHUB_APP_SLUG||"";
+ const privateKey=(process.env.ANESLIA_GITHUB_APP_PRIVATE_KEY||"").replace(/\\n/g,"\n");
  if(!/^[0-9]{1,20}$/.test(id)||!/^[a-z0-9-]{2,100}$/i.test(slug)||!privateKey.includes("BEGIN"))return null;
  return {id,slug,privateKey};
 }
@@ -156,7 +156,7 @@ export function disconnectGitHubInstallation(identity:Identity,userId:string){
  const db=database(identity);try{db.prepare("DELETE FROM athena_github_installations WHERE user_id=?").run(userId);}finally{db.close();}
 }
 export function isGitHubShareAdmin(email:string){
- const allowlist=(process.env.ATHENA_GITHUB_SHARE_ADMIN_EMAILS||"").split(",").map(item=>item.trim().toLowerCase()).filter(Boolean);
+ const allowlist=(process.env.ANESLIA_GITHUB_SHARE_ADMIN_EMAILS||"").split(",").map(item=>item.trim().toLowerCase()).filter(Boolean);
  return allowlist.includes(email.toLowerCase());
 }
 export function listGitHubShares(identity:Identity){

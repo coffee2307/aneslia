@@ -19,7 +19,7 @@ async function visit(path,lang){
   while(n=walker.nextNode()){
    const text=n.textContent?.trim();
    if(!text||!(/[đĐ]/.test(text)||/[\u0300-\u036F]/.test(text.normalize("NFD"))))continue;
-   if(n.parentElement?.closest(".template-demo-main,[data-athena-no-translate],script,style,noscript,svg,code,pre"))continue;
+   if(n.parentElement?.closest(".template-demo-main,[data-aneslia-no-translate],script,style,noscript,svg,code,pre"))continue;
    if(["Đang kiểm tra tài khoản…"].includes(text))continue;
    viText.push(text.slice(0,150));
   }
@@ -32,9 +32,9 @@ async function visit(path,lang){
 }
 try{
  await visit("/","vi");
- let menu=page.locator(".athena-language-trigger:visible").first();
+ let menu=page.locator(".aneslia-language-trigger:visible").first();
  await menu.click();
- await page.locator('.athena-language-options [lang="en"]').first().click();
+ await page.locator('.aneslia-language-options [lang="en"]').first().click();
  await page.waitForFunction(()=>document.documentElement.lang==="en");
  assert((await page.locator("header .agency-auth-link").innerText()).includes("Sign In"));
  assert((await page.locator("header .agency-register-link").innerText()).includes("Sign Up"));
@@ -57,15 +57,15 @@ try{
   const response=await mobile.goto(base+"/",{waitUntil:"domcontentloaded",timeout:30000});
   assert.equal(response.status(),200);
   await mobile.locator(".agency-menu-toggle").click();
-  await mobile.locator("#athena-mobile-menu .athena-language-trigger").click();
-  assert(await mobile.locator('#athena-mobile-menu .athena-language-options [lang="en"]').isVisible());
-  await mobile.locator('#athena-mobile-menu .athena-language-options [lang="en"]').click();
+  await mobile.locator("#aneslia-mobile-menu .aneslia-language-trigger").click();
+  assert(await mobile.locator('#aneslia-mobile-menu .aneslia-language-options [lang="en"]').isVisible());
+  await mobile.locator('#aneslia-mobile-menu .aneslia-language-options [lang="en"]').click();
   await mobile.waitForFunction(()=>document.documentElement.lang==="en");
-  const mobileSignIn=mobile.locator("#athena-mobile-menu .agency-mobile-signin");
+  const mobileSignIn=mobile.locator("#aneslia-mobile-menu .agency-mobile-signin");
   assert((await mobileSignIn.innerText()).includes("Sign In"),"mobile sign in label");
-  assert((await mobile.locator("#athena-mobile-menu .agency-mobile-signup").innerText()).includes("Sign Up"),"mobile signup label");
-  await mobile.locator("#athena-mobile-menu .athena-language-trigger").click();
-  await mobile.locator('#athena-mobile-menu .athena-language-options [lang="vi"]').click();
+  assert((await mobile.locator("#aneslia-mobile-menu .agency-mobile-signup").innerText()).includes("Sign Up"),"mobile signup label");
+  await mobile.locator("#aneslia-mobile-menu .aneslia-language-trigger").click();
+  await mobile.locator('#aneslia-mobile-menu .aneslia-language-options [lang="vi"]').click();
   await mobile.waitForFunction(()=>document.documentElement.lang==="vi");
   assert((await mobileSignIn.innerText()).includes("Đăng nhập"),"mobile VI label");
   console.log("AUTH_NAV_MOBILE_SWITCH_PASS");
@@ -74,8 +74,8 @@ try{
 }catch(e){failures.push({path:"global",error:String(e).slice(0,350)});console.log("FAIL_GLOBAL",String(e).slice(0,300));}
 finally{
  await page.close();await browser.close();
- fs.mkdirSync(".qa/athena-i18n-audit",{recursive:true});
- fs.writeFileSync(".qa/athena-i18n-audit/qa-final.json",JSON.stringify({results,failures,jsErrors},null,2));
+ fs.mkdirSync(".qa/aneslia-i18n-audit",{recursive:true});
+ fs.writeFileSync(".qa/aneslia-i18n-audit/qa-final.json",JSON.stringify({results,failures,jsErrors},null,2));
  console.log("I18N_QA_RESULTS",JSON.stringify({paths:results.length,failures,jsErrors}));
  if(failures.length||jsErrors.length)process.exitCode=1;
 }

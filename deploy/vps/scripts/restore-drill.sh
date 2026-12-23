@@ -5,7 +5,7 @@ umask 077
 if [[ "$#" -ne 2 || "$1" != "--drill" ]]; then
  echo "Usage: restore-drill.sh --drill /path/to/archive.age" >&2; exit 2
 fi
-[[ -n "$ATHENA_BACKUP_AGE_IDENTITY" ]] || exit 2
+[[ -n "$ANESLIA_BACKUP_AGE_IDENTITY" ]] || exit 2
 for bin in docker age sha256sum timeout; do command -v "$bin" >/dev/null || exit 2; done
 encrypted="$2"
 [[ -f "$encrypted" && ! -L "$encrypted" ]] || exit 2
@@ -24,12 +24,12 @@ digest="$(printf '%s' "$record" | cut -c1-64)"
 (cd "$(dirname "$encrypted")" && sha256sum -c "$(basename "$manifest")") >/dev/null || {
  echo "Encrypted archive SHA256 mismatch" >&2; exit 2;
 }
-[[ -f "$ATHENA_BACKUP_AGE_IDENTITY" && ! -L "$ATHENA_BACKUP_AGE_IDENTITY" ]] || exit 2
+[[ -f "$ANESLIA_BACKUP_AGE_IDENTITY" && ! -L "$ANESLIA_BACKUP_AGE_IDENTITY" ]] || exit 2
 
 drill="athena_restore_drill_$(date -u +%Y%m%d%H%M%S)_$RANDOM"
 created=false
 restore_debug=false
-if [[ -v ATHENA_RESTORE_DEBUG ]]; then restore_debug="$ATHENA_RESTORE_DEBUG"; fi
+if [[ -v ANESLIA_RESTORE_DEBUG ]]; then restore_debug="$ANESLIA_RESTORE_DEBUG"; fi
 restore_stderr=/dev/null
 if [[ "$restore_debug" == true ]]; then restore_stderr=/dev/stderr; fi
 cleanup(){
@@ -66,7 +66,7 @@ for attempt in $(seq 1 30); do
  sleep 1
 done
 # Stream decrypt and restore; keep archive, key, and database off persistent disk.
-if ! timeout 180 age --decrypt --identity "$ATHENA_BACKUP_AGE_IDENTITY" "$encrypted" 2>/dev/null |
+if ! timeout 180 age --decrypt --identity "$ANESLIA_BACKUP_AGE_IDENTITY" "$encrypted" 2>/dev/null |
  timeout 180 docker exec -i "$drill" pg_restore --exit-on-error --single-transaction \
  --no-owner --no-acl --username postgres --dbname athena_recovery >/dev/null 2>"$restore_stderr"; then
  echo "Isolated restore failed (details withheld)" >&2; exit 1

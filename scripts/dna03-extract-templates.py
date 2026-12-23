@@ -26,12 +26,12 @@ layouts={
 'property':'structured','education':'organic','petshop':'catalog','automotive':'cinematic','industrial':'structured',
 'finance':'structured','construction':'structured','music':'statement','concert':'statement','intranet':'structured','immersive':'playful'
 }
-readme="""# {title} — Athena independent template
+readme="""# {title} — Aneslia independent template
 Standalone Next.js App Router project. This is a **DNA-03 extraction baseline** with its own app, components, visual assets, routes, package and content config. It is not yet a pixel-identical extraction of every previous Athena demo interaction; compare original /template-demos/{slug} and implement any missing bespoke scenes before delivery to a customer.
 
 Setup: npm install && npm run build && npm run dev. Routes: /, /work, /services, /about, /contact.
 Customize src/data/site.json and src/app/globals.css. Never add production credentials. Contact form is demo-only; no submission or payment integration.
-Asset copyright/origin: see public/ASSET-SOURCES.md, original Athena registry and upstream credits. Don't claim example portfolio work is a customer commission.
+Asset copyright/origin: see public/ASSET-SOURCES.md, original Aneslia registry and upstream credits. Don't claim example portfolio work is a customer commission.
 """
 layouttsx="""import "./globals.css";
 import type {Metadata} from "next";
@@ -68,7 +68,7 @@ export function Site({section="home"}:{section?:Section}){
    {section==="contact"?<div className="contact-sample"><strong>Contact / Demo</strong><p>Website mẫu không tự động thu thập hay gửi thông tin.</p><Link href="mailto:hello@example.com?subject=Website%20inquiry">Mở ứng dụng email mẫu</Link></div>:<><div className="feature-grid">{items.slice(0,4).map((feature,i)=><button key={feature} type="button" aria-pressed={focus===i%gallery.length} onClick={()=>setFocus(i%gallery.length)} className="feature"><span>0{i+1}</span><strong>{feature}</strong><span>↗</span></button>)}</div><div className="gallery">{gallery.slice(0,5).map((image,i)=><button type="button" aria-label={"Chọn ảnh "+(i+1)} aria-pressed={focus===i} key={image} onClick={()=>setFocus(i)}><img src={image} alt={site.title+" / hình "+(i+1)}/></button>)}</div></>}
    </section>
    <section className="ending"><span>ATHENA / INDEPENDENT TEMPLATE</span><h2>{site.style}</h2><Link href="/contact">Trao đổi về dự án <span aria-hidden="true">↗</span></Link></section>
-  </main><footer><span>{site.brand} © 2026 / CONCEPT</span><span>Template độc lập từ Athena Studio — Không phải website khách hàng thật</span></footer>
+  </main><footer><span>{site.brand} © 2026 / CONCEPT</span><span>Template độc lập từ Aneslia Studio — Không phải website khách hàng thật</span></footer>
  </div>
 }
 """
@@ -93,7 +93,7 @@ for i,t in enumerate(registry):
  (d/'src/app/[section]/page.tsx').write_text(sectionpage,encoding='utf-8')
  (d/'src/components/Site.tsx').write_text(sitejs,encoding='utf-8')
  (d/'src/app/globals.css').write_text(css.replace('__INK__',ink).replace('__PAPER__',paper).replace('__ACCENT__',accent),encoding='utf-8')
- pkg={'name':'athena-template-'+slug,'private':True,'version':'0.1.0','type':'module','scripts':{'dev':'next dev','build':'next build','start':'next start','typecheck':'tsc --noEmit'},'dependencies':{'next':'15.5.28','react':'19.1.0','react-dom':'19.1.0'},'devDependencies':{'@types/node':'22.15.0','@types/react':'19.1.0','@types/react-dom':'19.1.0','typescript':'5.8.3'}}
+ pkg={'name':'aneslia-template-'+slug,'private':True,'version':'0.1.0','type':'module','scripts':{'dev':'next dev','build':'next build','start':'next start','typecheck':'tsc --noEmit'},'dependencies':{'next':'15.5.28','react':'19.1.0','react-dom':'19.1.0'},'devDependencies':{'@types/node':'22.15.0','@types/react':'19.1.0','@types/react-dom':'19.1.0','typescript':'5.8.3'}}
  (d/'package.json').write_text(json.dumps(pkg,indent=2),encoding='utf-8')
  (d/'tsconfig.json').write_text(json.dumps({'compilerOptions':{'target':'ES2017','lib':['dom','dom.iterable','esnext'],'allowJs':True,'skipLibCheck':True,'strict':True,'noEmit':True,'esModuleInterop':True,'module':'esnext','moduleResolution':'bundler','resolveJsonModule':True,'isolatedModules':True,'jsx':'preserve','incremental':True,'plugins':[{'name':'next'}]},'include':['next-env.d.ts','**/*.ts','**/*.tsx','.next/types/**/*.ts'],'exclude':['node_modules']},indent=2),encoding='utf-8')
  (d/'next-env.d.ts').write_text('/// <reference types="next" />\n/// <reference types="next/image-types/global" />\n',encoding='utf-8')

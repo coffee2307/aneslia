@@ -1,3 +1,4 @@
+import {normalizeAnesliaEnv as __anEnvCompat} from "../lib/env-compat.mjs";__anEnvCompat();
 import fs from "node:fs";
 import crypto from "node:crypto";
 import {chromium} from "playwright";
@@ -8,7 +9,7 @@ const excluded=new Set(["wellness-clinic","property-showcase","education-platfor
 const selection=(process.env.ONLY_SLUGS||process.env.ONLY_SLUG||"all").split(",").map(x=>x.trim()).filter(Boolean);
 const targets=registry.filter(t=>selection.includes("all")?!excluded.has(t.slug):selection.includes(t.slug));
 if(selection.some(slug=>slug!=="all"&&!registry.some(t=>t.slug===slug)))throw Error("Unknown preview slug: "+selection.join(","));
-const origin=process.env.ATHENA_QA_ORIGIN||"http://127.0.0.1:3182";
+const origin=process.env.ANESLIA_QA_ORIGIN||"http://127.0.0.1:3182";
 const versions=JSON.parse(fs.readFileSync("data/template-preview-versions.json","utf8"));
 const browser=await chromium.launch({channel:process.platform==="win32"?"chrome":undefined,headless:true,args:["--disable-dev-shm-usage"]});
 const report=[],failures=[];
@@ -91,7 +92,7 @@ async function processNext(){
     await page.waitForTimeout(300);
    }
    // The cover must show the template itself, never Aneslia preview controls.
-   await page.addStyleTag({content:".athena-demo-float,.athena-demo-info,.athena-demo-float-handle{display:none!important}"});
+   await page.addStyleTag({content:".aneslia-demo-float,.aneslia-demo-info,.aneslia-demo-float-handle{display:none!important}"});
    const state=await page.evaluate(()=>{
     const main=document.querySelector(".template-demo-main")||document.querySelector("#root")||document.body;
     const walker=document.createTreeWalker(main,NodeFilter.SHOW_TEXT);let n;const visible=[];
@@ -151,7 +152,7 @@ async function processNext(){
 await Promise.all([processNext(),processNext()]);
 await browser.close();
 fs.writeFileSync("data/template-preview-versions.json",JSON.stringify(versions,null,2)+"\n");
-fs.mkdirSync(".qa/athena-locale-covers",{recursive:true});
-fs.writeFileSync(".qa/athena-locale-covers/report.json",JSON.stringify({report,failures},null,2)+"\n");
+fs.mkdirSync(".qa/aneslia-locale-covers",{recursive:true});
+fs.writeFileSync(".qa/aneslia-locale-covers/report.json",JSON.stringify({report,failures},null,2)+"\n");
 console.log("COVERS_COMPLETED",JSON.stringify({count:report.length,failures}));
 if(failures.length)process.exitCode=1;

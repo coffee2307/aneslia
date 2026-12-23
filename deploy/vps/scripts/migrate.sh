@@ -6,20 +6,20 @@ umask 077
 if [[ "$#" -ne 1 || "$1" != "--apply-reviewed-staging" ]];then
  echo "Usage: migrate.sh --apply-reviewed-staging" >&2;exit 2
 fi
-if [[ "$ATHENA_VPS_MIGRATION_APPROVED" != "reviewed-staging-only" ]];then
+if [[ "$ANESLIA_VPS_MIGRATION_APPROVED" != "reviewed-staging-only" ]];then
  echo "Migration gate OFF: staging approval required" >&2;exit 2
 fi
-: "$ATHENA_COMPOSE_CONFIG"
+: "$ANESLIA_COMPOSE_CONFIG"
 for tool in docker sha256sum flock awk;do
  command -v "$tool" >/dev/null || { echo "Missing required tool: $tool" >&2;exit 2; }
 done
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
-[[ -f "$ATHENA_COMPOSE_CONFIG" ]] || { echo "Missing private Compose configuration" >&2;exit 2; }
+[[ -f "$ANESLIA_COMPOSE_CONFIG" ]] || { echo "Missing private Compose configuration" >&2;exit 2; }
 exec 9> ".athena-migration.lock"
 flock -n 9 || { echo "Another migration process is running" >&2;exit 2; }
 query(){
- docker compose --env-file "$ATHENA_COMPOSE_CONFIG" -f compose.yaml exec -T postgres \
+ docker compose --env-file "$ANESLIA_COMPOSE_CONFIG" -f compose.yaml exec -T postgres \
   psql -X -v ON_ERROR_STOP=1 --username postgres --dbname athena_identity "$@"
 }
 query -c "CREATE TABLE IF NOT EXISTS athena_schema_migrations (

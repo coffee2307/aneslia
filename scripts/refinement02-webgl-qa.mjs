@@ -1,6 +1,7 @@
+import {normalizeAnesliaEnv as __anEnvCompat} from "../lib/env-compat.mjs";__anEnvCompat();
 import {chromium} from "@playwright/test";
 import {mkdirSync,writeFileSync} from "node:fs";
-const origin=process.env.ATHENA_QA_ORIGIN||"http://127.0.0.1:3182";
+const origin=process.env.ANESLIA_QA_ORIGIN||"http://127.0.0.1:3182";
 mkdirSync(".qa/refinement02/webgl",{recursive:true});
 const browser=await chromium.launch({headless:true,channel:process.platform==="win32"?"chrome":undefined,args:["--enable-webgl","--use-angle=swiftshader","--enable-unsafe-swiftshader"]});
 const results=[];

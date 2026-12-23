@@ -1,9 +1,10 @@
+import {normalizeAnesliaEnv as __anEnvCompat} from "../lib/env-compat.mjs";__anEnvCompat();
 import {chromium} from "@playwright/test";
 import sharp from "sharp";
 import {readFileSync,writeFileSync,mkdirSync} from "node:fs";
 import {createHash} from "node:crypto";
 import assert from "node:assert/strict";
-const origin=process.env.ATHENA_QA_ORIGIN||"http://127.0.0.1:3182";
+const origin=process.env.ANESLIA_QA_ORIGIN||"http://127.0.0.1:3182";
 const pageUrl=origin+"/template-demos/hospitality-booking?embed=1";
 const browser=await chromium.launch({headless:true,channel:process.platform==="win32"?"chrome":undefined});
 try{
@@ -16,7 +17,7 @@ try{
   heading:document.querySelector("#hospitality-content h1")?.textContent?.trim(),
   overflow:document.documentElement.scrollWidth-innerWidth,
   broken:[...document.images].filter(img=>{const r=img.getBoundingClientRect();return r.top<innerHeight&&img.complete&&!img.naturalWidth}).length,
-  floating:document.querySelectorAll(".athena-demo-float.is-expanded").length
+  floating:document.querySelectorAll(".aneslia-demo-float.is-expanded").length
  }));
  assert(info.heading&&info.overflow<=3&&info.broken===0&&info.floating===0,JSON.stringify(info));
  const png=await page.screenshot({type:"png",animations:"disabled",timeout:30000});

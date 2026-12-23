@@ -1,20 +1,21 @@
+import {normalizeAnesliaEnv as __anEnvCompat} from "../lib/env-compat.mjs";__anEnvCompat();
 import {chromium} from "playwright";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-const origin=process.env.ATHENA_URL||"http://127.0.0.1:3182";
+const origin=process.env.ANESLIA_URL||"http://127.0.0.1:3182";
 const browser=await chromium.launch({channel:"chrome",headless:true,args:["--disable-dev-shm-usage"]});
 const excluded=new Set(["wellness-clinic","property-showcase","education-platform","pet-store","construction-firm"]);
 const passes=[];
 async function go(page,path){
  const res=await page.goto(origin+path,{waitUntil:"domcontentloaded",timeout:55000});
  assert.equal(res?.status(),200,path);
- await page.locator(".athena-language-trigger").first().waitFor({timeout:30000});
+ await page.locator(".aneslia-language-trigger").first().waitFor({timeout:30000});
  await page.waitForTimeout(650);
 }
 async function switchLang(page,lang){
- const globe=page.locator(".athena-language-trigger:visible").first();
+ const globe=page.locator(".aneslia-language-trigger:visible").first();
  await globe.click();
- await page.locator('.athena-language-options button[lang="'+lang+'"]').first().click();
+ await page.locator('.aneslia-language-options button[lang="'+lang+'"]').first().click();
  await page.waitForFunction(l=>document.documentElement.lang===l,lang,{timeout:12000});
  await page.waitForTimeout(100);
 }
@@ -69,4 +70,4 @@ try{
  assert.equal(errors.length,0,errors.join(" | "));
  console.log("CARD_LOCALE_QA_PASS",passes.length);
 }catch(e){console.error("CARD_LOCALE_QA_FAIL",e);process.exitCode=1;}
-finally{fs.mkdirSync(".qa/athena-card-i18n",{recursive:true});fs.writeFileSync(".qa/athena-card-i18n/report.json",JSON.stringify({passes,errors},null,2));await page.close();await browser.close();}
+finally{fs.mkdirSync(".qa/aneslia-card-i18n",{recursive:true});fs.writeFileSync(".qa/aneslia-card-i18n/report.json",JSON.stringify({passes,errors},null,2));await page.close();await browser.close();}

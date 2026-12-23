@@ -1,7 +1,8 @@
+import {normalizeAnesliaEnv as __anEnvCompat} from "../lib/env-compat.mjs";__anEnvCompat();
 import {chromium} from "@playwright/test";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
-const base=process.env.ATHENA_TEST_ORIGIN||"http://127.0.0.1:3182";
+const base=process.env.ANESLIA_TEST_ORIGIN||"http://127.0.0.1:3182";
 const browser=await chromium.launch({headless:true,executablePath:process.platform==="win32"?"C:/Program Files/Google/Chrome/Application/chrome.exe":undefined});
 const failures=[],results=[];
 await fs.mkdir(".qa/soft-launch-review",{recursive:true});

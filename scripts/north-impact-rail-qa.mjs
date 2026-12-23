@@ -1,7 +1,8 @@
+import {normalizeAnesliaEnv as __anEnvCompat} from "../lib/env-compat.mjs";__anEnvCompat();
 import {chromium} from "@playwright/test";
 import {mkdirSync,writeFileSync} from "node:fs";
 
-const origin=process.env.ATHENA_QA_ORIGIN||"http://127.0.0.1:3182";
+const origin=process.env.ANESLIA_QA_ORIGIN||"http://127.0.0.1:3182";
 const dir=".qa/north-impact-rail";mkdirSync(dir,{recursive:true});
 const sizes=[[320,680],[390,760],[390,844],[428,926],[768,1024],[1024,768],[1440,900]];
 const browser=await chromium.launch({headless:true,channel:process.platform==="win32"?"chrome":undefined});

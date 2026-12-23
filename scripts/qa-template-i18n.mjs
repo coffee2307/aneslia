@@ -17,8 +17,8 @@ try{
     const response=await page.goto(origin+"/services/web-development/templates",{waitUntil:"domcontentloaded",timeout:45000});
     assert.equal(response?.status(),200);
     await page.waitForTimeout(1200); // Allow React hydration before exercising the control.
-    await page.locator(".athena-language-trigger").click();
-    await page.locator('.athena-language-options button[lang="en"]').click();
+    await page.locator(".aneslia-language-trigger").click();
+    await page.locator('.aneslia-language-options button[lang="en"]').click();
     await page.waitForFunction(()=>document.documentElement.lang==="en");
     await page.waitForTimeout(150);
     const covers=await page.locator(".template-card-preview img").evaluateAll(xs=>xs.map(x=>x.getAttribute("src")??""));
@@ -34,8 +34,8 @@ try{
      assert((await iframe.getAttribute("src"))?.includes("lang=en"),"iframe locale");
      await page.locator(".template-demo-close").click();
     }
-    await page.locator(".athena-language-trigger").click();
-    await page.locator('.athena-language-options button[lang="vi"]').click();
+    await page.locator(".aneslia-language-trigger").click();
+    await page.locator('.aneslia-language-options button[lang="vi"]').click();
     await page.waitForFunction(()=>document.documentElement.lang==="vi");
     const updated=await page.locator(".template-card-preview img").evaluateAll(xs=>xs.map(x=>x.getAttribute("src")??""));
     for(let index=0;index<registry.length;index++){
@@ -84,7 +84,7 @@ try{
   });
  }
 }finally{await browser.close();}
-fs.mkdirSync(".qa/athena-locale-qa",{recursive:true});
-fs.writeFileSync(".qa/athena-locale-qa/final.json",JSON.stringify({passed,failures},null,2));
+fs.mkdirSync(".qa/aneslia-locale-qa",{recursive:true});
+fs.writeFileSync(".qa/aneslia-locale-qa/final.json",JSON.stringify({passed,failures},null,2));
 console.log("RESULT",JSON.stringify({passed,failed:failures.length,failures}));
 if(failures.length)process.exitCode=1;
