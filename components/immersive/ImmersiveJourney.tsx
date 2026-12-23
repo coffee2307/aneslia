@@ -60,7 +60,7 @@ export function ImmersiveJourney({slug}: {slug: World}) {
   const [enabled, setEnabled] = useState(true);
   const progressFillRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLElement>(null);
-  const rootId = "athena-journey-" + slug;
+  const rootId = "aneslia-journey-" + slug;
   useEffect(() => {
     let raf = 0;
     const update = () => {
@@ -96,10 +96,10 @@ export function ImmersiveJourney({slug}: {slug: World}) {
     window.scrollTo({top: target, behavior: "instant"});
   }, [chapterCount]);
 
-  return <main id="main-content" className={"athena-journey athena-journey-" + slug}>
+  return <main id="main-content" className={"aneslia-journey aneslia-journey-" + slug}>
     <div className="journey-topline">
       <Link href={"/template-demos/" + slug} aria-label="Quay lại website mẫu">← TRỞ VỀ WEBSITE MẪU</Link>
-      <span>ATHENA / IMMERSIVE WORLDS</span>
+      <span>ANESLIA / IMMERSIVE WORLDS</span>
     </div>
     <section className="journey-intro" aria-labelledby="journey-title">
       <div><span>{story.kicker}</span><h1 id="journey-title">{story.title}</h1></div>
@@ -139,7 +139,7 @@ export function ImmersiveJourney({slug}: {slug: World}) {
     <section className="journey-outro">
       <span>END OF STUDY / {String(chapterCount).padStart(2,"0")}</span>
       <h2>{slug==="auto-showroom"?"YOUR NEXT PERSPECTIVE.":"Thiết kế để được trải nghiệm."}</h2>
-      <p>Đây là mô hình 3D tương tác thử nghiệm của Athena Studio. Các thành phần và chức năng thương mại chỉ mang tính minh họa.</p>
+      <p>Đây là mô hình 3D tương tác thử nghiệm của Aneslia Studio. Các thành phần và chức năng thương mại chỉ mang tính minh họa.</p>
       {slug==="auto-showroom"&&<ModelAttribution/>}
       <div><Link href={"/template-demos/" + slug}>Trở lại website mẫu </Link><Link href={"/contact?service=web-development&template=" + slug}>Yêu cầu tùy biến </Link></div>
     </section>

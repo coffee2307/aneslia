@@ -1,11 +1,13 @@
 "use client";
 import {createContext,useContext,useEffect,useMemo,useRef,useState,type ReactNode} from "react";
 import translations from "@/lib/aneslia-language-en.json";
+import {readMigratedStorage} from "@/lib/storage-compat";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {faGlobe} from "@fortawesome/free-solid-svg-icons";
 
 export type AnesliaLanguage="vi"|"en";
-const storageKey="athena-studio-language";
+const storageKey="aneslia-studio-language";
+const legacyStorageKey="athena-studio-language";
 type LanguageContext={language:AnesliaLanguage;setLanguage:(next:AnesliaLanguage)=>void};
 const Context=createContext<LanguageContext|null>(null);
 export function useAnesliaLanguage(){
@@ -45,7 +47,7 @@ function translateLiteral(raw:string,lang:AnesliaLanguage){
 }
 function translateNode(text:Text,lang:AnesliaLanguage){
  const parent=text.parentElement;
- if(!parent||parent.closest("script,style,noscript,pre,code,svg,[data-athena-no-translate],.template-demo-main"))return;
+ if(!parent||parent.closest("script,style,noscript,pre,code,svg,[data-aneslia-no-translate],.template-demo-main"))return;
  const current=text.data,previous=textMemo.get(text);
  const source=previous&&current===previous.last?previous.source:current;
  const next=translateLiteral(source,lang);
@@ -53,7 +55,7 @@ function translateNode(text:Text,lang:AnesliaLanguage){
  textMemo.set(text,{source,last:next});
 }
 function translateElement(element:Element,lang:AnesliaLanguage){
- if(element.closest("[data-athena-no-translate],.template-demo-main"))return;
+ if(element.closest("[data-aneslia-no-translate],.template-demo-main"))return;
  let cache=attrMemo.get(element);
  if(!cache){cache=new Map();attrMemo.set(element,cache);}
  for(const key of attrNames){
@@ -70,7 +72,7 @@ function translateSubtree(root:Node,lang:AnesliaLanguage){
  if(root.nodeType===Node.TEXT_NODE){translateNode(root as Text,lang);return;}
  if(root.nodeType!==Node.ELEMENT_NODE&&root.nodeType!==Node.DOCUMENT_NODE)return;
  const element=root as Element;
- if(element.matches?.("[data-athena-no-translate],.template-demo-main"))return;
+ if(element.matches?.("[data-aneslia-no-translate],.template-demo-main"))return;
  if(element.nodeType===Node.ELEMENT_NODE)translateElement(element,lang);
  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);
  let node:Node|null;
@@ -84,15 +86,15 @@ export function AnesliaLanguageProvider({children}:{children:ReactNode}){
  const languageRef=useRef<AnesliaLanguage>("vi");
  const value=useMemo(()=>({language,setLanguage}),[language]);
  useEffect(()=>{
-  try{const stored=window.localStorage.getItem(storageKey);if(stored==="en"||stored==="vi")setLanguage(stored);}catch{}
-  const sync=(event:StorageEvent)=>{if(event.key===storageKey&&(event.newValue==="en"||event.newValue==="vi"))setLanguage(event.newValue);};
+  try{const stored=readMigratedStorage(window.localStorage,storageKey,legacyStorageKey);if(stored==="en"||stored==="vi")setLanguage(stored);}catch{}
+  const sync=(event:StorageEvent)=>{if((event.key===storageKey||event.key===legacyStorageKey)&&(event.newValue==="en"||event.newValue==="vi"))setLanguage(event.newValue);};
   window.addEventListener("storage",sync);
   return()=>window.removeEventListener("storage",sync);
  },[]);
  useEffect(()=>{
   languageRef.current=language;
   document.documentElement.lang=language;
-  document.documentElement.dataset.athenaLanguage=language;
+  document.documentElement.dataset.anesliaLanguage=language;
   try{window.localStorage.setItem(storageKey,language);}catch{}
   let frame=0;
   const pending=new Set<Node>();
@@ -126,11 +128,11 @@ export function AnesliaLanguageSwitch(){
   document.addEventListener("keydown",escape);
   return()=>{document.removeEventListener("pointerdown",close);document.removeEventListener("keydown",escape);};
  },[open]);
- return <div ref={ref} className="athena-language-switch" data-athena-no-translate>
-  <button type="button" className="athena-language-trigger" aria-label={language==="vi"?"Chọn ngôn ngữ":"Choose language"} aria-haspopup="menu" aria-controls="athena-language-options" aria-expanded={open} onClick={()=>setOpen(value=>!value)}>
-   <FontAwesomeIcon icon={faGlobe} aria-hidden="true"/><span className="athena-language-current">{language.toUpperCase()}</span>
+ return <div ref={ref} className="aneslia-language-switch" data-aneslia-no-translate>
+  <button type="button" className="aneslia-language-trigger" aria-label={language==="vi"?"Chọn ngôn ngữ":"Choose language"} aria-haspopup="menu" aria-controls="aneslia-language-options" aria-expanded={open} onClick={()=>setOpen(value=>!value)}>
+   <FontAwesomeIcon icon={faGlobe} aria-hidden="true"/><span className="aneslia-language-current">{language.toUpperCase()}</span>
   </button>
-  {open&&<div id="athena-language-options" className="athena-language-options" role="menu" aria-label="Language">
+  {open&&<div id="aneslia-language-options" className="aneslia-language-options" role="menu" aria-label="Language">
    <button type="button" role="menuitemradio" lang="vi" aria-checked={language==="vi"} onClick={()=>{setLanguage("vi");setOpen(false);}}>Tiếng Việt <span>VI</span></button>
    <button type="button" role="menuitemradio" lang="en" aria-checked={language==="en"} onClick={()=>{setLanguage("en");setOpen(false);}}>English <span>EN</span></button>
   </div>}

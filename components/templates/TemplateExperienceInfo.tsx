@@ -3,6 +3,7 @@ import {useCallback,useEffect,useId,useState} from "react";
 import Link from "next/link";
 import {getTemplate} from "@/lib/templates";
 import {findSovereignSite} from "@/data/sovereign-site-registry";
+import {readMigratedStorage} from "@/lib/storage-compat";
 
 /** Aneslia-owned demo information, rendered outside individual template layouts. */
 function ZoomIcon({out=false}:{out?:boolean}){
@@ -16,12 +17,13 @@ export function TemplateExperienceInfo({slug}:{slug:string}){
  const id=useId();
  const [eligible,setEligible]=useState(false);
  const [expanded,setExpanded]=useState(false);
- const key="athena-demo-info:"+slug;
+ const key="aneslia-demo-info:"+slug;
+ const legacyKey="athena-demo-info:"+slug;
  useEffect(()=>{
   setEligible(window.self===window.top&&new URLSearchParams(window.location.search).get("embed")!=="1");
   // Restore the information card on every direct template visit. User minimization is per template.
-  try{setExpanded(window.sessionStorage.getItem(key)!=="collapsed");}catch{setExpanded(true);}
- },[slug,key]);
+  try{setExpanded(readMigratedStorage(window.sessionStorage,key,legacyKey)!=="collapsed");}catch{setExpanded(true);}
+ },[slug,key,legacyKey]);
  const toggle=useCallback((next:boolean)=>{
   setExpanded(next);
   try{window.sessionStorage.setItem(key,next?"expanded":"collapsed");}catch{}
@@ -34,22 +36,22 @@ export function TemplateExperienceInfo({slug}:{slug:string}){
  },[eligible,expanded,toggle]);
  if(!template||!eligible)return null;
  const inquiry="/contact?service=web-development&template="+encodeURIComponent(slug);
- return <aside className={"athena-demo-float"+(expanded?" is-expanded":" is-collapsed")} data-athena-demo-info={slug} aria-label={"Thông tin mẫu "+template.title}>
-  <div id={id} className="athena-demo-float-panel" aria-hidden={!expanded} inert={!expanded}>
-   <div className="athena-demo-float-header">
+ return <aside className={"aneslia-demo-float"+(expanded?" is-expanded":" is-collapsed")} data-aneslia-demo-info={slug} aria-label={"Thông tin mẫu "+template.title}>
+  <div id={id} className="aneslia-demo-float-panel" aria-hidden={!expanded} inert={!expanded}>
+   <div className="aneslia-demo-float-header">
     <span>ANESLIA STUDIO · BẢN XEM TRƯỚC</span>
-    <button type="button" className="athena-demo-float-toggle" onClick={()=>toggle(false)} aria-controls={id} aria-expanded={expanded} aria-label="Thu nhỏ bảng thông tin mẫu" title="Thu nhỏ"><ZoomIcon out/></button>
+    <button type="button" className="aneslia-demo-float-toggle" onClick={()=>toggle(false)} aria-controls={id} aria-expanded={expanded} aria-label="Thu nhỏ bảng thông tin mẫu" title="Thu nhỏ"><ZoomIcon out/></button>
    </div>
-   <p className="athena-demo-float-brand">{site?.owner?.replaceAll("-"," ")??"WEBSITE"}</p>
+   <p className="aneslia-demo-float-brand">{site?.owner?.replaceAll("-"," ")??"WEBSITE"}</p>
    <h2>{template.title}</h2>
-   <p className="athena-demo-float-category">{template.industry} · {template.style}</p>
-   <div className="athena-demo-float-price"><span>Chi phí dự kiến</span><strong>{template.estimatedPrice}</strong></div>
-   <div className="athena-demo-float-links">
+   <p className="aneslia-demo-float-category">{template.industry} · {template.style}</p>
+   <div className="aneslia-demo-float-price"><span>Chi phí dự kiến</span><strong>{template.estimatedPrice}</strong></div>
+   <div className="aneslia-demo-float-links">
     <Link href={inquiry}>Tùy biến mẫu này</Link>
     <Link href="/services/web-development/templates">Quay lại thư viện</Link>
    </div>
-   <p className="athena-demo-float-note">Bản trình diễn · Chưa phải báo giá chính thức</p>
+   <p className="aneslia-demo-float-note">Bản trình diễn · Chưa phải báo giá chính thức</p>
   </div>
-  <button type="button" className="athena-demo-float-handle" onClick={()=>toggle(true)} aria-controls={id} aria-expanded={expanded} aria-hidden={expanded} tabIndex={expanded?-1:0} aria-label={"Phóng to thông tin mẫu "+template.title} title="Phóng to thông tin mẫu"><ZoomIcon/></button>
+  <button type="button" className="aneslia-demo-float-handle" onClick={()=>toggle(true)} aria-controls={id} aria-expanded={expanded} aria-hidden={expanded} tabIndex={expanded?-1:0} aria-label={"Phóng to thông tin mẫu "+template.title} title="Phóng to thông tin mẫu"><ZoomIcon/></button>
  </aside>;
 }

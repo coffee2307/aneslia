@@ -9,19 +9,19 @@ import {ConsultationCTA} from "@/components/layout/ConsultationCTA";
 import {SessionNavigation} from "@/components/auth/SessionNavigation";
 
 export function Footer(){
- return <footer className="athena-footer agency-footer">
+ return <footer className="aneslia-footer agency-footer">
   <div className="container">
    <div className="agency-footer-cta">
     <div><p className="eyebrow"><span className="eyebrow-dot"/> TRAO ĐỔI NHU CẦU WEBSITE HOẶC TỰ ĐỘNG HÓA</p>
      <h2>Cần một giải pháp<br/><span>phù hợp với bạn?</span></h2>
-     <p>Gửi vấn đề đang gặp, website hiện tại nếu có và kết quả mong muốn. Athena sẽ trao đổi khả năng thực hiện và phạm vi trước khi chốt báo giá.</p></div>
+     <p>Gửi vấn đề đang gặp, website hiện tại nếu có và kết quả mong muốn. Aneslia sẽ trao đổi khả năng thực hiện và phạm vi trước khi chốt báo giá.</p></div>
     <ConsultationCTA className="agency-footer-cta-button" label="Gửi yêu cầu tư vấn" contactLabel="Soạn email tư vấn" iconSize={20}/>
    </div>
    <div className="agency-footer-main">
     <div className="agency-footer-brand">
      <Link href="/" className="agency-footer-brand-lockup">
       <Image src="/branding/logo-symbol-black.svg" width={52} height={52} alt=""/>
-      <span>ATHENA <small>STUDIO</small></span>
+      <span>ANESLIA <small>STUDIO</small></span>
      </Link>
      <p>Thiết kế website, chăm sóc vận hành và thử nghiệm ứng dụng AI cho quy trình doanh nghiệp. Một đầu mối để trao đổi từ khảo sát đến bàn giao.</p>
      <div className="agency-footer-contact">
@@ -50,7 +50,7 @@ export function Footer(){
     </div>
    </div>
    <div className="agency-footer-bottom">
-    <span>© {new Date().getFullYear()} Athena Studio · Thiết kế và công nghệ độc lập</span>
+    <span>© {new Date().getFullYear()} Aneslia Studio · Thiết kế và công nghệ độc lập</span>
     <span>Website · Vận hành · Ứng dụng AI</span>
     <Link href="/legal">Thông tin pháp lý <Icon name="arrow-right" size={14}/></Link>
    </div>

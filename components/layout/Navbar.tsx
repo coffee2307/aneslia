@@ -65,7 +65,7 @@ export function Navbar(){
   document.addEventListener("keydown",onKey);
   return()=>{document.body.style.overflow=previous;document.removeEventListener("keydown",onKey);};
  },[open]);
- return <header className={scrolled?"athena-header agency-header is-scrolled":"athena-header agency-header"}>
+ return <header className={scrolled?"aneslia-header agency-header is-scrolled":"aneslia-header agency-header"}>
   <div className="agency-topline"><div className="container agency-topline-inner">
    <span>WEBSITE · VẬN HÀNH · ỨNG DỤNG AI</span>
    <div className="agency-topline-contacts"><a href={contactChannels.phone}><Icon name="phone" size={13}/>{siteConfig.phone}</a><a href={contactChannels.email}><Icon name="mail" size={13}/>{siteConfig.email}</a></div>
@@ -89,14 +89,14 @@ export function Navbar(){
    <HeaderAccountActions/>
    <div className="agency-mobile-language"><AnesliaLanguageSwitch/></div>
    <button ref={trigger} type="button" className={open?"agency-menu-toggle is-open":"agency-menu-toggle"}
-    aria-label={open?"Đóng menu":"Mở menu"} aria-expanded={open} aria-controls="athena-mobile-menu"
+    aria-label={open?"Đóng menu":"Mở menu"} aria-expanded={open} aria-controls="aneslia-mobile-menu"
     onClick={()=>setOpen(o=>!o)} style={{touchAction:"manipulation"}}>
     <span className="agency-toggle-line"/><span className="agency-toggle-line"/>
    </button>
   </div>
   <button type="button" aria-label="Đóng menu điều hướng" tabIndex={open?0:-1} aria-hidden={!open}
    className={open?"agency-menu-backdrop is-open":"agency-menu-backdrop"} onClick={()=>setOpen(false)}/>
-  <nav ref={panel} id="athena-mobile-menu" aria-label="Điều hướng trên điện thoại"
+  <nav ref={panel} id="aneslia-mobile-menu" aria-label="Điều hướng trên điện thoại"
    className={open?"agency-mobile-panel is-open":"agency-mobile-panel"} inert={!open} onClick={event=>{if((event.target as HTMLElement).closest("a"))setOpen(false);}}>
    <div className="agency-mobile-scroll">
     <div className="agency-mobile-menu-heading"><span>KHÁM PHÁ ANESLIA</span><span className="agency-mobile-menu-counter">01 / {String(navigation.length).padStart(2,"0")}</span></div>

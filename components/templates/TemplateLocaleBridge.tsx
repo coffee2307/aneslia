@@ -1,11 +1,13 @@
 "use client";
 import {useEffect,type ReactNode} from "react";
 import localeData from "@/data/template-locales.json";
+import {readMigratedStorage} from "@/lib/storage-compat";
 
 type Locale="vi"|"en";
 const excluded=new Set(["wellness-clinic","property-showcase","education-platform","pet-store","construction-firm"]);
 const dictionary=localeData as {vi:Record<string,string>;en:Record<string,string>};
-const storageKey="athena-studio-language";
+const storageKey="aneslia-studio-language";
+const legacyStorageKey="athena-studio-language";
 const attrs=["placeholder","aria-label","title","alt","aria-description"] as const;
 type Saved={original:string;rendered:string};
 
@@ -17,7 +19,7 @@ function useTemplateLocale(slug:string){
   const query=new URLSearchParams(window.location.search).get("lang");
   let lang:Locale=query==="vi"||query==="en"?query:"vi";
   if(query!=="vi"&&query!=="en"){
-   try{const value=localStorage.getItem(storageKey);if(value==="vi"||value==="en")lang=value;}catch{}
+   try{const value=readMigratedStorage(localStorage,storageKey,legacyStorageKey);if(value==="vi"||value==="en")lang=value;}catch{}
   }
   root.lang=lang;root.dataset.templateLanguage=lang;
   document.documentElement.lang=lang;
@@ -80,9 +82,9 @@ function useTemplateLocale(slug:string){
    if(queue.size&&!raf)raf=requestAnimationFrame(flush);
   });
   observer.observe(root,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:[...attrs]});
-  // If Athena changes language in another window, synchronize this preview.
+  // If Aneslia changes language in another window, synchronize this preview.
   const onStorage=(event:StorageEvent)=>{
-   if(event.key!==storageKey||!["vi","en"].includes(event.newValue??""))return;
+   if((event.key!==storageKey&&event.key!==legacyStorageKey)||!["vi","en"].includes(event.newValue??""))return;
    const next=event.newValue as Locale;
    const url=new URL(window.location.href);url.searchParams.set("lang",next);
    window.location.replace(url.toString());

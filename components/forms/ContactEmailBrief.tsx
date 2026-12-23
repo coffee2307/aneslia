@@ -38,12 +38,12 @@ export function ContactEmailBrief({template,defaultService=""}:{template?:Pick<T
    setCopied(true);setError("");
   }catch{setError("Không thể sao chép tự động. Hãy chọn phần nội dung bên dưới để sao chép.");}
  }
- return <div className="athena-email-brief">
-  <div className="athena-email-brief-heading">
+ return <div className="aneslia-email-brief">
+  <div className="aneslia-email-brief-heading">
    <span>SOẠN NỘI DUNG CỤ THỂ</span>
-   <p>Bạn có thể chuẩn bị thư ngay tại đây. Athena không nhận hoặc lưu dữ liệu từ biểu mẫu này.</p>
+   <p>Bạn có thể chuẩn bị thư ngay tại đây. Aneslia không nhận hoặc lưu dữ liệu từ biểu mẫu này.</p>
   </div>
-  <form className="inquiry-form athena-email-brief-form" onSubmit={prepare} onChange={()=>{setDraft(null);setCopied(false);setError("");}}>
+  <form className="inquiry-form aneslia-email-brief-form" onSubmit={prepare} onChange={()=>{setDraft(null);setCopied(false);setError("");}}>
    <div className="field-pair">
     <label>Họ tên <span>*</span><input name="name" required minLength={2} maxLength={100} autoComplete="name" placeholder="Tên của bạn"/></label>
     <label>Email liên hệ <span>*</span><input name="email" type="email" required maxLength={200} autoComplete="email" placeholder="email@example.com"/></label>
@@ -62,18 +62,18 @@ export function ContactEmailBrief({template,defaultService=""}:{template?:Pick<T
    <label>Nhu cầu và mục tiêu <span>*</span>
     <textarea name="message" minLength={20} maxLength={4000} required rows={4} placeholder="Tình trạng hiện tại, điều cần cải thiện và kết quả bạn mong muốn."/>
    </label>
-   <button className="pill-link pill-dark athena-email-brief-prepare" type="submit">Chuẩn bị nội dung email <Icon name="arrow-right" size={18}/></button>
+   <button className="pill-link pill-dark aneslia-email-brief-prepare" type="submit">Chuẩn bị nội dung email <Icon name="arrow-right" size={18}/></button>
   </form>
-  {draft&&<div className="athena-email-brief-result" role="status">
+  {draft&&<div className="aneslia-email-brief-result" role="status">
    <strong>Đã chuẩn bị bản nháp — chưa gửi</strong>
    <p>Bạn cần mở ứng dụng email và tự xác nhận gửi. Nội dung bên dưới chỉ được xử lý trong trình duyệt.</p>
-   <label htmlFor="athena-draft-preview">Nội dung bản nháp</label>
-   <textarea id="athena-draft-preview" readOnly value={"Chủ đề: "+draft.subject+"\n\n"+draft.body} rows={8}/>
-   <div className="athena-email-brief-actions">
+   <label htmlFor="aneslia-draft-preview">Nội dung bản nháp</label>
+   <textarea id="aneslia-draft-preview" readOnly value={"Chủ đề: "+draft.subject+"\n\n"+draft.body} rows={8}/>
+   <div className="aneslia-email-brief-actions">
     <a className="pill-link pill-dark" href={draft.href}>Mở ứng dụng email <Icon name="arrow-right" size={17}/></a>
-    <button type="button" onClick={copy} className="pill-link athena-email-copy"><Icon name="copy" size={17}/> {copied?"Đã sao chép":"Sao chép bản nháp"}</button>
+    <button type="button" onClick={copy} className="pill-link aneslia-email-copy"><Icon name="copy" size={17}/> {copied?"Đã sao chép":"Sao chép bản nháp"}</button>
    </div>
   </div>}
-  {error&&<p className="athena-email-brief-error" role="alert">{error}</p>}
+  {error&&<p className="aneslia-email-brief-error" role="alert">{error}</p>}
  </div>;
 }

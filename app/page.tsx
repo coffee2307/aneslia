@@ -32,7 +32,7 @@ export default function HomePage(){
    </div>
   </section>
   <ServiceTicker/>
-  <div className="athena-editorial-seam" aria-label="Nguyên tắc thực hiện"><div className="container athena-editorial-seam-inner"><span>Phạm vi rõ ràng</span><span>Kiểm thử trước bàn giao</span><span>Hỗ trợ theo thỏa thuận</span></div></div>
+  <div className="aneslia-editorial-seam" aria-label="Nguyên tắc thực hiện"><div className="container aneslia-editorial-seam-inner"><span>Phạm vi rõ ràng</span><span>Kiểm thử trước bàn giao</span><span>Hỗ trợ theo thỏa thuận</span></div></div>
 
 
   <section id="giai-phap" className="dna-home-services" aria-labelledby="solutions-title">

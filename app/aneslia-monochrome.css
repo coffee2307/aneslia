@@ -3,10 +3,10 @@
    Mobile navigation and footer are optically structured for narrow screens.
    Contact icon artwork retains its authentic SVG brand colors. */
 :root{
- --athena-charcoal:#101010;
- --athena-sage:#e7e7e7;
- --athena-warm:#f5f5f5;
- --athena-hairline:#d7d7d7;
+ --aneslia-charcoal:#101010;
+ --aneslia-sage:#e7e7e7;
+ --aneslia-warm:#f5f5f5;
+ --aneslia-hairline:#d7d7d7;
 }
 body{background:#fff;color:#111}
 .client-hero{background:#f5f5f5;background-image:linear-gradient(rgba(0,0,0,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.028) 1px,transparent 1px)}
@@ -17,9 +17,9 @@ body{background:#fff;color:#111}
 .client-quick-nav,.auth-aside{background:#111;border-color:#252525;color:#fff}
 .client-quick-nav::after{border-color:rgba(255,255,255,.16)}
 .client-quick-nav>a small,.client-quick-nav>a svg{color:#c5c5c5}
-.athena-editorial-seam{background:#ececec;border-color:#d8d8d8}
-.athena-editorial-seam-inner span{color:#303030}
-.athena-editorial-seam-inner span:before{background:#555}
+.aneslia-editorial-seam{background:#ececec;border-color:#d8d8d8}
+.aneslia-editorial-seam-inner span{color:#303030}
+.aneslia-editorial-seam-inner span:before{background:#555}
 .client-solutions{background:#fafafa}
 .client-solution-card{background:#ededed;border-color:#dedede}
 .client-solution-card:nth-child(2){background:#f5f5f5;border-color:#dfdfdf}
@@ -30,18 +30,18 @@ body{background:#fff;color:#111}
 .closing-block{background:#111}
 .closing-inner h2 span{color:#bababa}
 .closing-block .pill-light{background:#fff;color:#111}
-.athena-ticker-symbol{color:#eee}
-.athena-profile-hero{background:#141414;border-color:#2d2d2d}
-.athena-profile-hero .athena-profile-large-avatar{background:#e3e3e3;color:#151515;border-color:#eee}
-.athena-profile-page{background:#f6f6f6}
-.athena-profile-support{background:#e9e9e9;border-color:#d1d1d1}
-.athena-profile-support h2{color:#171717}
-.athena-profile-support a{background:#141414;color:#fff}
-.athena-profile-support a:hover{background:#3a3a3a}
-.athena-profile-hero .athena-profile-led{background:#e9e9e9;box-shadow:0 0 0 5px rgba(255,255,255,.09)}
-.athena-profile-hero h1,.athena-profile-identity>p{color:#fafafa}
-.athena-profile-card h2 span{color:#808080}
-.athena-auth-card .auth-panel h1 em{color:#6a6a6a}
+.aneslia-ticker-symbol{color:#eee}
+.aneslia-profile-hero{background:#141414;border-color:#2d2d2d}
+.aneslia-profile-hero .aneslia-profile-large-avatar{background:#e3e3e3;color:#151515;border-color:#eee}
+.aneslia-profile-page{background:#f6f6f6}
+.aneslia-profile-support{background:#e9e9e9;border-color:#d1d1d1}
+.aneslia-profile-support h2{color:#171717}
+.aneslia-profile-support a{background:#141414;color:#fff}
+.aneslia-profile-support a:hover{background:#3a3a3a}
+.aneslia-profile-hero .aneslia-profile-led{background:#e9e9e9;box-shadow:0 0 0 5px rgba(255,255,255,.09)}
+.aneslia-profile-hero h1,.aneslia-profile-identity>p{color:#fafafa}
+.aneslia-profile-card h2 span{color:#808080}
+.aneslia-auth-card .auth-panel h1 em{color:#6a6a6a}
 /* Preserve official colorful marks even when their surrounding surfaces are monochrome. */
 .agency-contact-action-zalo,.agency-contact-action-whatsapp{background:#fff!important;border-color:#e2e2e2!important}
 

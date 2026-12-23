@@ -84,11 +84,11 @@
 .dna02-pulse-modes{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 19px}
 .dna02-pulse-modes button{min-height:41px;padding:9px 12px;flex:1 1 95px;border-radius:7px;border:1px solid #999f95;background:#eef0eb;color:#27362b;font:750 10px "Be Vietnam Pro";cursor:pointer}
 .dna02-pulse-modes button[aria-pressed=true]{background:#233029;border-color:#233029;color:#fff}
-.dna02-pulse .athena-product-window{width:100%;transform:none}
-.dna02-pulse .athena-product-window-body{animation:dna02-scene-enter .3s ease both}
-.dna02-pulse .athena-product-mini-grid strong{transition:color .2s ease}
-.dna02-pulse.good .athena-product-mini-grid strong{color:#b1e5b1}
-.dna02-pulse.alert .athena-product-mini-grid strong{color:#e8a38f}
+.dna02-pulse .aneslia-product-window{width:100%;transform:none}
+.dna02-pulse .aneslia-product-window-body{animation:dna02-scene-enter .3s ease both}
+.dna02-pulse .aneslia-product-mini-grid strong{transition:color .2s ease}
+.dna02-pulse.good .aneslia-product-mini-grid strong{color:#b1e5b1}
+.dna02-pulse.alert .aneslia-product-mini-grid strong{color:#e8a38f}
 .dna02-pulse-disclosure{font-size:10px!important;line-height:1.6!important;letter-spacing:.025em;margin:12px 0 0;color:#3c5142!important}
 .dna02-pulse :is(button,a):focus-visible,.dna02-journey button:focus-visible,.dna02-about-options button:focus-visible{outline:3px solid #d95f42;outline-offset:3px}
 
@@ -132,7 +132,7 @@
 }
 @media(prefers-reduced-motion:reduce){
  .dna02-preview-window,.ae-projects .dna02-work-art .dna-work-art-card,.dna02-journey-stop,.dna02-about-options button,.dna02-journey-progress span{transition:none!important}
- .dna02-journey-scene,.dna02-about-focus,.dna02-pulse .athena-product-window-body{animation:none!important}
+ .dna02-journey-scene,.dna02-about-focus,.dna02-pulse .aneslia-product-window-body{animation:none!important}
 }
 
 /* Editorial first folds / process and about: meaningful playable visual in the viewport. */

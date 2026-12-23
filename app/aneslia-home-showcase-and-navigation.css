@@ -57,8 +57,8 @@
 .auth-navigation-mobile nav a:last-child{border:0}
 .auth-navigation-mobile-action{color:#000}
 .auth-navigation :is(a,summary):focus-visible{outline:2px solid #1c1c1c;outline-offset:3px}
-.athena-auth-main{min-height:calc(100dvh - 73px)}
-.athena-auth-main .athena-auth-screen{min-height:calc(100svh - 73px);min-height:calc(100dvh - 73px)}
+.aneslia-auth-main{min-height:calc(100dvh - 73px)}
+.aneslia-auth-main .aneslia-auth-screen{min-height:calc(100svh - 73px);min-height:calc(100dvh - 73px)}
 @media(max-width:1120px){
  .home-demo-layout{grid-template-columns:minmax(0,1fr);gap:36px}.home-demo-intro,.home-demo-content{min-width:0;max-width:100%}
  .home-demo-intro{position:static;max-width:800px}
@@ -85,13 +85,13 @@
  .home-demo-footer{align-items:flex-start;flex-direction:column}
  .auth-navigation-inner{min-height:69px}
  .auth-navigation-brand{font-size:14px}
- .athena-auth-main .athena-auth-screen{min-height:calc(100dvh - 69px);padding-top:22px}
+ .aneslia-auth-main .aneslia-auth-screen{min-height:calc(100dvh - 69px);padding-top:22px}
 }
 @media(prefers-reduced-motion:reduce){.home-demo-section *{transition:none!important}}
 
 /* Authentication shares the marketing navbar; account form remains centered. */
-@media(min-width:981px){.athena-auth-main .athena-auth-screen{min-height:calc(100svh - 105px);min-height:calc(100dvh - 105px)}}
-@media(max-width:980px){.athena-auth-main .athena-auth-screen{min-height:calc(100svh - 73px);min-height:calc(100dvh - 73px)}}
+@media(min-width:981px){.aneslia-auth-main .aneslia-auth-screen{min-height:calc(100svh - 105px);min-height:calc(100dvh - 105px)}}
+@media(max-width:980px){.aneslia-auth-main .aneslia-auth-screen{min-height:calc(100svh - 73px);min-height:calc(100dvh - 73px)}}
 
 /* ATHENA-DNA-01 / approved creative engineering direction.
  * Isolated visual components: no cascade patches against old .client-* services.

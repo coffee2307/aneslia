@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import {useEffect,useId,useState,type FormEvent} from "react";
 import {copies} from "@/data/demo-worlds";
+import {readMigratedStorage} from "@/lib/storage-compat";
 import {worldDetails} from "@/data/demo-world-details";
 import {TemplateEngagementPrompt} from "@/components/templates/TemplateEngagementPrompt";
 import {WorldSpecialHome,hasSpecializedHomepage} from "@/components/templates/WorldSpecialHome";
@@ -46,12 +47,12 @@ export function WorldSite({slug,section="home",itemIndex,embedded=false}:Props){
  useEffect(()=>{setMenuOpen(false);setFormState("idle");},[slug,section,itemIndex]);
  // Fixed menu + scrim contain pointer interaction without changing body scrollbar width.
  useEffect(()=>{try{setIsFramed(window.self!==window.top)}catch{setIsFramed(true)}},[]);
- useEffect(()=>{try{setCart(Number(window.sessionStorage.getItem("athena-demo-cart-"+slug)||0));}catch{}},[slug]);
+ useEffect(()=>{try{setCart(Number(readMigratedStorage(window.sessionStorage,"aneslia-demo-cart-"+slug,"athena-demo-cart-"+slug)||0));}catch{}},[slug]);
  useEffect(()=>{const close=(event:KeyboardEvent)=>{if(event.key==="Escape"){setLightbox(null);setCartOpen(false);setMenuOpen(false);}};window.addEventListener("keydown",close);return()=>window.removeEventListener("keydown",close);},[]);
  if(!world||!extra)return <div className="world-site world-missing"><h1>Không tìm thấy website demo.</h1><Link href="/services/web-development/templates">Về thư viện mẫu</Link></div>;
  const textCTA=isBooking?"Đặt lịch trải nghiệm":isShop?"Xem bộ sưu tập":isMagazine?"Khám phá bài viết":"Khám phá dự án";
- const addToCart=(quantity=1)=>{const next=cart+quantity;setCart(next);setCartOpen(true);try{window.sessionStorage.setItem("athena-demo-cart-"+slug,String(next));}catch{}};
- const resetCart=()=>{setCart(0);try{window.sessionStorage.removeItem("athena-demo-cart-"+slug);}catch{}};
+ const addToCart=(quantity=1)=>{const next=cart+quantity;setCart(next);setCartOpen(true);try{window.sessionStorage.setItem("aneslia-demo-cart-"+slug,String(next));}catch{}};
+ const resetCart=()=>{setCart(0);try{window.sessionStorage.removeItem("aneslia-demo-cart-"+slug);window.sessionStorage.removeItem("athena-demo-cart-"+slug);}catch{}};
  const handleForm=(event:FormEvent<HTMLFormElement>)=>{event.preventDefault();setFormState("success");};
  const img=(number:number)=>picture(slug,number);
  const cards=(preview=false)=> <div className={"world-works-grid"+(preview?" is-preview":"")}>

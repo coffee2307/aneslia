@@ -6,11 +6,11 @@ compatibility_flags = ["nodejs_compat"]
 workers_dev = false
 
 [vars]
-ATHENA_CLOUD_IDENTITY_ENABLED = "false"
-ATHENA_AUTH_ORIGIN = ""
+ANESLIA_CLOUD_IDENTITY_ENABLED = "false"
+ANESLIA_AUTH_ORIGIN = ""
 
 [[d1_databases]]
-binding = "ATHENA_IDENTITY_DB"
+binding = "ANESLIA_IDENTITY_DB"
 database_name = "athena-identity-local-only"
 # Placeholder ID for offline Wrangler D1 simulation. Must be replaced after
 # explicit Cloudflare project creation and approval before real deployment.

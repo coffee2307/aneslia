@@ -21,7 +21,7 @@ export function SiteChrome({children}:{children:ReactNode}){
  if(isAuthenticationPage){
   return <AnesliaLanguageProvider><AuthSessionProvider>
    <Navbar/>
-   <main id="main-content" className="athena-auth-main">{children}</main>
+   <main id="main-content" className="aneslia-auth-main">{children}</main>
   </AuthSessionProvider></AnesliaLanguageProvider>;
  }
  return <AnesliaLanguageProvider><AuthSessionProvider>

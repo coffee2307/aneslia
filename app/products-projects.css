@@ -1,7 +1,7 @@
 .project-provenance-note{display:grid;grid-template-columns:200px 1fr;gap:22px;margin-top:44px;padding:20px 0;border-top:1px solid #d6d7d4;border-bottom:1px solid #d6d7d4}
 .project-provenance-note>span{font-size:9px;font-weight:800;letter-spacing:.12em;color:#555}
 .project-provenance-note p{max-width:700px;margin:0;font-size:12px;line-height:1.8;color:#555}
-.athena-products-page .page-hero{background:#f4f4f1}
+.aneslia-products-page .page-hero{background:#f4f4f1}
 .product-overview-heading{display:grid;grid-template-columns:.8fr 1fr;gap:0 45px;align-items:end;margin-bottom:27px}
 .product-overview-heading .section-index{grid-column:1/-1}
 .product-overview-heading h2{font-size:clamp(55px,10vw,130px);line-height:.9;letter-spacing:-.09em;margin:10px 0}

@@ -42,9 +42,9 @@ const REVEAL_SELECTORS=[
  ".agency-about-page .agency-process-head",
  ".dna02-about-system",
  ".agency-faq-list > details",
- ".athena-products-heading",
- ".athena-product-card",
- ".athena-product-cap-list > article",
+ ".aneslia-products-heading",
+ ".aneslia-product-card",
+ ".aneslia-product-cap-list > article",
  ".dna-product-lab-inner"
 ].join(",");
 
@@ -142,6 +142,6 @@ export function ExperienceEffects(){
  },[pathname]);
  return <>
   <div className="scroll-progress" ref={progressRef} aria-hidden="true"/>
-  <div ref={cursorRef} className="athena-cursor" aria-hidden="true"/>
+  <div ref={cursorRef} className="aneslia-cursor" aria-hidden="true"/>
  </>;
 }

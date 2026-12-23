@@ -42,7 +42,7 @@ export function ContactDock(){
   const key=(e:KeyboardEvent)=>{
    if(e.key==="Escape"){e.preventDefault();close();}
    if(e.key==="Tab"){
-    const focus=Array.from(document.querySelectorAll<HTMLElement>(".athena-contact-dialog a[href],.athena-contact-dialog button:not([disabled])"));
+    const focus=Array.from(document.querySelectorAll<HTMLElement>(".aneslia-contact-dialog a[href],.aneslia-contact-dialog button:not([disabled])"));
     if(!focus.length)return;
     const first=focus[0],last=focus[focus.length-1];
     if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
@@ -68,7 +68,7 @@ export function ContactDock(){
    <div className="agency-contact-shortcuts">
     {channels.filter(c=>c.id!=="email").map(c=><a key={c.id} href={c.href}
       className={"agency-contact-action agency-contact-action-"+c.id}
-      aria-label={c.id==="phone"?"Gọi điện trực tiếp cho Athena":"Mở "+c.label+" với số liên hệ Athena"}
+      aria-label={c.id==="phone"?"Gọi điện trực tiếp cho Aneslia":"Mở "+c.label+" với số liên hệ Aneslia"}
       target={c.id==="phone"?undefined:"_blank"} rel={c.id==="phone"?undefined:"noopener noreferrer"}
       onClick={e=>openChannel(e,c.id)}>
      {c.icon?<Image src={c.icon} width={31} height={31} alt="" aria-hidden="true"/>:<Icon name="phone" size={22}/>}
@@ -76,35 +76,35 @@ export function ContactDock(){
     </a>)}
    </div>
   </nav>
-  {choice&&<div className="athena-contact-overlay" onMouseDown={e=>{if(e.target===e.currentTarget)close();}}>
-   <section className="athena-contact-dialog" role="dialog" aria-modal="true" aria-labelledby="athena-contact-title">
-    <div className="athena-contact-head"><span>ATHENA / LIÊN HỆ TRỰC TIẾP</span>
+  {choice&&<div className="aneslia-contact-overlay" onMouseDown={e=>{if(e.target===e.currentTarget)close();}}>
+   <section className="aneslia-contact-dialog" role="dialog" aria-modal="true" aria-labelledby="aneslia-contact-title">
+    <div className="aneslia-contact-head"><span>ANESLIA / LIÊN HỆ TRỰC TIẾP</span>
      <button ref={closer} aria-label="Đóng cửa sổ liên hệ" onClick={close}><Icon name="x" size={20}/></button>
     </div>
-    <div className="athena-contact-tabs" role="group" aria-label="Chọn kênh liên hệ">
+    <div className="aneslia-contact-tabs" role="group" aria-label="Chọn kênh liên hệ">
      {channels.map(c=><button key={c.id} type="button" className={active===c.id?"is-active":""}
        onClick={()=>{setCopied(false);setActive(c.id);}} aria-pressed={active===c.id}>{c.label}</button>)}
     </div>
-    <h2 id="athena-contact-title">{active==="email"?"Soạn yêu cầu tư vấn":active==="phone"?"Gọi Athena trực tiếp":"Liên hệ qua "+choice.label}</h2>
+    <h2 id="aneslia-contact-title">{active==="email"?"Soạn yêu cầu tư vấn":active==="phone"?"Gọi Aneslia trực tiếp":"Liên hệ qua "+choice.label}</h2>
     {active==="email"?<>
      <p>Chọn Gmail hoặc Outlook để mở thư đã điền sẵn nội dung. Bạn có thể chỉnh sửa trước khi gửi.</p>
-     <div className="athena-email-address">coffee2307@gmail.com</div>
-     <div className="athena-contact-buttons">
-      <a href={consultationGmail} target="_blank" rel="noopener noreferrer" className="athena-contact-primary">Soạn bằng Gmail <Icon name="arrow-right" size={16}/></a>
+     <div className="aneslia-email-address">coffee2307@gmail.com</div>
+     <div className="aneslia-contact-buttons">
+      <a href={consultationGmail} target="_blank" rel="noopener noreferrer" className="aneslia-contact-primary">Soạn bằng Gmail <Icon name="arrow-right" size={16}/></a>
       <a href={consultationOutlook} target="_blank" rel="noopener noreferrer">Soạn bằng Outlook <Icon name="arrow-right" size={16}/></a>
      </div>
     </>:<>
      <p>{active==="phone"?"Dùng điện thoại quét mã QR để mở bàn phím gọi điện đã điền sẵn số.":"Quét mã QR bằng camera điện thoại hoặc nhấn nút bên dưới để mở "+choice.label+"."}</p>
-     {choice.qr&&<div className="athena-contact-qr"><Image src={choice.qr} alt={"Mã QR liên hệ "+choice.label} width={186} height={186} unoptimized/></div>}
-     <strong className="athena-contact-number">0965 747 147</strong>
-     <div className="athena-contact-buttons">
-      <a href={choice.href} target={active==="phone"?undefined:"_blank"} rel={active==="phone"?undefined:"noopener noreferrer"} className="athena-contact-primary">
+     {choice.qr&&<div className="aneslia-contact-qr"><Image src={choice.qr} alt={"Mã QR liên hệ "+choice.label} width={186} height={186} unoptimized/></div>}
+     <strong className="aneslia-contact-number">0965 747 147</strong>
+     <div className="aneslia-contact-buttons">
+      <a href={choice.href} target={active==="phone"?undefined:"_blank"} rel={active==="phone"?undefined:"noopener noreferrer"} className="aneslia-contact-primary">
        {active==="phone"?"Mở ứng dụng gọi điện":"Mở "+choice.label} <Icon name="arrow-right" size={16}/>
       </a>
       <button onClick={()=>copy("0965747147")}>Sao chép số điện thoại <Icon name="arrow-right" size={16}/></button>
      </div>
     </>}
-    <p className="athena-copy-feedback" role="status">{copied?"Đã sao chép vào bộ nhớ tạm.":""}</p>
+    <p className="aneslia-copy-feedback" role="status">{copied?"Đã sao chép vào bộ nhớ tạm.":""}</p>
    </section>
   </div>}
  </>;

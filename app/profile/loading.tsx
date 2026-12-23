@@ -1,1 +1,1 @@
-export default function ProfileLoading(){return <div className="athena-profile-page"><div className="container athena-profile-wrap"><p>Đang tải hồ sơ…</p></div></div>;}
+export default function ProfileLoading(){return <div className="aneslia-profile-page"><div className="container aneslia-profile-wrap"><p>Đang tải hồ sơ…</p></div></div>;}
