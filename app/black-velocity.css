@@ -2,7 +2,7 @@
    One live GLB, one cinematic narrative, no fake telemetry or looping shader. */
 .ix-auto-showroom,
 .world-site[data-world="auto-showroom"],
-.athena-journey-auto-showroom{
+.aneslia-journey-auto-showroom{
  --bv-ink:#f5f5f3;
  --bv-dark:#070809;
  --bv-panel:#101215;
@@ -267,38 +267,38 @@
 .ix-auto-showroom .bv-feature-strip a:focus-visible{outline:2px solid var(--bv-orange);outline-offset:-5px}
 
 /* The three-page scrollytelling demo uses five observable camera/story beats. */
-.athena-journey-auto-showroom{
+.aneslia-journey-auto-showroom{
  background:#070809;
  color:#f5f5f4;
 }
-.athena-journey-auto-showroom .journey-topline{background:#090a0c;border-color:#383839}
-.athena-journey-auto-showroom .journey-intro{
+.aneslia-journey-auto-showroom .journey-topline{background:#090a0c;border-color:#383839}
+.aneslia-journey-auto-showroom .journey-intro{
  background:linear-gradient(125deg,#070809 10%,#191b1e 65%,#050608);
 }
-.athena-journey-auto-showroom .journey-intro>div>span{color:var(--bv-orange)}
-.athena-journey-auto-showroom .journey-intro h1{
+.aneslia-journey-auto-showroom .journey-intro>div>span{color:var(--bv-orange)}
+.aneslia-journey-auto-showroom .journey-intro h1{
  font-weight:840;
  font-size:clamp(65px,8vw,145px);
  line-height:.93;
  letter-spacing:-.09em;
 }
-.athena-journey-auto-showroom .journey-enter{
+.aneslia-journey-auto-showroom .journey-enter{
  background:var(--bv-orange);
  color:#141414;
  border:0;
  font-weight:850;
 }
-.athena-journey-auto-showroom .journey-enter:hover{background:#ffa45a;color:#090909}
-.athena-journey-auto-showroom .journey-stage{background:#08090b}
-.athena-journey-auto-showroom .journey-backdrop{opacity:.10}
-.athena-journey-auto-showroom .journey-backdrop img{filter:grayscale(1) brightness(.2)}
-.athena-journey-auto-showroom .journey-vignette{background:linear-gradient(90deg,rgba(3,4,5,.95) 0%,rgba(3,4,5,.55) 30%,transparent 70%),linear-gradient(0deg,rgba(3,4,5,.58),transparent 26%)}
-.athena-journey-auto-showroom .journey-stage-head span{color:var(--bv-orange)}
-.athena-journey-auto-showroom .journey-stage-head button{background:#17191d;border:1px solid #737479}
-.athena-journey-auto-showroom .journey-progress>div{background:var(--bv-orange)}
-.athena-journey-auto-showroom .journey-chapter-nav button{background:#151619;color:#f6f6f6;border-color:#737477}
-.athena-journey-auto-showroom .journey-chapter-nav button[aria-current=step]{background:var(--bv-orange);border-color:var(--bv-orange);color:#111}
-.athena-journey-auto-showroom .journey-step-copy{
+.aneslia-journey-auto-showroom .journey-enter:hover{background:#ffa45a;color:#090909}
+.aneslia-journey-auto-showroom .journey-stage{background:#08090b}
+.aneslia-journey-auto-showroom .journey-backdrop{opacity:.10}
+.aneslia-journey-auto-showroom .journey-backdrop img{filter:grayscale(1) brightness(.2)}
+.aneslia-journey-auto-showroom .journey-vignette{background:linear-gradient(90deg,rgba(3,4,5,.95) 0%,rgba(3,4,5,.55) 30%,transparent 70%),linear-gradient(0deg,rgba(3,4,5,.58),transparent 26%)}
+.aneslia-journey-auto-showroom .journey-stage-head span{color:var(--bv-orange)}
+.aneslia-journey-auto-showroom .journey-stage-head button{background:#17191d;border:1px solid #737479}
+.aneslia-journey-auto-showroom .journey-progress>div{background:var(--bv-orange)}
+.aneslia-journey-auto-showroom .journey-chapter-nav button{background:#151619;color:#f6f6f6;border-color:#737477}
+.aneslia-journey-auto-showroom .journey-chapter-nav button[aria-current=step]{background:var(--bv-orange);border-color:var(--bv-orange);color:#111}
+.aneslia-journey-auto-showroom .journey-step-copy{
  background:rgba(7,8,10,.90);
  border-left:2px solid var(--bv-orange);
  backdrop-filter:none;
@@ -306,14 +306,14 @@
  padding:clamp(26px,3vw,48px);
  max-width:min(520px,42vw);
 }
-.athena-journey-auto-showroom .journey-step-copy>span{color:var(--bv-orange)}
-.athena-journey-auto-showroom .journey-step-copy h2{font-weight:790;font-size:clamp(38px,4vw,72px)}
-.athena-journey-auto-showroom .journey-step-copy p{color:#d0d1d4}
-.athena-journey-auto-showroom .journey-outro{background:#111215;color:#f6f6f5}
-.athena-journey-auto-showroom .journey-outro>span{color:var(--bv-orange)}
-.athena-journey-auto-showroom .journey-outro p{color:#c5c6c8}
-.athena-journey-auto-showroom .journey-outro a{background:var(--bv-orange);color:#111}
-.athena-journey-auto-showroom .journey-outro a+a{color:#fff;border-color:#b9b9ba;background:transparent}
+.aneslia-journey-auto-showroom .journey-step-copy>span{color:var(--bv-orange)}
+.aneslia-journey-auto-showroom .journey-step-copy h2{font-weight:790;font-size:clamp(38px,4vw,72px)}
+.aneslia-journey-auto-showroom .journey-step-copy p{color:#d0d1d4}
+.aneslia-journey-auto-showroom .journey-outro{background:#111215;color:#f6f6f5}
+.aneslia-journey-auto-showroom .journey-outro>span{color:var(--bv-orange)}
+.aneslia-journey-auto-showroom .journey-outro p{color:#c5c6c8}
+.aneslia-journey-auto-showroom .journey-outro a{background:var(--bv-orange);color:#111}
+.aneslia-journey-auto-showroom .journey-outro a+a{color:#fff;border-color:#b9b9ba;background:transparent}
 
 /* Non-WebGL pages and navigation all share the same automotive direction. */
 .world-site[data-world="auto-showroom"] .ix-subpage-auto-showroom{
@@ -452,10 +452,10 @@
  .ix-auto-showroom .bv-feature-strip>a{min-height:128px;border-left:0;border-bottom:1px solid var(--bv-line);padding:23px 0;gap:8px}
  .ix-auto-showroom .bv-feature-strip>a:last-child{border-right:0}
  .ix-auto-showroom .ix-manifesto h2{font-size:clamp(48px,11vw,70px)}
- .athena-journey-auto-showroom .journey-intro h1{font-size:clamp(48px,11vw,76px)}
- .athena-journey-auto-showroom .journey-step-copy{max-width:calc(100% - 58px);padding:20px}
- .athena-journey-auto-showroom .journey-step-copy h2{font-size:clamp(32px,8.7vw,47px)}
- .athena-journey-auto-showroom .journey-chapter-nav button{width:44px;height:44px}
+ .aneslia-journey-auto-showroom .journey-intro h1{font-size:clamp(48px,11vw,76px)}
+ .aneslia-journey-auto-showroom .journey-step-copy{max-width:calc(100% - 58px);padding:20px}
+ .aneslia-journey-auto-showroom .journey-step-copy h2{font-size:clamp(32px,8.7vw,47px)}
+ .aneslia-journey-auto-showroom .journey-chapter-nav button{width:44px;height:44px}
  .world-site[data-world="auto-showroom"] .world-mobile-nav{background:#101114}
  .world-site[data-world="auto-showroom"] .ix-subpage-auto-showroom .ix-subpage-feature-copy{padding:40px 20px}
  .world-site[data-world="auto-showroom"] .ix-subpage-auto-showroom h2{font-size:clamp(36px,9vw,56px)}

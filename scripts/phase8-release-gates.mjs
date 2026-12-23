@@ -84,7 +84,9 @@ export function assertSafeExampleEnv(raw){
  const unknownPublic=[...vars.keys()].filter(k=>k.startsWith("NEXT_PUBLIC_")&&
   !["NEXT_PUBLIC_SITE_URL","NEXT_PUBLIC_ANESLIA_AUTH_ENABLED",
    "NEXT_PUBLIC_ANESLIA_GOOGLE_ENABLED","NEXT_PUBLIC_SUPABASE_URL",
-   "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY","NEXT_PUBLIC_TURNSTILE_SITE_KEY"].includes(k));
+   "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY","NEXT_PUBLIC_TURNSTILE_SITE_KEY",
+   // Reviewed public browser identifiers for Studio preview analytics (origin + publishable site key, blank by default).
+   "NEXT_PUBLIC_CLOUD_ORIGIN","NEXT_PUBLIC_CLOUD_STUDIO_PREVIEW_SITE_KEY"].includes(k));
  if(unknownPublic.length)throw Error("New public variable needs explicit security review: "+unknownPublic.join(","));
  return {flagsDisabled:REQUIRED_DISABLED.length,providerValuesBlank:REQUIRED_UNSET.length,checkedVariables:vars.size};
 }
@@ -173,7 +175,7 @@ export function verifyRelease(){
  const tracked=git(["ls-files","-z"]).split("\0").filter(Boolean);
  const count=assertNoSensitiveTrackedFiles(tracked);
  const required=[
-  "docs/ANESLIA_MASTER_ROADMAP.md","docs/PHASE8_PROPOSAL.md",
+  "docs/ATHENA_MASTER_ROADMAP.md","docs/PHASE8_PROPOSAL.md",
   "docs/PHASE8_ACCEPTANCE_MATRIX.md",
   "docs/db/phase3_inquiries.sql","docs/db/phase5_identity.sql",
   "docs/db/phase6_operations.sql","docs/db/phase6_storage.sql",
