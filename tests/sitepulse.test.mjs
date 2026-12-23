@@ -57,11 +57,11 @@ test("Local real HTTP probe records status, TTFB, redirect refusal and timeout w
 });
 test("Pilot requires explicit enable flag; never performs implicit network operations",async()=>{
  let n=0;
- const disabled=await run({env:{ATHENA_SITEPULSE_ENABLED:"false"},probe:async()=>{n++;throw Error("not expected");}});
+ const disabled=await run({env:{ANESLIA_SITEPULSE_ENABLED:"false"},probe:async()=>{n++;throw Error("not expected");}});
  assert.deepEqual(disabled,{enabled:false,targets:0,checks:[],reason:"disabled"});
  assert.equal(n,0);
  const logs=[];
- const env={ATHENA_SITEPULSE_ENABLED:"true",ATHENA_SITEPULSE_APPROVED_HOSTS:"example.com",ATHENA_SITEPULSE_TARGETS_JSON:JSON.stringify([{id:"sample",label:"Example",url:"https://example.com/"}]),ATHENA_SITEPULSE_REPORT_FILE:".qa/sitepulse-test-not-written.jsonl"};
+ const env={ANESLIA_SITEPULSE_ENABLED:"true",ANESLIA_SITEPULSE_APPROVED_HOSTS:"example.com",ANESLIA_SITEPULSE_TARGETS_JSON:JSON.stringify([{id:"sample",label:"Example",url:"https://example.com/"}]),ANESLIA_SITEPULSE_REPORT_FILE:".qa/sitepulse-test-not-written.jsonl"};
  const success=await run({env,probe:async t=>({id:t.id,label:t.label,state:"up",checkedAt:"2026-10-20T10:00:00.000Z",httpStatus:200,ttfbMs:100}),writer:async(file,body)=>{logs.push({file,body});},authorizationLoader:async()=>({schemaVersion:1,pilotId:"test-pilot",operatorAcknowledged:true,authorizationReference:"signed-sandbox-test",approvedAt:"2026-10-20T09:00:00Z",expiresAt:"2026-10-21T09:00:00Z",targets:[{id:"sample",url:"https://example.com/"}]}),clock:()=>new Date("2026-10-20T10:00:00Z"),historyLoader:async()=>[],lockEnabled:false});
  assert.equal(success.targets,1);assert.equal(logs.length,1);
  assert.equal(JSON.parse(logs[0].body).httpStatus,200);

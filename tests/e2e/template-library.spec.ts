@@ -94,7 +94,7 @@ test("contact brief includes current template version and does not submit to API
  const posts:string[]=[];
  page.on("request",request=>{if(request.url().includes("/api/inquiry"))posts.push(request.url());});
  await page.goto("/contact?service=web-development&template=creative-studio");
- const form=page.locator(".athena-email-brief-form");
+ const form=page.locator(".aneslia-email-brief-form");
  await expect(form).toBeVisible();
  await form.getByLabel("Họ tên").fill("Nguyễn Coffee");
  await form.getByLabel("Email liên hệ").fill("coffee@example.com");
@@ -103,7 +103,7 @@ test("contact brief includes current template version and does not submit to API
  await form.getByLabel("Thời gian mong muốn").selectOption("1-3-months");
  await form.getByLabel("Nhu cầu và mục tiêu").fill("Tôi muốn một website giới thiệu năng lực và các dự án đã làm.");
  await form.getByRole("button",{name:/Chuẩn bị nội dung email/}).click();
- const result=page.locator(".athena-email-brief-result");
+ const result=page.locator(".aneslia-email-brief-result");
  await expect(result).toContainText("chưa gửi");
  const preview=page.getByLabel("Nội dung bản nháp");
  await expect(preview).toHaveValue(/creative-studio · v2.0.0/);
@@ -117,7 +117,7 @@ test("contact brief includes current template version and does not submit to API
 
 test("contact preselects website-care service",async({page})=>{
  await page.goto("/contact?service=website-care");
- await expect(page.locator(".athena-email-brief-form").getByLabel("Dịch vụ quan tâm")).toHaveValue("website-care");
+ await expect(page.locator(".aneslia-email-brief-form").getByLabel("Dịch vụ quan tâm")).toHaveValue("website-care");
 });
 
 test("empty search resets filters and templates sort by name",async({page})=>{
@@ -144,7 +144,7 @@ test("template layouts avoid horizontal overflow and support reduced motion",asy
  }
  await page.emulateMedia({reducedMotion:"reduce"});
  await page.goto("/");
- await expect(page.locator(".athena-ticker-track")).toHaveCSS("animation-name","none");
+ await expect(page.locator(".aneslia-ticker-track")).toHaveCSS("animation-name","none");
 });
 
 

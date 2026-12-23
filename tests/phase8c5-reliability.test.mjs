@@ -44,7 +44,7 @@ test("Next container health requires both HTTP and database, no accidental publi
  assert.match(health,/connectionTimeoutMillis/);
  assert.doesNotMatch(health,/console\.log\(.+password/);
  const failure=spawnSync(process.execPath,["deploy/vps/healthcheck.cjs"],{
-  env:{...process.env,ATHENA_VPS_PG_PASSWORD_FILE:"/run/secrets/athena_pg_password"},
+  env:{...process.env,ANESLIA_VPS_PG_PASSWORD_FILE:"/run/secrets/athena_pg_password"},
   encoding:"utf8",timeout:8000
  });
  assert.equal(failure.status,1);

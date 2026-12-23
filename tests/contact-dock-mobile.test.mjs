@@ -9,7 +9,7 @@ test("Aneslia mobile contact dock has three direct contact channels",()=>{
  for(const channel of ['id:"phone"','id:"zalo"','id:"whatsapp"'])assert.match(component,new RegExp(channel));
  assert.match(component,/channels\.filter\(c=>c\.id!=="email"\)/);
  assert.match(component,/className="agency-contact-shortcuts"/);
- assert.doesNotMatch(component,/mobileExpanded|agency-contact-toggle|athena-contact-shortcuts/);
+ assert.doesNotMatch(component,/mobileExpanded|agency-contact-toggle|aneslia-contact-shortcuts/);
 });
 test("All three phone/Zalo/WhatsApp actions stay visible and touch sized on mobile",()=>{
  assert.match(css,/@media\(max-width:760px\)/);

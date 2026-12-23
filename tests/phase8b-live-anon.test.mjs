@@ -3,25 +3,25 @@ import assert from "node:assert/strict";
 import {validateLiveTarget,runLiveAnonReadOnly,PROTECTED_TABLES} from "../scripts/phase8b-live-anon-readonly.mjs";
 
 const env=()=>({
- ATHENA_STAGING_PROJECT_REF:"vsykqdlfmtndjwnfmfph",
+ ANESLIA_STAGING_PROJECT_REF:"vsykqdlfmtndjwnfmfph",
  NEXT_PUBLIC_SUPABASE_URL:"https://vsykqdlfmtndjwnfmfph.supabase.co",
  NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:"sb_publishable_NONLIVE_FOR_UNIT_TESTS",
- NEXT_PUBLIC_ATHENA_AUTH_ENABLED:"false",
- NEXT_PUBLIC_ATHENA_GOOGLE_ENABLED:"false",
- ATHENA_OPERATIONS_ENABLED:"false",
- ATHENA_SITEPULSE_ENABLED:"false"
+ NEXT_PUBLIC_ANESLIA_AUTH_ENABLED:"false",
+ NEXT_PUBLIC_ANESLIA_GOOGLE_ENABLED:"false",
+ ANESLIA_OPERATIONS_ENABLED:"false",
+ ANESLIA_SITEPULSE_ENABLED:"false"
 });
 test("Live preflight only targets the explicitly named staging project",()=>{
  assert.equal(validateLiveTarget(env()).ref,"vsykqdlfmtndjwnfmfph");
  for(const changes of [
-  {ATHENA_STAGING_PROJECT_REF:""},
+  {ANESLIA_STAGING_PROJECT_REF:""},
   {NEXT_PUBLIC_SUPABASE_URL:"https://phamofficial.com"},
   {NEXT_PUBLIC_SUPABASE_URL:"https://otherproject.supabase.co"},
   {NEXT_PUBLIC_SUPABASE_URL:"http://vsykqdlfmtndjwnfmfph.supabase.co"},
   {NEXT_PUBLIC_SUPABASE_URL:"https://vsykqdlfmtndjwnfmfph.supabase.co/"},
   {NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:"sb_secret_FORBIDDEN"},
-  {NEXT_PUBLIC_ATHENA_AUTH_ENABLED:"true"},
-  {ATHENA_OPERATIONS_ENABLED:"true"}
+  {NEXT_PUBLIC_ANESLIA_AUTH_ENABLED:"true"},
+  {ANESLIA_OPERATIONS_ENABLED:"true"}
  ])assert.throws(()=>validateLiveTarget({...env(),...changes}));
 });
 test("All protected Aneslia tables are probed using GET and publishable apikey only",async()=>{

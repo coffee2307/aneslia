@@ -34,8 +34,9 @@ test("Digital Creators standalone demo restores information overlay, excluding i
  assert.match(html,/aneslia-demo-info.css/);
  assert.match(html,/aneslia-digital-demo-info.js/);
  assert.match(js,/window\.self!==window\.top/);
- assert.doesNotMatch(js,/get\("athenaInfo"\)/);
- assert.match(js,/sessionStorage\.getItem\(key\)!=="collapsed"/);
+ assert.doesNotMatch(js,/get\("anesliaInfo"\)/);
+ assert.match(js,/sessionStorage\.getItem\(key\)[\s\S]*?setExpanded\(saved!=="collapsed"\)/);
+ assert.match(js,/legacyKey="athena-demo-info:digital-creators"/);
  assert.match(js,/sessionStorage/);
  assert.match(css,/safe-area-inset-bottom/);
  assert.match(css,/min-width:44px/);

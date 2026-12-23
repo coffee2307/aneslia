@@ -9,7 +9,7 @@ import {fileURLToPath} from "node:url";
 const root=resolve(fileURLToPath(new URL("..",import.meta.url)));
 const cli=join(root,"scripts/create-site.mjs");
 test("scaffolder creates an isolated site and refuses unregistered modules or overwrite",async()=>{
- const folder=await mkdtemp(join(tmpdir(),"athena-scaffold-"));
+ const folder=await mkdtemp(join(tmpdir(),"aneslia-scaffold-"));
  try{
   const output=join(folder,"client-site");
   execFileSync(process.execPath,[cli,"--template","creative-studio","--name","client-site","--brand","Client Brand","--out",output],{cwd:root,stdio:"pipe"});
@@ -26,13 +26,13 @@ test("scaffolder creates an isolated site and refuses unregistered modules or ov
 });
 
 test("scaffolder never writes inside a dot-prefixed repository path",async()=>{
- const output=join(root,"..athena-test-output");
+ const output=join(root,"..aneslia-test-output");
  try{
   assert.throws(()=>execFileSync(process.execPath,[cli,"--template","creative-studio","--name","safe-site","--brand","Safe Brand","--out",output],{cwd:root,stdio:"pipe"}));
  }finally{await rm(output,{recursive:true,force:true});}
 });
 test("brand token literals survive generation and unknown flags are refused",async()=>{
- const folder=await mkdtemp(join(tmpdir(),"athena-literal-"));
+ const folder=await mkdtemp(join(tmpdir(),"aneslia-literal-"));
  try{
   const brand='Brand __TEMPLATE_SLUG__ "Q" \\ Atelier';
   execFileSync(process.execPath,[cli,"--template","modern-corporate","--name","literal-site","--brand",brand,"--out",join(folder,"site")],{cwd:root,stdio:"pipe"});
@@ -43,7 +43,7 @@ test("brand token literals survive generation and unknown flags are refused",asy
 });
 
 test("scaffolder safely serializes a configured contact email as a source literal",async()=>{
- const folder=await mkdtemp(join(tmpdir(),"athena-email-"));
+ const folder=await mkdtemp(join(tmpdir(),"aneslia-email-"));
  try{
   const output=join(folder,"site");
   execFileSync(process.execPath,[cli,"--template","creative-studio","--name","email-site","--brand","Email Studio","--out",output,"--email","coffee@example.com"],{cwd:root,stdio:"pipe"});

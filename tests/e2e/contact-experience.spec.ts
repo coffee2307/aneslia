@@ -3,7 +3,7 @@ test("Desktop phone button opens actionable number/QR popup and can switch chann
  test.skip(isMobile,"Desktop popup has its own desktop user journey");
  await page.goto("/");
  await page.getByRole("navigation",{name:"Liên hệ nhanh"}).getByRole("link",{name:/Gọi điện/}).click();
- const dialog=page.locator(".athena-contact-dialog");
+ const dialog=page.locator(".aneslia-contact-dialog");
  await expect(dialog).toBeVisible();
  await expect(dialog.locator("img[alt*='QR']")).toHaveAttribute("src","/qr/phone.png");
  await expect(dialog.getByRole("link",{name:/Mở ứng dụng gọi điện/})).toHaveAttribute("href","tel:+84965747147");
@@ -18,11 +18,11 @@ test("Desktop phone button opens actionable number/QR popup and can switch chann
 });
 test("Ticker animates left-to-right and stops on reduced motion",async({page})=>{
  await page.goto("/");
- const ticker=page.locator(".athena-ticker-track");
+ const ticker=page.locator(".aneslia-ticker-track");
  await expect(ticker).toBeVisible();
  await expect(ticker).toContainText("TÍCH HỢP AI");
  const a=await ticker.evaluate(e=>getComputedStyle(e).animationName);
- expect(a).toBe("athena-marquee-forward");
+ expect(a).toBe("aneslia-marquee-forward");
  await page.emulateMedia({reducedMotion:"reduce"});
  await expect(ticker).toHaveCSS("animation-name","none");
 });

@@ -3,7 +3,7 @@ for(const width of [320,375,390,428]){
  test(`Monochrome mobile drawer and footer ${width}px`,async({page})=>{
   await page.setViewportSize({width,height:844});
   await page.goto("/");
-  const menu=page.locator("#athena-mobile-menu");
+  const menu=page.locator("#aneslia-mobile-menu");
   const trigger=page.locator(".agency-menu-toggle");
   await expect(trigger).toBeVisible();
   await trigger.click();
@@ -60,7 +60,7 @@ test("Mobile menu exposes distinct square login/sign-up controls and a valid men
  await page.route("**/api/identity/get-session",route=>route.fulfill({status:503,contentType:"application/json",body:'{"error":"disabled"}'}));
  await page.goto("/");
  await page.locator(".agency-menu-toggle").click();
- const menu=page.locator("#athena-mobile-menu");
+ const menu=page.locator("#aneslia-mobile-menu");
  await expect(menu.locator(".agency-mobile-menu-counter")).toHaveText("01 / 05");
  const signin=menu.locator(".agency-mobile-signin");
  const signup=menu.locator(".agency-mobile-signup");

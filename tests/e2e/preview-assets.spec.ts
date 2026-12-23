@@ -28,9 +28,9 @@ test("Production public pages load styled CSS and JS assets",async({page})=>{
 });
 test("Navigating between public pages does not revert to unstyled HTML",async({page,isMobile})=>{
  await page.goto("/");
- if(isMobile){await page.locator(".agency-menu-toggle").click();await page.locator("#athena-mobile-menu a[href='/services']").click();}
+ if(isMobile){await page.locator(".agency-menu-toggle").click();await page.locator("#aneslia-mobile-menu a[href='/services']").click();}
  else await page.locator(".agency-desktop-nav a[href='/projects']").click();
  await expect(page).toHaveURL(isMobile?/\/services/:/\/projects/);
- await expect(page.locator(".athena-header")).toBeVisible();
+ await expect(page.locator(".aneslia-header")).toBeVisible();
  expect(await page.locator("body").evaluate(x=>getComputedStyle(x).fontFamily)).toContain("Be Vietnam Pro");
 });

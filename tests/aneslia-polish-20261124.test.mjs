@@ -6,8 +6,9 @@ test("Aneslia preserves template-specific popups and restores the native demo in
  const chrome=read("components/layout/SiteChrome.tsx");
  assert.match(chrome,/TemplateExperienceInfo/);
  const native=read("public/aneslia-digital-demo-info.js");
- assert.doesNotMatch(native,/get\("athenaInfo"\)/);
- assert.match(native,/sessionStorage\.getItem\(key\)!=="collapsed"/);
+ assert.doesNotMatch(native,/get\("anesliaInfo"\)/);
+ assert.match(native,/setExpanded\(saved!=="collapsed"\)/);
+ assert.match(native,/legacyKey="athena-demo-info:digital-creators"/);
  const lib=read("components/templates/TemplateGallery.tsx");
  assert.match(lib,/template-card-content/);
 });

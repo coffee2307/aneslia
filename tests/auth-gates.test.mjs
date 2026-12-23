@@ -5,23 +5,23 @@ import {authSettings,allowedDestination} from "../lib/auth/config.ts";
 test("Auth is disabled without explicit owner opt-in",()=>{
  const restore={...process.env};
  try{
-  delete process.env.NEXT_PUBLIC_ATHENA_AUTH_ENABLED;
+  delete process.env.NEXT_PUBLIC_ANESLIA_AUTH_ENABLED;
   delete process.env.NEXT_PUBLIC_SUPABASE_URL;
   delete process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
   assert.equal(authSettings().enabled,false);
-  process.env.NEXT_PUBLIC_ATHENA_AUTH_ENABLED="true";
+  process.env.NEXT_PUBLIC_ANESLIA_AUTH_ENABLED="true";
   assert.equal(authSettings().enabled,false);
  }finally{
-  for(const key of ["NEXT_PUBLIC_ATHENA_AUTH_ENABLED","NEXT_PUBLIC_SUPABASE_URL","NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY"]){
+  for(const key of ["NEXT_PUBLIC_ANESLIA_AUTH_ENABLED","NEXT_PUBLIC_SUPABASE_URL","NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY"]){
    if(restore[key]===undefined)delete process.env[key];else process.env[key]=restore[key];
   }
  }
 });
 test("Auth requires validated HTTPS Supabase and site origin",()=>{
- const keys=["NEXT_PUBLIC_ATHENA_AUTH_ENABLED","NEXT_PUBLIC_SUPABASE_URL","NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY","NEXT_PUBLIC_SITE_URL"];
+ const keys=["NEXT_PUBLIC_ANESLIA_AUTH_ENABLED","NEXT_PUBLIC_SUPABASE_URL","NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY","NEXT_PUBLIC_SITE_URL"];
  const prior=Object.fromEntries(keys.map(k=>[k,process.env[k]]));
  try{
-  Object.assign(process.env,{NEXT_PUBLIC_ATHENA_AUTH_ENABLED:"true",NEXT_PUBLIC_SUPABASE_URL:"https://example.supabase.co",NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:"sb_publishable_long_demo_only_nonsecret",NEXT_PUBLIC_SITE_URL:"http://localhost:3000"});
+  Object.assign(process.env,{NEXT_PUBLIC_ANESLIA_AUTH_ENABLED:"true",NEXT_PUBLIC_SUPABASE_URL:"https://example.supabase.co",NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:"sb_publishable_long_demo_only_nonsecret",NEXT_PUBLIC_SITE_URL:"http://localhost:3000"});
   assert.equal(authSettings().enabled,true);
   process.env.NEXT_PUBLIC_SUPABASE_URL="http://example.supabase.co";
   assert.equal(authSettings().enabled,false);

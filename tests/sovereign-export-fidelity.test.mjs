@@ -38,7 +38,7 @@ test("Digital Creators is genuinely exported as native Vite app with source-asse
  assert.equal(check.status,0,check.stdout+"\n"+check.stderr);
 });
 test("export scaffolder preserves unique template UI and custom brand for customers",()=>{
- const base=mkdtempSync(join(tmpdir(),"athena-sovereign-qa-"));
+ const base=mkdtempSync(join(tmpdir(),"aneslia-sovereign-qa-"));
  try{
   for(const slug of ["creative-studio","modern-corporate","commerce-standard","fashion-archive"]){
    const out=join(base,slug+"-client");

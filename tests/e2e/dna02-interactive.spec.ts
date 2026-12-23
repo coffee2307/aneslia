@@ -44,9 +44,9 @@ for(const width of [320,390,428,768,1440]){
    await page.goto("/products");
    await expect(page.locator(".dna02-pulse-disclosure")).toContainText("không đo");
    await page.getByRole("button",{name:"Phản hồi tốt"}).click();
-   await expect(page.locator(".dna02-pulse .athena-product-mini-grid strong").first()).toHaveText("200");
+   await expect(page.locator(".dna02-pulse .aneslia-product-mini-grid strong").first()).toHaveText("200");
    await page.getByRole("button",{name:"Cần xác minh"}).click();
-   await expect(page.locator(".dna02-pulse .athena-product-mini-grid strong").first()).toHaveText("503");
+   await expect(page.locator(".dna02-pulse .aneslia-product-mini-grid strong").first()).toHaveText("503");
    await expect(page.locator(".dna02-pulse")).toContainText("GIẢ LẬP");
    expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(2);
   });

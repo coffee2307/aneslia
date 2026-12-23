@@ -8,25 +8,25 @@ import {parseVpsIdentityConfig} from "../lib/identity/vps/config.ts";
 const otp="038517",email="someone@example.test";
 const settings={host:"smtp.example.test",port:587,sender:"security@example.test",username:"sender@example.test",password:"never-print-me"};
 const vpsBase={
- ATHENA_VPS_IDENTITY_ENABLED:"true",
- ATHENA_VPS_RELEASE_APPROVED:"true",
+ ANESLIA_VPS_IDENTITY_ENABLED:"true",
+ ANESLIA_VPS_RELEASE_APPROVED:"true",
  NODE_ENV:"production",
  NEXT_PUBLIC_SITE_URL:"https://athena.test",
- NEXT_PUBLIC_ATHENA_AUTH_ENABLED:"false",
- ATHENA_INDEPENDENT_AUTH_ENABLED:"false",
- ATHENA_VPS_AUTH_ORIGIN:"https://athena.test",
- ATHENA_VPS_PG_HOST:"postgres",
- ATHENA_VPS_PG_PORT:"5432",
- ATHENA_VPS_PG_DATABASE:"athena_identity",
- ATHENA_VPS_PG_USER:"athena_app",
- ATHENA_VPS_PG_PASSWORD_FILE:"/run/secrets/athena_pg_password",
+ NEXT_PUBLIC_ANESLIA_AUTH_ENABLED:"false",
+ ANESLIA_INDEPENDENT_AUTH_ENABLED:"false",
+ ANESLIA_VPS_AUTH_ORIGIN:"https://athena.test",
+ ANESLIA_VPS_PG_HOST:"postgres",
+ ANESLIA_VPS_PG_PORT:"5432",
+ ANESLIA_VPS_PG_DATABASE:"athena_identity",
+ ANESLIA_VPS_PG_USER:"athena_app",
+ ANESLIA_VPS_PG_PASSWORD_FILE:"/run/secrets/athena_pg_password",
  BETTER_AUTH_SECRET_FILE:"/run/secrets/athena_auth_secret",
- ATHENA_SMTP_ENABLED:"true",
- ATHENA_SMTP_HOST:"smtp.example.test",
- ATHENA_SMTP_PORT:"587",
- ATHENA_SMTP_SENDER:"security@example.test",
- ATHENA_SMTP_USERNAME:"sender@example.test",
- ATHENA_SMTP_PASSWORD_FILE:"/run/secrets/athena_smtp_password"
+ ANESLIA_SMTP_ENABLED:"true",
+ ANESLIA_SMTP_HOST:"smtp.example.test",
+ ANESLIA_SMTP_PORT:"587",
+ ANESLIA_SMTP_SENDER:"security@example.test",
+ ANESLIA_SMTP_USERNAME:"sender@example.test",
+ ANESLIA_SMTP_PASSWORD_FILE:"/run/secrets/athena_smtp_password"
 };
 test("VPS SMTP opt-in is independent of Gmail, provider credentials never enter browser configuration",()=>{
  const cfg=parseVpsIdentityConfig(vpsBase);
@@ -35,25 +35,25 @@ test("VPS SMTP opt-in is independent of Gmail, provider credentials never enter 
  assert.equal(cfg?.google,undefined);
  assert.equal(cfg?.gmail,undefined);
  for(const [name,bad] of [
-  ["ATHENA_SMTP_PORT","25"],
-  ["ATHENA_SMTP_PORT","1025"],
-  ["ATHENA_SMTP_HOST","127.0.0.1"],
-  ["ATHENA_SMTP_HOST","evil..example.com"],
-  ["ATHENA_SMTP_HOST","localhost"],
-  ["ATHENA_SMTP_SENDER","a\r\nBcc:evil@foo.test"],
-  ["ATHENA_SMTP_USERNAME",""],
-  ["ATHENA_SMTP_PASSWORD_FILE","/etc/passwd"],
-  ["ATHENA_SMTP_HOST","metadata.google.internal"]
+  ["ANESLIA_SMTP_PORT","25"],
+  ["ANESLIA_SMTP_PORT","1025"],
+  ["ANESLIA_SMTP_HOST","127.0.0.1"],
+  ["ANESLIA_SMTP_HOST","evil..example.com"],
+  ["ANESLIA_SMTP_HOST","localhost"],
+  ["ANESLIA_SMTP_SENDER","a\r\nBcc:evil@foo.test"],
+  ["ANESLIA_SMTP_USERNAME",""],
+  ["ANESLIA_SMTP_PASSWORD_FILE","/etc/passwd"],
+  ["ANESLIA_SMTP_HOST","metadata.google.internal"]
  ]){
   const env={...vpsBase,[name]:bad};
   assert.equal(parseVpsIdentityConfig(env),null,name);
  }
- const mismatch={...vpsBase,ATHENA_GMAIL_SENDER_ENABLED:"true",ATHENA_GMAIL_SENDER:"other@example.test",
-  ATHENA_GMAIL_CLIENT_ID:"gmail-client-id",ATHENA_GMAIL_CLIENT_SECRET_FILE:"/run/secrets/athena_gmail_secret",
-  ATHENA_GMAIL_REFRESH_TOKEN_FILE:"/run/secrets/athena_gmail_refresh"};
+ const mismatch={...vpsBase,ANESLIA_GMAIL_SENDER_ENABLED:"true",ANESLIA_GMAIL_SENDER:"other@example.test",
+  ANESLIA_GMAIL_CLIENT_ID:"gmail-client-id",ANESLIA_GMAIL_CLIENT_SECRET_FILE:"/run/secrets/athena_gmail_secret",
+  ANESLIA_GMAIL_REFRESH_TOKEN_FILE:"/run/secrets/athena_gmail_refresh"};
  assert.equal(parseVpsIdentityConfig(mismatch),null,"mail failover must use the same sender");
- assert.ok(parseVpsIdentityConfig({...mismatch,ATHENA_GMAIL_SENDER:vpsBase.ATHENA_SMTP_SENDER}));
- const disabled={...vpsBase,ATHENA_SMTP_ENABLED:"false"};
+ assert.ok(parseVpsIdentityConfig({...mismatch,ANESLIA_GMAIL_SENDER:vpsBase.ANESLIA_SMTP_SENDER}));
+ const disabled={...vpsBase,ANESLIA_SMTP_ENABLED:"false"};
  assert.equal(parseVpsIdentityConfig(disabled),null);
 });
 test("SMTP OTP uses validated envelope and UTF-8 message; no retry on uncertain SMTP outcome",async()=>{
@@ -68,19 +68,19 @@ test("SMTP OTP uses validated envelope and UTF-8 message; no retry on uncertain 
  assert.equal(sent[0].from.address,settings.sender);
  assert.match(sent[0].text,/038517/);
  assert.match(sent[0].subject,/đăng nhập/);
- await assert.rejects(smtp.send("victim@example.test\r\nBCC:attacker@example.test",otp,"sign-in"),/ATHENA_MAIL_INVALID_INPUT/);
+ await assert.rejects(smtp.send("victim@example.test\r\nBCC:attacker@example.test",otp,"sign-in"),/ANESLIA_MAIL_INVALID_INPUT/);
  assert.equal(sent.length,1);
  const uncertain=smtpOtpTransport(settings,{sendMail:async()=>{
   throw Error("ECONNRESET private provider details");
  }});
  await assert.rejects(uncertain.send(email,otp,"sign-in"),e=>{
-  assert.equal(e.message,"ATHENA_MAIL_UNCERTAIN");
+  assert.equal(e.message,"ANESLIA_MAIL_UNCERTAIN");
   return true;
  });
 });
 test("Gmail definite pre-send rejection selects SMTP once; in-memory circuit breaker reduces quota pressure",async()=>{
  let primaryCalls=0,secondaryCalls=0,clock=1_000_000;
- const primary={async send(){primaryCalls++;if(primaryCalls===1)throw Error("ATHENA_MAIL_QUOTA");}};
+ const primary={async send(){primaryCalls++;if(primaryCalls===1)throw Error("ANESLIA_MAIL_QUOTA");}};
  const secondary={async send(){secondaryCalls++;}};
  const send=resilientOtpTransport(primary,secondary,()=>clock);
  await send.send(email,otp,"sign-in");
@@ -98,21 +98,21 @@ test("Gmail definite pre-send rejection selects SMTP once; in-memory circuit bre
  assert.equal(send.state().primarySkips,0);
 });
 test("No automatic failover when status is ambiguous; prevents duplicated OTP mail",async()=>{
- for(const message of ["ATHENA_MAIL_UNCERTAIN","ATHENA_MAIL_UNAVAILABLE","random failure"]){
+ for(const message of ["ANESLIA_MAIL_UNCERTAIN","ANESLIA_MAIL_UNAVAILABLE","random failure"]){
   let secondaryCalls=0;
   const send=resilientOtpTransport({
    async send(){throw Error(message);}
   },{
    async send(){secondaryCalls++;}
   });
-  await assert.rejects(send.send(email,otp,"sign-in"),/ATHENA_MAIL_UNAVAILABLE/);
+  await assert.rejects(send.send(email,otp,"sign-in"),/ANESLIA_MAIL_UNAVAILABLE/);
   assert.equal(secondaryCalls,0,message);
   assert.equal(canFailoverFromGmail(Error(message)),false);
  }
- assert.equal(canFailoverFromGmail(Error("ATHENA_MAIL_TOKEN_INVALID")),true);
- assert.equal(canFailoverFromGmail(Error("ATHENA_MAIL_TOKEN_UNAVAILABLE")),true);
- assert.equal(canFailoverFromGmail(Error("ATHENA_MAIL_QUOTA")),true);
- assert.throws(()=>resilientOtpTransport(undefined,undefined),/ATHENA_MAIL_NO_PROVIDER/);
+ assert.equal(canFailoverFromGmail(Error("ANESLIA_MAIL_TOKEN_INVALID")),true);
+ assert.equal(canFailoverFromGmail(Error("ANESLIA_MAIL_TOKEN_UNAVAILABLE")),true);
+ assert.equal(canFailoverFromGmail(Error("ANESLIA_MAIL_QUOTA")),true);
+ assert.throws(()=>resilientOtpTransport(undefined,undefined),/ANESLIA_MAIL_NO_PROVIDER/);
 });
 test("Gmail HTTP 500 after submit is uncertain and never triggers fallback",async()=>{
  let requests=0,smtpCalls=0;
@@ -123,7 +123,7 @@ test("Gmail HTTP 500 after submit is uncertain and never triggers fallback",asyn
   return new Response(JSON.stringify({error:"provider-busy"}),{status:500});
  });
  const sender=resilientOtpTransport(gmail,{async send(){smtpCalls++;}});
- await assert.rejects(sender.send(email,otp,"sign-in"),/ATHENA_MAIL_UNAVAILABLE/);
+ await assert.rejects(sender.send(email,otp,"sign-in"),/ANESLIA_MAIL_UNAVAILABLE/);
  assert.equal(requests,2);
  assert.equal(smtpCalls,0);
 });
@@ -154,7 +154,7 @@ test("SMTP-only mode works with no Gmail OAuth and does not invent a fallback",a
  assert.equal(sendCount,1);
  const failure=resilientOtpTransport(undefined,{async send(){throw Error("private host details");}});
  await assert.rejects(failure.send(email,otp,"sign-in"),e=>{
-  assert.equal(e.message,"ATHENA_MAIL_UNAVAILABLE");return true;
+  assert.equal(e.message,"ANESLIA_MAIL_UNAVAILABLE");return true;
  });
 });
 
@@ -183,7 +183,7 @@ test("PostgreSQL-backed Aneslia OTP survives a definite Gmail quota rejection vi
   pool=new Pool({host:"127.0.0.1",port,user:"postgres",database:"postgres",password:"fake",max:2});
   const mail=[];
   const routed=resilientOtpTransport({
-   async send(){throw Error("ATHENA_MAIL_QUOTA");}
+   async send(){throw Error("ANESLIA_MAIL_QUOTA");}
   },{
    async send(target,code,purpose){mail.push({target,code,purpose});}
   });
@@ -246,7 +246,7 @@ test("A definite Gmail 401 clears cached token and allows SMTP fallback only onc
  assert.equal(fallbackCalls,1);
  assert.equal(sendCalls,1);
  assert.equal(oauthCalls,1);
- assert.equal(canFailoverFromGmail(Error("ATHENA_MAIL_AUTH_REJECTED")),true);
+ assert.equal(canFailoverFromGmail(Error("ANESLIA_MAIL_AUTH_REJECTED")),true);
 });
 
 

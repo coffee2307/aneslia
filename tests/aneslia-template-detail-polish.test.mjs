@@ -12,12 +12,14 @@ test("Standalone Next, Digital Creators, Qrio preserve a reachable minimizable A
   assert.match(read(html),/aneslia-demo-info.css/);
  }
  assert.match(chrome,/TemplateExperienceInfo slug=/);
- assert.match(popup,/window\.sessionStorage\.getItem\(key\)!=="collapsed"/);
+ assert.match(popup,/readMigratedStorage\(window\.sessionStorage,key,legacyKey\)!=="collapsed"/);
+ assert.match(popup,/legacyKey="athena-demo-info:"\+slug/);
  assert.match(popup,/Quay lại thư viện/);
  assert.match(popup,/toggle\(false\)/);
  assert.match(popup,/toggle\(true\)/);
- assert.doesNotMatch(digital,/get\("athenaInfo"\)/);
- assert.match(digital,/setExpanded\(window\.sessionStorage\.getItem\(key\)!=="collapsed"\)/);
+ assert.doesNotMatch(digital,/get\("anesliaInfo"\)/);
+ assert.match(digital,/setExpanded\(saved!=="collapsed"\)/);
+ assert.match(digital,/legacyKey="athena-demo-info:digital-creators"/);
  assert.match(qrio,/expand\(false\)/);
  assert.match(qrio,/expand\(true\)/);
  assert.match(qrio,/window\.self!==window\.top/);

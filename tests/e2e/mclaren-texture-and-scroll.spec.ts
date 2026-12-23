@@ -41,15 +41,15 @@ for(const path of ["/template-demos/auto-showroom","/template-demos/auto-showroo
 
 test("Auto journey progress and chapters agree with document scroll after fast reverse",async({page})=>{
  await page.goto("/template-demos/auto-showroom/experience");
- const track=page.locator("#athena-journey-auto-showroom");
+ const track=page.locator("#aneslia-journey-auto-showroom");
  await track.scrollIntoViewIfNeeded();
  await page.getByRole("button",{name:"Đến chương 3"}).click();
  await expect(page.getByRole("button",{name:"Đến chương 3"})).toHaveAttribute("aria-current","step");
  await page.getByRole("button",{name:"Đến chương 1"}).click();
  await expect(page.getByRole("button",{name:"Đến chương 1"})).toHaveAttribute("aria-current","step");
  const measured=await page.evaluate(()=>{
-   const el=document.getElementById("athena-journey-auto-showroom");
-   const meter=document.querySelector<HTMLElement>(".athena-journey-auto-showroom .journey-progress > div");
+   const el=document.getElementById("aneslia-journey-auto-showroom");
+   const meter=document.querySelector<HTMLElement>(".aneslia-journey-auto-showroom .journey-progress > div");
    if(!el||!meter)return null;
    const p=Math.max(0,Math.min(1,-el.getBoundingClientRect().top/Math.max(1,el.getBoundingClientRect().height-innerHeight)));
    const match=meter.style.transform.match(/scaleX\(([^)]+)\)/);

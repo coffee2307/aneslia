@@ -5,7 +5,7 @@ test("five-minute Aneslia invitation keeps white CTA text on dark background in 
  // Use a genuine elapsed session timestamp instead of mocking React/Next.js
  // timers; this exercises the real 5-minute prompt logic without clock races.
  await page.addInitScript(()=>{
-  sessionStorage.setItem("athena-demo-interest-start-creative-studio",String(Date.now()-5*60*1000-5000));
+  sessionStorage.setItem("aneslia-demo-interest-start-creative-studio",String(Date.now()-5*60*1000-5000));
  });
  await page.goto("/template-demos/creative-studio",{waitUntil:"domcontentloaded"});
  const dialog=page.getByRole("dialog",{name:/Bạn có thích mẫu này/});

@@ -9,14 +9,14 @@ import {readFile} from "node:fs/promises";
 
 function env(){
  return {
-  ATHENA_INDEPENDENT_AUTH_ENABLED:"true",
-  ATHENA_IDENTITY_LOCAL_ONLY:"true",
+  ANESLIA_INDEPENDENT_AUTH_ENABLED:"true",
+  ANESLIA_IDENTITY_LOCAL_ONLY:"true",
   NODE_ENV:"development",
   NEXT_PUBLIC_SITE_URL:"http://localhost:3000",
   BETTER_AUTH_SECRET:randomBytes(32).toString("base64url"),
-  ATHENA_IDENTITY_DB_PATH:".qa/local-test.sqlite",
-  ATHENA_GOOGLE_OAUTH_CLIENT_ID:"google-client-id",
-  ATHENA_GOOGLE_OAUTH_CLIENT_SECRET:"google-client-secret"
+  ANESLIA_IDENTITY_DB_PATH:".qa/local-test.sqlite",
+  ANESLIA_GOOGLE_OAUTH_CLIENT_ID:"google-client-id",
+  ANESLIA_GOOGLE_OAUTH_CLIENT_SECRET:"google-client-secret"
  };
 }
 function createIdentity(mail=null,providers={}){
@@ -41,8 +41,8 @@ test("Independent Auth blocks production/CI/nonlocal origins and missing explici
  const base=env();
  assert.ok(standaloneIdentityConfig(base));
  for(const [key,value] of [
-  ["ATHENA_INDEPENDENT_AUTH_ENABLED","false"],
-  ["ATHENA_IDENTITY_LOCAL_ONLY","false"],
+  ["ANESLIA_INDEPENDENT_AUTH_ENABLED","false"],
+  ["ANESLIA_IDENTITY_LOCAL_ONLY","false"],
   ["NODE_ENV","production"],
   ["NODE_ENV","test"],
   ["CI","true"],
@@ -50,23 +50,23 @@ test("Independent Auth blocks production/CI/nonlocal origins and missing explici
   ["NEXT_PUBLIC_SITE_URL","http://evil.example"],
   ["NEXT_PUBLIC_SITE_URL","http://localhost:3000/path"],
   ["BETTER_AUTH_SECRET","short"],
-  ["ATHENA_IDENTITY_DB_PATH","../../data.sqlite"],
-  ["ATHENA_IDENTITY_DB_PATH","/tmp/data.sqlite"],
-  ["ATHENA_GOOGLE_OAUTH_CLIENT_SECRET",""]
+  ["ANESLIA_IDENTITY_DB_PATH","../../data.sqlite"],
+  ["ANESLIA_IDENTITY_DB_PATH","/tmp/data.sqlite"],
+  ["ANESLIA_GOOGLE_OAUTH_CLIENT_SECRET",""]
  ]){
   assert.equal(standaloneIdentityConfig({...base,[key]:value}),null,key);
  }
  assert.equal(standaloneIdentityConfig({...base,
-  ATHENA_GOOGLE_OAUTH_CLIENT_ID:"",ATHENA_GOOGLE_OAUTH_CLIENT_SECRET:""
+  ANESLIA_GOOGLE_OAUTH_CLIENT_ID:"",ANESLIA_GOOGLE_OAUTH_CLIENT_SECRET:""
  }),null);
 });
 test("GitHub and Google are optional identity providers; neither receives repository privileges",()=>{
  const base=env();
  const github=standaloneIdentityConfig({
-  ...base,ATHENA_GOOGLE_OAUTH_CLIENT_ID:"",
-  ATHENA_GOOGLE_OAUTH_CLIENT_SECRET:"",
-  ATHENA_GITHUB_OAUTH_CLIENT_ID:"github-client-id",
-  ATHENA_GITHUB_OAUTH_CLIENT_SECRET:"github-client-secret"
+  ...base,ANESLIA_GOOGLE_OAUTH_CLIENT_ID:"",
+  ANESLIA_GOOGLE_OAUTH_CLIENT_SECRET:"",
+  ANESLIA_GITHUB_OAUTH_CLIENT_ID:"github-client-id",
+  ANESLIA_GITHUB_OAUTH_CLIENT_SECRET:"github-client-secret"
  });
  assert.ok(github?.github);
  assert.equal(github.google,undefined);
@@ -125,8 +125,8 @@ test("Public release settings remain OFF; OTP/session engine does not depend on 
  const factory=await readFile(new URL("../lib/identity/factory.ts",import.meta.url),"utf8");
  const server=await readFile(new URL("../lib/identity/server.ts",import.meta.url),"utf8");
  const preview=await readFile(new URL("../app/identity-lab/page.tsx",import.meta.url),"utf8");
- for(const setting of ["ATHENA_INDEPENDENT_AUTH_ENABLED=false",
-  "ATHENA_IDENTITY_LOCAL_ONLY=false","ATHENA_GMAIL_SENDER_ENABLED=false",
+ for(const setting of ["ANESLIA_INDEPENDENT_AUTH_ENABLED=false",
+  "ANESLIA_IDENTITY_LOCAL_ONLY=false","ANESLIA_GMAIL_SENDER_ENABLED=false",
   "BETTER_AUTH_SECRET="]){
   assert.ok(example.split(/\r?\n/).includes(setting),setting);
  }

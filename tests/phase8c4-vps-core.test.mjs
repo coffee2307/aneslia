@@ -12,21 +12,21 @@ import {parseVpsIdentityConfig} from "../lib/identity/vps/config.ts";
 import {listOwnedWorkspaces} from "../lib/identity/vps/workspace.ts";
 
 const base=()=>({
- ATHENA_VPS_IDENTITY_ENABLED:"true",
- ATHENA_VPS_RELEASE_APPROVED:"true",
+ ANESLIA_VPS_IDENTITY_ENABLED:"true",
+ ANESLIA_VPS_RELEASE_APPROVED:"true",
  NODE_ENV:"production",
  NEXT_PUBLIC_SITE_URL:"https://athena.test",
- NEXT_PUBLIC_ATHENA_AUTH_ENABLED:"false",
- ATHENA_INDEPENDENT_AUTH_ENABLED:"false",
- ATHENA_VPS_AUTH_ORIGIN:"https://athena.test",
- ATHENA_VPS_PG_HOST:"postgres",
- ATHENA_VPS_PG_PORT:"5432",
- ATHENA_VPS_PG_DATABASE:"athena_identity",
- ATHENA_VPS_PG_USER:"athena_app",
- ATHENA_VPS_PG_PASSWORD_FILE:"/run/secrets/athena_pg_password",
+ NEXT_PUBLIC_ANESLIA_AUTH_ENABLED:"false",
+ ANESLIA_INDEPENDENT_AUTH_ENABLED:"false",
+ ANESLIA_VPS_AUTH_ORIGIN:"https://athena.test",
+ ANESLIA_VPS_PG_HOST:"postgres",
+ ANESLIA_VPS_PG_PORT:"5432",
+ ANESLIA_VPS_PG_DATABASE:"athena_identity",
+ ANESLIA_VPS_PG_USER:"athena_app",
+ ANESLIA_VPS_PG_PASSWORD_FILE:"/run/secrets/athena_pg_password",
  BETTER_AUTH_SECRET_FILE:"/run/secrets/athena_auth_secret",
- ATHENA_GOOGLE_OAUTH_CLIENT_ID:"google-client-qa",
- ATHENA_GOOGLE_OAUTH_CLIENT_SECRET_FILE:"/run/secrets/athena_google_secret"
+ ANESLIA_GOOGLE_OAUTH_CLIENT_ID:"google-client-qa",
+ ANESLIA_GOOGLE_OAUTH_CLIENT_SECRET_FILE:"/run/secrets/athena_google_secret"
 });
 async function portAvailable(){
  const server=createServer();
@@ -70,31 +70,31 @@ test("VPS identity gates require two explicit approvals, matching HTTPS origin a
  assert.equal(config?.origin,"https://athena.test");
  assert.equal(config?.database.user,"athena_app");
  for(const [key,value] of [
-  ["ATHENA_VPS_IDENTITY_ENABLED","false"],
-  ["ATHENA_VPS_RELEASE_APPROVED","false"],
+  ["ANESLIA_VPS_IDENTITY_ENABLED","false"],
+  ["ANESLIA_VPS_RELEASE_APPROVED","false"],
   ["NODE_ENV","development"],
   ["NEXT_PUBLIC_SITE_URL","https://other.test"],
-  ["NEXT_PUBLIC_ATHENA_AUTH_ENABLED","true"],
-  ["ATHENA_INDEPENDENT_AUTH_ENABLED","true"],
-  ["ATHENA_VPS_AUTH_ORIGIN","http://athena.test"],
-  ["ATHENA_VPS_AUTH_ORIGIN","https://athena.test/path"],
-  ["ATHENA_VPS_AUTH_ORIGIN","https://attacker.test"],
-  ["ATHENA_VPS_PG_HOST","db.attacker.test"],
-  ["ATHENA_VPS_PG_USER","postgres"],
-  ["ATHENA_VPS_PG_PASSWORD_FILE","/tmp/secret"],
+  ["NEXT_PUBLIC_ANESLIA_AUTH_ENABLED","true"],
+  ["ANESLIA_INDEPENDENT_AUTH_ENABLED","true"],
+  ["ANESLIA_VPS_AUTH_ORIGIN","http://athena.test"],
+  ["ANESLIA_VPS_AUTH_ORIGIN","https://athena.test/path"],
+  ["ANESLIA_VPS_AUTH_ORIGIN","https://attacker.test"],
+  ["ANESLIA_VPS_PG_HOST","db.attacker.test"],
+  ["ANESLIA_VPS_PG_USER","postgres"],
+  ["ANESLIA_VPS_PG_PASSWORD_FILE","/tmp/secret"],
   ["BETTER_AUTH_SECRET_FILE","/tmp/secret"],
-  ["ATHENA_GOOGLE_OAUTH_CLIENT_SECRET_FILE","/tmp/google_secret"]
+  ["ANESLIA_GOOGLE_OAUTH_CLIENT_SECRET_FILE","/tmp/google_secret"]
  ]){
   assert.equal(parseVpsIdentityConfig({...base(),[key]:value}),null,key);
  }
  const missing={...base()};
- delete missing.ATHENA_GOOGLE_OAUTH_CLIENT_ID;
- delete missing.ATHENA_GOOGLE_OAUTH_CLIENT_SECRET_FILE;
+ delete missing.ANESLIA_GOOGLE_OAUTH_CLIENT_ID;
+ delete missing.ANESLIA_GOOGLE_OAUTH_CLIENT_SECRET_FILE;
  assert.equal(parseVpsIdentityConfig(missing),null);
- const local={...base(),NODE_ENV:"development",ATHENA_VPS_LOCAL_TEST:"true",
-  NEXT_PUBLIC_SITE_URL:"http://127.0.0.1:3000",ATHENA_VPS_AUTH_ORIGIN:"http://127.0.0.1:3000"};
+ const local={...base(),NODE_ENV:"development",ANESLIA_VPS_LOCAL_TEST:"true",
+  NEXT_PUBLIC_SITE_URL:"http://127.0.0.1:3000",ANESLIA_VPS_AUTH_ORIGIN:"http://127.0.0.1:3000"};
  assert.ok(parseVpsIdentityConfig(local));
- assert.equal(parseVpsIdentityConfig({...local,ATHENA_VPS_LOCAL_TEST:"false"}),null);
+ assert.equal(parseVpsIdentityConfig({...local,ANESLIA_VPS_LOCAL_TEST:"false"}),null);
 });
 test("Actual PostgreSQL-compatible engine verifies OTP and creates an Aneslia-owned session",async t=>{
  const {pool}=await pgHarness(t);
@@ -162,21 +162,21 @@ test("VPS deployments remain locked by default: no public Postgres port or commi
  const backup=await readFile(new URL("../deploy/vps/scripts/backup.sh",import.meta.url),"utf8");
  const restore=await readFile(new URL("../deploy/vps/scripts/restore-drill.sh",import.meta.url),"utf8");
  for(const setting of [
-  "ATHENA_VPS_IDENTITY_ENABLED=false",
-  "ATHENA_VPS_RELEASE_APPROVED=false",
-  "ATHENA_VPS_AUTH_ORIGIN="
+  "ANESLIA_VPS_IDENTITY_ENABLED=false",
+  "ANESLIA_VPS_RELEASE_APPROVED=false",
+  "ANESLIA_VPS_AUTH_ORIGIN="
  ])assert.ok(env.split(/\r?\n/).includes(setting));
- assert.match(compose,/ATHENA_VPS_IDENTITY_ENABLED:\s+\$\{ATHENA_VPS_IDENTITY_ENABLED:-false\}/);
- assert.match(compose,/ATHENA_VPS_RELEASE_APPROVED:\s+\$\{ATHENA_VPS_RELEASE_APPROVED:-false\}/);
+ assert.match(compose,/ANESLIA_VPS_IDENTITY_ENABLED:\s+\$\{ANESLIA_VPS_IDENTITY_ENABLED:-false\}/);
+ assert.match(compose,/ANESLIA_VPS_RELEASE_APPROVED:\s+\$\{ANESLIA_VPS_RELEASE_APPROVED:-false\}/);
  assert.match(compose,/read_only: true/);
  assert.match(compose,/internal: true/);
  assert.doesNotMatch(compose,/5432:5432|3000:3000/);
  assert.match(compose,/athena_pg_admin_password/);
- assert.match(docker,/ATHENA_VPS_STANDALONE_BUILD=true/);
+ assert.match(docker,/ANESLIA_VPS_STANDALONE_BUILD=true/);
  assert.match(docker,/USER athena/);
  assert.match(ignore,/\.env\*/);
  assert.match(backup,/age --encrypt/);
- assert.match(backup,/ATHENA_BACKUP_OFFSITE_ACK/);
+ assert.match(backup,/ANESLIA_BACKUP_OFFSITE_ACK/);
  assert.match(restore,/--drill/);
  assert.match(restore,/athena_restore_drill_/);
 });
