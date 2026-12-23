@@ -1,4 +1,4 @@
-# Athena Studio — Rebuild execution plan (2026-10-19)
+# Aneslia Studio — Rebuild execution plan (2026-10-19)
 
 ## Product direction
 A single independent studio serving Vietnamese SMBs and international clients remotely.

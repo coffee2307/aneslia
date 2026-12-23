@@ -1,4 +1,4 @@
-# ATHENA STUDIO — PHASE 6 QA / CLIENT DASHBOARD & OPERATIONS
+# ANESLIA STUDIO — PHASE 6 QA / CLIENT DASHBOARD & OPERATIONS
 Date: 2026-10-20
 Source: `feat/athena-phase6-client-operations-20261020`
 Base: Phase 5 commit `d8ae1e5`

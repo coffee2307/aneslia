@@ -1,4 +1,4 @@
-# Athena Studio local launcher — Windows PowerShell 5.1+.
+# Aneslia Studio local launcher — Windows PowerShell 5.1+.
 # Never changes git branches, files, secrets, or other running processes.
 param(
  [switch]$CheckOnly,
@@ -8,7 +8,7 @@ $ErrorActionPreference = "Stop"
 $repo = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 Set-Location $repo
 
-Write-Host "Athena Studio / Local preflight" -ForegroundColor Cyan
+Write-Host "Aneslia Studio / Local preflight" -ForegroundColor Cyan
 Write-Host "Repository: $repo"
 $nodeCmd = Get-Command node -ErrorAction SilentlyContinue
 $npmCmd = Get-Command npm -ErrorAction SilentlyContinue
@@ -47,7 +47,7 @@ if ($bound.Count -gt 0) {
  $owner = Get-Process -Id $ownerId -ErrorAction SilentlyContinue
  $ownerName = if ($owner) { $owner.ProcessName } else { "unknown" }
  Write-Warning "Port 3182 da co tien trinh $ownerName (PID $ownerId). Khong tu dong dung tien trinh."
- Write-Host "Mo http://127.0.0.1:3182/ neu day la Athena; neu can restart, dung terminal dang chay bang Ctrl+C."
+ Write-Host "Mo http://127.0.0.1:3182/ neu day la Aneslia; neu can restart, dung terminal dang chay bang Ctrl+C."
  if (-not $CheckOnly) { exit 2 }
 }
 if ($CheckOnly) {
@@ -60,7 +60,7 @@ if (-not (Test-Path (Join-Path $repo "node_modules"))) {
  & npm ci --no-audit --no-fund
  if ($LASTEXITCODE -ne 0) { throw "npm ci failed" }
 }
-Write-Host "Starting Athena at http://127.0.0.1:3182/" -ForegroundColor Green
+Write-Host "Starting Aneslia at http://127.0.0.1:3182/" -ForegroundColor Green
 Write-Host "Nhan Ctrl+C trong terminal nay de dung."
 & npm run dev
 if ($LASTEXITCODE -ne 0) { throw "Dev server exited with code $LASTEXITCODE" }

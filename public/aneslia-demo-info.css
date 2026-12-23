@@ -1,4 +1,4 @@
-/* Independent Athena preview controls: motion-preserving collapse and expand. */
+/* Independent Aneslia preview controls: motion-preserving collapse and expand. */
 .athena-demo-float{position:fixed;z-index:80;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:16px;color:#1d211f;font-family:"Be Vietnam Pro",Arial,sans-serif;font-size:12px;line-height:1.55;pointer-events:none;isolation:isolate}
 .athena-demo-float *{box-sizing:border-box}
 .athena-demo-float-panel{pointer-events:auto;position:relative;width:min(296px,calc(100vw - 32px));max-height:min(72dvh,450px);overflow-y:auto;overscroll-behavior:contain;border:1px solid #cfd3ce;border-radius:15px;background:#fcfcf9;box-shadow:0 14px 52px #0002;padding:13px 15px 11px;transform-origin:bottom left;opacity:1;transform:translateY(0) scale(1);visibility:visible;transition:opacity .23s ease,transform .38s cubic-bezier(.18,1,.32,1),visibility 0s}
@@ -41,7 +41,7 @@ body:has(.dc-constellation-toggle) .theme-toggle{min-width:44px;min-height:44px}
  body:has(.dc-constellation-toggle) .nav-actions{transform:translateX(-20px)!important}
 }
 
-/* Restore a light, accessible Athena information dock; no framed-square minimize control. */
+/* Restore a light, accessible Aneslia information dock; no framed-square minimize control. */
 .athena-demo-float{z-index:310}
 .athena-demo-float-panel{width:min(324px,calc(100vw - 28px));border:1px solid #dadcd5;border-radius:19px;box-shadow:0 18px 50px #0c151a35;padding:16px 17px 13px}
 .athena-demo-float-toggle{border:0!important;background:transparent!important;border-radius:50%!important;color:#1f2a26;min-width:44px;min-height:44px;width:44px;height:44px}

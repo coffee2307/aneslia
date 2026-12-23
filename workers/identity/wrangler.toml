@@ -1,4 +1,4 @@
-# Athena Phase 8C.3 — LOCAL-ONLY default, never deploy without owner approval.
+# Aneslia Phase 8C.3 — LOCAL-ONLY default, never deploy without owner approval.
 name = "athena-identity-candidate"
 main = "src/index.ts"
 compatibility_date = "2026-10-20"

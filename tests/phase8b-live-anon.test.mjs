@@ -24,7 +24,7 @@ test("Live preflight only targets the explicitly named staging project",()=>{
   {ATHENA_OPERATIONS_ENABLED:"true"}
  ])assert.throws(()=>validateLiveTarget({...env(),...changes}));
 });
-test("All protected Athena tables are probed using GET and publishable apikey only",async()=>{
+test("All protected Aneslia tables are probed using GET and publishable apikey only",async()=>{
  const calls=[];
  const mock=async(url,opts)=>{
   calls.push({url,opts});

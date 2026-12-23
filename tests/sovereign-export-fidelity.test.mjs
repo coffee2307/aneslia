@@ -18,7 +18,7 @@ test("13 Next.js website exports own scoped visual components and editable brand
   const config=JSON.parse(read(path+"data/site.json"));
   assert.ok(config.brand&&config.brand.length>=2,slug+" must have a real design-identity default");
   assert.match(body,/site\.brand/,slug+" must display the configured brand");
-  assert.doesNotMatch(body,/from\s+["']@\/components\/templates\/(?:WorldSite|WorldExperiencePages|WorldMotion)["']/,slug+" must not reuse Athena shared UI");
+  assert.doesNotMatch(body,/from\s+["']@\/components\/templates\/(?:WorldSite|WorldExperiencePages|WorldMotion)["']/,slug+" must not reuse Aneslia shared UI");
   const css=body.match(/import\s+\w+\s+from\s+["']\.\/([^"']+\.module\.css)["']/)?.[1];
   assert.ok(css&&existsSync(join(root,path+"components/"+css)),slug+" must own its style module");
   assert.ok(!existsSync(join(root,path+"app/globals.css")),slug+" must not retain old generic global shell");

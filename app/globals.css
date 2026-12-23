@@ -1,4 +1,4 @@
-/* ATHENA WHITE EDITION — Phase 1 approved monochrome identity */
+/* ANESLIA WHITE EDITION — Phase 1 approved monochrome identity */
 :root{--ink:#111213;--text:#202123;--secondary:#656565;--light:#ffffff;--paper:#f6f6f4;--panel:#ececea;--border:#dedfdd;--gutter:clamp(20px,4.8vw,78px);--content:1480px;--easing:cubic-bezier(.22,1,.36,1)}
 *,*:before,*:after{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -457,7 +457,7 @@ em{font-family:"Noto Serif",Georgia,serif;font-weight:400;letter-spacing:-.025em
 .art-pham .art-bottom{opacity:.82}
 .footer-upper .eyebrow{color:#535353}
 .closing-inner{isolation:isolate}
-.closing-inner:after{content:"ATHENA";position:absolute;z-index:-1;right:-2%;bottom:-10%;font-size:clamp(125px,25vw,440px);font-weight:700;letter-spacing:-.1em;color:rgba(255,255,255,.07);pointer-events:none}
+.closing-inner:after{content:"ANESLIA";position:absolute;z-index:-1;right:-2%;bottom:-10%;font-size:clamp(125px,25vw,440px);font-weight:700;letter-spacing:-.1em;color:rgba(255,255,255,.07);pointer-events:none}
 .closing-watermark{display:none}
 @media(max-width:560px){.closing-inner:after{font-size:27vw}}
 
@@ -466,7 +466,7 @@ em{font-family:"Noto Serif",Georgia,serif;font-weight:400;letter-spacing:-.025em
 .contact-box>p,.contact-box .form-offline p,
 .contact-box .contact-notice {color:#505050}
 
-/* ATHENA Phase 5 — authentication/editorial identity, no faux dashboard */
+/* ANESLIA Phase 5 — authentication/editorial identity, no faux dashboard */
 .auth-page{background:#f6f6f4;min-height:calc(100vh - 100px)}
 .auth-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(35px,6vw,100px);padding-block:clamp(40px,6vw,90px);min-height:790px}
 .auth-aside{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;background:#161718;color:#fff;min-height:640px;padding:clamp(30px,4vw,65px)}
@@ -711,7 +711,7 @@ h1,h2,h3{font-kerning:normal;overflow-wrap:break-word}
   }
 }
 
-/* PHASE 8C - ATHENA IDENTITY RESILIENCE: accessible recovery, no vendor details */
+/* PHASE 8C - ANESLIA IDENTITY RESILIENCE: accessible recovery, no vendor details */
 .auth-recovery{display:flex;flex-direction:column;gap:9px;border:1px solid #d5d5d2;background:#f4f4f1;padding:18px 20px;color:#303336;font-size:12px;line-height:1.8}
 .auth-recovery strong{font-size:13px;font-weight:650}
 .auth-recovery p{color:#5d5d5d;line-height:1.8}

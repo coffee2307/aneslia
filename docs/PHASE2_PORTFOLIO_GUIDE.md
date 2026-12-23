@@ -1,4 +1,4 @@
-# ATHENA STUDIO — PHASE 2 PORTFOLIO & CONTENT ARCHITECTURE
+# ANESLIA STUDIO — PHASE 2 PORTFOLIO & CONTENT ARCHITECTURE
 Date: 2026-10-19
 Approved source: [ATHENA_MASTER_ROADMAP.md](ATHENA_MASTER_ROADMAP.md)
 Branch: `feat/athena-phase2-public-portfolio-20261019`
@@ -21,7 +21,7 @@ Branch: `feat/athena-phase2-public-portfolio-20261019`
 
 ## Verified portfolio entries
 ### PHAM — `/du-an/pham`
-- Kind: founder's own fashion/e-commerce project, **not a paid Athena client**.
+- Kind: founder's own fashion/e-commerce project, **not a paid Aneslia client**.
 - Evidence: [coffee2307/pham-store](https://github.com/coffee2307/pham-store) public repository with Liquid theme folders; [PHAM_EDITION_SYSTEM.md](https://github.com/coffee2307/pham-store/blob/main/docs/PHAM_EDITION_SYSTEM.md) describes Shopify/Edition/Worker-D1 architecture.
 - Do not claim commercial launch, reservations, actual revenue, orders or fulfillment success from code/documentation alone.
 
@@ -36,7 +36,7 @@ Branch: `feat/athena-phase2-public-portfolio-20261019`
 - Owner to provide source repository, role and publication permission before enabling.
 
 ## Artwork and screenshots
-Currently all portfolio covers are original Athena CSS/vector **editorial representations**, explicitly labeled as not real product screenshots. This prevents accidental claims that a fictional UI shot reflects a working product. `gallery[]` supports authorized images later; no screenshots were copied from third-party studio photography, Shopify product shots, or GitHub assets without verification.
+Currently all portfolio covers are original Aneslia CSS/vector **editorial representations**, explicitly labeled as not real product screenshots. This prevents accidental claims that a fictional UI shot reflects a working product. `gallery[]` supports authorized images later; no screenshots were copied from third-party studio photography, Shopify product shots, or GitHub assets without verification.
 
 ## Content management workflow
 1. Copy or author a typed `Project` object in `data/projects.ts`, default `visibility:"review"`.
@@ -49,7 +49,7 @@ Currently all portfolio covers are original Athena CSS/vector **editorial repres
 A visual CMS is *not required yet*: data remains deterministic and versioned in Git. A CMS and upload workflow can be added when editing is frequent and staffed.
 
 ## SEO and legal notes
-- Localized canonical paths, dynamic project metadata and 1200×630 Athena OG image.
+- Localized canonical paths, dynamic project metadata and 1200×630 Aneslia OG image.
 - OG artwork is brand-owned SVG-derived, not a customer/result image.
 - `robots.ts` rejects indexing when the origin is unconfigured/non-HTTPS. Do not set `NEXT_PUBLIC_SITE_URL` to a test domain to bypass review.
 - Legal pages are clearly marked as **draft requiring owner/legal review**. They are not legal certification, and a cookie-consent banner is not implemented as long as no nonessential tracker has been configured.

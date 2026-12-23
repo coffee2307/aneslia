@@ -1,4 +1,4 @@
-# ATHENA PHASE 8 — BẢNG KIỂM CHỨNG BASELINE / GO-NO-GO
+# ANESLIA PHASE 8 — BẢNG KIỂM CHỨNG BASELINE / GO-NO-GO
 
 **Ngày rà soát:** 20/10/2026. **Phase 8 đã được chủ dự án phê duyệt**; những trạng thái còn lại là cổng triển khai, không phải chứng nhận production.
 Quy ước: `CODE PASS` = mã và kiểm thử offline đạt; `PENDING` = chưa có bằng chứng thực địa; `BLOCKED` = không thể nghiệm thu nếu thiếu quyền/thiết lập bên ngoài; `NO-GO` = không đủ điều kiện kích hoạt.

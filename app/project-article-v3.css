@@ -1,4 +1,4 @@
-/* Athena case study articles: documentation-first, no popups */
+/* Aneslia case study articles: documentation-first, no popups */
 .ae-article{--article-ink:#242825;--article-line:#dfe3db;--article-paper:#fff;--article-muted:#5f665e;background:var(--article-paper);color:var(--article-ink);font-family:"Be Vietnam Pro",sans-serif;min-height:100vh}
 .ae-article *{box-sizing:border-box}
 .ae-article-shell{max-width:1540px;margin:0 auto;padding:clamp(22px,3vw,45px) clamp(18px,3vw,46px) 115px;display:grid;grid-template-columns:minmax(172px,205px) minmax(0,790px) minmax(155px,205px);justify-content:center;column-gap:clamp(22px,3.4vw,62px);align-items:start}

@@ -1,6 +1,6 @@
-# Thư viện template và nền tảng khởi tạo dự án Athena
+# Thư viện template và nền tảng khởi tạo dự án Aneslia
 
-Trạng thái: nền tảng thử nghiệm trong repository Athena. Template là hướng thiết kế để tham khảo, không phải website khách hàng đã triển khai hoặc bản demo chức năng.
+Trạng thái: nền tảng thử nghiệm trong repository Aneslia. Template là hướng thiết kế để tham khảo, không phải website khách hàng đã triển khai hoặc bản demo chức năng.
 
 ## Thành phần
 

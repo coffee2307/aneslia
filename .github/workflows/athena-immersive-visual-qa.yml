@@ -1,4 +1,4 @@
-name: Athena Immersive — visual evidence
+name: Aneslia Immersive — visual evidence
 on:
   push:
     branches:
@@ -9,7 +9,7 @@ on:
       - "components/templates/WorldImmersiveHome.tsx"
       - "components/templates/WorldEditorialInterlude.tsx"
       - "components/templates/WorldSubpageFeature.tsx"
-      - "app/athena-world-editorial.css"
+      - "app/aneslia-world-editorial.css"
       - "app/black-velocity.css"
       - "public/template-demos/**"
       - "public/models/**"
@@ -24,7 +24,7 @@ on:
       - "components/templates/WorldImmersiveHome.tsx"
       - "components/templates/WorldEditorialInterlude.tsx"
       - "components/templates/WorldSubpageFeature.tsx"
-      - "app/athena-world-editorial.css"
+      - "app/aneslia-world-editorial.css"
       - "app/black-velocity.css"
       - "public/template-demos/**"
       - "public/models/**"

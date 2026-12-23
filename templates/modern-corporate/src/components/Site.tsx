@@ -285,7 +285,7 @@ export function Site({section="home",itemIndex=1,basePath="",assetBase=""}:Props
     <div><Link href={go("/")} className={s.footerBrand}>{site.brand}<span>.</span></Link><p>Rõ vấn đề. Đúng ưu tiên. Từng bước cải thiện.</p></div>
     <nav aria-label="Điều hướng chân trang">{navigation.map(item=><Link href={go(item.href)} key={item.href}>{item.text}</Link>)}</nav>
    </div>
-   <div className={s.footerBottom}><span>WEBSITE MINH HỌA · ATHENA STUDIO</span><span>Không đại diện cho doanh nghiệp thật.</span></div>
+   <div className={s.footerBottom}><span>WEBSITE MINH HỌA · ANESLIA STUDIO</span><span>Không đại diện cho doanh nghiệp thật.</span></div>
   </footer>
  </div>;
 }

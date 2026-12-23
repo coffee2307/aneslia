@@ -1,7 +1,7 @@
 /** Cloudflare Worker identity activation: fail-closed, per-deployment and per-origin. */
 import type {D1Database} from "@cloudflare/workers-types";
 
-export type AthenaWorkerEnv={
+export type AnesliaWorkerEnv={
  ATHENA_IDENTITY_DB?:D1Database;
  ATHENA_CLOUD_IDENTITY_ENABLED?:string;
  ATHENA_AUTH_ORIGIN?:string;
@@ -28,7 +28,7 @@ function oauth(id:string|undefined,secret:string|undefined):OAuthPair|undefined|
  if(!id||!secret||id.length<6||secret.length<8)return null;
  return {clientId:id,clientSecret:secret};
 }
-export function resolveWorkerIdentityConfig(env:AthenaWorkerEnv,requestURL:string):WorkerIdentityConfig|null{
+export function resolveWorkerIdentityConfig(env:AnesliaWorkerEnv,requestURL:string):WorkerIdentityConfig|null{
  if(env.ATHENA_CLOUD_IDENTITY_ENABLED!=="true"||!env.ATHENA_IDENTITY_DB)return null;
  const origin=env.ATHENA_AUTH_ORIGIN||"",secret=env.BETTER_AUTH_SECRET||"";
  if(secret.length<32||secret.length>512)return null;

@@ -36,7 +36,7 @@ jobs:
         run: node --test tests/north-decision-architecture.test.mjs
       - name: Type safety
         run: npm run typecheck
-      - name: Build Athena with NORTH demo
+      - name: Build Aneslia with NORTH demo
         run: npm run build
       - name: Install Chromium for rendered screenshots and interactions
         run: npx playwright install --with-deps chromium

@@ -6,4 +6,4 @@ The hero uses one Three.js canvas and GLTFLoader with a local Draco decoder. GLB
 
 All Fashion Archive UI uses locally bundled Be Vietnam Pro. Legacy Georgia and Times New Roman are prohibited for Vietnamese. For model authors, original URLs, license and changes, see public/ASSET-SOURCES.md.
 
-Build standalone: npm ci; npm run build; npm start. Fashion Archive models are in public/models. Athena demo copies the same files into public/template-demos/fashion-archive/models. The Contact form drafts email locally only. Illustrative Pexels photos on collection pages are not real inventory. Do not merge/deploy without explicit authorization.
+Build standalone: npm ci; npm run build; npm start. Fashion Archive models are in public/models. Aneslia demo copies the same files into public/template-demos/fashion-archive/models. The Contact form drafts email locally only. Illustrative Pexels photos on collection pages are not real inventory. Do not merge/deploy without explicit authorization.

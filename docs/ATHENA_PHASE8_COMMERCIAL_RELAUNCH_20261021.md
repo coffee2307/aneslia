@@ -1,4 +1,4 @@
-# ATHENA STUDIO — PHASE 8 COMMERCIAL SITE REBUILD / ACCEPTANCE
+# ANESLIA STUDIO — PHASE 8 COMMERCIAL SITE REBUILD / ACCEPTANCE
 
 Date: 2026-10-21
 Repository: coffee2307/athena-studio
@@ -37,7 +37,7 @@ Old mobile menu snapped between display:none/flex and did not animate.
    ECONITH remains a research case; real screenshots not yet approved, so display a clearly
    labeled non-screenshot placeholder and verified-safe high-level features only.
    Qrio stays unpublished awaiting provenance and media.
-   **Removing a link from Athena DOES NOT convert an existing public GitHub repository to private.**
+   **Removing a link from Aneslia DOES NOT convert an existing public GitHub repository to private.**
    Repository visibility audit/owner review remains a separate explicit action.
 5. **Business information:** new process (/quy-trinh), pricing methodology (/bao-gia),
    case-specific FAQs and improved About with truthful capability boundaries.
@@ -89,6 +89,6 @@ Core Web Vitals or service-level guarantees. SEO 66 is caused by the deliberate
 until a real public domain, policy, security review and launch are approved.
 
 Lighthouse also flagged the visible/accessible brand-name text separation in a
-zero-weight manual name audit; fixed by preserving whitespace between ATHENA and
+zero-weight manual name audit; fixed by preserving whitespace between ANESLIA and
 STUDIO in the accessible link's visible label. This needs verifying on the
 newest HEAD before release.

@@ -9,13 +9,13 @@ type FactoryConfig=IndependentIdentityConfig & {
  mail:AuthMailTransport|null;
 };
 /**
- * Real Athena-managed identity: credentials/sessions/hashed OTP in Athena DB.
+ * Real Aneslia-managed identity: credentials/sessions/hashed OTP in Aneslia DB.
  * Google/GitHub validate external identity only. GitHub repository access
  * requires a separate GitHub App installation consent, not login OAuth.
  */
 export function createStandaloneAuth(settings:FactoryConfig){
  return betterAuth({
-  appName:"Athena Studio",
+  appName:"Aneslia Studio",
   baseURL:settings.origin,
   basePath:"/api/identity",
   secret:settings.secret,

@@ -1,4 +1,4 @@
-# Athena Studio — Phase 8B Vietnamese typography and admin gate
+# Aneslia Studio — Phase 8B Vietnamese typography and admin gate
 
 Date: 2026-10-20 (Asia/Ho_Chi_Minh)
 Branch: `feat/athena-phase8b-vietnamese-typography-20261020`
@@ -11,7 +11,7 @@ Previous global font stack depended on platform `Segoe UI` / Arial, while some e
 Changes:
 - Bundle pinned `@fontsource/be-vietnam-pro@5.3.0` for regular headings/body across weights 400/500/600/700, with Unicode ranges containing Vietnamese `U+1EA0–U+1EF9`.
 - Bundle pinned `@fontsource/noto-serif@5.3.0` at 400 italic for editorial emphasis. All font files are built with Next.js, not fetched at runtime from Google Fonts or another CDN.
-- Use `font-kerning: normal` and font smoothing, retain the existing Athena monochrome aesthetic.
+- Use `font-kerning: normal` and font smoothing, retain the existing Aneslia monochrome aesthetic.
 - Override aggressive tracking on main display headings to `-.035em` desktop and `-.025em` small screens; increase their line-height to 1.16/1.2 to protect accent stacks.
 - Add Playwright glyph font-loading regression tests for `Tiếng Việt`, `ề`, `ễ`, `ệ`, `ứ`, `ữ`, `ự`, and test typography metrics on Chromium desktop/mobile and Firefox.
 

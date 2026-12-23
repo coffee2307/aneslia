@@ -1,0 +1,12 @@
+import fs from "node:fs";
+const path="lib/aneslia-language-en.json";
+const dict=JSON.parse(fs.readFileSync(path,"utf8"));
+const sentence="Mẫu giúp bạn trải nghiệm một hướng triển khai trước khi chốt nội dung, chức năng, tích hợp và tiêu chuẩn bàn giao.";
+const translation="The demo lets you explore a design approach before finalizing content, features, integrations and delivery standards.";
+dict[sentence]=translation;
+dict[". "+sentence]=". "+translation;
+const prefix="Hướng thiết kế được phát triển lại bởi Aneslia, có tham khảo mẫu mã nguồn mở";
+dict[prefix]="The design was rebuilt by Aneslia, drawing on the open-source reference";
+dict["theo giấy phép MIT."]="under the MIT license.";
+fs.writeFileSync(path,JSON.stringify(dict,null,2)+"\n");
+console.log("COMPOUND_I18N_DONE",Boolean(dict[sentence]),Boolean(dict[". "+sentence]));

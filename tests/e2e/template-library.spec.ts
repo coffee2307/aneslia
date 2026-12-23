@@ -69,7 +69,7 @@ test("five-minute visitor prompt is accessible but creates no booking",async({pa
  await expect(page.locator(".ix-scene-rail .ix-mode-list button").nth(1)).toHaveAttribute("aria-pressed","true");
  await page.clock.fastForward(5*60*1000);
  await expect(page.getByRole("dialog",{name:/Bạn có thích mẫu này/})).toBeVisible();
- await expect(page.getByRole("link",{name:/Trao đổi với Athena/})).toHaveAttribute("href",/template=creative-studio/);
+ await expect(page.getByRole("link",{name:/Trao đổi với Aneslia/})).toHaveAttribute("href",/template=creative-studio/);
 });
 
 test("detail pages preserve chosen template and scope",async({page})=>{

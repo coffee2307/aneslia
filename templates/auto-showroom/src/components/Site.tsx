@@ -24,7 +24,7 @@ export function Site({section="home",itemIndex,basePath="/template-demos/auto-sh
   {open&&<button className={s.scrim} aria-label="Đóng menu" onClick={()=>setOpen(false)}/>}
   <nav id="bv-menu" className={s.mobile} data-open={open} aria-hidden={!open} inert={!open} aria-label="Điều hướng di động">{links.map(([id,label,path],i)=><Link key={id} href={basePath+path} onClick={()=>setOpen(false)}><small>{String(i+1).padStart(2,"0")}</small>{label}</Link>)}</nav>
   {section==="home"?<CinematicExperience slug="auto-showroom" world={world} extra={extra}/>:<AutoShowroomSubpages section={section} itemIndex={itemIndex} world={world} extra={extra}/>}
-  <footer className={s.footer}><strong>BLACK VELOCITY</strong><nav aria-label="Điều hướng cuối trang">{links.map(([id,label,path])=><Link key={id} href={basePath+path}>{label}</Link>)}</nav><small>© 2026 ATHENA STUDIO · CONCEPT SHOWROOM. Không phải trang chính thức của hãng xe.</small></footer>
+  <footer className={s.footer}><strong>BLACK VELOCITY</strong><nav aria-label="Điều hướng cuối trang">{links.map(([id,label,path])=><Link key={id} href={basePath+path}>{label}</Link>)}</nav><small>© 2026 ANESLIA STUDIO · CONCEPT SHOWROOM. Không phải trang chính thức của hãng xe.</small></footer>
   <BlackVelocityMotion section={section}/>
  </div>;
 }

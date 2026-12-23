@@ -6,9 +6,9 @@ type Mode="home"|"catalog";
 const services=offerings.filter(item=>item.slug!=="micro-saas");
 
 function ServiceScene({slug}:{slug:string}){
- if(slug==="web-development")return <div className="dna-scene dna-scene-web" aria-label="Ảnh giao diện website mẫu do Athena thiết kế">
+ if(slug==="web-development")return <div className="dna-scene dna-scene-web" aria-label="Ảnh giao diện website mẫu do Aneslia thiết kế">
   <div className="dna-browser-bar"><i/><i/><i/><span>studio / website preview</span></div>
-  <div className="dna-browser-preview"><LocalizedTemplateImage slug="creative-studio" altVi="Bản xem trước SORA (Creative Studio) trong thư viện giao diện Athena" altEn="SORA (Creative Studio) website preview" fill sizes="(max-width:760px) 92vw, (max-width:1020px) 45vw, 30vw" style={{objectFit:"contain",objectPosition:"center"}}/></div>
+  <div className="dna-browser-preview"><LocalizedTemplateImage slug="creative-studio" altVi="Bản xem trước SORA (Creative Studio) trong thư viện giao diện Aneslia" altEn="SORA (Creative Studio) website preview" fill sizes="(max-width:760px) 92vw, (max-width:1020px) 45vw, 30vw" style={{objectFit:"contain",objectPosition:"center"}}/></div>
   <span className="dna-scene-tag">DESIGN / DEVELOPMENT</span>
  </div>;
  if(slug==="website-care")return <div className="dna-scene dna-scene-care" aria-label="Quy trình chăm sóc website: kiểm tra, xác định ưu tiên, khắc phục">
@@ -24,7 +24,7 @@ function ServiceScene({slug}:{slug:string}){
  </div>;
 }
 
-export function AthenaServiceShowcase({mode="home"}:{mode?:Mode}){
+export function AnesliaServiceShowcase({mode="home"}:{mode?:Mode}){
  return <div className={"dna-services-grid dna-services-grid-"+mode}>
   {services.map((service,i)=><article className={"dna-service-card dna-service-"+service.slug} key={service.slug}>
    <div className="dna-service-scene"><ServiceScene slug={service.slug}/></div>

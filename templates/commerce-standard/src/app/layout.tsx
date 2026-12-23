@@ -1,7 +1,7 @@
 import CloudAnalytics from "../components/CloudAnalytics";
 import type {Metadata} from "next";
 import site from "../data/site.json";
-// Self-hosted Vietnamese subsets: standalone export cannot depend on Athena root layout.
+// Self-hosted Vietnamese subsets: standalone export cannot depend on Aneslia root layout.
 import "@fontsource/be-vietnam-pro/400.css";
 import "@fontsource/be-vietnam-pro/400-italic.css";
 import "@fontsource/be-vietnam-pro/500.css";

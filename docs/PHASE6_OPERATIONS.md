@@ -1,4 +1,4 @@
-# ATHENA STUDIO — Phase 6: Client Dashboard & Operations
+# ANESLIA STUDIO — Phase 6: Client Dashboard & Operations
 Date: 2026-10-20
 Branch: `feat/athena-phase6-client-operations-20261020`
 Base: Phase 5 `d8ae1e5`

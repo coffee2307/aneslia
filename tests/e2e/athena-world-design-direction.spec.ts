@@ -7,7 +7,7 @@ const worlds=[
 ] as const;
 
 for(const {slug,headline} of worlds){
- test("Athena creative direction: "+slug+" keeps its own editorial identity across viewports",async({page})=>{
+ test("Aneslia creative direction: "+slug+" keeps its own editorial identity across viewports",async({page})=>{
   // Two full navigation/GLB cycles on the model-first showroom need a larger
   // total test budget than the individual interaction assertions.
   if(slug==="auto-showroom")test.setTimeout(90000);

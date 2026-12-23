@@ -2,10 +2,10 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 const read=f=>readFileSync(f,"utf8");
-test("Athena preserves template-specific popups and restores the native demo information",()=>{
+test("Aneslia preserves template-specific popups and restores the native demo information",()=>{
  const chrome=read("components/layout/SiteChrome.tsx");
  assert.match(chrome,/TemplateExperienceInfo/);
- const native=read("public/athena-digital-demo-info.js");
+ const native=read("public/aneslia-digital-demo-info.js");
  assert.doesNotMatch(native,/get\("athenaInfo"\)/);
  assert.match(native,/sessionStorage\.getItem\(key\)!=="collapsed"/);
  const lib=read("components/templates/TemplateGallery.tsx");
@@ -36,7 +36,7 @@ test("NEST has separate conceptual exploration with meaningful input, not fabric
 test("Responsive touch targets and industry-specific motion use independent scoped styles",()=>{
  const school=read("templates/education-platform/src/components/Classroom.module.css");
  const nest=read("templates/property-showcase/src/components/NEST.module.css");
- const digital=read("public/athena-demo-info.css");
+ const digital=read("public/aneslia-demo-info.css");
  const north=read("templates/modern-corporate/src/components/North.module.css");
  const terra=read("templates/construction-firm/src/components/SiteJournal.module.css");
  assert.match(school,/\.header \.menu\{min-width:44px;min-height:44px/);

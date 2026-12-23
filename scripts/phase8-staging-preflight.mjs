@@ -1,5 +1,5 @@
 /**
- * Athena Phase 8B — offline staging configuration preflight.
+ * Aneslia Phase 8B — offline staging configuration preflight.
  * This DOES NOT contact Supabase, Google, email, Redis, Turnstile or hosting.
  * It never prints a credential value and never mutates customer data.
  */

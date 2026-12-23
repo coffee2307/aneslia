@@ -7,10 +7,10 @@ import {Footer} from "@/components/layout/Footer";
 import {ContactDock} from "@/components/layout/ContactDock";
 import {ExperienceEffects} from "@/components/experience/ExperienceEffects";
 import {PageTransition} from "@/components/experience/PageTransition";
-import {AthenaPointerResponse} from "@/components/experience/AthenaPointerResponse";
+import {AnesliaPointerResponse} from "@/components/experience/AnesliaPointerResponse";
 import {TemplateLocaleBridge} from "@/components/templates/TemplateLocaleBridge";
 import {TemplateExperienceInfo} from "@/components/templates/TemplateExperienceInfo";
-import {AthenaLanguageProvider} from "@/components/i18n/AthenaLanguageProvider";
+import {AnesliaLanguageProvider} from "@/components/i18n/AnesliaLanguageProvider";
 
 export function SiteChrome({children}:{children:ReactNode}){
  const pathname=usePathname();
@@ -19,17 +19,17 @@ export function SiteChrome({children}:{children:ReactNode}){
   return <TemplateLocaleBridge slug={pathname.split("/")[2]}><main id="main-content" className="template-demo-main">{children}<TemplateExperienceInfo slug={pathname.split("/")[2]}/></main></TemplateLocaleBridge>;
  }
  if(isAuthenticationPage){
-  return <AthenaLanguageProvider><AuthSessionProvider>
+  return <AnesliaLanguageProvider><AuthSessionProvider>
    <Navbar/>
    <main id="main-content" className="athena-auth-main">{children}</main>
-  </AuthSessionProvider></AthenaLanguageProvider>;
+  </AuthSessionProvider></AnesliaLanguageProvider>;
  }
- return <AthenaLanguageProvider><AuthSessionProvider>
+ return <AnesliaLanguageProvider><AuthSessionProvider>
   <Navbar/>
   <main id="main-content"><PageTransition>{children}</PageTransition></main>
   <Footer/>
   <ContactDock/>
   <ExperienceEffects/>
-  <AthenaPointerResponse/>
- </AuthSessionProvider></AthenaLanguageProvider>;
+  <AnesliaPointerResponse/>
+ </AuthSessionProvider></AnesliaLanguageProvider>;
 }

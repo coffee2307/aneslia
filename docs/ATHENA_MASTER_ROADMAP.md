@@ -1,22 +1,22 @@
-# ATHENA STUDIO — MASTER ROADMAP / SOURCE OF TRUTH
+# ANESLIA STUDIO — MASTER ROADMAP / SOURCE OF TRUTH
 Version: 2026-10-19 · Approved by project owner on 2026-10-19
 Status: Approved for phased implementation. **Production changes, DNS changes, external service purchases and irreversible operations always require separate approval.**
 
 ## Purpose and scope
-Build Athena Studio into an independent Vietnamese-language design and technology studio with four business pillars:
+Build Aneslia Studio into an independent Vietnamese-language design and technology studio with four business pillars:
 1. Thiết kế & phát triển website (Web Development)
 2. Chăm sóc website định kỳ (Website Care)
 3. Tích hợp trí tuệ nhân tạo vào quy trình doanh nghiệp (AI Integration)
 4. Nghiên cứu và phát triển công cụ Micro-SaaS (Product Lab)
 
-Athena's public site must directly demonstrate the craft of the studio. Support clients through an eventual secure portal, but do not implement infrastructure without verified need. Preserve truthful distinctions among Athena-delivered client work, personal founder projects and ongoing research.
+Aneslia's public site must directly demonstrate the craft of the studio. Support clients through an eventual secure portal, but do not implement infrastructure without verified need. Preserve truthful distinctions among Aneslia-delivered client work, personal founder projects and ongoing research.
 
 ## Decisions already approved
 - Website UI, content, forms, legal pages, notifications and email templates **in Vietnamese**; proper nouns and necessary technical jargon may remain in English.
 - Main visual palette: white / warm whites / black / neutral grayscale; black owl emblem and original official SVGs, not old stylized letter A.
 - Approved official identity files from uploaded assets: logo-symbol-black.svg, logo-symbol-and-wordmark-black.svg, logo-wordmark-black.svg, reversed white variants and favicon/manifest raster assets. Verify exact identity and sizes during implementation; use SVG for scalable UI.
-- Brand identity is independent of PHAM. PHAM is only a quality benchmark for UX and motion, not a source of brand assets or an implied Athena client.
-- Hero motion research direction: "Athena Intelligence Field", using logo-derived converging geometries. Prefer lightweight SVG/CSS/Motion, WebGL only if a benchmark proves value; support prefers-reduced-motion and touch devices.
+- Brand identity is independent of PHAM. PHAM is only a quality benchmark for UX and motion, not a source of brand assets or an implied Aneslia client.
+- Hero motion research direction: "Aneslia Intelligence Field", using logo-derived converging geometries. Prefer lightweight SVG/CSS/Motion, WebGL only if a benchmark proves value; support prefers-reduced-motion and touch devices.
 - Preserve Next.js App Router, React and TypeScript unless a demonstrable technical reason justifies change. Prefer modular monolith to premature microservices.
 - Portfolio candidates: PHAM, Qrio, ECONITH plus future projects; obtain provenance, rights and current project state before publishing claims.
 - Public official contact: coffee2307@gmail.com, telephone 0965747147. Add working and verified Zalo/WhatsApp links; do not assume an unverified link works.
@@ -38,7 +38,7 @@ Acceptance: no unintentional English UI; visual quality review; keyboard and tou
 
 ### Phase 2 — Public site, services and verified portfolio
 Scope: Vietnamese home, About, four services and details, real portfolio index and project case studies, Micro-SaaS Product Lab clearly marked by readiness, contact, privacy/terms/cookie disclosures, SEO/metadata, OG assets, responsive and redirects from existing URLs.
-Portfolio model: title, slug, project ownership, contribution/role, category (Athena client / founder-owned / research), status, permission_to_publish, image provenance, problem, solution, technologies, dated verifiable outcomes and gallery. Do not invent claims.
+Portfolio model: title, slug, project ownership, contribution/role, category (Aneslia client / founder-owned / research), status, permission_to_publish, image provenance, problem, solution, technologies, dated verifiable outcomes and gallery. Do not invent claims.
 Acceptance: no placeholder case studies masquerading as completed work; all public routes usable; metadata accurate; migration-safe URLs.
 
 ### Phase 3 — Lead intake and minimal operations
@@ -107,4 +107,4 @@ Long term: Phase 7 and advanced billing/CRM.
 ## Canonical review locations
 Repository: https://github.com/coffee2307/athena-studio
 Previous rebuild: https://github.com/coffee2307/athena-studio/pull/1
-This document is versioned in Athena's Git repository so future ChatGPT sessions can locate the exact approved scope, regardless of whether personal Memory updates asynchronously.
+This document is versioned in Aneslia's Git repository so future ChatGPT sessions can locate the exact approved scope, regardless of whether personal Memory updates asynchronously.

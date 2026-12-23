@@ -42,7 +42,7 @@ for(const width of [320,390,428]){
    assert.equal(info.naturalWidth,390);
    assert.equal(info.objectFit,"cover");
    assert(info.rect.height>=info.parent.height-1);
-   if(width===390)await page.locator(".dna-library-gallery").screenshot({path:"F:/Athena Studio/.qa/athena-poppy-hero-proof.png",animations:"disabled"});
+   if(width===390)await page.locator(".dna-library-gallery").screenshot({path:"F:/Aneslia Studio/.qa/athena-poppy-hero-proof.png",animations:"disabled"});
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   }finally{await page.close()}
  });
@@ -63,7 +63,7 @@ for(const width of [1024,1440,1720]){
    assert.equal(v.fit,"contain");
    assert.equal(v.width,780);
    assert(Math.abs(v.frameRatio-v.imageRatio)<0.04,JSON.stringify(v));
-   if(width===1440)await page.locator(".dna-library-gallery").screenshot({path:"F:/Athena Studio/.qa/poppy-desktop-fixed.png",animations:"disabled"});
+   if(width===1440)await page.locator(".dna-library-gallery").screenshot({path:"F:/Aneslia Studio/.qa/poppy-desktop-fixed.png",animations:"disabled"});
   }finally{await page.close()}
  });
 }

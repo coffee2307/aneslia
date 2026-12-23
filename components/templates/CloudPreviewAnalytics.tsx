@@ -2,7 +2,7 @@
 import {useEffect,useState,useRef} from 'react';
 import {usePathname} from 'next/navigation';
 type SDK={enabled:boolean;enable(path?:string):void;disable():void;track(kind:string,path?:string):void;reportResourceError?(kind:string):void};
-const sdk=()=> (window as Window & {AthenaAnalytics?:SDK}).AthenaAnalytics;
+const sdk=()=> (window as Window & {AnesliaAnalytics?:SDK}).AnesliaAnalytics;
 const origin=process.env.NEXT_PUBLIC_CLOUD_ORIGIN||'';
 const site=process.env.NEXT_PUBLIC_CLOUD_STUDIO_PREVIEW_SITE_KEY||'';
 function endpoint(){try{const u=new URL(origin);if(/^[a-f0-9]{64}$/i.test(site)&&(u.protocol==='https:'||(u.protocol==='http:'&&['localhost','127.0.0.1'].includes(u.hostname))))return new URL('/tracker.js',u).href;}catch{}return '';}

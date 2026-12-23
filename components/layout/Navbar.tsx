@@ -10,7 +10,7 @@ import {siteConfig} from "@/lib/constants";
 import {contactChannels} from "@/lib/contact-channels";
 import {HeaderAccountActions,MobileConsultationAction} from "@/components/layout/HeaderAccountActions";
 import {SessionNavigation} from "@/components/auth/SessionNavigation";
-import {AthenaLanguageSwitch} from "@/components/i18n/AthenaLanguageProvider";
+import {AnesliaLanguageSwitch} from "@/components/i18n/AnesliaLanguageProvider";
 
 const solutions=[
  {href:"/services/web-development",title:"Thiết kế website",detail:"Website mới, landing page, trang bán hàng"},
@@ -71,9 +71,9 @@ export function Navbar(){
    <div className="agency-topline-contacts"><a href={contactChannels.phone}><Icon name="phone" size={13}/>{siteConfig.phone}</a><a href={contactChannels.email}><Icon name="mail" size={13}/>{siteConfig.email}</a></div>
   </div></div>
   <div className="container agency-nav-shell">
-   <Link href="/" className="brand-lockup" aria-label="Athena Studio — Trang chủ">
+   <Link href="/" className="brand-lockup" aria-label="Aneslia Studio — Trang chủ">
     <span className="brand-symbol"><Image src="/branding/logo-symbol-black.svg" alt="" width={48} height={48} priority/></span>
-    <span className="brand-wordmark">ATHENA{" "}<span>STUDIO</span></span>
+    <span className="brand-wordmark">ANESLIA{" "}<span>STUDIO</span></span>
    </Link>
    <nav className="agency-desktop-nav" aria-label="Điều hướng chính">
     <details className="agency-service-menu" ref={desktopServices}>
@@ -87,7 +87,7 @@ export function Navbar(){
     {navigation.filter(i=>i.href!=="/services").map(i=><Link key={i.href} href={i.href} className={pathname===i.href||pathname.startsWith(i.href+"/")?"agency-nav-current":""}>{i.label}</Link>)}
    </nav>
    <HeaderAccountActions/>
-   <div className="agency-mobile-language"><AthenaLanguageSwitch/></div>
+   <div className="agency-mobile-language"><AnesliaLanguageSwitch/></div>
    <button ref={trigger} type="button" className={open?"agency-menu-toggle is-open":"agency-menu-toggle"}
     aria-label={open?"Đóng menu":"Mở menu"} aria-expanded={open} aria-controls="athena-mobile-menu"
     onClick={()=>setOpen(o=>!o)} style={{touchAction:"manipulation"}}>
@@ -99,7 +99,7 @@ export function Navbar(){
   <nav ref={panel} id="athena-mobile-menu" aria-label="Điều hướng trên điện thoại"
    className={open?"agency-mobile-panel is-open":"agency-mobile-panel"} inert={!open} onClick={event=>{if((event.target as HTMLElement).closest("a"))setOpen(false);}}>
    <div className="agency-mobile-scroll">
-    <div className="agency-mobile-menu-heading"><span>KHÁM PHÁ ATHENA</span><span className="agency-mobile-menu-counter">01 / {String(navigation.length).padStart(2,"0")}</span></div>
+    <div className="agency-mobile-menu-heading"><span>KHÁM PHÁ ANESLIA</span><span className="agency-mobile-menu-counter">01 / {String(navigation.length).padStart(2,"0")}</span></div>
     <p className="agency-mobile-section-label">ĐIỀU HƯỚNG</p>
     <div className="agency-mobile-main-links">
      <Link href="/services" className="agency-mobile-primary"><span>Dịch vụ</span><Icon name="arrow-right" size={19}/></Link>

@@ -1,6 +1,6 @@
 # SORA — LIVING ISSUE v1.0 · Implementation and acceptance record
 
-Design approval: the user explicitly approved the SORA-only concept and P0–P4 in chat. This is a distinct creative-editorial experience, **not** a shared redesign of the Athena 21-template library.
+Design approval: the user explicitly approved the SORA-only concept and P0–P4 in chat. This is a distinct creative-editorial experience, **not** a shared redesign of the Aneslia 21-template library.
 
 ## Intent, scope and original DNA
 

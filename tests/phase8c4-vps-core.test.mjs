@@ -96,7 +96,7 @@ test("VPS identity gates require two explicit approvals, matching HTTPS origin a
  assert.ok(parseVpsIdentityConfig(local));
  assert.equal(parseVpsIdentityConfig({...local,ATHENA_VPS_LOCAL_TEST:"false"}),null);
 });
-test("Actual PostgreSQL-compatible engine verifies OTP and creates an Athena-owned session",async t=>{
+test("Actual PostgreSQL-compatible engine verifies OTP and creates an Aneslia-owned session",async t=>{
  const {pool}=await pgHarness(t);
  const outgoing=[];
  const auth=createVpsIdentityAuth({

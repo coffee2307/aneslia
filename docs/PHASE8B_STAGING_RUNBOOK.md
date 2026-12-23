@@ -1,4 +1,4 @@
-# ATHENA — Phase 8B: Real-Provider Staging Preflight
+# ANESLIA — Phase 8B: Real-Provider Staging Preflight
 
 Date: 2026-10-20
 Branch: `feat/athena-phase8b-staging-preflight-20261020`
@@ -30,7 +30,7 @@ Status: **local configuration inventory implemented; real staging integrations r
 ## Provider and domain prerequisites
 
 1. Project owner should connect their Supabase workspace in ChatGPT using the offered Supabase integration (explicit account action required) or grant an approved operator access; select an **isolated staging** project, never PHAM production or a reused customer database.
-2. Approve a staging HTTPS domain/origin distinct from public PHAM and any production Athena domain; document separate staging hosting, region, and cost/usage limit. No DNS/hosting is configured merely by running this script.
+2. Approve a staging HTTPS domain/origin distinct from public PHAM and any production Aneslia domain; document separate staging hosting, region, and cost/usage limit. No DNS/hosting is configured merely by running this script.
 3. Inside approved secret management, configure public Supabase URL/publishable key and the private service-role key **server-side only**. Never post service-role or SMTP passwords in the conversation, issue tracker, environment example or Git repository.
 4. Configure verified sending address, Resend key/SMTP, Redis/Upstash and Cloudflare Turnstile only after the provider terms/costs and domain settings have been reviewed. Test at the staging origin and ensure authorized destination inboxes.
 5. Provision Google Cloud OAuth app/consent screen if required; set callback in Supabase Auth settings exactly as documented in [Phase 5 architecture](PHASE5_AUTH_ARCHITECTURE.md). Keep Google flag OFF until a real consent and callback test passes.
@@ -42,7 +42,7 @@ Status: **local configuration inventory implemented; real staging integrations r
 ## Verification
 
 ```powershell
-cd 'F:\Athena Studio'
+cd 'F:\Aneslia Studio'
 npm run staging:inventory
 # Once separate provider access/configuration is approved:
 npm run staging:preflight

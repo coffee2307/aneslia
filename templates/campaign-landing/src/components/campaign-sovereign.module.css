@@ -1,4 +1,4 @@
-/* MỞ FESTIVAL — an independent living-poster design, not a shared Athena component. */
+/* MỞ FESTIVAL — an independent living-poster design, not a shared Aneslia component. */
 .root{--night:#191917;--paper:#f2f0e6;--acid:#eaff45;--signal:#f36a41;--line:#272723;color:var(--night);background:var(--paper);font:400 15px/1.5 "Segoe UI",Arial,sans-serif;min-height:100vh;overflow-x:clip}
 .root *{box-sizing:border-box}
 .root :where(h1,h2,h3,p,figure){margin:0}

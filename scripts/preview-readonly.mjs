@@ -25,8 +25,8 @@ const server=http.createServer((req,res)=>{
  if(!matches(auth)){
   const old=failed.get(ip);
   failed.set(ip,{since:old&&Date.now()-old.since<600000?old.since:Date.now(),count:(old&&Date.now()-old.since<600000?old.count:0)+1});
-  res.writeHead(401,{"WWW-Authenticate":'Basic realm="Athena private mobile preview", charset="UTF-8"',"Cache-Control":"no-store","X-Robots-Tag":"noindex, nofollow, noarchive"});
-  res.end("Athena private preview: sign in with provided test credentials.");
+  res.writeHead(401,{"WWW-Authenticate":'Basic realm="Aneslia private mobile preview", charset="UTF-8"',"Cache-Control":"no-store","X-Robots-Tag":"noindex, nofollow, noarchive"});
+  res.end("Aneslia private preview: sign in with provided test credentials.");
   return;
  }
  failed.delete(ip);

@@ -2,7 +2,7 @@ import "server-only";
 import {redirect} from "next/navigation";
 import {serverAuthClient} from "./server";
 import type {User} from "@supabase/supabase-js";
-export type AthenaRole="admin"|"client";
+export type AnesliaRole="admin"|"client";
 export async function requireUser():Promise<User>{
  const supabase=await serverAuthClient();
  if(!supabase)redirect("/login");
@@ -11,7 +11,7 @@ export async function requireUser():Promise<User>{
  if(!data.user.email_confirmed_at)redirect("/login?notice=verify");
  return data.user;
 }
-export async function verifiedRole(userId:string):Promise<AthenaRole|null>{
+export async function verifiedRole(userId:string):Promise<AnesliaRole|null>{
  const supabase=await serverAuthClient();
  if(!supabase)return null;
  const {data:{user},error}=await supabase.auth.getUser();

@@ -77,7 +77,7 @@ export function assertSafeExampleEnv(raw){
  for(const name of REQUIRED_UNSET)
   if(vars.get(name)!=="")throw Error("Release gate requires "+name+" blank");
  // Two reviewed loopback-only profiles: the original 3000 compatibility
- // fixture and the actual Athena local development origin at 3182.
+ // fixture and the actual Aneslia local development origin at 3182.
  if(!["http://localhost:3000","http://127.0.0.1:3182"].includes(vars.get("NEXT_PUBLIC_SITE_URL")))
   throw Error("Example site must remain local until hosting owner review");
  const unknownPublic=[...vars.keys()].filter(k=>k.startsWith("NEXT_PUBLIC_")&&

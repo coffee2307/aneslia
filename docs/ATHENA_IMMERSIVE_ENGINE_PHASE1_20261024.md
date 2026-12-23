@@ -1,4 +1,4 @@
-# Athena Immersive Worlds — Implementation checkpoint 1
+# Aneslia Immersive Worlds — Implementation checkpoint 1
 
 Date: 2026-10-24. **Feature branch only. Draft / not approved for publication.**
 
@@ -22,7 +22,7 @@ Date: 2026-10-24. **Feature branch only. Draft / not approved for publication.**
 
 ## Why native WebGL2 first?
 
-This step proves that Athena can ship a real GPU pipeline without changing the Next/React dependency lock or deploying a server. Next checkpoint should migrate selected scenes to Three.js/R3F/Drei **only after** an audited and reproducible lockfile update. More complex GLB models and physically based materials will be needed to reach flagship showcase quality.
+This step proves that Aneslia can ship a real GPU pipeline without changing the Next/React dependency lock or deploying a server. Next checkpoint should migrate selected scenes to Three.js/R3F/Drei **only after** an audited and reproducible lockfile update. More complex GLB models and physically based materials will be needed to reach flagship showcase quality.
 
 ## 3D design system contracts
 

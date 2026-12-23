@@ -1,6 +1,6 @@
-# Athena Studio — Design system and motion criteria
+# Aneslia Studio — Design system and motion criteria
 
-Source: existing Athena visual identity, reviewed with Emil Kowalski Design Engineering, Impeccable, Taste Skill v2, Anthropic Frontend Design, and Superpowers. These are project design decisions, not testimonials or authority claims.
+Source: existing Aneslia visual identity, reviewed with Emil Kowalski Design Engineering, Impeccable, Taste Skill v2, Anthropic Frontend Design, and Superpowers. These are project design decisions, not testimonials or authority claims.
 
 ## Visual direction: strict monochrome editorial identity
 

@@ -4,7 +4,7 @@ import Link from "next/link";
 import {getTemplate} from "@/lib/templates";
 import {findSovereignSite} from "@/data/sovereign-site-registry";
 
-/** Athena-owned demo information, rendered outside individual template layouts. */
+/** Aneslia-owned demo information, rendered outside individual template layouts. */
 function ZoomIcon({out=false}:{out?:boolean}){
  return <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
   <circle cx="10.8" cy="10.8" r="7"/><path d="m16 16 5 5"/><path d="M7.8 10.8h6"/>{!out&&<path d="M10.8 7.8v6"/>}
@@ -37,7 +37,7 @@ export function TemplateExperienceInfo({slug}:{slug:string}){
  return <aside className={"athena-demo-float"+(expanded?" is-expanded":" is-collapsed")} data-athena-demo-info={slug} aria-label={"Thông tin mẫu "+template.title}>
   <div id={id} className="athena-demo-float-panel" aria-hidden={!expanded} inert={!expanded}>
    <div className="athena-demo-float-header">
-    <span>ATHENA STUDIO · BẢN XEM TRƯỚC</span>
+    <span>ANESLIA STUDIO · BẢN XEM TRƯỚC</span>
     <button type="button" className="athena-demo-float-toggle" onClick={()=>toggle(false)} aria-controls={id} aria-expanded={expanded} aria-label="Thu nhỏ bảng thông tin mẫu" title="Thu nhỏ"><ZoomIcon out/></button>
    </div>
    <p className="athena-demo-float-brand">{site?.owner?.replaceAll("-"," ")??"WEBSITE"}</p>

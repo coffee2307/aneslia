@@ -1,4 +1,4 @@
-# ATHENA Phase 8A — Local QA and release-control evidence
+# ANESLIA Phase 8A — Local QA and release-control evidence
 
 Date: 2026-10-20
 Branch: `feat/athena-phase8a-integrated-release-20261020`

@@ -78,7 +78,7 @@ test("GitHub and Google are optional identity providers; neither receives reposi
  assert.doesNotMatch(JSON.stringify(auth.options.socialProviders),/supabase|repo|contents/i);
  database.close();
 });
-test("Real hashed 6-digit OTP flow creates verified Athena user/session and rejects wrong OTP or replay",async()=>{
+test("Real hashed 6-digit OTP flow creates verified Aneslia user/session and rejects wrong OTP or replay",async()=>{
  const outgoing=[];
  const {auth,database}=createIdentity({async send(email,otp,purpose){
   outgoing.push({email,otp,purpose});

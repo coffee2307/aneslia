@@ -1,4 +1,4 @@
-# Athena design skills installation and application
+# Aneslia design skills installation and application
 
 Date: 2026-10-21. Scope: project-local `.agents/skills`, installed via `npx skills add ... -a codex -y --copy`. Sources:
 
@@ -30,6 +30,6 @@ Physical phone/mobile browser check needed for OS deep links and QR camera assoc
 
 ## Reproducibility and repository distribution
 
-The third-party skill bodies and scripts are installed locally in `.agents/skills/`, but are deliberately ignored by Git. `skills-lock.json` is tracked. Reinstall from its sources on a trusted development machine with `npx skills experimental_install`, then review the downloaded version and scripts before execution. This avoids importing unreviewed third-party binary or executable bundles into the Athena public codebase.
+The third-party skill bodies and scripts are installed locally in `.agents/skills/`, but are deliberately ignored by Git. `skills-lock.json` is tracked. Reinstall from its sources on a trusted development machine with `npx skills experimental_install`, then review the downloaded version and scripts before execution. This avoids importing unreviewed third-party binary or executable bundles into the Aneslia public codebase.
 
-The private ChatGPT plugin `athena-design-engineering` version 0.1.0 was created via Plugin Creator. It is independent of local skill installations and contains six Athena-specific text workflows without executable scripts. Using the ChatGPT plugin requires opening/connecting it in the user interface; its existence does not grant private repository credentials.
+The private ChatGPT plugin `athena-design-engineering` version 0.1.0 was created via Plugin Creator. It is independent of local skill installations and contains six Aneslia-specific text workflows without executable scripts. Using the ChatGPT plugin requires opening/connecting it in the user interface; its existence does not grant private repository credentials.

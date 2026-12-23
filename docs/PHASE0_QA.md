@@ -1,4 +1,4 @@
-# Athena Studio — Phase 0 QA report
+# Aneslia Studio — Phase 0 QA report
 Date: 2026-10-19
 
 ## Scope
@@ -7,7 +7,7 @@ Dependency remediation, CI/test foundation, architecture and durable versioned m
 ## Environment
 - Windows workstation via Remote Desktop Commander; Node.js 24.14.0, npm 11.9.0.
 - Feature branch: `feat/athena-phase0-foundation-20261019`.
-- Baseline HEAD: `3468535` from rebuilt Athena, with main untouched.
+- Baseline HEAD: `3468535` from rebuilt Aneslia, with main untouched.
 
 ## Automated validation, local machine
 - `npm run lint`: PASS.

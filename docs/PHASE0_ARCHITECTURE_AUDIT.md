@@ -1,4 +1,4 @@
-# ATHENA STUDIO — Phase 0 / Baseline architecture & security audit
+# ANESLIA STUDIO — Phase 0 / Baseline architecture & security audit
 Date: 2026-10-19 | Branch: feat/athena-phase0-foundation-20261019
 Based on approved: [ATHENA_MASTER_ROADMAP.md](./ATHENA_MASTER_ROADMAP.md).
 

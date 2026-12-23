@@ -1,4 +1,4 @@
-name: Athena — automatically refresh real template previews
+name: Aneslia — automatically refresh real template previews
 on:
   push:
     branches:

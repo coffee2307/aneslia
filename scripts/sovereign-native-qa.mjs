@@ -1,5 +1,5 @@
 /** Physical source parity is checked by sovereign-digital-creators-sync.mjs.
- * This browser QA checks native Vite preview AND Athena demo redirect independently.
+ * This browser QA checks native Vite preview AND Aneslia demo redirect independently.
  * Both run on localhost only; emulated mobile is not physical iPhone Safari.
  */
 import {chromium} from "@playwright/test";

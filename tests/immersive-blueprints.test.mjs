@@ -7,7 +7,7 @@ const read = async path => readFile(new URL(path, root), "utf8");
 const registry = JSON.parse(await read("data/templates.json"));
 const blueprint = JSON.parse(await read("data/immersive-blueprints.json"));
 
-test("all 15 Athena templates have unique immersive direction and honest delivery status", () => {
+test("all 15 Aneslia templates have unique immersive direction and honest delivery status", () => {
   assert.equal(blueprint.worlds.length, 15);
   const slugs = registry.map(entry => entry.slug);
   const scenes = blueprint.worlds.map(entry => entry.slug);

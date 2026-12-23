@@ -1,4 +1,4 @@
-# Athena Studio — cập nhật GitHub và chạy localhost 3182 (Windows)
+# Aneslia Studio — cập nhật GitHub và chạy localhost 3182 (Windows)
 
 **Nguồn:** GitHub `coffee2307/athena-studio`, nhánh `feat/athena-template-gallery-20261022` và PR #43 đang Draft. **Mục tiêu:** thử website và OAuth cục bộ, tuyệt đối không triển khai production.
 
@@ -7,7 +7,7 @@
 Mở PowerShell trong Windows Terminal:
 
 ```powershell
-cd "F:\Athena Studio"
+cd "F:\Aneslia Studio"
 git status --short --branch
 git fetch origin
 git switch feat/athena-template-gallery-20261022
@@ -21,7 +21,7 @@ npm ci
 - Bản mới nằm trên **feature branch**, không phải `main`. Khi chưa merge PR, `git pull origin main` không nhận được sửa đổi này.
 - `npm ci` sử dụng package-lock; không xóa `.env.local`, dữ liệu `.qa` hoặc database đã có.
 
-## B. Khởi động Athena
+## B. Khởi động Aneslia
 
 Cách trực tiếp, sau khi `npm ci`:
 
@@ -62,7 +62,7 @@ node -e "console.log(require('node:crypto').randomBytes(48).toString('base64url'
 
 Giữ `ATHENA_LOCAL_PASSWORD_AUTH_ENABLED` ở `false` hoặc chưa khai báo nếu chỉ muốn thử GitHub OAuth. Nếu muốn thử đăng ký bằng mật khẩu cục bộ, bật riêng `ATHENA_LOCAL_PASSWORD_AUTH_ENABLED=true` và không tái sử dụng mật khẩu thật.
 
-**GitHub Developer Settings → OAuth Apps → Athena → Authorization callback URL:**
+**GitHub Developer Settings → OAuth Apps → Aneslia → Authorization callback URL:**
 
 ```text
 http://127.0.0.1:3182/api/identity/callback/github

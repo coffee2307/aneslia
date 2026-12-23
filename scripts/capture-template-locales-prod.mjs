@@ -90,7 +90,7 @@ async function processNext(){
     },null,{timeout:10000});
     await page.waitForTimeout(300);
    }
-   // The cover must show the template itself, never Athena preview controls.
+   // The cover must show the template itself, never Aneslia preview controls.
    await page.addStyleTag({content:".athena-demo-float,.athena-demo-info,.athena-demo-float-handle{display:none!important}"});
    const state=await page.evaluate(()=>{
     const main=document.querySelector(".template-demo-main")||document.querySelector("#root")||document.body;

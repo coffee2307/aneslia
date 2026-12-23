@@ -3,7 +3,7 @@ import {test,expect} from "@playwright/test";
 test("Header shows profile instead of login and signup after a verified session",async({page,isMobile})=>{
  await page.route("**/api/identity/get-session",route=>route.fulfill({
   status:200,contentType:"application/json",
-  body:JSON.stringify({user:{id:"qa-profile",name:"Khách hàng Athena"},session:{id:"qa-session"}})
+  body:JSON.stringify({user:{id:"qa-profile",name:"Khách hàng Aneslia"},session:{id:"qa-session"}})
  }));
  await page.goto("/");
  if(isMobile){
@@ -41,6 +41,6 @@ test("Private profile is not exposed when identity feature is disabled",async({r
  const r=await request.get("/profile",{maxRedirects:0});
  const html=await r.text();
  expect([200,404]).toContain(r.status()); // Next streaming can emit 404 content with HTTP 200.
- expect(html).not.toContain("ATHENA / KH?NG GIAN C? NH?N");
+ expect(html).not.toContain("ANESLIA / KH?NG GIAN C? NH?N");
  expect(html).not.toContain("Chi ti?t t?i kho?n");
 });

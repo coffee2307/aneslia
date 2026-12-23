@@ -31,7 +31,7 @@ test("15 template types have independently named navigation presentation contrac
   }
  }
 });
-test("no repeated northeast-arrow glyph remains in Athena application source",()=>{
+test("no repeated northeast-arrow glyph remains in Aneslia application source",()=>{
  const folders=["app","components","data","lib"];
  let examined=0;
  const scan=(dir)=>{

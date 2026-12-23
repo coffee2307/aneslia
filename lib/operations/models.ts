@@ -37,7 +37,7 @@ export function messageFromNotice(notice:string|undefined){
   created:"Đã ghi nhận dữ liệu trong hệ thống.",updated:"Đã lưu trạng thái mới.",
   sent:"Tin nhắn đã được ghi nhận.",uploaded:"Tài liệu đã được lưu vào kho riêng tư.",
   read:"Đã đánh dấu thông báo là đã đọc.",invalid:"Thông tin nhập chưa hợp lệ.",
-  error:"Không thể hoàn tất thao tác. Vui lòng thử lại hoặc liên hệ Athena.",
+  error:"Không thể hoàn tất thao tác. Vui lòng thử lại hoặc liên hệ Aneslia.",
   unavailable:"Chức năng chưa được kích hoạt hoặc không có quyền truy cập."
  };
  return notice&&map[notice]||"";

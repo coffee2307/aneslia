@@ -1,4 +1,4 @@
-# Athena Studio — software release readiness (27/10/2026)
+# Aneslia Studio — software release readiness (27/10/2026)
 
 **Scope:** Production A, the public studio website, commercial services, founder/research portfolio, demo library, legal pages and manual email consultation. This list deliberately excludes domain purchase, VPS selection and other infrastructure procurement. It is **not** a production GO authorization.
 
@@ -17,7 +17,7 @@
 | Rights to 3D model | Exact `public/models/mclaren.glb` SHA, known rights holder, grant/license for **public redistribution**, reference to private proof and owner sign-off | Asset owner + reviewer | **BLOCKED:** existing attribution establishes no author/license |
 | Portfolio and visuals | Approved PHAM/ECONITH/Digital Creators descriptions, image sources, screenshots and any applicable third-party licenses | Owner / content reviewer | Pending final approval |
 | Commercial and privacy text | Confirm the responsible operator, offered services, privacy contact, retention/deletion practice and applicable contracting terms | Owner / qualified reviewer | Pending final approval; do not invent details |
-| Real contact acceptance | Send an email from an independent client inbox, verify it arrives at Athena, reply, test phone/Zalo/WhatsApp links. Retain timestamps but no personal messages in Git | Owner/operator | Not independently evidenced |
+| Real contact acceptance | Send an email from an independent client inbox, verify it arrives at Aneslia, reply, test phone/Zalo/WhatsApp links. Retain timestamps but no personal messages in Git | Owner/operator | Not independently evidenced |
 | Manual quality | Physical mobile and desktop checks, 360–428 px navigation, browser back, keyboard/screen reader, reduced motion, WebGL disabled, low-GPU responsiveness, load/interaction timing | QA + owner | Automated Chromium/Firefox and screenshot evidence; field sign-off pending |
 | Final source release | Merge #44 → #43 → `main` only after review; clean exact `main` SHA, green CI on that SHA, checked dependencies and immutable release/rollback references | Maintainer | PR chain still open |
 | Operational acceptance | Real rollback rehearsal, recovery evidence appropriate to the features enabled, emergency contact and incident owner; production preflight with supporting external proof | Maintainer/operator | No production sign-off |

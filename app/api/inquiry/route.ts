@@ -63,7 +63,7 @@ export async function POST(request:NextRequest){
  catch{console.error("Inquiry notification status update failed",id);}
  return NextResponse.json({
   ok:true,reference:id.slice(0,8),
-  message:notified?"Yêu cầu đã được ghi nhận và thông báo đến Athena.":"Yêu cầu đã được lưu. Thông báo nội bộ đang gặp sự cố nhưng thông tin của bạn không bị mất.",
+  message:notified?"Yêu cầu đã được ghi nhận và thông báo đến Aneslia.":"Yêu cầu đã được lưu. Thông báo nội bộ đang gặp sự cố nhưng thông tin của bạn không bị mất.",
   notificationDelayed:!notified
  },{status:201,headers:{"Cache-Control":"no-store"}});
 }

@@ -4,7 +4,7 @@ Status: **approved for implementation** in the user's current conversation, 2026
 
 ## Site DNA
 
-Athena Studio is an independent creative engineering practice: turn real client problems into useful, distinctive digital experiences. The visitor should understand the service, see evidence of visual/technical capability, and confidently begin a conversation. The main site is a persuasive creative studio, not a research paper, compliance dashboard, generic agency template or cinematic toy.
+Aneslia Studio is an independent creative engineering practice: turn real client problems into useful, distinctive digital experiences. The visitor should understand the service, see evidence of visual/technical capability, and confidently begin a conversation. The main site is a persuasive creative studio, not a research paper, compliance dashboard, generic agency template or cinematic toy.
 
 - Audience: people choosing a website, website maintenance, or an AI-enabled workflow.
 - Emotion: restrained confidence, visual curiosity, clarity, approachability.
@@ -21,7 +21,7 @@ Athena Studio is an independent creative engineering practice: turn real client 
 
 | Surface | Primary visitor job | Composition |
 |---|---|---|
-| Home | Understand Athena and select next action | Concise hero + real template previews, service-specific art, three-step process |
+| Home | Understand Aneslia and select next action | Concise hero + real template previews, service-specific art, three-step process |
 | Services | Identify the relevant service | Visual service cards leading to honest detail and delivery constraints |
 | Service detail | Evaluate scope and inquiry | Structured text, functional FAQ, no invented promises |
 | Portfolio | Find a real project | Equal-weight project cards with distinct subject art |

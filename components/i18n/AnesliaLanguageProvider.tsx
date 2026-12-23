@@ -1,16 +1,16 @@
 "use client";
 import {createContext,useContext,useEffect,useMemo,useRef,useState,type ReactNode} from "react";
-import translations from "@/lib/athena-language-en.json";
+import translations from "@/lib/aneslia-language-en.json";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {faGlobe} from "@fortawesome/free-solid-svg-icons";
 
-export type AthenaLanguage="vi"|"en";
+export type AnesliaLanguage="vi"|"en";
 const storageKey="athena-studio-language";
-type LanguageContext={language:AthenaLanguage;setLanguage:(next:AthenaLanguage)=>void};
+type LanguageContext={language:AnesliaLanguage;setLanguage:(next:AnesliaLanguage)=>void};
 const Context=createContext<LanguageContext|null>(null);
-export function useAthenaLanguage(){
+export function useAnesliaLanguage(){
  const ctx=useContext(Context);
- if(!ctx)throw new Error("AthenaLanguageProvider required");
+ if(!ctx)throw new Error("AnesliaLanguageProvider required");
  return ctx;
 }
 const en=translations as Record<string,string>;
@@ -31,19 +31,19 @@ function translateDynamicLabel(key:string):string|undefined{
  if((match=/^Tiếp tục với (Google|GitHub)( \(chưa kết nối\))?$/.exec(key)))return "Continue with "+match[1]+(match[2]?" (not connected)":"");
  if((match=/^Tiếp tục bằng (Google|GitHub)$/.exec(key)))return "Continue with "+match[1];
  if((match=/^Chưa cấu hình ứng dụng OAuth (Google|GitHub)$/.exec(key)))return match[1]+" OAuth app not configured";
- if((match=/^(.+?) (—|[|]) Athena Studio$/.exec(key))){
-  const title=en[match[1].trim()];if(title)return title+" "+match[2]+" Athena Studio";
+ if((match=/^(.+?) (—|[|]) Aneslia Studio$/.exec(key))){
+  const title=en[match[1].trim()];if(title)return title+" "+match[2]+" Aneslia Studio";
  }
  return undefined;
 }
-function translateLiteral(raw:string,lang:AthenaLanguage){
+function translateLiteral(raw:string,lang:AnesliaLanguage){
  const key=raw.trim();
  if(!key)return raw;
  const translated=lang==="en"?(en[key]??translateDynamicLabel(key)):undefined;
  if(!translated||translated===key)return raw;
  return raw.slice(0,raw.indexOf(key))+translated+raw.slice(raw.indexOf(key)+key.length);
 }
-function translateNode(text:Text,lang:AthenaLanguage){
+function translateNode(text:Text,lang:AnesliaLanguage){
  const parent=text.parentElement;
  if(!parent||parent.closest("script,style,noscript,pre,code,svg,[data-athena-no-translate],.template-demo-main"))return;
  const current=text.data,previous=textMemo.get(text);
@@ -52,7 +52,7 @@ function translateNode(text:Text,lang:AthenaLanguage){
  if(next!==current)text.data=next;
  textMemo.set(text,{source,last:next});
 }
-function translateElement(element:Element,lang:AthenaLanguage){
+function translateElement(element:Element,lang:AnesliaLanguage){
  if(element.closest("[data-athena-no-translate],.template-demo-main"))return;
  let cache=attrMemo.get(element);
  if(!cache){cache=new Map();attrMemo.set(element,cache);}
@@ -66,7 +66,7 @@ function translateElement(element:Element,lang:AthenaLanguage){
   cache.set(key,{source,last:next});
  }
 }
-function translateSubtree(root:Node,lang:AthenaLanguage){
+function translateSubtree(root:Node,lang:AnesliaLanguage){
  if(root.nodeType===Node.TEXT_NODE){translateNode(root as Text,lang);return;}
  if(root.nodeType!==Node.ELEMENT_NODE&&root.nodeType!==Node.DOCUMENT_NODE)return;
  const element=root as Element;
@@ -79,9 +79,9 @@ function translateSubtree(root:Node,lang:AthenaLanguage){
   else translateElement(node as Element,lang);
  }
 }
-export function AthenaLanguageProvider({children}:{children:ReactNode}){
- const [language,setLanguage]=useState<AthenaLanguage>("vi");
- const languageRef=useRef<AthenaLanguage>("vi");
+export function AnesliaLanguageProvider({children}:{children:ReactNode}){
+ const [language,setLanguage]=useState<AnesliaLanguage>("vi");
+ const languageRef=useRef<AnesliaLanguage>("vi");
  const value=useMemo(()=>({language,setLanguage}),[language]);
  useEffect(()=>{
   try{const stored=window.localStorage.getItem(storageKey);if(stored==="en"||stored==="vi")setLanguage(stored);}catch{}
@@ -114,8 +114,8 @@ export function AthenaLanguageProvider({children}:{children:ReactNode}){
  },[language]);
  return <Context.Provider value={value}>{children}</Context.Provider>;
 }
-export function AthenaLanguageSwitch(){
- const {language,setLanguage}=useAthenaLanguage();
+export function AnesliaLanguageSwitch(){
+ const {language,setLanguage}=useAnesliaLanguage();
  const [open,setOpen]=useState(false);
  const ref=useRef<HTMLDivElement>(null);
  useEffect(()=>{

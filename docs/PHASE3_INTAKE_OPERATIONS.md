@@ -1,4 +1,4 @@
-# Athena Studio — Phase 3 lead intake operations
+# Aneslia Studio — Phase 3 lead intake operations
 Date: 2026-10-19 · Branch: feat/athena-phase3-intake-motion-20261019
 [Approved roadmap](ATHENA_MASTER_ROADMAP.md)
 
@@ -24,7 +24,7 @@ Date: 2026-10-19 · Branch: feat/athena-phase3-intake-motion-20261019
 - Each form response includes the first 8 characters of a UUID as a short reference; **not** an authentication token or full proof of identity.
 
 ## Required operator setup (no automatic provisioning)
-1. Create a dedicated Supabase project for Athena. Review regional hosting, privacy, free tier, retention and backups.
+1. Create a dedicated Supabase project for Aneslia. Review regional hosting, privacy, free tier, retention and backups.
 2. Apply [the scoped SQL migration](db/phase3_inquiries.sql) using the authorized Supabase SQL Editor.
 3. Create Redis database in Upstash; enter private REST URL and token. Confirm Redis EVAL support and rate budget in staging.
 4. Set up Cloudflare Turnstile for the exact verified public domain. Obtain site and secret keys. Site key is public; secret key server-only.

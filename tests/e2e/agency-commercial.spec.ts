@@ -4,8 +4,8 @@ test("Desktop header includes service choices, commercial process, account entry
  await page.goto("/");
  if(isMobile)return;
  const header=page.locator(".agency-header");
- await expect(header.locator(".brand-lockup")).toHaveAccessibleName("Athena Studio — Trang chủ");
- expect((await header.locator(".brand-wordmark").textContent())?.includes("ATHENA STUDIO")).toBe(true);
+ await expect(header.locator(".brand-lockup")).toHaveAccessibleName("Aneslia Studio — Trang chủ");
+ expect((await header.locator(".brand-wordmark").textContent())?.includes("ANESLIA STUDIO")).toBe(true);
  await expect(header.getByRole("link",{name:/Đăng nhập/})).toHaveAttribute("href","/login");
  await expect(header.getByRole("link",{name:/Đăng ký/})).toHaveAttribute("href","/signup");
  await expect(header.getByRole("link",{name:/Yêu cầu tư vấn/})).toHaveAttribute("href","/start");

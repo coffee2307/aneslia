@@ -1,15 +1,15 @@
-# ATHENA — Phase 8B: Staging hardening, Supabase real project
+# ANESLIA — Phase 8B: Staging hardening, Supabase real project
 
 Date: 2026-10-20 (Asia/Ho_Chi_Minh)
-Project organization: Athena Studio (separate from PHAM)
+Project organization: Aneslia Studio (separate from PHAM)
 Supabase project ref: `vsykqdlfmtndjwnfmfph`
 Supabase region: `ap-south-1` (Mumbai, as actually created)
-Environment classification: **isolated research/staging by owner intent**, while Supabase project default branch is marked `main`. It is NOT Athena production, and NO public web clients or customer users have been connected.
+Environment classification: **isolated research/staging by owner intent**, while Supabase project default branch is marked `main`. It is NOT Aneslia production, and NO public web clients or customer users have been connected.
 Scope: **no auth signups, no real customer records, no file upload, no enabled public product features**.
 
 ## Verified Supabase changes
 
-Initial staging status: no public application tables, no auth users, no storage buckets. Four original migrations applied successfully (Phase 3 inquiries, Phase 5 identity, Phase 6 operations, Phase 6 storage). All **11 Athena application tables have RLS enabled**, with no `anon` SELECT privilege, and `athena-project-files` is private.
+Initial staging status: no public application tables, no auth users, no storage buckets. Four original migrations applied successfully (Phase 3 inquiries, Phase 5 identity, Phase 6 operations, Phase 6 storage). All **11 Aneslia application tables have RLS enabled**, with no `anon` SELECT privilege, and `athena-project-files` is private.
 
 Migration **`athena_phase8b_security_hardening`** applied after successful PGlite tests:
 - `public.athena_discard_failed_document(uuid)` changed from `SECURITY DEFINER` to **`SECURITY INVOKER`**, with existing SQL guards and authenticated admin document-delete RLS retained. This removes a privileged public RPC exposure warned about by Security Advisor.

@@ -18,7 +18,7 @@ test("A customer can identify a need and explore three authentic services withou
 
 test("A visitor gets a usable brief and a direct email path while the inquiry form is offline",async({page})=>{
  await page.goto("/contact");
- await expect(page).toHaveTitle(/Athena/i);
+ await expect(page).toHaveTitle(/Aneslia/i);
  const steps=page.locator(".contact-help-steps>div");
  await expect(steps).toHaveCount(3);
  await expect(steps.nth(0)).toContainText("Hiện trạng");

@@ -1,4 +1,4 @@
-# Athena Studio — Phase 1 QA evidence (2026-10-19)
+# Aneslia Studio — Phase 1 QA evidence (2026-10-19)
 
 ## Build gate
 - `git diff --check` — PASS (line-ending warnings only)

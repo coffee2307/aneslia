@@ -27,11 +27,11 @@ export default async function ProjectDetail({params,searchParams}:Props){
   db!.from("athena_audit_events").select("id,event_type,old_value,new_value,created_at").eq("project_id",id).order("created_at",{ascending:false}).limit(40)
  ]);
  const failed=milestones.error||tickets.error||documents.error||audit.error;
- return <OperationsShell title={project.name} subtitle={project.summary||"Theo dõi tiến độ được cập nhật bởi Athena."} admin={isAdmin} notice={notice}>
+ return <OperationsShell title={project.name} subtitle={project.summary||"Theo dõi tiến độ được cập nhật bởi Aneslia."} admin={isAdmin} notice={notice}>
   <div className="ops-meta"><div><span>TRẠNG THÁI</span><StatusPill value={project.status} label={projectStatus[project.status as keyof typeof projectStatus]||"Chưa xác định"}/></div>
    <div><span>BẮT ĐẦU</span><strong>{formatDate(project.start_date)}</strong></div><div><span>DỰ KIẾN</span><strong>{formatDate(project.due_date)}</strong></div></div>
   {failed?<ErrorState/>:<>
-   <SectionTitle index="01 / TIẾN ĐỘ" title="Các cột mốc." detail="Trạng thái được xác nhận và cập nhật bởi Athena, không phải dự báo tự động."/>
+   <SectionTitle index="01 / TIẾN ĐỘ" title="Các cột mốc." detail="Trạng thái được xác nhận và cập nhật bởi Aneslia, không phải dự báo tự động."/>
    {milestones.data?.length?<div className="ops-milestone-list">{milestones.data.map((m,i)=><article className="ops-milestone" key={m.id}>
     <span className="ops-milestone-number">{String(i+1).padStart(2,"0")}</span>
     <div><h3>{m.title}</h3><p>{m.description||"Chưa có mô tả chi tiết."}</p><small>Hạn dự kiến · {formatDate(m.due_date)}</small></div>
@@ -39,7 +39,7 @@ export default async function ProjectDetail({params,searchParams}:Props){
      {isAdmin&&<form action={changeMilestoneStatus} className="ops-inline-form"><input type="hidden" name="id" value={m.id}/><input type="hidden" name="project_id" value={id}/>
       <label>Đổi trạng thái<select name="status" defaultValue={m.status}>{Object.entries(milestoneStatus).map(([k,v])=><option value={k} key={k}>{v}</option>)}</select></label>
       <button type="submit">Lưu </button></form>}</div>
-   </article>)}</div>:<EmptyState title="Chưa có cột mốc." description="Các cột mốc sẽ được cập nhật khi Athena hoàn tất kế hoạch triển khai."/>}
+   </article>)}</div>:<EmptyState title="Chưa có cột mốc." description="Các cột mốc sẽ được cập nhật khi Aneslia hoàn tất kế hoạch triển khai."/>}
    {isAdmin&&<div className="ops-admin-form"><h3>Thêm cột mốc</h3><form action={createMilestone} className="ops-form">
     <input name="project_id" value={id} type="hidden"/><label>Tiêu đề<input name="title" minLength={3} maxLength={150} required placeholder="Ví dụ: Nghiên cứu và thiết kế"/></label>
     <label>Ngày dự kiến<input name="due_date" type="date"/></label><label>Mô tả<textarea name="description" maxLength={1500} rows={3}/></label>
@@ -49,7 +49,7 @@ export default async function ProjectDetail({params,searchParams}:Props){
      <div><strong>{t.title}</strong><small>{formatDate(t.created_at)}</small></div><StatusPill value={t.status} label={ticketStatus[t.status as keyof typeof ticketStatus]||"Chưa xác định"}/><span></span></Link>)}</div>:<EmptyState title="Chưa có yêu cầu hỗ trợ." description="Bạn có thể gửi yêu cầu khi cần trao đổi hoặc yêu cầu điều chỉnh." action={<Link href="/account/support" className="underlined-link">Gửi yêu cầu </Link>}/>}
    <SectionTitle index="03 / TÀI LIỆU" title="Tệp riêng tư." detail="Mọi tài liệu chỉ được tải xuống qua liên kết tạm thời sau khi hệ thống xác nhận quyền dự án."/>
    {documents.data?.length?<div className="ops-simple-list">{documents.data.map(doc=><a href={"/api/operations/documents/"+doc.id} key={doc.id}>
-     <div><strong>{doc.file_name}</strong><small>{(doc.size_bytes/1024).toFixed(0)} KB · {formatDate(doc.created_at)}</small></div><span>Tải tài liệu </span></a>)}</div>:<EmptyState title="Chưa có tài liệu." description="Athena chưa tải tài liệu được cấp phép chia sẻ cho dự án này."/>}
+     <div><strong>{doc.file_name}</strong><small>{(doc.size_bytes/1024).toFixed(0)} KB · {formatDate(doc.created_at)}</small></div><span>Tải tài liệu </span></a>)}</div>:<EmptyState title="Chưa có tài liệu." description="Aneslia chưa tải tài liệu được cấp phép chia sẻ cho dự án này."/>}
    {isAdmin&&<div className="ops-admin-form"><h3>Tải tài liệu riêng tư</h3><p>Tối đa 8 MB, chỉ PDF, PNG, JPG hoặc WebP. Tệp không công khai và cần đăng nhập để yêu cầu liên kết tải xuống.</p>
     <form action={uploadDocument} className="ops-form"><input type="hidden" name="project_id" value={id}/>
     <label>Chọn tệp<input name="file" type="file" accept=".pdf,.png,.jpg,.jpeg,.webp" required/></label><button className="pill-link pill-dark" type="submit">Tải lên </button></form></div>}

@@ -1,5 +1,5 @@
 /**
- * Three independent Athena sovereign concept rescue routes:
+ * Three independent Aneslia sovereign concept rescue routes:
  * visual screenshots, real Chromium menu exits, desktop navigation, scroll scenes.
  * This is an emulated-device lab, not physical Safari evidence.
  */

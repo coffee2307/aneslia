@@ -1,4 +1,4 @@
-/** Athena Phase 8B: LIVE, read-only anonymous boundary checks.
+/** Aneslia Phase 8B: LIVE, read-only anonymous boundary checks.
  * No users, tokens, writes, seeds, signups or storage changes.
  * A PASS is NOT evidence of real JWT A/B tenant isolation.
  */

@@ -101,7 +101,7 @@ export function Site({section="home",itemIndex=1,basePath="",assetBase=""}:{sect
    </section>}
    {section==="about"&&<section className={s.aboutPage}>
     <div className={s.subpageCover}><small>THE STORY</small><h1>AN ARCHIVE<br/><em>OF FORM.</em></h1><div><p>Không gian khám phá hình ảnh, ánh sáng và cách trình bày trang phục.</p><span>ABOUT · THE CONCEPT</span></div></div>
-    <div className={s.aboutGrid}><div><small>WHAT THIS IS</small><h2>ÁNH SÁNG LÀ CÁCH CHÚNG TÔI KỂ CHUYỆN.</h2><p>Atelier Archive là thương hiệu khái niệm trong thư viện Athena Studio. Mọi hình ảnh, collection và look ở đây được sử dụng để minh họa một website thời trang giàu tương tác.</p><p>Không có tuyên bố về khách hàng thật, sản phẩm đã sản xuất hay doanh thu bán hàng. Khi triển khai cho thương hiệu thực tế, hình ảnh và nội dung sẽ được thay bằng dữ liệu có quyền sử dụng.</p><Link href={go("/contact")}>TRAO ĐỔI VỀ THƯƠNG HIỆU <span aria-hidden="true"></span></Link></div><figure><img src={media[0]} alt="Quần áo trên giá treo, hình ảnh tham khảo"/><figcaption>VISUAL REFERENCE</figcaption></figure></div>
+    <div className={s.aboutGrid}><div><small>WHAT THIS IS</small><h2>ÁNH SÁNG LÀ CÁCH CHÚNG TÔI KỂ CHUYỆN.</h2><p>Atelier Archive là thương hiệu khái niệm trong thư viện Aneslia Studio. Mọi hình ảnh, collection và look ở đây được sử dụng để minh họa một website thời trang giàu tương tác.</p><p>Không có tuyên bố về khách hàng thật, sản phẩm đã sản xuất hay doanh thu bán hàng. Khi triển khai cho thương hiệu thực tế, hình ảnh và nội dung sẽ được thay bằng dữ liệu có quyền sử dụng.</p><Link href={go("/contact")}>TRAO ĐỔI VỀ THƯƠNG HIỆU <span aria-hidden="true"></span></Link></div><figure><img src={media[0]} alt="Quần áo trên giá treo, hình ảnh tham khảo"/><figcaption>VISUAL REFERENCE</figcaption></figure></div>
    </section>}
    {section==="contact"&&<section className={s.contactPage}>
     <div className={s.contactLead}><small>{site.brand.toUpperCase()} / CONTACT</small><h1>LET'S MAKE<br/><em>IT VISIBLE.</em></h1><p>Chọn nội dung cần trao đổi. Website sẽ soạn thư nháp trên thiết bị của bạn, không gửi dữ liệu lên máy chủ.</p><div className={s.contactPicture}><img src={media[3]} alt="Ảnh thời trang minh họa"/></div></div>
@@ -114,6 +114,6 @@ export function Site({section="home",itemIndex=1,basePath="",assetBase=""}:{sect
     </form>
    </section>}
   </main>
-  <footer className={s.footer}><div className={s.footerHeading}><span>{site.brand}</span><Link href={go("/")}>VỀ ĐẦU TRANG ↑</Link></div><div className={s.footerSignature}>FORM<span>.</span><br/><em>IN LIGHT</em></div><div className={s.footerBottom}><span>© 2026 · INDEPENDENT FASHION CONCEPT · ATHENA STUDIO</span><nav aria-label="Điều hướng cuối trang">{navItems.map(([label,url])=><Link key={url} href={go(url)}>{label}</Link>)}</nav></div></footer>
+  <footer className={s.footer}><div className={s.footerHeading}><span>{site.brand}</span><Link href={go("/")}>VỀ ĐẦU TRANG ↑</Link></div><div className={s.footerSignature}>FORM<span>.</span><br/><em>IN LIGHT</em></div><div className={s.footerBottom}><span>© 2026 · INDEPENDENT FASHION CONCEPT · ANESLIA STUDIO</span><nav aria-label="Điều hướng cuối trang">{navItems.map(([label,url])=><Link key={url} href={go(url)}>{label}</Link>)}</nav></div></footer>
  </div>;
 }

@@ -1,4 +1,4 @@
-# Athena Studio — Phase 7.2 PHAM pilot preparation QA
+# Aneslia Studio — Phase 7.2 PHAM pilot preparation QA
 
 Date: 2026-10-20
 Base: Phase 7.1 `4b47b0c`

@@ -1,4 +1,4 @@
-/* Qrio frontend-only adapter for the Athena preview.
+/* Qrio frontend-only adapter for the Aneslia preview.
  * Browser-local QR generation; NEVER connects to private Flask/backend APIs.
  * Other Qrio business APIs deliberately return 503 so this demo can't create
  * tickets, orders, payments, uploads or contacts. */
@@ -16,7 +16,7 @@
   if(typeof qrcode!=="function")return json({error:"Bộ mã hóa QR chưa sẵn sàng trong bản xem trước."},503);
   const form=body instanceof FormData?body:new FormData();
   const type=String(form.get("qr_type")||"").toLowerCase();
-  if(type==="vietqr")return json({error:"VietQR cần kết nối API ngân hàng và không khả dụng trong bản demo Athena."},503);
+  if(type==="vietqr")return json({error:"VietQR cần kết nối API ngân hàng và không khả dụng trong bản demo Aneslia."},503);
   let content=String(form.get("data")||"https://qrio.site").trim();
   if(!content||new TextEncoder().encode(content).length>2400)return json({error:"Nội dung QR trống hoặc vượt quá giới hạn của bản trình diễn."},400);
   const correction=String(form.get("ecc_level")||"H");

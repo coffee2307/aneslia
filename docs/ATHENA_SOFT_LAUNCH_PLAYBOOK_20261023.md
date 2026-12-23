@@ -1,4 +1,4 @@
-# ATHENA STUDIO — SOFT LAUNCH / OPERATOR PLAYBOOK
+# ANESLIA STUDIO — SOFT LAUNCH / OPERATOR PLAYBOOK
 
 Date: 2026-10-23
 Track: **Production A (public agency site + manual email intake)**
@@ -8,7 +8,7 @@ State: **RELEASE CANDIDATE; NOT PUBLICATION APPROVAL**.
 
 - Introduce a three-step visitor flow at `/start`: choose service, describe the problem, then compose a reviewable email draft.
 - Header consultation CTA routes visitors to `/start`; the `/contact` page continues to offer direct email and phone.
-- The draft uses `createInquiryEmailDraft` with validation. It stays in browser memory, is not persisted, and never POSTs to Athena. Visitors must click **Open email app** and personally send the message.
+- The draft uses `createInquiryEmailDraft` with validation. It stays in browser memory, is not persisted, and never POSTs to Aneslia. Visitors must click **Open email app** and personally send the message.
 - Product Lab, payments, account signup, OAuth, client portal, lead API and real customer data remain behind their existing gates.
 - Update template registry regression tests for **20 demos** comprising legacy starter v1 and added starter v2; avoid silently changing demo compatibility fields.
 
@@ -72,7 +72,7 @@ Automated passes **cannot replace** the above owner evidence. `ATHENA_PUBLIC_SIT
 ## Candidate verification
 
 ```powershell
-cd "F:\Athena Studio"
+cd "F:\Aneslia Studio"
 npm run typecheck
 npm run lint
 npm run test:unit

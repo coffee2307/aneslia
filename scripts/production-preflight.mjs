@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Athena production-A preflight. Read-only: no deployment, DNS, DB, secrets,
+ * Aneslia production-A preflight. Read-only: no deployment, DNS, DB, secrets,
  * paid services or provider changes. Exit 0 means automated checks passed,
  * NOT that launch has been authorized or external evidence has been reviewed.
  */
@@ -27,7 +27,7 @@ const clean=git("status","--porcelain")==="";
 const expected=git("rev-parse","origin/main");
 const layout=read("app/layout.tsx");
 check("source_sha",/^[a-f0-9]{40}$/.test(sha),"Commit must be identifiable");
-check("single_theme_import",(layout.match(/import "@\/app\/athena-monochrome\.css";/g)||[]).length===1,
+check("single_theme_import",(layout.match(/import "@\/app\/aneslia-monochrome\.css";/g)||[]).length===1,
  "Monochrome styles must be imported exactly once");
 check("preview_proxy_is_read_only",read("scripts/preview-readonly.mjs").includes("req.method!==\"GET\"&&req.method!==\"HEAD\""),
  "Authenticated mobile preview must reject mutation methods");

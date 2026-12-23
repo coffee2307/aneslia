@@ -23,7 +23,7 @@ const selected=input.modules?input.modules.split(",").map(value=>value.trim()).f
 if(new Set(selected).size!==selected.length||selected.some(module=>!supportedModules.has(module)||!template.modules.includes(module)))throw Error("--modules chỉ được chọn module duy nhất đã đăng ký cho mẫu này: "+template.modules.join(", "));
 const output=resolve(process.cwd(),input.out);
 const rel=relative(await realpath(root),await canonical(output));
-if(rel===""||(!isAbsolute(rel)&&rel!==".."&&!rel.startsWith(".."+sep)))throw Error("Đường dẫn --out phải nằm ngoài repository Athena.");
+if(rel===""||(!isAbsolute(rel)&&rel!==".."&&!rel.startsWith(".."+sep)))throw Error("Đường dẫn --out phải nằm ngoài repository Aneslia.");
 try{const existing=await lstat(output);if(existing.isSymbolicLink()||!existing.isDirectory()||(await readdir(output)).length)throw Error("Thư mục đích đã tồn tại, là symlink hoặc không trống.");}catch(error){if(error?.code!=="ENOENT")throw error;}
 await mkdir(dirname(output),{recursive:true});
 const source=join(templatesRoot,template.slug);

@@ -64,7 +64,7 @@ test("all DNA04 skeleton experiments are removed without deleting existing loadi
    assert.equal(existsSync(base+file),false,"Unexpected generated skeleton "+base+file);
   }
  }
- for(const path of ["components/experience/AthenaRouteSkeleton.tsx",
+ for(const path of ["components/experience/AnesliaRouteSkeleton.tsx",
    "components/sovereign/SovereignLoadingRoute.tsx",
    "templates/digital-creators/src/components/SceneSkeleton.tsx",
    "templates/digital-creators/src/components/SceneSkeleton.css",
@@ -76,6 +76,6 @@ test("all DNA04 skeleton experiments are removed without deleting existing loadi
   assert.ok(existsSync(path),"Original loader should be preserved "+path);
  const modal=read("components/templates/TemplateDemoModal.tsx");
  assert.doesNotMatch(modal,/SovereignLoadingRoute|dna04-iframe-loading/);
- assert.doesNotMatch(read("app/athena-dna04.css"),/dna04-route-loader|dna04-iframe-loading/);
+ assert.doesNotMatch(read("app/aneslia-dna04.css"),/dna04-route-loader|dna04-iframe-loading/);
  assert.doesNotMatch(read("templates/digital-creators/src/App.tsx"),/SceneSkeleton/);
 });

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Restore a trusted Athena archive into a disposable, network-isolated container.
+# Restore a trusted Aneslia archive into a disposable, network-isolated container.
 set -Eeuo pipefail
 umask 077
 if [[ "$#" -ne 2 || "$1" != "--drill" ]]; then

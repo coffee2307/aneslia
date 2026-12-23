@@ -11,7 +11,7 @@ async function check(name,fn){
 }
 try{
  for(const width of [390,1440]){
-  await check("Athena gallery language & covers "+width,async()=>{
+  await check("Aneslia gallery language & covers "+width,async()=>{
    const page=await browser.newPage({viewport:{width,height:900},reducedMotion:"reduce"});
    try{
     const response=await page.goto(origin+"/services/web-development/templates",{waitUntil:"domcontentloaded",timeout:45000});

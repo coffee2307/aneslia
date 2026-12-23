@@ -167,7 +167,7 @@ export function Site({section="home",itemIndex=1,basePath="",assetBase=""}:Props
       </div>
      </figure>
      <div className={s.heroWords}>
-      <small>SEASONAL TABLE · AN ATHENA STUDIO CONCEPT</small>
+      <small>SEASONAL TABLE · AN ANESLIA STUDIO CONCEPT</small>
       <h1>Ngồi lại. <em>Chuyện sẽ tới.</em></h1>
       <p>Một không gian vừa đủ yên, một bữa ăn vừa đủ ngon, và thật nhiều điều để kể cùng nhau.</p>
       <div className={s.heroActions}><Link data-athena-event="click" href={go("/booking")}>CHỌN BÀN <span aria-hidden="true">›</span></Link><Link href={go("/work")}>KHÁM PHÁ THỰC ĐƠN</Link></div>
@@ -209,7 +209,7 @@ export function Site({section="home",itemIndex=1,basePath="",assetBase=""}:Props
     <div className={s.kitchenEnd} data-reveal><img src={media[2]} alt="Món nướng và rau củ minh họa"/><div><small>AN INVITATION TO SLOW DOWN</small><h2>Không chỉ là một chiếc đĩa.</h2><p>Bữa ăn là lý do để mọi người ngồi gần nhau hơn.</p><Link data-athena-event="click" href={go("/booking")}>TRẢI NGHIỆM ĐẶT BÀN ›</Link></div></div>
    </section>}
    {section==="about"&&<section className={s.aboutPage}>
-    <div className={s.aboutCopy} data-reveal><small>BẾP & CHUYỆN</small><h1>Chuyện ngon bắt đầu <em>khi ta ngồi lại.</em></h1><p>Bếp & Chuyện là một ý niệm về nhà hàng nơi bữa ăn được kể bằng ánh sáng ấm, chất liệu tự nhiên và những khoảng dừng đủ dài.</p><p>Không phải một chuỗi dịch vụ hay một thương hiệu nhà hàng đang vận hành. Đây là concept được phát triển để minh họa khả năng thiết kế trải nghiệm nhà hàng của Athena Studio.</p><Link href={go("/contact")}>KỂ CHUYỆN CÙNG CHÚNG TÔI ›</Link></div>
+    <div className={s.aboutCopy} data-reveal><small>BẾP & CHUYỆN</small><h1>Chuyện ngon bắt đầu <em>khi ta ngồi lại.</em></h1><p>Bếp & Chuyện là một ý niệm về nhà hàng nơi bữa ăn được kể bằng ánh sáng ấm, chất liệu tự nhiên và những khoảng dừng đủ dài.</p><p>Không phải một chuỗi dịch vụ hay một thương hiệu nhà hàng đang vận hành. Đây là concept được phát triển để minh họa khả năng thiết kế trải nghiệm nhà hàng của Aneslia Studio.</p><Link href={go("/contact")}>KỂ CHUYỆN CÙNG CHÚNG TÔI ›</Link></div>
     <div className={s.aboutMedia} data-reveal><img src={media[0]} alt="Không gian nhà hàng minh họa với các bàn ăn"/><span>A PLACE FOR STORIES · CONCEPT 2026</span></div>
     <div className={s.aboutPrinciples} data-reveal>{[["01","Ấm vừa đủ."],["02","Chọn vừa kỹ."],["03","Ngồi vừa lâu."]].map(([n,x])=><div key={n}><small>{n}</small><strong>{x}</strong></div>)}</div>
    </section>}
@@ -221,7 +221,7 @@ export function Site({section="home",itemIndex=1,basePath="",assetBase=""}:Props
       <div className={s.dateGuests}><label>NGÀY MONG MUỐN<input type="date" aria-label="Ngày đặt bàn mong muốn" value={date} min={minDate||undefined} required onChange={e=>{setDate(e.target.value);setBookingDraft(false)}}/></label><fieldset className={s.guestCounter}><legend>SỐ KHÁCH</legend><div><button type="button" disabled={guests<=1} aria-label="Giảm số khách" onClick={()=>{setGuests(n=>Math.max(1,n-1));setBookingDraft(false)}}>−</button><output aria-live="polite">{String(guests).padStart(2,"0")}</output><button type="button" disabled={guests>=10} aria-label="Tăng số khách" onClick={()=>{setGuests(n=>Math.min(10,n+1));setBookingDraft(false)}}>+</button></div></fieldset></div>
       <fieldset className={s.timeField}><legend>GIỜ ĐẾN MONG MUỐN</legend><div role="group" aria-label="Chọn giờ đến">{timeChoices.map(slot=><button key={slot} type="button" aria-pressed={time===slot} onClick={()=>{setTime(slot);setBookingDraft(false)}}>{slot}</button>)}</div></fieldset>
       <label className={s.fieldRow}>DỊP GẶP MẶT<select value={occasion} onChange={e=>{setOccasion(e.target.value);setBookingDraft(false)}}><option>Bữa tối</option><option>Gặp mặt bạn bè</option><option>Sinh nhật</option><option>Dịp đặc biệt</option></select></label>
-      <div className={s.formIntro}><span>THÔNG TIN BẢN NHÁP</span><p>Thông tin không được lưu trên máy chủ Athena.</p></div>
+      <div className={s.formIntro}><span>THÔNG TIN BẢN NHÁP</span><p>Thông tin không được lưu trên máy chủ Aneslia.</p></div>
       <div className={s.personalFields}><label>NGƯỜI ĐẠI DIỆN<input placeholder="Tên của bạn" required maxLength={90} value={guestName} onChange={e=>{setGuestName(e.target.value);setBookingDraft(false)}}/></label><label>EMAIL LIÊN HỆ<input type="email" required placeholder="you@example.com" value={guestEmail} onChange={e=>{setGuestEmail(e.target.value);setBookingDraft(false)}}/></label></div>
       <label className={s.fieldRow}>GHI CHÚ (KHÔNG BẮT BUỘC)<textarea rows={3} maxLength={500} value={request} onChange={e=>{setRequest(e.target.value);setBookingDraft(false)}} placeholder="Yêu cầu món chay, lời nhắn cho buổi gặp mặt..."/></label>
       {bookingLive&&<label><input type="checkbox" checked={bookingConsent} onChange={e=>setBookingConsent(e.target.checked)} required/> Đồng ý gửi thông tin đặt bàn</label>}<button className={s.bookingSubmit} disabled={bookingBusy||(bookingLive&&(!bookingConsent||bookingLock.current))} type="submit">{bookingLive?(bookingBusy?"Đang gửi...":"Gửi yêu cầu đặt bàn"):"TẠO BẢN NHÁP YÊU CẦU"} <span aria-hidden="true">›</span></button>
@@ -240,7 +240,7 @@ export function Site({section="home",itemIndex=1,basePath="",assetBase=""}:Props
   <footer className={s.footer}>
    <div className={s.footerColumns}><div><small>COME FOR THE FOOD. STAY FOR THE STORY.</small><p>Một chiếc bàn dành cho những cuộc trò chuyện.</p><Link className={s.footerBooking} href={go("/booking")}>CHỌN BUỔI HẸN ›</Link></div><div><small>KHÁM PHÁ</small><nav className={s.footerMenu} aria-label="Điều hướng cuối trang">{[["Trang chủ","/"],...nav,["Đặt bàn","/booking"]].map(([label,path])=><Link href={go(path)} key={path}>{label}</Link>)}</nav></div></div>
    <div className={s.footerSignature}>{site.brand}<span>.</span></div>
-   <div className={s.footerBottom}><small>© 2026 · ATHENA STUDIO CONCEPT</small><small>WEBSITE MẪU — KHÔNG NHẬN ĐẶT BÀN THẬT</small><Link href={go("/")}>VỀ ĐẦU TRANG ↑</Link></div>
+   <div className={s.footerBottom}><small>© 2026 · ANESLIA STUDIO CONCEPT</small><small>WEBSITE MẪU — KHÔNG NHẬN ĐẶT BÀN THẬT</small><Link href={go("/")}>VỀ ĐẦU TRANG ↑</Link></div>
   </footer>
  </div>;
 }

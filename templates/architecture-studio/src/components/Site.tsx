@@ -22,6 +22,6 @@ export function Site({section="home",itemIndex=1,basePath="/template-demos/archi
  <main>
  {section==="home"?<ArchitectureExperience basePath={basePath} assetBase={assetBase} images={site.images}/>:<div data-dna04-artifact="architecture-studio-atlas"><FormaAtlas section={section} itemIndex={itemIndex} basePath={basePath} assetBase={assetBase} images={site.images}/></div>}
  </main>
- <footer className={s.footer}><div><small>STUDIO STUDY</small><Link href={basePath}>Nơi ý tưởng<br/>thành không gian.</Link></div><nav>{nav.map(([name,url])=><Link key={url} href={basePath+url}>{name}</Link>)}</nav><p>Website concept do Athena Studio xây dựng. Các hình ảnh và hồ sơ là nội dung minh họa, không phải dự án đã thi công.</p></footer>
+ <footer className={s.footer}><div><small>STUDIO STUDY</small><Link href={basePath}>Nơi ý tưởng<br/>thành không gian.</Link></div><nav>{nav.map(([name,url])=><Link key={url} href={basePath+url}>{name}</Link>)}</nav><p>Website concept do Aneslia Studio xây dựng. Các hình ảnh và hồ sơ là nội dung minh họa, không phải dự án đã thi công.</p></footer>
  </div>;
 }

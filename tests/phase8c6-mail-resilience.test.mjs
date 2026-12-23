@@ -159,7 +159,7 @@ test("SMTP-only mode works with no Gmail OAuth and does not invent a fallback",a
 });
 
 
-test("PostgreSQL-backed Athena OTP survives a definite Gmail quota rejection via SMTP fallback",async()=>{
+test("PostgreSQL-backed Aneslia OTP survives a definite Gmail quota rejection via SMTP fallback",async()=>{
  const {PGlite}=await import("@electric-sql/pglite");
  const {PGLiteSocketServer}=await import("@electric-sql/pglite-socket");
  const {Pool}=await import("pg");

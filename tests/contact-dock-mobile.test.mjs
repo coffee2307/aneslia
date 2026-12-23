@@ -5,7 +5,7 @@ import {readFileSync} from "node:fs";
 const component=readFileSync("components/layout/ContactDock.tsx","utf8");
 const css=readFileSync("app/agency-relaunch.css","utf8");
 
-test("Athena mobile contact dock has three direct contact channels",()=>{
+test("Aneslia mobile contact dock has three direct contact channels",()=>{
  for(const channel of ['id:"phone"','id:"zalo"','id:"whatsapp"'])assert.match(component,new RegExp(channel));
  assert.match(component,/channels\.filter\(c=>c\.id!=="email"\)/);
  assert.match(component,/className="agency-contact-shortcuts"/);

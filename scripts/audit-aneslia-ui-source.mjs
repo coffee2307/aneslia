@@ -1,5 +1,5 @@
 import fs from "node:fs";import path from "node:path";import ts from "typescript";
-const root=process.cwd(),dict=JSON.parse(fs.readFileSync("lib/athena-language-en.json","utf8"));
+const root=process.cwd(),dict=JSON.parse(fs.readFileSync("lib/aneslia-language-en.json","utf8"));
 const folders=["components/auth","components/account","components/home","components/layout","components/templates","components/contact","components/agency","components/immersive","app"];
 const exclude=/[\\\/](?:template-demos|api|_components)[\\\/]/;
 function collect(dir){

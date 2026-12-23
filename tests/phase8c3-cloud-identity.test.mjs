@@ -137,7 +137,7 @@ test("Disabled Worker endpoints, cross-origin POSTs and unknown routes fail clos
 });
 
 
-test("Real D1 sessions enforce workspace isolation at Athena Worker API (A/B tenants)",async t=>{
+test("Real D1 sessions enforce workspace isolation at Aneslia Worker API (A/B tenants)",async t=>{
  const db=await isolatedDatabase(t);
  const secret=freshSecret(), env=enabledEnv(db,secret);
  const config=resolveWorkerIdentityConfig(env,ORIGIN+"/api/identity/get-session");

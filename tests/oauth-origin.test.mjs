@@ -4,7 +4,7 @@ import {readFile} from "node:fs/promises";
 import {expectedOAuthCallback,matchesIdentityOrigin,oauthErrorAdvice} from "../lib/identity/oauth-diagnostics.ts";
 import {standaloneIdentityConfig} from "../lib/identity/gate.ts";
 const origin="http://127.0.0.1:3182";
-test("Better Auth GitHub callback uses actual Athena basePath, not /api/auth",()=>{
+test("Better Auth GitHub callback uses actual Aneslia basePath, not /api/auth",()=>{
  assert.equal(expectedOAuthCallback(origin,"github"),origin+"/api/identity/callback/github");
  assert.equal(expectedOAuthCallback(origin,"google"),origin+"/api/identity/callback/google");
  assert.throws(()=>expectedOAuthCallback(origin+"/path","github"));

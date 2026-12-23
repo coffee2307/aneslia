@@ -1,4 +1,4 @@
-# ATHENA STUDIO — PHASE 3 QA: secure intake foundation and motion
+# ANESLIA STUDIO — PHASE 3 QA: secure intake foundation and motion
 Date: 2026-10-19
 Branch: `feat/athena-phase3-intake-motion-20261019`
 Base: Phase 2 commit `752a4ff`

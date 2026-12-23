@@ -16,7 +16,7 @@ function scan(dir,out=[]){
  }
  return out;
 }
-test("Athena authored UI and template locales contain no forbidden diagonal action glyph",()=>{
+test("Aneslia authored UI and template locales contain no forbidden diagonal action glyph",()=>{
  const violations=["app","components","templates","data","lib","public"].flatMap(root=>scan(root));
  assert.deepEqual(violations,[],"Disallowed glyph found in authored frontend: "+violations.join(", "));
 });

@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {parseInquiry,escapeHtml,formatMail} from "../lib/inquiry/validation.ts";
 const valid={
- name:"  Nguyễn Văn An ",email:"HELLO@example.com",company:"ATHENA",
+ name:"  Nguyễn Văn An ",email:"HELLO@example.com",company:"ANESLIA",
  service:"web-development",message:"Tôi muốn thiết kế website chuyên nghiệp cho cửa hàng mới.",website:"",captcha:"sample-token",consent:true
 };
 test("contact request normalized and validated",()=>{

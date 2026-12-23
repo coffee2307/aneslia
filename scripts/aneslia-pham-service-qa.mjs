@@ -11,7 +11,7 @@ for(const [width,height] of cases){
  const check=(condition,msg)=>{if(!condition)throw Error(msg)};
  try{
   let response=await page.goto("http://127.0.0.1:3182/",{waitUntil:"load",timeout:30000});
-  check(response?.status()===200,"Athena home HTTP "+response?.status());
+  check(response?.status()===200,"Aneslia home HTTP "+response?.status());
   const preview=page.locator(".dna-service-web-development .dna-browser-preview");
   await preview.scrollIntoViewIfNeeded();
   const im=preview.locator("img");

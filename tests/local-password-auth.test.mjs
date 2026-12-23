@@ -28,7 +28,7 @@ test("Better Auth local password signup persists hashed credentials, session and
    database:db,mail:null,localPassword:true,databaseFile:".qa/test.sqlite"
   });
   const m=await getMigrations(auth.options);assert.equal(m.unsafeChanges.length,0);await m.runMigrations();
-  const signup=await auth.api.signUpEmail({body:{name:"Athena Local Test",email:"auth-qa@example.test",password:"S3cur3-local-QA-passphrase-2026"}});
+  const signup=await auth.api.signUpEmail({body:{name:"Aneslia Local Test",email:"auth-qa@example.test",password:"S3cur3-local-QA-passphrase-2026"}});
   assert.ok(signup.user.id);
   assert.ok(signup.token);
   const account=db.prepare('SELECT password FROM "account" WHERE userId = ?').get(signup.user.id);

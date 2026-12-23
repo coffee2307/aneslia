@@ -1,4 +1,4 @@
-# ATHENA STUDIO — PHASE 2 QA REPORT
+# ANESLIA STUDIO — PHASE 2 QA REPORT
 Date: 2026-10-19
 Branch: `feat/athena-phase2-public-portfolio-20261019`
 Base: Phase 1 commit `9345872`
@@ -32,7 +32,7 @@ Headless Chrome and Playwright using the built production application:
 
 ## Limitations and residual risk
 - Screens are **editorial placeholder illustrations, not authenticated product screenshots**. A gallery schema exists, but no external images may be published without permission.
-- Qrio is intentionally not published pending evidence. Neither PHAM nor ECONITH is claimed as a delivered Athena client.
+- Qrio is intentionally not published pending evidence. Neither PHAM nor ECONITH is claimed as a delivered Aneslia client.
 - Legal texts require actual legal-entity and privacy-retention review. No consent manager is needed for deliberately absent nonessential trackers; this must be revisited when analytics/auth are added.
 - No email sender secrets, CRM, live SaaS, subscription checkout, authenticated dashboard, real-user metrics or production deployment.
 - Visual QA covers supported Chrome modes, not yet full cross-browser/device lab. Formal CWV/a11y audits follow in Phase 4.

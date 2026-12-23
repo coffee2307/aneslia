@@ -1,5 +1,5 @@
 
-/* Athena Immersive Worlds — Scroll Journey 1.2. All rendering stays on-device, no CDN. */
+/* Aneslia Immersive Worlds — Scroll Journey 1.2. All rendering stays on-device, no CDN. */
 .athena-journey{background:#0c1015;color:#f7f6f2;overflow:clip;font-family:"Be Vietnam Pro",sans-serif}
 .journey-topline{display:flex;justify-content:space-between;align-items:center;padding:18px clamp(20px,5vw,90px);border-bottom:1px solid #ffffff2a;gap:12px;font-size:10px;font-weight:700;letter-spacing:.12em}
 .journey-topline a{color:#f7f6f2;text-decoration:none;min-height:44px;display:flex;align-items:center;gap:12px}

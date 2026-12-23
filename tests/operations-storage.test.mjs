@@ -33,7 +33,7 @@ test("Storage SQL: signed-link eligibility follows private metadata + project RL
   assert.equal(workspacePolicies.rows[0].n,1);
   await db.exec(`insert into auth.users(id,raw_user_meta_data) values
    ('${OWNER}','{"full_name":"Operator"}'),('${A}','{"full_name":"Client A"}'),('${B}','{"full_name":"Client B"}');
-   insert into public.athena_workspaces(id,name,kind) values ('${STUDIO}','Athena','studio'),('${WA}','A company','client'),('${WB}','B company','client');
+   insert into public.athena_workspaces(id,name,kind) values ('${STUDIO}','Aneslia','studio'),('${WA}','A company','client'),('${WB}','B company','client');
    insert into public.athena_memberships(workspace_id,user_id,role) values ('${STUDIO}','${OWNER}','admin'),('${WA}','${A}','client'),('${WB}','${B}','client');
    insert into public.athena_projects(id,workspace_id,name,created_by) values ('${PA}','Alpha project','Alpha',null);`.replace("'Alpha project','Alpha'","'"+WA+"','Alpha project'"));
   await db.query("insert into public.athena_projects(id,workspace_id,name) values($1,$2,'Beta project')",[PB,WB]);

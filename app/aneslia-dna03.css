@@ -1,4 +1,4 @@
-/* ATHENA DNA-03 — animated affordances and differentiated service heroes */
+/* ANESLIA DNA-03 — animated affordances and differentiated service heroes */
 .dna03-service-hero{background:#f4f3ee;padding:clamp(50px,6vw,100px) 0;overflow:hidden}
 .dna03-service-hero:after{display:none}
 .dna03-service-hero>.container{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.94fr);gap:clamp(14px,3vw,46px);align-items:center}

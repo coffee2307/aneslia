@@ -44,6 +44,7 @@ const nextConfig:NextConfig={
  // Private project documents allow up to 8 MiB; request envelope has bounded overhead.
  experimental:{serverActions:{bodySizeLimit:"9mb"},...(process.env.ATHENA_LOW_MEMORY_BUILD==="1"?{cpus:1}:{})},
  async redirects(){return [
+  {source:"/templates",destination:"/services/web-development/templates",permanent:true},
   {source:"/dich-vu/:path*",destination:"/services/:path*",permanent:true},
   {source:"/du-an/:path*",destination:"/projects/:path*",permanent:true},
   {source:"/quy-trinh",destination:"/process",permanent:true},
@@ -84,7 +85,7 @@ const nextConfig:NextConfig={
   {source:"/models/mclaren.glb",headers:[{key:"Cache-Control",value:"public, max-age=31536000, immutable"}]},
   {source:"/models/mclaren-poster.webp",headers:[{key:"Cache-Control",value:"public, max-age=31536000, immutable"}]},
   {source:"/draco/:path*",headers:[{key:"Cache-Control",value:"public, max-age=31536000, immutable"}]},
-  // Only interactive demo routes may be embedded by the same Athena origin.
+  // Only interactive demo routes may be embedded by the same Aneslia origin.
   {source:"/template-demos/:path*",headers:[
    {key:"X-Frame-Options",value:"SAMEORIGIN"},
    {key:"Content-Security-Policy",value:policy
@@ -96,7 +97,7 @@ const nextConfig:NextConfig={
     .replace("script-src 'self' 'unsafe-inline'","script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'")
     + "; worker-src 'self' blob:"}
   ]},
-  // Qrio public showcase can be framed by Athena only; its private backend is never exposed.
+  // Qrio public showcase can be framed by Aneslia only; its private backend is never exposed.
   {source:"/immersive/qrio/:path*",headers:[
    {key:"X-Frame-Options",value:"SAMEORIGIN"},
    {key:"Content-Security-Policy",value:policy
@@ -107,7 +108,7 @@ const nextConfig:NextConfig={
     .replace("img-src 'self' data:","img-src 'self' data: blob:")
     .replace("connect-src 'self'","connect-src 'self' blob:")}
   ]},
-  // Independently compiled Digital Creators must be frameable only by Athena's own gallery.
+  // Independently compiled Digital Creators must be frameable only by Aneslia's own gallery.
   // The original site's self-hosted assets and font links require route-specific policy.
   {source:"/immersive/digital-creators/:path*",headers:[
    {key:"X-Frame-Options",value:"SAMEORIGIN"},

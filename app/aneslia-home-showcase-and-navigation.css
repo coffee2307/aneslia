@@ -1,4 +1,4 @@
-/* ATHENA: centered navigation, focused account header, interactive homepage demo gallery. */
+/* ANESLIA: centered navigation, focused account header, interactive homepage demo gallery. */
 @media (min-width:981px){
  .agency-nav-shell{display:grid;grid-template-columns:minmax(0,1fr) max-content minmax(0,1fr);align-items:center;column-gap:clamp(10px,1.5vw,24px)}
  .agency-nav-shell>.brand-lockup{grid-column:1;justify-self:start}
@@ -95,7 +95,7 @@
 
 /* ATHENA-DNA-01 / approved creative engineering direction.
  * Isolated visual components: no cascade patches against old .client-* services.
- * Mobile-first, screenshots from Athena's real template gallery.
+ * Mobile-first, screenshots from Aneslia's real template gallery.
  */
 .dna-home-hero,.dna-home-services,.dna-services-page{--dna-cream:#f6f5f1;--dna-ink:#191b1b;--dna-coral:#d95f42;--dna-muted:#566058;--dna-line:#dbdcd6;color:var(--dna-ink)}
 .dna-home-hero,.dna-services-hero{background:var(--dna-cream);overflow:clip}

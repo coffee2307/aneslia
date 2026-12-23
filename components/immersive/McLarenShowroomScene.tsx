@@ -137,7 +137,7 @@ export function McLarenShowroomScene({preset,enabled=true,scrollRootId,onRequest
    });
   }catch(error){
    (window as Window & {AthenaAnalytics?:{reportResourceError?(kind:string):void}}).AthenaAnalytics?.reportResourceError?.("model");
-   console.warn("Athena McLaren: WebGL unavailable",error);
+   console.warn("Aneslia McLaren: WebGL unavailable",error);
    setStatus("fallback");finishLoading();
    mobileQuery.removeEventListener("change",onBreakpointChange);
    return;
@@ -192,7 +192,7 @@ export function McLarenShowroomScene({preset,enabled=true,scrollRootId,onRequest
   manager.onError=url=>{
    assetErrors+=1;
    (window as Window & {AthenaAnalytics?:{reportResourceError?(kind:string):void}}).AthenaAnalytics?.reportResourceError?.("model");
-   console.warn("Athena McLaren asset failed:",url.startsWith("blob:")?"embedded texture":url);
+   console.warn("Aneslia McLaren asset failed:",url.startsWith("blob:")?"embedded texture":url);
   };
   const loader=new GLTFLoader(manager);
   const draco=new DRACOLoader(manager);
@@ -491,7 +491,7 @@ export function McLarenShowroomScene({preset,enabled=true,scrollRootId,onRequest
    canvas.dataset.modelDecodedMs=performance.now().toFixed(1);
    if(assetErrors>0){
     finishLoading();
-    console.warn("Athena McLaren: refusing an incomplete 3D render because embedded textures did not load.");
+    console.warn("Aneslia McLaren: refusing an incomplete 3D render because embedded textures did not load.");
     setStatus("fallback");
     return;
    }
@@ -516,7 +516,7 @@ export function McLarenShowroomScene({preset,enabled=true,scrollRootId,onRequest
    if(next>=87)setPhase("Đang xử lý hình học và texture");
   },error=>{
    if(disposed)return;
-   console.warn("Athena McLaren model unavailable:",error);
+   console.warn("Aneslia McLaren model unavailable:",error);
    finishLoading();setStatus("fallback");
   });
 

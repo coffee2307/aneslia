@@ -79,7 +79,7 @@ try{
  const demo=await browser.newPage({viewport:{width:390,height:844}});
  try{
   await demo.goto(site+"/template-demos/architecture-studio",{waitUntil:"load"});
-  assert.equal(await demo.locator(".athena-language-switch").count(),0,"The independent FORMA demo must not inherit Athena switch");
+  assert.equal(await demo.locator(".athena-language-switch").count(),0,"The independent FORMA demo must not inherit Aneslia switch");
   assert.equal(await demo.locator("#architecture-studio-top [class*='languageSwitch']").count(),0,"FORMA-specific switch was not removed");
   assert((await demo.locator("h1").first().innerText()).includes("Space"));
   console.log("PASS_INDEPENDENT_FORMA_UNCHANGED");

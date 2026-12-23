@@ -1,6 +1,6 @@
-# Athena Studio — Product context
+# Aneslia Studio — Product context
 
-Athena Studio is a Vietnamese-language creative technology studio. Its public website helps a potential customer understand whether to commission a new website, maintain an existing website, or automate a workflow with AI.
+Aneslia Studio is a Vietnamese-language creative technology studio. Its public website helps a potential customer understand whether to commission a new website, maintain an existing website, or automate a workflow with AI.
 
 ## Visitors and jobs to be done
 
@@ -11,10 +11,10 @@ Athena Studio is a Vietnamese-language creative technology studio. Its public we
 
 ## Primary success flows
 
-1. Understand Athena's services within the first viewport.
+1. Understand Aneslia's services within the first viewport.
 2. Find a specific service and see scope and limits, not invented client results.
 3. Inspect public portfolio screenshots without disclosing PHAM/ECONITH code or falsely calling founder work paid client work.
-4. Reach Athena by functional email, phone, Zalo, or WhatsApp; desktop without a mail app must have usable web alternatives.
+4. Reach Aneslia by functional email, phone, Zalo, or WhatsApp; desktop without a mail app must have usable web alternatives.
 5. Sign up / log in to a real account *only after* identity backend, email verification, database, and permissions are configured. Local test accounts must be clearly labeled and cannot access production client projects.
 
 ## Positioning and voice

@@ -43,9 +43,9 @@ async function run(){
  }
 }
 run().then(ok=>{
- if(!ok)process.stderr.write("Athena readiness check failed (details withheld)\n");
+ if(!ok)process.stderr.write("Aneslia readiness check failed (details withheld)\n");
  process.exitCode=ok?0:1;
 }).catch(()=>{
- process.stderr.write("Athena readiness check failed (details withheld)\n");
+ process.stderr.write("Aneslia readiness check failed (details withheld)\n");
  process.exitCode=1;
 });

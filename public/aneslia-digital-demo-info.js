@@ -1,4 +1,4 @@
-/* Athena overlay for Digital Creators' standalone static Vite demo.
+/* Aneslia overlay for Digital Creators' standalone static Vite demo.
  * Native site React components, menus, 3D and CSS remain untouched.
  */
 (function(){
@@ -11,7 +11,7 @@
   const inquiry="/contact?service=web-development&template=digital-creators";
   const lens=(out)=>'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="7"/><path d="m16 16 5 5"/><path d="M7.8 10.8h6"/>'+(out?'':'<path d="M10.8 7.8v6"/>')+'</svg>';
   host.innerHTML='<div id="athena-dc-float-panel" class="athena-demo-float-panel">'+
-   '<div class="athena-demo-float-header"><span>ATHENA STUDIO · BẢN XEM TRƯỚC</span>'+
+   '<div class="athena-demo-float-header"><span>ANESLIA STUDIO · BẢN XEM TRƯỚC</span>'+
    '<button type="button" class="athena-demo-float-toggle" aria-label="Thu nhỏ bảng thông tin mẫu" aria-expanded="true" aria-controls="athena-dc-float-panel" title="Thu nhỏ">'+lens(true)+'</button></div>'+
    '<p class="athena-demo-float-brand">DIGITAL CREATORS</p>'+
    '<h2>Digital Creators — Không gian sáng tạo số</h2>'+

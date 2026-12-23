@@ -1,4 +1,4 @@
-/* Athena information card for the standalone Qrio demonstration.
+/* Aneslia information card for the standalone Qrio demonstration.
    Lives outside Qrio's original interface and is not included in embedded previews. */
 (function(){
   if(window.self!==window.top || new URLSearchParams(location.search).get("embed")==="1")return;
@@ -9,7 +9,7 @@
   host.setAttribute("aria-label","Thông tin bản mẫu Qrio");
   const lens=(out)=>'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="7"/><path d="m16 16 5 5"/>'+(out?'':'<path d="M7.8 10.8h6M10.8 7.8v6"/>')+'</svg>';
   host.innerHTML='<div id="'+id+'" class="athena-demo-float-panel">'+
-   '<div class="athena-demo-float-header"><span>ATHENA STUDIO · BẢN XEM TRƯỚC</span>'+
+   '<div class="athena-demo-float-header"><span>ANESLIA STUDIO · BẢN XEM TRƯỚC</span>'+
    '<button type="button" class="athena-demo-float-toggle" aria-label="Thu nhỏ thông tin mẫu" aria-controls="'+id+'" aria-expanded="true">'+lens(true)+'</button></div>'+
    '<p class="athena-demo-float-brand">SẢN PHẨM CÔNG NGHỆ</p>'+
    '<h2>Qrio</h2><p class="athena-demo-float-category">Website công cụ tạo mã QR · Trải nghiệm dùng thử</p>'+

@@ -1,4 +1,4 @@
-/* Athena / independent demo worlds — each brand has its own page hierarchy and art direction. */
+/* Aneslia / independent demo worlds — each brand has its own page hierarchy and art direction. */
 .world-site{
  --w-bg:#f6f3ed;--w-ink:#22231f;--w-muted:#62645f;--w-paper:#fffdf9;--w-accent:#b26245;--w-border:rgba(35,35,31,.18);--w-serif:"Noto Serif","Be Vietnam Pro",Georgia,serif;
  --w-tint:color-mix(in srgb,var(--w-bg) 90%,var(--w-accent));color:var(--w-ink);background:var(--w-bg);font-family:"Be Vietnam Pro",Arial,sans-serif;min-height:100dvh;position:relative;isolation:isolate;

@@ -1,8 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync,statSync,existsSync} from "node:fs";
-const root="components/home/AthenaServiceShowcase.tsx";
-const css=readFileSync("app/athena-home-showcase-and-navigation.css","utf8");
+const root="components/home/AnesliaServiceShowcase.tsx";
+const css=readFileSync("app/aneslia-home-showcase-and-navigation.css","utf8");
 const component=readFileSync(root,"utf8");
 const projects=readFileSync("data/projects.ts","utf8");
 test("SORA service preview keeps the full image without mobile cropping",()=>{

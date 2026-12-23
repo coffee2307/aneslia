@@ -1,4 +1,4 @@
-# Athena Studio — Phase 1 QA / White Edition
+# Aneslia Studio — Phase 1 QA / White Edition
 Date: 2026-10-19
 Branch: `feat/athena-phase1-brand-motion-20261019`
 Base: Phase 0 commit `807f256`

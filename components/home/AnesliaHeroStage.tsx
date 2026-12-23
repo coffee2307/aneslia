@@ -1,16 +1,16 @@
 "use client";
 import {useState} from "react";
 import {LocalizedTemplateImage} from "@/components/templates/LocalizedTemplateImage";
-import {useAthenaLanguage} from "@/components/i18n/AthenaLanguageProvider";
+import {useAnesliaLanguage} from "@/components/i18n/AnesliaLanguageProvider";
 import Link from "next/link";
 
 const previews=[
  {slug:"creative-studio",name:"Creative Studio",tag:"01 / STUDIO"},
  {slug:"pet-store",name:"Pet Store",tag:"02 / PET STORE"}
 ] as const;
-export function AthenaHeroStage(){
+export function AnesliaHeroStage(){
  const [active,setActive]=useState(0);
- const {language}=useAthenaLanguage();
+ const {language}=useAnesliaLanguage();
  return <div className="dna-hero-art dna02-preview-stage" aria-label="Khám phá hai mẫu website thực tế">
   <div className="dna-hero-glow" aria-hidden="true"/>
   <div className="dna02-preview-stack">

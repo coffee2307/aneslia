@@ -27,7 +27,7 @@ test("FORMA and Poppy have independent multi-page grammars, not the legacy artif
  assert.match(atlasCSS,/prefers-reduced-motion/);
  assert.match(marketCSS,/prefers-reduced-motion/);
 });
-test("Athena template collection is editorial and responsive rather than cloned card rows",()=>{
+test("Aneslia template collection is editorial and responsive rather than cloned card rows",()=>{
  const gallery=read("components/templates/TemplateGallery.tsx");
  const css=read("app/template-editorial-gallery.css");
  assert.match(gallery,/data-presentation=\{index%5===0/);

@@ -3,7 +3,7 @@ import {useState} from "react";
 import Link from "next/link";
 import {getTemplate,templates} from "@/lib/templates";
 import {LocalizedTemplateImage} from "@/components/templates/LocalizedTemplateImage";
-import {useAthenaLanguage} from "@/components/i18n/AthenaLanguageProvider";
+import {useAnesliaLanguage} from "@/components/i18n/AnesliaLanguageProvider";
 const groups=[
  {id:"featured",label:"Nổi bật",slugs:["creative-studio","modern-corporate","commerce-standard","auto-showroom"]},
  {id:"business",label:"Doanh nghiệp",slugs:["modern-corporate","construction-firm","saas-product","architecture-studio"]},
@@ -12,7 +12,7 @@ const groups=[
  {id:"lifestyle",label:"Đời sống",slugs:["hospitality-booking","wellness-clinic","property-showcase","education-platform"]}
 ] as const;
 export function HomeTemplateShowcase(){
- const {language}=useAthenaLanguage();
+ const {language}=useAnesliaLanguage();
  const [category,setCategory]=useState<(typeof groups)[number]["id"]>("featured");
  const group=groups.find(item=>item.id===category)??groups[0];
  const items=group.slugs.map(slug=>getTemplate(slug)).filter((x):x is NonNullable<typeof x>=>Boolean(x));

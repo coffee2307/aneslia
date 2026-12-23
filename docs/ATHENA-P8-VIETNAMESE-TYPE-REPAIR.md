@@ -20,7 +20,7 @@ Date: 2026-10-31. Scope: three standalone template projects only; no production 
 ## Verified Windows/Chromium lab evidence
 
 - `npm run typecheck`: PASS.
-- Athena root `npm run build`: PASS on final P8 source.
+- Aneslia root `npm run build`: PASS on final P8 source.
 - Main `npm run test:unit`: **172 PASS / 1 SKIP / 0 FAIL** in the P8 regression batch.
 - Previous interaction/motion QA `node scripts/sovereign-three-rescue-qa.mjs`: **15/15 PASS**.
 - P8 browser QA: **90/90 PASS** (3 templates × 6 routes [home, work, services, about, work/1, contact] × 5 viewport widths [320,390,428,768,1440]). Includes first-fold image/text rect collision, localized navigation bands, one close × on mobile, reduced motion, expected page content and 200% CSS-zoom check on 390 px.
