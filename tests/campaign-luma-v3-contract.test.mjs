@@ -3,23 +3,21 @@ import assert from "node:assert/strict";
 import {readFileSync,existsSync} from "node:fs";
 const root=new URL("../",import.meta.url);
 const read=(p)=>readFileSync(new URL(p,root),"utf8");
-const campaign=read("templates/campaign-landing/src/components/Site.tsx");
-const campaignCss=read("templates/campaign-landing/src/components/campaign-sovereign.module.css");
+const campaign=read("templates/campaign-landing/src/components/hiven/HivenStory.tsx");
+const campaignCss=read("templates/campaign-landing/src/components/hiven.module.css");
 const luma=read("templates/saas-product/src/components/Site.tsx");
 const lumaCss=read("templates/saas-product/src/components/workspace-sovereign.module.css");
-test("MỞ has an original living poster and three real interactive chapters",()=>{
- assert.match(campaign,/THÀNH PHỐ/);
- assert.match(campaign,/LÀ SÂN/);
- assert.match(campaign,/KHẤU/);
- assert.match(campaign,/chapters\.map/);
- assert.match(campaign,/aria-pressed=\{active===i\}/);
- assert.match(campaign,/setActive\(i\)/);
- assert.match(campaign,/data-dna04-artifact="campaign-landing-posterStage"/);
- assert.match(campaign,/image:0/);
- assert.match(campaignCss,/\.posterStage\{/);
- assert.match(campaignCss,/\.heroArt\{/);
- assert.match(campaignCss,/\.chapterButton\[aria-pressed="true"\]/);
- assert.doesNotMatch(campaign,/onPointerMove|dna04Pointer|window\.addEventListener\("mousemove"/);
+test("HIVEN is an original pinned product story with four time-based scenes",()=>{
+ assert.match(campaign,/FROM THE HIVE,/);
+ assert.match(campaign,/STRAIGHT TO YOU\./);
+ assert.match(campaign,/Discover/);
+ assert.match(campaign,/data-hiven-root/);
+ assert.match(campaign,/hiven=api/);
+ assert.match(campaign,/requestAnimationFrame/);
+ assert.match(campaignCss,/\.hero\{/);
+ assert.match(campaignCss,/\.ingr\{/);
+ assert.match(campaignCss,/\.bene\{/);
+ assert.match(campaignCss,/\.scene\{/);
 });
 test("LUMA offers real task state, visible filter and live derived progress",()=>{
  assert.match(luma,/useState<Task\[\]>\(seed\)/);
@@ -35,26 +33,26 @@ test("LUMA offers real task state, visible filter and live derived progress",()=
  assert.match(lumaCss,/\.progressTrack\{/);
  assert.doesNotMatch(luma,/onPointerMove|dna04Pointer|localStorage\.setItem|fetch\(/);
 });
-test("both websites remain standalone, multi-page, accessible and non-deceptive",()=>{
- const slugs=["campaign-landing","saas-product"];
+test("both websites remain standalone, accessible and non-deceptive",()=>{
  assert.notEqual(campaign,luma);
  assert.notEqual(campaignCss,lumaCss);
- for(const [i,slug] of slugs.entries()){
-  const src=i===0?campaign:luma;
-  const css=i===0?campaignCss:lumaCss;
-  const data=JSON.parse(read("templates/"+slug+"/src/data/site.json"));
-  assert.ok(data.brand);
-  assert.match(src,/site\.brand/);
-  for(const section of ["home","work","detail","services","about","contact"])
-   assert.match(src,new RegExp('section==="'+section+'"'),slug+" missing "+section);
-  assert.match(src,/window\.location\.href="mailto:\?subject="/);
-  assert.doesNotMatch(src,/hello@example\.com|đã gửi thành công|thanh toán ngay|✳/);
-  assert.match(src,/inert=\{!menu\}/);
-  assert.match(src,/aria-expanded=\{menu\}/);
-  if(i===0)assert.match(src,/prefers-reduced-motion/);
-  assert.match(css,/@media\(max-width:650px\)|@media\(max-width:560px\)/);
-  assert.match(css,/@media\(prefers-reduced-motion:reduce\)/);
-  assert.doesNotMatch(css,/--dna04-(?:tilt|shift|point)|transition:\s*all/i);
-  assert.ok(existsSync(new URL("templates/"+slug+"/package-lock.json",root)));
- }
+ const campaignData=JSON.parse(read("templates/campaign-landing/src/data/site.json"));
+ const lumaData=JSON.parse(read("templates/saas-product/src/data/site.json"));
+ assert.ok(campaignData.brand); assert.ok(lumaData.brand);
+ assert.equal(campaignData.brand,"HIVEN");
+ assert.match(campaign,/inert|aria-hidden="true"/);
+ assert.match(campaign,/prefers-reduced/);
+ assert.match(campaignCss,/@media\(prefers-reduced-motion:reduce\)/);
+ assert.doesNotMatch(campaign,/hello@example\.com|đã gửi thành công|thanh toán ngay|✳/);
+ assert.doesNotMatch(campaignCss,/transition:\s*all/i);
+ assert.match(luma,/site\.brand/);
+ for(const section of ["home","work","detail","services","about","contact"])
+  assert.match(luma,new RegExp('section==="'+section+'"'),"luma missing "+section);
+ assert.match(luma,/window\.location\.href="mailto:\?subject="/);
+ assert.doesNotMatch(luma,/hello@example\.com|đã gửi thành công|thanh toán ngay|✳/);
+ assert.match(luma,/inert=\{!menu\}/);
+ assert.match(luma,/aria-expanded=\{menu\}/);
+ assert.match(lumaCss,/@media\(prefers-reduced-motion:reduce\)/);
+ assert.doesNotMatch(lumaCss,/--dna04-(?:tilt|shift|point)|transition:\s*all/i);
+ for(const slug of ["campaign-landing","saas-product"])assert.ok(existsSync(new URL("templates/"+slug+"/package-lock.json",root)));
 });

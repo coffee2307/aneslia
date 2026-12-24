@@ -1,14 +1,14 @@
 {
   "slug": "campaign-landing",
-  "name": "Landing page chiến dịch",
-  "layout": "statement",
+  "name": "Hiven — Raw Honey",
+  "layout": "product-story",
   "originalDemo": "/template-demos/campaign-landing",
   "status": "sovereign-interactive-demo",
-  "fidelity": "Independent cinematic campaign concept. Photographs are illustrative Pexels demo assets; verify downstream rights before production.",
+  "fidelity": "HIVEN raw honey four-scene pinned-product story recreated from the owner brief. Images and video are loaded from the exact owner-supplied remote URLs (not re-hosted); verify downstream rights before production use.",
   "license": {
-    "name": "startbootstrap-landing-page",
-    "url": "https://github.com/StartBootstrap/startbootstrap-landing-page",
-    "license": "MIT"
+    "name": "Owner brief (HIVEN recreation)",
+    "url": "https://images.higgs.ai",
+    "license": "Owner project"
   },
-  "version": "4.0.0"
+  "version": "5.0.0"
 }

@@ -27,7 +27,7 @@ test("Distinct standalone templates use different hero structures and interactio
  const archStyle=read("templates/architecture-studio/src/components/architecture-experience.module.css");
  const hospitality=read("templates/hospitality-booking/src/components/Site.tsx");
  const hosStyle=read("templates/hospitality-booking/src/components/hospitality-sovereign.module.css");
- const campaign=read("templates/campaign-landing/src/components/Site.tsx");
+ const campaign=read("templates/campaign-landing/src/components/hiven/HivenStory.tsx");
  assert.match(pet,/className=\{style\.poppyChips\}/);
  assert.match(pet,/aria-pressed=\{selected===i\}/);
  assert.match(petStyle,/grid-template-areas:"eyebrow" "picture" "copy" "ticker"/);
@@ -38,7 +38,7 @@ test("Distinct standalone templates use different hero structures and interactio
  assert.match(hospitality,/className=\{s\.photoControls\}/);
  assert.match(hosStyle,/BẾP & CHUYỆN V3 \/ restaurant storytelling/);
  assert.match(hosStyle,/grid-row:2;z-index:4/);
- assert.match(campaign,/className=\{s\.posterChapterButtons\}/);
+ assert.match(campaign,/data-hiven-root/);
  for(const [name,src] of [["pet",petStyle],["architecture",archStyle],["hospitality",hosStyle]])assert.match(src,/@media\(prefers-reduced-motion:reduce\)/,name+" must respect reduced motion");
 });
 test("Template style metadata identifies different archetypes, not an interchangeable shell",()=>{

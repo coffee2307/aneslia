@@ -1,9 +1,12 @@
-# MỞ Festival — Cinematic Culture V4 (Aneslia Demo)
+# HIVEN — Raw Honey (Aneslia demo)
 
-Independent campaign landing page with a photo-led interactive poster hero, a 3-chapter selector, a full-size native dialog poster viewer, Escape-key support, accessible navigation and mobile-first layouts. The original autonomous routes `/`, `/work`, `/work/1..3`, `/services`, `/about` and `/contact` remain available.
+A single-page, full-screen product story for the fictional raw-honey brand HIVEN. One honey jar stays on screen while four scenes change around it: a misty lake hero, an ingredients ring, a hand presenting the jar beside three benefits, and a dark kitchen with the jar on a wooden pedestal.
 
-This is a **fictional** festival concept. The Pexels photographs are illustrative and do **not** document any actual MỞ event, lineup, venue or tickets. No payment is accepted, and the contact form opens an email draft without an intended recipient or backend data capture.
+- The page never scrolls natively. Each wheel flick, swipe, arrow key or nav link plays one time-based transition; input is locked for 1000 ms after a step.
+- Desktop/landscape and portrait layouts are separate, with two scaling units (`s` cover for plates, `c` contain for UI).
+- Assets load from the exact owner URLs (see `public/ASSET-SOURCES.md`), never re-hosted.
+- `prefers-reduced-motion` changes scenes instantly and never plays the video.
+- Test hook: `window.hiven = {go(n, instant), state}`.
+- Route and template ID are unchanged: `/template-demos/campaign-landing`, slug `campaign-landing`.
 
-Optimizations: three local hero photographs are existing JPGs, no WebGL runtime; image transitions are CSS opacity-based, the initial hero image uses eager loading / fetch priority, and reduced-motion preferences are respected. Template CSS and components are independent of other Aneslia demos.
-
-Standalone: `npm ci && npm run build && npm run start`. Integrated: `/template-demos/campaign-landing`. Rights notes: `public/ASSET-SOURCES.md` and `template.manifest.json`.
+Standalone: `npm ci && npm run build && npm run start`. Integrated: `/template-demos/campaign-landing` (the single page is rendered for every section route).

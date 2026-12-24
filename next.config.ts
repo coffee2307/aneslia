@@ -99,6 +99,19 @@ const nextConfig:NextConfig={
     .replace("script-src 'self' 'unsafe-inline'","script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'")
     + "; worker-src 'self' blob:"}
   ]},
+  // HIVEN campaign landing loads its owner-supplied remote media and Google Fonts (exact URLs, not re-hosted).
+  {source:"/template-demos/campaign-landing/:path*",headers:[
+   {key:"X-Frame-Options",value:"SAMEORIGIN"},
+   {key:"Content-Security-Policy",value:policy
+    .replace("frame-ancestors 'none'","frame-ancestors 'self'")
+    .replace("img-src 'self' data:","img-src 'self' data: blob: https://images.higgs.ai https://d8j0ntlcm91z4.cloudfront.net")
+    .replace("font-src 'self' data:","font-src 'self' data: https://fonts.gstatic.com")
+    .replace("style-src 'self' 'unsafe-inline'","style-src 'self' 'unsafe-inline' https://fonts.googleapis.com")
+    .replace("connect-src 'self'","connect-src 'self' blob:")
+    .replace("script-src 'self' 'unsafe-inline'","script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'")
+    .replace("frame-src 'self' https://challenges.cloudflare.com","frame-src 'self' https://challenges.cloudflare.com; media-src https://d8j0ntlcm91z4.cloudfront.net")
+    + "; worker-src 'self' blob:"}
+  ]},
   // Qrio public showcase can be framed by Aneslia only; its private backend is never exposed.
   {source:"/immersive/qrio/:path*",headers:[
    {key:"X-Frame-Options",value:"SAMEORIGIN"},

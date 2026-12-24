@@ -4,7 +4,7 @@ import localeData from "@/data/template-locales.json";
 import {readMigratedStorage} from "@/lib/storage-compat";
 
 type Locale="vi"|"en";
-const excluded=new Set(["wellness-clinic","property-showcase","education-platform","pet-store","construction-firm"]);
+const excluded=new Set(["wellness-clinic","property-showcase","education-platform","pet-store","construction-firm","campaign-landing"]);
 const dictionary=localeData as {vi:Record<string,string>;en:Record<string,string>};
 const storageKey="aneslia-studio-language";
 const legacyStorageKey="athena-studio-language";
