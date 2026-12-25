@@ -428,11 +428,14 @@ export function HivenStory({brand,basePath="",assetBase,className,marker}:HivenS
    </div>
   </div>
   <nav ref={navRef} className={css.nav} aria-label="SONIQ">
-   <a href={homeHref} onClick={e=>{e.preventDefault();go(0);}}>Home</a>
-   <a href={homeHref+"?view=products"} onClick={e=>{e.preventDefault();go(1);}}>Products</a>
-   <a href={homeHref+"?view=features"} onClick={e=>{e.preventDefault();go(2);}}>Features</a>
-   <a href={aboutHref}>About</a>
-   <a href={contactHref}>Contact</a>
+   <span className={css.brand}>SONIQ<i/></span>
+   <div className={css.navLinks}>
+    <a href={homeHref} onClick={e=>{e.preventDefault();go(0);}}>Home</a>
+    <a href={homeHref+"?view=products"} onClick={e=>{e.preventDefault();go(1);}}>Products</a>
+    <a href={homeHref+"?view=features"} onClick={e=>{e.preventDefault();go(2);}}>Features</a>
+    <a href={aboutHref}>About</a>
+    <a href={contactHref}>Contact</a>
+   </div>
   </nav>
  </div>;
 }

@@ -77,11 +77,13 @@ export function computeLayout(vw:number,vh:number,navBottom:number,labelBottom:n
   cta={top:Math.max(84,0.13*vh),tagline:Math.min(Math.max(16,0.052*vw),34),button:14,gap:20};
  }
  const deviceH=K0.w*DEVICE_R, deviceTop=K0.y-deviceH;
- const target=portrait?0.9*vw:Math.min(960*s,0.9*vw);
+ const target=portrait?0.92*vw:Math.min(880*s,0.84*vw);
  const w100=measureWord(100)||100;
  const fontSize=100*target/w100;
- let wTop=deviceTop+0.25*deviceH-0.554*fontSize;
- const capTop=wTop+0.2*fontSize;
- if(capTop<navBottom+12)wTop+=(navBottom+12)-capTop;
- return {portrait,vw,vh,c,s,ul,ut,frame,K0,K1,K2,K4,chips,chip,rows,cta,wordmark:{fontSize,top:wTop,targetWidth:target},nav:{font:Math.max(12,17*c)},K0top:deviceTop};
+ // Wordmark sits on the water below the floating headphones, not behind the headband.
+ const gap=portrait?Math.max(12,22*c):Math.max(20,34*c);
+ let wTop=K0.y+gap;
+ const maxTop=vh-fontSize-70*c;
+ if(wTop>maxTop)wTop=Math.max(K0.y-deviceH*0.06,maxTop);
+ return {portrait,vw,vh,c,s,ul,ut,frame,K0,K1,K2,K4,chips,chip,rows,cta,wordmark:{fontSize,top:wTop,targetWidth:target},nav:{font:Math.max(13,17*c)},K0top:deviceTop};
 }
