@@ -2,15 +2,15 @@ import {test,expect} from "@playwright/test";
 
 test("A customer can identify a need and explore three authentic services without a text wall",async({page})=>{
  await page.goto("/");
- await expect(page.getByRole("heading",{level:1})).toContainText("Ý tưởng của bạn");
+ await expect(page.getByRole("heading",{level:1})).toContainText("Website chuyên nghiệp");
  const cards=page.locator(".dna-services-grid-home .dna-service-card");
  await expect(cards).toHaveCount(3);
  await expect(cards.nth(0)).toContainText("Thiết kế website");
  await expect(cards.nth(1)).toContainText("Chăm sóc website");
  await expect(cards.nth(2)).toContainText("Tích hợp AI");
- await expect(page.locator(".dna-home-hero a[href='/start']")).toBeVisible();
+ await expect(page.locator(".dna-home-hero a[href='/pricing/starter']")).toBeVisible();
  await expect(page.locator(".dna-product-lab")).toContainText("chưa mở bán");
- await expect(page.locator("#website-mau")).toContainText("Một phong cách riêng");
+ await expect(page.locator("#website-mau")).toContainText("Website mẫu");
  await expect(page.locator("#website-mau .home-demo-card")).toHaveCount(4);
  await cards.nth(1).locator(".dna-service-cta").click();
  await expect(page).toHaveURL(/\/services\/website-care$/);
@@ -18,7 +18,7 @@ test("A customer can identify a need and explore three authentic services withou
 
 test("A visitor gets a usable brief and a direct email path while the inquiry form is offline",async({page})=>{
  await page.goto("/contact");
- await expect(page).toHaveTitle(/Aneslia/i);
+ await expect(page).toHaveTitle(/Athena/i);
  const steps=page.locator(".contact-help-steps>div");
  await expect(steps).toHaveCount(3);
  await expect(steps.nth(0)).toContainText("Hiện trạng");
@@ -36,7 +36,7 @@ test("Vietnamese display typography uses a single locally bundled family without
  await page.evaluate(()=>document.fonts.ready);
  const metrics=await page.evaluate(async()=>{
   await document.fonts.load('italic 400 36px "Be Vietnam Pro"','Đặng Nguyễn ễ ệ ứ ự');
-  const footer=document.querySelector(".agency-footer-cta h2 span");
+  const footer=document.querySelector(".agency-footer-cta h2");
   const italics=document.querySelector(".page-hero h1 em");
   const h1=document.querySelector(".dna-home-hero-copy h1");
   const footerStyle=footer?getComputedStyle(footer):null;
@@ -65,7 +65,7 @@ test("Vietnamese display typography uses a single locally bundled family without
 
 test("Solutions and service detail show concrete deliverables, not unverified outcomes",async({page})=>{
  await page.goto("/services");
- await expect(page.getByRole("heading",{level:1})).toContainText("Chọn điều bạn");
+ await expect(page.getByRole("heading",{level:1})).toContainText("Dịch vụ Athena");
  await expect(page.locator(".dna-services-grid-catalog .dna-service-card")).toHaveCount(3);
  await expect(page.locator(".dna-services-grid-catalog")).toContainText("Thiết kế website");
  await expect(page.locator(".dna-lab-notice")).toContainText("chưa mở bán");

@@ -4,13 +4,15 @@ for(const width of [320,390,428,768,1440]){
  test.describe("ATHENA-DNA-02 interaction and layout "+width,()=>{
   test.use({viewport:{width,height:width>=768?900:844},reducedMotion:"reduce"});
   test.setTimeout(120000);
-  test("hero previews switch and expose correct functional demo",async({page})=>{
+  test("hero previews switch the foreground window and preserve the demo link",async({page})=>{
    await page.goto("/");
-   const previews=page.locator(".dna02-preview-window");
+   const previews=page.locator(".hero-preview-window");
    await expect(previews).toHaveCount(2);
    await previews.nth(1).click();
-   await expect(previews.nth(1)).toHaveAttribute("aria-pressed","true");
-   await expect(page.locator(".dna02-preview-stage .dna-hero-art-bottom a")).toHaveAttribute("href","/template-demos/fashion-archive");
+   await expect(previews.nth(0)).toHaveAttribute("aria-pressed","true");
+   await expect(page.locator(".hero-windows-caption a")).toHaveAttribute("href",/\/template-demos\/pet-store/);
+   await expect(previews.nth(0)).toHaveClass(/is-primary/);
+   await expect(previews.nth(0)).toContainText("Pet Store");
    expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(2);
   });
   test("projects can be selected and navigated",async({page})=>{
@@ -24,11 +26,11 @@ for(const width of [320,390,428,768,1440]){
   });
   test("process stages are selected and readable on mobile",async({page})=>{
    await page.goto("/process");
-   const steps=page.locator(".dna02-journey-stop");
+   const steps=page.locator(".athena-process-step");
    await expect(steps).toHaveCount(6);
-   await steps.nth(4).click();
-   await expect(page.locator(".dna02-journey-scene h3")).toContainText("Kiểm thử");
-   await expect(page.locator(".dna02-journey-deliverable")).toContainText("nghiệm thu");
+   await steps.nth(4).locator("summary").click();
+   await expect(steps.nth(4).locator("h2")).toContainText("Kiểm thử");
+   await expect(steps.nth(4).locator(".athena-step-output")).toContainText("nghiệm thu");
    expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(2);
   });
   test("about principles switch without hiding the next action",async({page})=>{
@@ -44,9 +46,9 @@ for(const width of [320,390,428,768,1440]){
    await page.goto("/products");
    await expect(page.locator(".dna02-pulse-disclosure")).toContainText("không đo");
    await page.getByRole("button",{name:"Phản hồi tốt"}).click();
-   await expect(page.locator(".dna02-pulse .aneslia-product-mini-grid strong").first()).toHaveText("200");
+   await expect(page.locator(".dna02-pulse .athena-product-mini-grid strong").first()).toHaveText("200");
    await page.getByRole("button",{name:"Cần xác minh"}).click();
-   await expect(page.locator(".dna02-pulse .aneslia-product-mini-grid strong").first()).toHaveText("503");
+   await expect(page.locator(".dna02-pulse .athena-product-mini-grid strong").first()).toHaveText("503");
    await expect(page.locator(".dna02-pulse")).toContainText("GIẢ LẬP");
    expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(2);
   });

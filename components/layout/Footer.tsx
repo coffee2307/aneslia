@@ -9,7 +9,7 @@ import {ConsultationCTA} from "@/components/layout/ConsultationCTA";
 import {SessionNavigation} from "@/components/auth/SessionNavigation";
 
 export function Footer(){
- return <footer className="aneslia-footer agency-footer">
+ return <footer className="athena-footer agency-footer">
   <div className="container">
    <div className="agency-footer-cta">
     <div><p className="eyebrow"><span className="eyebrow-dot"/> TRAO ĐỔI NHU CẦU WEBSITE HOẶC TỰ ĐỘNG HÓA</p>
@@ -21,7 +21,7 @@ export function Footer(){
     <div className="agency-footer-brand">
      <Link href="/" className="agency-footer-brand-lockup">
       <Image src="/branding/logo-symbol-black.svg" width={52} height={52} alt=""/>
-      <span>ANESLIA <small>STUDIO</small></span>
+      <span><img src="/branding/logo-wordmark-black.svg" alt="Aneslia" style={{width:108,height:18,objectFit:"contain"}}/> <small>STUDIO</small></span>
      </Link>
      <p>Thiết kế website, chăm sóc vận hành và thử nghiệm ứng dụng AI cho quy trình doanh nghiệp. Một đầu mối để trao đổi từ khảo sát đến bàn giao.</p>
      <div className="agency-footer-contact">
@@ -31,15 +31,15 @@ export function Footer(){
       {contactChannels.whatsapp&&<a href={contactChannels.whatsapp} target="_blank" rel="noopener noreferrer"><Icon name="message" size={18}/>WhatsApp</a>}
      </div>
     </div>
-    <div className="agency-footer-column"><h2>KHÁM PHÁ</h2>
+    <div className="agency-footer-column"><h3>KHÁM PHÁ</h3>
      {navigation.map(item=><Link key={item.href} href={item.href}>{item.label}</Link>)}
      <Link href="/contact">Liên hệ</Link>
     </div>
-    <div className="agency-footer-column"><h2>GIẢI PHÁP</h2>
+    <div className="agency-footer-column"><h3>GIẢI PHÁP</h3>
      {offerings.filter(s=>s.slug!=="micro-saas").map(s=><Link key={s.slug} href={"/services/"+s.slug}>{s.shortTitle}</Link>)}
-     <Link href="/products">Product Lab · Đang nghiên cứu</Link>
+     <Link href="/products">Phòng nghiên cứu sản phẩm</Link>
     </div>
-    <div className="agency-footer-column"><h2>HỖ TRỢ</h2>
+    <div className="agency-footer-column"><h3>HỖ TRỢ</h3>
      <Link href="/process">Quy trình hợp tác</Link>
      <Link href="/pricing">Cách lập báo giá</Link>
      <SessionNavigation mobile/>

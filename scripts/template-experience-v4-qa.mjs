@@ -1,8 +1,7 @@
-import {normalizeAnesliaEnv as __anEnvCompat} from "../lib/env-compat.mjs";__anEnvCompat();
 import fs from "node:fs/promises";
 import {chromium} from "@playwright/test";
 import assert from "node:assert/strict";
-const root=process.env.ANESLIA_TEST_ORIGIN||"http://127.0.0.1:3182";
+const root=process.env.ATHENA_TEST_ORIGIN||"http://127.0.0.1:3182";
 const data=JSON.parse(await fs.readFile("data/templates.json","utf8"));
 const browser=await chromium.launch({headless:true,executablePath:process.platform==="win32"?"C:/Program Files/Google/Chrome/Application/chrome.exe":undefined});
 await fs.mkdir(".qa/experience-v4",{recursive:true});

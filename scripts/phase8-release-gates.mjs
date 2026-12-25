@@ -1,4 +1,3 @@
-import {normalizeAnesliaEnv as __anEnvCompat} from "../lib/env-compat.mjs";__anEnvCompat();
 /**
  * Phase 8A: purely local release integrity check.
  * No provider access, Git mutations, DNS, payment, production or migrations.
@@ -24,16 +23,16 @@ export const MILESTONES=Object.freeze([
  ["PHASE8_PROPOSAL","f37c6b8"]
 ]);
 export const REQUIRED_DISABLED=Object.freeze([
- "NEXT_PUBLIC_ANESLIA_AUTH_ENABLED",
- "NEXT_PUBLIC_ANESLIA_GOOGLE_ENABLED",
- "ANESLIA_OPERATIONS_ENABLED",
- "ANESLIA_SITEPULSE_ENABLED",
- "ANESLIA_INDEPENDENT_AUTH_ENABLED",
- "ANESLIA_IDENTITY_LOCAL_ONLY",
- "ANESLIA_GMAIL_SENDER_ENABLED",
- "ANESLIA_VPS_IDENTITY_ENABLED",
- "ANESLIA_VPS_RELEASE_APPROVED",
- "ANESLIA_SMTP_ENABLED"
+ "NEXT_PUBLIC_ATHENA_AUTH_ENABLED",
+ "NEXT_PUBLIC_ATHENA_GOOGLE_ENABLED",
+ "ATHENA_OPERATIONS_ENABLED",
+ "ATHENA_SITEPULSE_ENABLED",
+ "ATHENA_INDEPENDENT_AUTH_ENABLED",
+ "ATHENA_IDENTITY_LOCAL_ONLY",
+ "ATHENA_GMAIL_SENDER_ENABLED",
+ "ATHENA_VPS_IDENTITY_ENABLED",
+ "ATHENA_VPS_RELEASE_APPROVED",
+ "ATHENA_SMTP_ENABLED"
 ]);
 export const REQUIRED_UNSET=Object.freeze([
  "NEXT_PUBLIC_SUPABASE_URL",
@@ -48,20 +47,20 @@ export const REQUIRED_UNSET=Object.freeze([
  "TURNSTILE_SECRET_KEY",
  "NEXT_PUBLIC_TURNSTILE_SITE_KEY",
  "BETTER_AUTH_SECRET",
- "ANESLIA_IDENTITY_DB_PATH",
- "ANESLIA_GOOGLE_OAUTH_CLIENT_ID",
- "ANESLIA_GOOGLE_OAUTH_CLIENT_SECRET",
- "ANESLIA_GITHUB_OAUTH_CLIENT_ID",
- "ANESLIA_GITHUB_OAUTH_CLIENT_SECRET",
- "ANESLIA_GMAIL_CLIENT_ID",
- "ANESLIA_GMAIL_CLIENT_SECRET",
- "ANESLIA_GMAIL_REFRESH_TOKEN",
- "ANESLIA_GMAIL_SENDER",
- "ANESLIA_VPS_AUTH_ORIGIN",
- "ANESLIA_SMTP_HOST",
- "ANESLIA_SMTP_PORT",
- "ANESLIA_SMTP_SENDER",
- "ANESLIA_SMTP_USERNAME"
+ "ATHENA_IDENTITY_DB_PATH",
+ "ATHENA_GOOGLE_OAUTH_CLIENT_ID",
+ "ATHENA_GOOGLE_OAUTH_CLIENT_SECRET",
+ "ATHENA_GITHUB_OAUTH_CLIENT_ID",
+ "ATHENA_GITHUB_OAUTH_CLIENT_SECRET",
+ "ATHENA_GMAIL_CLIENT_ID",
+ "ATHENA_GMAIL_CLIENT_SECRET",
+ "ATHENA_GMAIL_REFRESH_TOKEN",
+ "ATHENA_GMAIL_SENDER",
+ "ATHENA_VPS_AUTH_ORIGIN",
+ "ATHENA_SMTP_HOST",
+ "ATHENA_SMTP_PORT",
+ "ATHENA_SMTP_SENDER",
+ "ATHENA_SMTP_USERNAME"
 ]);
 export function assertSafeExampleEnv(raw){
  const vars=new Map();
@@ -78,15 +77,13 @@ export function assertSafeExampleEnv(raw){
  for(const name of REQUIRED_UNSET)
   if(vars.get(name)!=="")throw Error("Release gate requires "+name+" blank");
  // Two reviewed loopback-only profiles: the original 3000 compatibility
- // fixture and the actual Aneslia local development origin at 3182.
+ // fixture and the actual Athena local development origin at 3182.
  if(!["http://localhost:3000","http://127.0.0.1:3182"].includes(vars.get("NEXT_PUBLIC_SITE_URL")))
   throw Error("Example site must remain local until hosting owner review");
  const unknownPublic=[...vars.keys()].filter(k=>k.startsWith("NEXT_PUBLIC_")&&
-  !["NEXT_PUBLIC_SITE_URL","NEXT_PUBLIC_ANESLIA_AUTH_ENABLED",
-   "NEXT_PUBLIC_ANESLIA_GOOGLE_ENABLED","NEXT_PUBLIC_SUPABASE_URL",
-   "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY","NEXT_PUBLIC_TURNSTILE_SITE_KEY",
-   // Reviewed public browser identifiers for Studio preview analytics (origin + publishable site key, blank by default).
-   "NEXT_PUBLIC_CLOUD_ORIGIN","NEXT_PUBLIC_CLOUD_STUDIO_PREVIEW_SITE_KEY"].includes(k));
+  !["NEXT_PUBLIC_SITE_URL","NEXT_PUBLIC_ATHENA_AUTH_ENABLED",
+   "NEXT_PUBLIC_ATHENA_GOOGLE_ENABLED","NEXT_PUBLIC_SUPABASE_URL",
+   "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY","NEXT_PUBLIC_TURNSTILE_SITE_KEY"].includes(k));
  if(unknownPublic.length)throw Error("New public variable needs explicit security review: "+unknownPublic.join(","));
  return {flagsDisabled:REQUIRED_DISABLED.length,providerValuesBlank:REQUIRED_UNSET.length,checkedVariables:vars.size};
 }
@@ -128,9 +125,9 @@ export function createReleaseEvidence({head,base,ancestry,env,trackedCount}){
 }
 export function assertSafeCloudWorkerConfig(raw){
  if(!/^workers_dev\s*=\s*false\s*$/m.test(raw))throw Error("Cloud identity worker must default to private");
- if(!/^ANESLIA_CLOUD_IDENTITY_ENABLED\s*=\s*"false"\s*$/m.test(raw))
+ if(!/^ATHENA_CLOUD_IDENTITY_ENABLED\s*=\s*"false"\s*$/m.test(raw))
   throw Error("Cloud identity worker must be OFF in tracked configuration");
- if(!/^ANESLIA_AUTH_ORIGIN\s*=\s*""\s*$/m.test(raw))
+ if(!/^ATHENA_AUTH_ORIGIN\s*=\s*""\s*$/m.test(raw))
   throw Error("Cloud identity public origin requires independent review");
  if(!/^database_id\s*=\s*"00000000-0000-0000-0000-000000000000"\s*$/m.test(raw))
   throw Error("Cloud D1 must have placeholder binding until explicit approval");
@@ -139,15 +136,15 @@ export function assertSafeCloudWorkerConfig(raw){
  return true;
 }
 export function assertSafeVpsDeploymentTemplate(compose,configExample,dockerignore){
- const required=["ANESLIA_VPS_IDENTITY_ENABLED=false","ANESLIA_VPS_RELEASE_APPROVED=false"];
+ const required=["ATHENA_VPS_IDENTITY_ENABLED=false","ATHENA_VPS_RELEASE_APPROVED=false"];
  for(const line of required)
   if(!configExample.split(/\r?\n/).includes(line))
    throw Error("VPS identity template is enabled by default: "+line);
- for(const flag of ["ANESLIA_VPS_IDENTITY_ENABLED","ANESLIA_VPS_RELEASE_APPROVED"])
+ for(const flag of ["ATHENA_VPS_IDENTITY_ENABLED","ATHENA_VPS_RELEASE_APPROVED"])
   if(!compose.includes("$"+"{"+flag+":-false}"))
    throw Error("VPS deployment must default "+flag+" to false");
  if(!compose.includes("internal: true")||!compose.includes("read_only: true")||
-  !compose.includes("no-new-privileges:true")||!compose.includes("ANESLIA_VPS_PG_PASSWORD_FILE"))
+  !compose.includes("no-new-privileges:true")||!compose.includes("ATHENA_VPS_PG_PASSWORD_FILE"))
   throw Error("VPS isolation requirement missing");
  if(/(?:5432|3000)\s*:\s*(?:5432|3000)/.test(compose))
   throw Error("VPS must never publish DB or internal Next port");

@@ -4,7 +4,7 @@ import {readFile} from "node:fs/promises";
 import {expectedOAuthCallback,matchesIdentityOrigin,oauthErrorAdvice} from "../lib/identity/oauth-diagnostics.ts";
 import {standaloneIdentityConfig} from "../lib/identity/gate.ts";
 const origin="http://127.0.0.1:3182";
-test("Better Auth GitHub callback uses actual Aneslia basePath, not /api/auth",()=>{
+test("Better Auth GitHub callback uses actual Athena basePath, not /api/auth",()=>{
  assert.equal(expectedOAuthCallback(origin,"github"),origin+"/api/identity/callback/github");
  assert.equal(expectedOAuthCallback(origin,"google"),origin+"/api/identity/callback/google");
  assert.throws(()=>expectedOAuthCallback(origin+"/path","github"));
@@ -24,11 +24,11 @@ test("OAuth failures are actionable while tokens and credentials stay out of UI"
 });
 test("Local identity accepts a GitHub-only configuration without requiring password login",()=>{
  const settings=standaloneIdentityConfig({
-  NODE_ENV:"development",ANESLIA_INDEPENDENT_AUTH_ENABLED:"true",ANESLIA_IDENTITY_LOCAL_ONLY:"true",
+  NODE_ENV:"development",ATHENA_INDEPENDENT_AUTH_ENABLED:"true",ATHENA_IDENTITY_LOCAL_ONLY:"true",
   NEXT_PUBLIC_SITE_URL:origin,BETTER_AUTH_SECRET:"a".repeat(48),
-  ANESLIA_IDENTITY_DB_PATH:".qa/oauth-contract.sqlite",
-  ANESLIA_GITHUB_OAUTH_CLIENT_ID:"dummy-github-client",
-  ANESLIA_GITHUB_OAUTH_CLIENT_SECRET:"dummy-github-secret"
+  ATHENA_IDENTITY_DB_PATH:".qa/oauth-contract.sqlite",
+  ATHENA_GITHUB_OAUTH_CLIENT_ID:"dummy-github-client",
+  ATHENA_GITHUB_OAUTH_CLIENT_SECRET:"dummy-github-secret"
  });
  assert.ok(settings?.github);
  assert.equal(settings.localPassword,undefined);

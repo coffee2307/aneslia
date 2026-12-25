@@ -22,11 +22,11 @@ export function TurnstileField({siteKey,onToken}:{siteKey:string;onToken:(token:
     "error-callback":()=>{if(active){setError(true);onToken("");}}
    });
   };
-  const existing=document.querySelector<HTMLScriptElement>('script[data-aneslia-turnstile]');
+  const existing=document.querySelector<HTMLScriptElement>('script[data-athena-turnstile]');
   const script=existing??document.createElement("script");
   if(!existing){
    script.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
-   script.async=true;script.defer=true;script.dataset.anesliaTurnstile="true";
+   script.async=true;script.defer=true;script.dataset.athenaTurnstile="true";
    document.head.append(script);
   }
   script.addEventListener("load",render);

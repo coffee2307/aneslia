@@ -39,3 +39,22 @@ test("canonical narrative camera is reversible at arbitrary scroll positions",()
   approx(orbit.shortestOrbitDelta(a,orbit.narrativeOrbit(p)),0);
  }
 });
+
+test("Cinematic sweep has one direction, bounded speed, and continuous chapter tangents",()=>{
+ let previous=orbit.narrativeOrbit(0),travel=0;
+ for(let i=1;i<=4000;i++){
+  const next=orbit.narrativeOrbit(i/4000),delta=orbit.shortestOrbitDelta(previous,next);
+  assert.ok(delta>=-1e-9,"reverse at "+i);assert.ok(delta<.01,"camera jump at "+i);
+  travel+=delta;previous=next;
+ }
+ approx(travel,orbit.CHAPTER_YAWS[4]-orbit.CHAPTER_YAWS[0],1e-6);
+ for(const p of [.25,.5,.75]){
+  const h=.00001,a=orbit.narrativeOrbit(p-h),b=orbit.narrativeOrbit(p),c=orbit.narrativeOrbit(p+h);
+  const incoming=orbit.shortestOrbitDelta(a,b)/h,outgoing=orbit.shortestOrbitDelta(b,c)/h;
+  assert.ok(incoming>0&&outgoing>0);assert.ok(Math.abs(incoming-outgoing)<.01);
+ }
+});
+test("Manual-to-scroll handoff fades to the live orbit in 680 ms",()=>{
+ assert.equal(orbit.cinematicHandoff(0),0);assert.equal(orbit.cinematicHandoff(680),1);
+ assert.equal(orbit.cinematicHandoff(340),.5);assert.equal(orbit.cinematicHandoff(1000),1);
+});

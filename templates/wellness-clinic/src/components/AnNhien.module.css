@@ -17,3 +17,10 @@
  @keyframes an-nhien-hero-light{from{opacity:.65;filter:blur(5px);transform:scale(1.035)}to{opacity:1;filter:blur(0);transform:scale(1)}}
  @keyframes an-nhien-note-appear{from{opacity:.2;transform:translateY(12px)}to{opacity:1;transform:none}}
 }
+
+/* V18 independent refinement */
+.root{--cream:#f7f7ed;--sage:#375b48;--ink:#2b4036}.header{background:#f4f6ec;border-color:#d5dfcf}.intro h1{line-height:1.12;letter-spacing:-.04em}.intro p{line-height:1.75}.finder{border-radius:14px}.answer{line-height:1.7}.result{border-radius:9px}
+
+/* V20: independent composition and interaction polish. */
+.intro p{max-width:48ch}.finder{padding:clamp(16px,2.5vw,30px)}.finder button{min-height:44px;transition:background .2s,border-color .2s}.result{line-height:1.7}.tiles{gap:clamp(12px,2vw,26px)}.tiles img{border-radius:10px}
+@media(prefers-reduced-motion:reduce){ .root :is(img,button,a){transition:none!important}}

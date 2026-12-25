@@ -4,7 +4,7 @@ import {
 import {sql} from "drizzle-orm";
 
 /**
- * Better Auth v1.7.12 schema, under Aneslia ownership.
+ * Better Auth v1.7.12 schema, under Athena ownership.
  * Same logical tables as Phase 8C.2. This is NOT Supabase/Postgres RLS.
  * D1 database grants are NEVER exposed to the browser.
  */
@@ -62,7 +62,7 @@ export const rateLimit=sqliteTable("rateLimit",{
 });
 
 /**
- * Aneslia-owned tenant ACL, separate from the identity provider.
+ * Athena-owned tenant ACL, separate from the identity provider.
  * No tenant authority is ever derived from an OAuth account's email alone.
  */
 export const workspace=sqliteTable("athena_workspace",{

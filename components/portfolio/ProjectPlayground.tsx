@@ -3,9 +3,9 @@ import {useRef,useState} from "react";
 import Link from "next/link";
 type Card={slug:string,number:string,title:string,caption:string,description:string};
 const cards:Card[]=[
- {slug:"pham",number:"01 / PHAM",title:"Form.\nIdentity.",caption:"Independent fashion",description:"Thời trang độc lập — bản sắc và trải nghiệm mua sắm."},
- {slug:"econith",number:"02 / ECONITH",title:"Data.\nThinking.",caption:"Quantitative research",description:"Nghiên cứu định lượng, mô hình và thử nghiệm có kiểm chứng."},
- {slug:"digital-creators",number:"03 / DIGITAL CREATORS",title:"Play.\nCreate.",caption:"Creative digital club",description:"Một thế giới sáng tạo số, những trải nghiệm và chuyển động."}
+ {slug:"pham",number:"PHAM",title:"Form.\nIdentity.",caption:"Independent fashion",description:"Thời trang độc lập — bản sắc và trải nghiệm mua sắm."},
+ {slug:"econith",number:"ECONITH",title:"Data.\nThinking.",caption:"Quantitative research",description:"Nghiên cứu định lượng, mô hình và thử nghiệm có kiểm chứng."},
+ {slug:"digital-creators",number:"DIGITAL CREATORS",title:"Play.\nCreate.",caption:"Creative digital club",description:"Một thế giới sáng tạo số, những trải nghiệm và chuyển động."}
 ];
 export function ProjectPlayground(){
  const [active,setActive]=useState(2);
@@ -37,6 +37,6 @@ export function ProjectPlayground(){
       <span>{p.number}</span><strong>{p.title.split("\n").map((line,j)=><span key={line}>{j>0&&<br/>}{line}</span>)}</strong><small>{p.caption}</small>
     </button>)}
   </div>
-  <div className="dna02-work-note" aria-live="polite"><span>CHỌN / KÉO THẺ DỰ ÁN</span><p>{cards[active].description}</p><Link href={"/projects/"+cards[active].slug}>Mở dự án {cards[active].slug==="pham"?"PHAM":cards[active].slug==="econith"?"ECONITH":"Digital Creators"} <span aria-hidden="true">→</span></Link></div>
+  <div className="dna02-work-note" aria-live="polite"><span>Chọn hoặc kéo thẻ dự án</span><p>{cards[active].description}</p><Link href={"/projects/"+cards[active].slug}>Mở dự án {cards[active].slug==="pham"?"PHAM":cards[active].slug==="econith"?"ECONITH":"Digital Creators"} <span aria-hidden="true"><svg className="athena-arrow-icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{display:"inline-block",verticalAlign:"-.16em",flexShrink:0}}><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></Link></div>
  </div>;
 }

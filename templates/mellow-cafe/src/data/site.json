@@ -1,0 +1,34 @@
+{
+  "slug": "mellow-cafe",
+  "title": "Mellow — Cà phê & trà sữa",
+  "industry": "Đồ uống & F&B",
+  "style": "Café editorial",
+  "purpose": "Giới thiệu thực đơn và đặt đồ uống",
+  "description": "Quán cà phê và trà sữa hiện đại, menu trực quan, tùy chỉnh đồ uống và giỏ hàng tương tác.",
+  "variant": "commerce",
+  "features": [
+    "Thực đơn lọc theo nhóm đồ uống",
+    "Chọn size, đường, đá và topping",
+    "Giỏ hàng, số lượng và tổng giá tương tác",
+    "Giao diện tiếng Việt và tiếng Anh",
+    "Demo đặt món, không thanh toán thật"
+  ],
+  "modules": [
+    "catalog",
+    "commerce"
+  ],
+  "reference": {
+    "name": "Athena Studio original demo",
+    "url": "https://athena-studio-staging.onrender.com/template-demos/mellow-cafe",
+    "license": "Owner project"
+  },
+  "brand": "Mellow",
+  "layout": "beverage-menu",
+  "images": [
+    "/images/image-1.jpg",
+    "/images/image-2.jpg",
+    "/images/image-3.jpg",
+    "/images/image-4.jpg",
+    "/images/image-5.jpg"
+  ]
+}

@@ -1,7 +1,6 @@
-import {normalizeAnesliaEnv as __anEnvCompat} from "../lib/env-compat.mjs";__anEnvCompat();
 /** P1 regression: all existing demo URLs must survive technical route handoff. */
 import {readFileSync} from "node:fs";
-const base=process.env.ANESLIA_QA_ORIGIN||"http://127.0.0.1:3182";
+const base=process.env.ATHENA_QA_ORIGIN||"http://127.0.0.1:3182";
 const registry=JSON.parse(readFileSync(new URL("../data/templates.json",import.meta.url),"utf8"));
 const slugs=registry.filter(t=>t.slug!=="digital-creators").map(t=>t.slug);
 const stages=new Map([...readFileSync(new URL("../data/sovereign-site-registry.ts",import.meta.url),"utf8").matchAll(/^ "([^"]+)":\{stage:"([^"]+)"/gm)].map(m=>[m[1],m[2]]));

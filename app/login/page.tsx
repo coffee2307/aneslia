@@ -3,12 +3,15 @@ import {AuthShell} from "@/components/auth/AuthShell";
 import {AuthPanel} from "@/components/auth/AuthPanel";
 import {AuthUnavailable} from "@/components/auth/AuthUnavailable";
 import {authSettings} from "@/lib/auth/config";
+import {parseVpsIdentityConfig} from "@/lib/identity/vps/config";
+import {activeVpsAuth} from "@/lib/identity/vps/runtime";
 import {standaloneIdentityConfig} from "@/lib/identity/gate";
 import {LocalPasswordAuth} from "@/components/auth/LocalPasswordAuth";
 export const dynamic="force-dynamic";
 export const metadata={...createMetadata("Đăng nhập tài khoản",undefined,"/login"),robots:{index:false,follow:false}};
 export default function Login(){
  const settings=authSettings();
- const identity=standaloneIdentityConfig();
- return <AuthShell>{identity&&(identity.localPassword||identity.github||identity.google)?<LocalPasswordAuth mode="login" expectedOrigin={identity.origin} passwordEnabled={identity.localPassword===true} googleEnabled={Boolean(identity.google)} githubEnabled={Boolean(identity.github)}/>:settings.enabled?<AuthPanel mode="login" googleEnabled={process.env.NEXT_PUBLIC_ANESLIA_GOOGLE_ENABLED==="true"}/>:<AuthUnavailable/>}</AuthShell>;
+ const vps=parseVpsIdentityConfig();
+ const identity=vps? (activeVpsAuth()?{origin:vps.origin,localPassword:false,google:vps.google,github:vps.github}:null):standaloneIdentityConfig();
+ return <AuthShell>{identity&&(identity.localPassword||identity.github||identity.google)?<LocalPasswordAuth mode="login" expectedOrigin={identity.origin} passwordEnabled={identity.localPassword===true} googleEnabled={Boolean(identity.google)} githubEnabled={Boolean(identity.github)}/>:settings.enabled?<AuthPanel mode="login" googleEnabled={process.env.NEXT_PUBLIC_ATHENA_GOOGLE_ENABLED==="true"}/>:<AuthUnavailable/>}</AuthShell>;
 }

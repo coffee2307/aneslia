@@ -1,4 +1,4 @@
-# Aneslia Studio — báo cáo thực hiện nâng cấp 22/10/2026
+# Athena Studio — báo cáo thực hiện nâng cấp 22/10/2026
 
 ## Phạm vi và quyết định
 

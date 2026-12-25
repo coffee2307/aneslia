@@ -23,7 +23,7 @@ const cases=[
  ["signup",{status:400,code:"user_already_exists"},"unknown",0],
  ["forgot",{code:"invalid_credentials",status:400},"unknown",0]
 ];
-test("Aneslia classifies provider failures without confusing email quotas with general throttling",()=>{
+test("Athena classifies provider failures without confusing email quotas with general throttling",()=>{
  for(const [action,providerError,kind,cooldownSeconds] of cases){
   const result=classifyIdentityFailure(providerError,action);
   assert.equal(result.kind,kind,action+" "+JSON.stringify(providerError));
@@ -85,7 +85,7 @@ test("Mail provider 429 is not retried, replaced with Google, or reported as suc
  assert.equal(calls.length,1);
  assert.equal(calls[0][0],"signup");
 });
-test("Unverified login from the provider cannot become a successful Aneslia session",async()=>{
+test("Unverified login from the provider cannot become a successful Athena session",async()=>{
  const calls=[];
  const port=fakePort(calls);
  port.login=async()=>{calls.push(["login"]);throw {code:"email_not_confirmed"};};
@@ -100,7 +100,7 @@ test("Google failure cannot silently issue a session or switch auth providers",a
  assert.equal(result.ok,false);
  assert.deepEqual(calls.map(([name])=>name),["google"]);
 });
-test("UI uses Aneslia identity boundary; existing public provider gates stay fail closed",async()=>{
+test("UI uses Athena identity boundary; existing public provider gates stay fail closed",async()=>{
  const ui=await readFile(new URL("../components/auth/AuthPanel.tsx",import.meta.url),"utf8");
  const adapter=await readFile(new URL("../lib/auth/provider-adapter.ts",import.meta.url),"utf8");
  const core=await readFile(new URL("../lib/core/auth/core.ts",import.meta.url),"utf8");

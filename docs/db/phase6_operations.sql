@@ -1,4 +1,4 @@
--- ANESLIA PHASE 6: Apply AFTER phase5_identity.sql in authorized Supabase staging.
+-- ATHENA PHASE 6: Apply AFTER phase5_identity.sql in authorized Supabase staging.
 -- Database role is always derived from auth.uid(), not email/user_metadata/client fields.
 -- No sample clients, files, projects, secrets or financial data are seeded.
 create table if not exists public.athena_projects(

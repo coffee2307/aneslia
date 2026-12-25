@@ -1,13 +1,12 @@
-import {normalizeAnesliaEnv as __anEnvCompat} from "../lib/env-compat.mjs";__anEnvCompat();
 /**
- * Three independent Aneslia sovereign concept rescue routes:
+ * Three independent Athena sovereign concept rescue routes:
  * visual screenshots, real Chromium menu exits, desktop navigation, scroll scenes.
  * This is an emulated-device lab, not physical Safari evidence.
  */
 import {chromium} from "@playwright/test";
 import {mkdirSync,writeFileSync} from "node:fs";
 const browser=await chromium.launch({channel:process.platform==="win32"?"chrome":undefined,headless:true});
-const origin=process.env.ANESLIA_QA_ORIGIN||"http://127.0.0.1:3182";
+const origin=process.env.ATHENA_QA_ORIGIN||"http://127.0.0.1:3182";
 const out=".qa/sovereign-3-rescue/after";
 mkdirSync(out,{recursive:true});
 const slugs=["creative-studio","modern-corporate","commerce-standard"];

@@ -29,7 +29,7 @@ test("Actual PostgreSQL RLS: two independent workspace tenants cannot access eac
     ('${A}','{"full_name":"Khách A"}'::jsonb),
     ('${B}','{"full_name":"Khách B"}'::jsonb);
    insert into public.athena_workspaces(id,name,kind) values
-    ('${W1}','Studio Aneslia','studio'),('${W2}','Bên thuê B','client');
+    ('${W1}','Studio Athena','studio'),('${W2}','Bên thuê B','client');
    insert into public.athena_memberships(workspace_id,user_id,role) values
     ('${W1}','${A}','admin'),('${W2}','${B}','client');
   `);

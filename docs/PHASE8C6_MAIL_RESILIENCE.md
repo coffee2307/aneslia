@@ -1,10 +1,10 @@
-# Phase 8C.6 — Aneslia Independent Email OTP Delivery
+# Phase 8C.6 — Athena Independent Email OTP Delivery
 
 Status: engineering candidate, **NO-GO for public sign-in**. Based on Phase 8C.5 PR #23.
 
 ## Purpose
 
-Aneslia now owns Better Auth login, OTP validation, sessions and tenant authorization on PostgreSQL. Email delivery must remain a replaceable transport, rather than a hidden dependency on Supabase Auth's bundled sending quota. Email delivery itself always requires a reachable mail network, a verified sender and operational limits; self-hosting does not guarantee inbox delivery.
+Athena now owns Better Auth login, OTP validation, sessions and tenant authorization on PostgreSQL. Email delivery must remain a replaceable transport, rather than a hidden dependency on Supabase Auth's bundled sending quota. Email delivery itself always requires a reachable mail network, a verified sender and operational limits; self-hosting does not guarantee inbox delivery.
 
 ## Shipped
 

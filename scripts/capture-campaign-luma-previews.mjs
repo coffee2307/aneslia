@@ -1,9 +1,8 @@
-import {normalizeAnesliaEnv as __anEnvCompat} from "../lib/env-compat.mjs";__anEnvCompat();
 import {chromium} from "@playwright/test";
 import sharp from "sharp";
 import {writeFileSync,mkdirSync} from "node:fs";
 import {execSync} from "node:child_process";
-const root=process.env.ANESLIA_QA_ORIGIN||"http://127.0.0.1:3182";
+const root=process.env.ATHENA_QA_ORIGIN||"http://127.0.0.1:3182";
 const browser=await chromium.launch({headless:true,channel:process.platform==="win32"?"chrome":undefined});
 const report=[];
 for(const slug of ["campaign-landing","saas-product"]){
@@ -17,7 +16,7 @@ for(const slug of ["campaign-landing","saas-product"]){
   const state=await page.evaluate(()=>({
    heading:document.querySelector("main h1")?.innerText||null,
    overflow:document.documentElement.scrollWidth-innerWidth,
-   overlays:document.querySelectorAll(".aneslia-demo-float.is-expanded").length,
+   overlays:document.querySelectorAll(".athena-static-info.is-expanded").length,
    broken:[...document.images].filter(x=>x.complete&&!x.naturalWidth).map(x=>x.getAttribute("src")),
   }));
   if(!state.heading||state.overflow>3||state.overlays||state.broken.length)throw Error("Unclean screenshot "+JSON.stringify(state));

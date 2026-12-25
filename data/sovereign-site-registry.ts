@@ -3,19 +3,20 @@
  * Stage reflects the ACTUAL demo implementation, not its desired future status.
  */
 export const sovereignSites = {
- "creative-studio":{stage:"sovereign",archetype:"living-editorial",owner:"SORA"},
- "modern-corporate":{stage:"sovereign",archetype:"capability-navigation",owner:"NORTH"},
+ "creative-studio":{stage:"sovereign",archetype:"freight-scroll",owner:"SORA"},
+ "modern-corporate":{stage:"sovereign",archetype:"cinematic-menu",owner:"Mỳ Kayyy"},
  "commerce-standard":{stage:"sovereign",archetype:"tactile-storefront",owner:"MOC"},
+ "mellow-cafe":{stage:"sovereign",archetype:"customizable-beverage-menu",owner:"MELLOW"},
  "fashion-archive":{stage:"sovereign",archetype:"fashion-archive",owner:"FASHION"},
  "saas-product":{stage:"sovereign",archetype:"product-workspace",owner:"LUMA"},
  "campaign-landing":{stage:"sovereign",archetype:"campaign-poster",owner:"CAMPAIGN"},
  "hospitality-booking":{stage:"sovereign",archetype:"restaurant-booking",owner:"HOSPITALITY"},
  "architecture-studio":{stage:"sovereign",archetype:"architectural-gallery",owner:"ARCHITECTURE"},
- "wellness-clinic":{stage:"sovereign",archetype:"care-journey",owner:"WELLNESS"},
+ "wellness-clinic":{stage:"sovereign",archetype:"sapphire-journey",owner:"AVJ"},
  "property-showcase":{stage:"sovereign",archetype:"property-exploration",owner:"PROPERTY"},
  "education-platform":{stage:"sovereign",archetype:"learning-paths",owner:"EDUCATION"},
  "pet-store":{stage:"sovereign",archetype:"pet-commerce",owner:"POPPY"},
- "auto-showroom":{stage:"sovereign",archetype:"cinematic-webgl",owner:"BLACK-VELOCITY"},
+ "auto-showroom":{stage:"sovereign",archetype:"cinematic-configurator",owner:"VELAR"},
  "construction-firm":{stage:"sovereign",archetype:"construction-progress",owner:"TERRACON"},
  "digital-creators":{stage:"sovereign",archetype:"creative-club-webgl",owner:"DIGITAL-CREATORS"}
 } as const;

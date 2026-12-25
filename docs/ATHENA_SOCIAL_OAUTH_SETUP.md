@@ -1,8 +1,8 @@
-# Aneslia — Google / GitHub OAuth readiness
+# Athena — Google / GitHub OAuth readiness
 
 ## Current status
 
-Better Auth has built-in Google/GitHub providers. Their buttons are now visible on local login and signup pages, but remain **disabled** when the corresponding app secrets are missing. Aneslia does not have OAuth credentials configured yet. Email/password login remains available only for the localhost trial. OAuth callback completion was not tested against a real provider.
+Better Auth has built-in Google/GitHub providers. Their buttons are now visible on local login and signup pages, but remain **disabled** when the corresponding app secrets are missing. Athena does not have OAuth credentials configured yet. Email/password login remains available only for the localhost trial. OAuth callback completion was not tested against a real provider.
 
 ## To enable locally, after creating OAuth apps with the owner's accounts
 
@@ -34,4 +34,4 @@ Use the final verified HTTPS domain (the exact `athenastudio.com` name is not co
 
 ## Design/QA changes
 
-The Aneslia Design Engineering plugin's visual critique and UX-hardening criteria guided the stronger warm/dark hierarchy, revised contact shortcuts, dismissible desktop service dropdown, and OAuth status messages. Accessibility checks require reduced-motion support, mobile widths, keyboard Escape and focus management. External Zalo/WhatsApp account ownership remains unverified until an actual recipient test.
+The Athena Design Engineering plugin's visual critique and UX-hardening criteria guided the stronger warm/dark hierarchy, revised contact shortcuts, dismissible desktop service dropdown, and OAuth status messages. Accessibility checks require reduced-motion support, mobile widths, keyboard Escape and focus management. External Zalo/WhatsApp account ownership remains unverified until an actual recipient test.

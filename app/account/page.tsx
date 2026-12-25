@@ -26,19 +26,19 @@ export default async function Account({searchParams}:Props){
   read:"Đã đánh dấu thông báo là đã đọc."
  };
  return <div className="page-shell account-page"><div className="container">
-  <div className="account-top"><span className="page-kicker">ANESLIA / TÀI KHOẢN ĐÃ XÁC MINH</span><form action={signOut}><button type="submit" className="auth-signout">Đăng xuất </button></form></div>
+  <div className="account-top"><span className="page-kicker">Tài khoản đã xác minh</span><form action={signOut}><button type="submit" className="auth-signout">Đăng xuất </button></form></div>
   <h1>Không gian<br/><em>của bạn.</em></h1>
   <p className="account-lede">Hồ sơ cá nhân, dự án và trao đổi hỗ trợ được giới hạn theo quyền truy cập thực tế của tài khoản.</p>
   {notice&&state[notice]&&<p className="auth-notice" role="status">{state[notice]}</p>}
   <div className="account-grid">
-   <section className="account-section"><p className="small-index">01 / HỒ SƠ</p><h2>Thông tin của bạn</h2>
+   <section className="account-section"><h2>Thông tin của bạn</h2>
     <form action={saveProfile} className="auth-form"><label>Tên hiển thị<input name="display_name" defaultValue={profile?.display_name||""} required minLength={2} maxLength={80} autoComplete="name"/></label>
     <label>Email đã xác minh<input value={user.email||""} disabled readOnly/></label>
     <button className="pill-link pill-dark auth-submit" type="submit">Lưu thay đổi </button></form>
     <Link href="/account/change-password" className="auth-text-link">Đổi mật khẩu </Link>
     <form action={signOutEverywhere} className="account-signout-all"><button type="submit" className="auth-signout">Đăng xuất khỏi mọi thiết bị </button></form>
    </section>
-   <section className="account-section account-status"><p className="small-index">02 / QUYỀN TRUY CẬP</p><h2>Không gian làm việc</h2>
+   <section className="account-section account-status"><h2>Không gian làm việc</h2>
     <div className="role-chip">{role==="admin"?"Quản trị viên Aneslia":role==="client"?"Khách hàng được mời":"Chưa được phân quyền dự án"}</div>
     <p>Quyền truy cập được kiểm tra từ bảng thành viên, không dựa vào thông tin mà người dùng tự chỉnh sửa.</p>
     {role==="admin"&&<Link href="/admin" className="auth-text-link">Đến bảng điều hành </Link>}
@@ -50,7 +50,7 @@ export default async function Account({searchParams}:Props){
    </section>
   </div>
   <section className="account-notifications" aria-labelledby="notifications-heading">
-   <p className="small-index">03 / CẬP NHẬT</p>
+
    <h2 id="notifications-heading">Thông báo dự án.</h2>
    {!opsOn?<p className="account-notification-empty">Thông báo dự án chưa được kích hoạt.</p>:notifications.error?<div role="alert" className="ops-error">Chưa thể tải thông báo lúc này. Vui lòng thử lại.</div>:
     !notifications.data?.length?<p className="account-notification-empty">Chưa có thông báo từ những dự án được phân quyền.</p>:

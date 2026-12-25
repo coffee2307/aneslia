@@ -22,12 +22,12 @@ for(const width of [320,390,428,768,1440]){
   test("home is visual-first and service actions are distinct and functional",async({page})=>{
    await page.goto("/");
    await expect(page.locator(".dna-home-hero h1")).toBeVisible();
-   await expect(page.locator(".dna-home-hero .dna-button-primary")).toHaveAttribute("href","/start");
+   await expect(page.locator(".dna-home-hero .dna-button-primary")).toHaveAttribute("href","/pricing/starter");
    const cards=page.locator(".dna-services-grid-home .dna-service-card");
    await expect(cards).toHaveCount(3);
-   await expect(cards.nth(0).locator(".dna-browser-preview img")).toHaveCount(1,{timeout:25000});
-   await expect(cards.nth(1).locator(".dna-care-board")).toBeVisible();
-   await expect(cards.nth(2).locator(".dna-ai-graph")).toBeVisible();
+   await expect(page.locator(".hero-preview-window img")).toHaveCount(2,{timeout:25000});
+   await expect(cards.nth(1)).toContainText("Chăm sóc website");
+   await expect(cards.nth(2)).toContainText("Tích hợp AI");
    const destinations=await cards.locator("a.dna-service-cta").evaluateAll(els=>els.map(a=>a.getAttribute("href")));
    expect(destinations).toEqual(["/services/web-development","/services/website-care","/services/ai-integration"]);
   });

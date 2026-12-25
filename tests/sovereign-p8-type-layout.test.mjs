@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 const targets=[
- ["creative-studio","Sora.module.css","s.drawerX"],
+ ["creative-studio","SoraStudio.module.css","s.menuButton"],
  ["modern-corporate","North.module.css","s.mobileMenuHeading"],
  ["commerce-standard","Moc.module.css","s.browseClose"]
 ];
@@ -13,15 +13,15 @@ for(const [slug,css,close] of targets){
  test(slug+" / no banned Georgian or Times font in authored CSS",()=>{
   assert.doesNotMatch(style,/\bGeorgia\b|Times New Roman/);
   assert.match(style,/Noto Serif|Be Vietnam Pro/);
-  assert.match(source,/aria-label="Đóng (?:mục lục|danh mục|điều hướng)"/);
+  if(slug==="creative-studio")assert.match(source,/aria-label=\{menu\?t\("Đóng điều hướng","Close navigation"\)/);else assert.match(source,/aria-label="Đóng (?:mục lục|danh mục|điều hướng)"/);
  });
  test(slug+" / one X-only close button within its mobile menu",()=>{
   assert.equal((source.match(new RegExp("className=\\{"+close.replace(".","\\.")+"\\}","g"))||[]).length,1);
-  assert.match(source,/aria-hidden="true">×<\/span><\/button>/);
+  if(slug==="creative-studio"){assert.match(source,/aria-expanded=\{menu\}/);assert.match(source,/aria-hidden="true">\{menu\?"×":"☰"\}<\/span><\/button>/);}else assert.match(source,/aria-hidden="true">×<\/span><\/button>/);
   assert.doesNotMatch(source,/(?:Khép lại trang này|>Khép lại <span|>Đóng <span)/);
  });
 }
 test("SORA card flow has no deliberate negative card margin",()=>{
- const css=readFileSync(new URL("templates/creative-studio/src/components/Sora.module.css",root),"utf8");
+ const css=readFileSync(new URL("templates/creative-studio/src/components/SoraStudio.module.css",root),"utf8");
  assert.doesNotMatch(css,/\.project:nth-child\(3\)\{[^}]*margin-top:\s*-/);
 });

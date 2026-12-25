@@ -1,4 +1,4 @@
-# Aneslia / SitePulse — Đề xuất pilot đầu tiên cho PHAM
+# Athena / SitePulse — Đề xuất pilot đầu tiên cho PHAM
 
 Ngày chuẩn bị: 20/10/2026. Đây là **đề xuất chờ chủ dự án phê duyệt**, không phải chứng từ đồng ý hay báo cáo đo website. Không thực hiện request HTTP/DNS tới PHAM khi lập kế hoạch.
 

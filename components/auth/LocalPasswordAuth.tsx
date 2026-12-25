@@ -29,7 +29,7 @@ export function LocalPasswordAuth({mode,googleEnabled=false,githubEnabled=false,
   }
   setBusy(true);setError("");setInfo("");
   try{
-   const result=await auth().signIn.social({provider,callbackURL:"/profile",errorCallbackURL:"/login"});
+   const result=await auth().signIn.social({provider,callbackURL:"/profile",errorCallbackURL:mode==="signup"?"/signup":"/login",requestSignUp:mode==="signup"});
    if(result.error)setError("Không thể kết nối "+(provider==="google"?"Google":"GitHub")+". Hãy thử lại hoặc dùng email và mật khẩu.");
   }catch{setError("Không khởi tạo được đăng nhập "+(provider==="google"?"Google":"GitHub")+".");}
   finally{setBusy(false);}
@@ -55,13 +55,13 @@ export function LocalPasswordAuth({mode,googleEnabled=false,githubEnabled=false,
   finally{setBusy(false);}
  }
  return <div className="auth-panel">
-  <p className="small-index">ANESLIA / TÀI KHOẢN</p>
+
   <h1>{mode==="login"?"Đăng nhập":"Tạo tài khoản"}<em>.</em></h1>
   <p className="auth-description">{mode==="login"?"Đăng nhập để tiếp tục làm việc với Aneslia Studio.":"Tạo tài khoản để quản lý dự án và trao đổi cùng Aneslia Studio."}</p>
-  <div className="aneslia-oauth-providers" role="group" aria-label="Đăng nhập bằng tài khoản khác">
+  <div className="athena-oauth-providers" role="group" aria-label="Đăng nhập bằng tài khoản khác">
    {(["google","github"] as const).map(provider=>{
     const enabled=provider==="google"?googleEnabled:githubEnabled;
-    return <button className="aneslia-oauth-provider" key={provider} type="button" disabled={!ready||busy||!enabled}
+    return <button className="athena-oauth-provider" key={provider} type="button" disabled={!ready||busy||!enabled}
      aria-label={"Tiếp tục với "+(provider==="google"?"Google":"GitHub")+(enabled?"":" (chưa kết nối)")}
      title={enabled?"Tiếp tục bằng "+(provider==="google"?"Google":"GitHub"):"Chưa cấu hình ứng dụng OAuth "+(provider==="google"?"Google":"GitHub")}
      onClick={()=>loginWith(provider)}>
@@ -70,8 +70,8 @@ export function LocalPasswordAuth({mode,googleEnabled=false,githubEnabled=false,
     </button>;
    })}
   </div>
-  {(!googleEnabled||!githubEnabled)&&<p className="aneslia-oauth-pending">Kết nối Google/GitHub chỉ hoạt động sau khi cấu hình ứng dụng OAuth. Bạn vẫn có thể sử dụng email và mật khẩu để kiểm thử.</p>}
-  {passwordEnabled&&<><div className="aneslia-auth-separator"><span>HOẶC TIẾP TỤC BẰNG EMAIL</span></div>
+  {(!googleEnabled||!githubEnabled)&&<p className="athena-oauth-pending">Kết nối Google/GitHub chỉ hoạt động sau khi cấu hình ứng dụng OAuth. {passwordEnabled?"Bạn vẫn có thể sử dụng email và mật khẩu.":"Hãy sử dụng phương thức đã được kích hoạt."}</p>}
+  {passwordEnabled&&<><div className="athena-auth-separator"><span>HOẶC TIẾP TỤC BẰNG EMAIL</span></div>
   <form method="post" className="auth-form" onSubmit={submit} aria-busy={busy}>
    {mode==="signup"&&<label>Họ tên<input name="name" autoComplete="name" required minLength={2} maxLength={80} placeholder="Tên của bạn"/></label>}
    <label>Email<input type="email" name="email" autoComplete="email" required maxLength={200} placeholder="ten@example.com"/></label>
@@ -81,7 +81,7 @@ export function LocalPasswordAuth({mode,googleEnabled=false,githubEnabled=false,
   {error&&<p className="auth-notice is-error" role="alert">{error}</p>}
   {info&&<p className="auth-notice" role="status">{info}</p>}
   {githubEnabled&&error&&<p className="auth-footnote">Callback GitHub dự kiến: <code>{expectedOAuthCallback(expectedOrigin,"github")}</code>. Chỉ thay đổi URL trong GitHub OAuth App nếu URL thực tế chưa khớp. Không gửi Client Secret hoặc mã <code>code</code> cho bất kỳ ai.</p>}
-  <p className="auth-alternate">{mode==="login"?<>Chưa có tài khoản thử nghiệm? <Link href="/signup">Đăng ký</Link></>:<>Đã có tài khoản thử nghiệm? <Link href="/login">Đăng nhập</Link></>}</p>
-  <p className="auth-footnote">Bản thử nghiệm cục bộ. Đăng nhập GitHub không tự cấp quyền repository. {passwordEnabled?"Không sử dụng mật khẩu đang dùng trên dịch vụ khác.":"Mật khẩu cục bộ chưa được bật."}</p>
+  <p className="auth-alternate">{mode==="login"?<>Chưa có tài khoản? <Link href="/signup">Đăng ký</Link></>:<>Đã có tài khoản? <Link href="/login">Đăng nhập</Link></>}</p>
+  <p className="auth-footnote">Đăng nhập không tự cấp quyền truy cập dự án. {passwordEnabled?"Không sử dụng mật khẩu đang dùng trên dịch vụ khác.":"Mật khẩu cục bộ chưa được bật."}</p>
  </div>;
 }

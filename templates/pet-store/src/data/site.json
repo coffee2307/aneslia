@@ -2,16 +2,16 @@
   "slug": "pet-store",
   "title": "Cửa hàng thú cưng Poppy",
   "industry": "Thú cưng",
-  "style": "Playful Pet Zine / Sticker Collage",
+  "style": "Pastel Pink / Pet Boutique",
   "purpose": "Website trình diễn với trải nghiệm theo ngành",
-  "description": "Poppy & Co. — cửa hàng thú cưng minh họa với ảnh vui nhộn, nhãn dán, hình khối tự do và bộ chọn trải nghiệm cho chó, mèo, vui chơi.",
+  "description": "Poppy & Co. — cửa hàng thú cưng hồng pastel với landing page dài, danh mục mua sắm, ảnh chụp sản phẩm tham khảo và giỏ hàng tương tác.",
   "variant": "petshop",
   "features": [
-    "Hero ảnh bo tự do, nhãn dán và phong cách tạp chí thú cưng",
-    "Chọn ba câu chuyện về chó, mèo và vui chơi ngay tại trang đầu",
-    "Danh mục nội dung và trang chi tiết độc lập",
-    "Thiết kế responsive, hiệu ứng nhẹ có giảm chuyển động",
-    "Đây là bản demo, không nhận đơn hàng hoặc thanh toán"
+    "Hero ba khung ảnh và landing page nhiều khu vực",
+    "Header cố định, logo dấu chân trái tim, nhận diện hồng pastel",
+    "Danh mục tìm kiếm, lọc, sắp xếp và chi tiết sản phẩm",
+    "Giỏ hàng mô phỏng, hiệu ứng cuộn và hỗ trợ responsive",
+    "Demo không xử lý thanh toán thật"
   ],
   "modules": [
     "content",
@@ -19,7 +19,7 @@
     "catalog"
   ],
   "reference": {
-    "name": "Original Aneslia demo; inspiration: MIT templates",
+    "name": "Original Athena demo; inspiration: MIT templates",
     "url": "https://pixelandoak.com/templates/",
     "license": "MIT"
   },

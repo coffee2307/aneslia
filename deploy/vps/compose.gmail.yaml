@@ -2,11 +2,11 @@
 services:
   web:
     environment:
-      ANESLIA_GMAIL_SENDER_ENABLED: "true"
-      ANESLIA_GMAIL_SENDER: ${ANESLIA_GMAIL_SENDER:?Set verified Gmail sender}
-      ANESLIA_GMAIL_CLIENT_ID: ${ANESLIA_GMAIL_CLIENT_ID:?Set approved Gmail API OAuth client ID}
-      ANESLIA_GMAIL_CLIENT_SECRET_FILE: /run/secrets/athena_gmail_secret
-      ANESLIA_GMAIL_REFRESH_TOKEN_FILE: /run/secrets/athena_gmail_refresh
+      ATHENA_GMAIL_SENDER_ENABLED: "true"
+      ATHENA_GMAIL_SENDER: ${ATHENA_GMAIL_SENDER:?Set verified Gmail sender}
+      ATHENA_GMAIL_CLIENT_ID: ${ATHENA_GMAIL_CLIENT_ID:?Set approved Gmail API OAuth client ID}
+      ATHENA_GMAIL_CLIENT_SECRET_FILE: /run/secrets/athena_gmail_secret
+      ATHENA_GMAIL_REFRESH_TOKEN_FILE: /run/secrets/athena_gmail_refresh
     secrets: [athena_gmail_secret,athena_gmail_refresh]
 secrets:
   athena_gmail_secret:

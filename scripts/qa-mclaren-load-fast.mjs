@@ -1,8 +1,7 @@
-import {normalizeAnesliaEnv as __anEnvCompat} from "../lib/env-compat.mjs";__anEnvCompat();
 import {chromium} from "playwright";
 import assert from "node:assert/strict";
 
-const origin=process.env.ANESLIA_ORIGIN||"http://127.0.0.1:3182";
+const origin=process.env.ATHENA_ORIGIN||"http://127.0.0.1:3182";
 const browser=await chromium.launch({channel:"chrome",headless:true,args:["--enable-unsafe-swiftshader"]});
 let passed=0,failed=0;
 async function check(label,fn){try{await fn();passed++;console.log("PASS",label)}catch(error){failed++;console.error("FAIL",label,error?.message||error)}}

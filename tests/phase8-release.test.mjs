@@ -45,15 +45,15 @@ test("Release candidate manifest communicates held gates without falsely claimin
 test("Cloud identity worker stays private, OFF and bound only to placeholder D1 in tracked config",()=>{
  const safe=[
   "workers_dev = false",
-  'ANESLIA_CLOUD_IDENTITY_ENABLED = "false"',
-  'ANESLIA_AUTH_ORIGIN = ""',
+  'ATHENA_CLOUD_IDENTITY_ENABLED = "false"',
+  'ATHENA_AUTH_ORIGIN = ""',
   'database_id = "00000000-0000-0000-0000-000000000000"'
  ].join("\n");
  assert.equal(assertSafeCloudWorkerConfig(safe),true);
  for(const bad of [
   safe.replace("workers_dev = false","workers_dev = true"),
   safe.replace('"false"','"true"'),
-  safe.replace('ANESLIA_AUTH_ORIGIN = ""','ANESLIA_AUTH_ORIGIN = "https://auth.example"'),
+  safe.replace('ATHENA_AUTH_ORIGIN = ""','ATHENA_AUTH_ORIGIN = "https://auth.example"'),
   safe.replace("00000000-0000-0000-0000-000000000000","12345678-1234-1234-1234-1234567890ab"),
   safe+"\nBETTER_AUTH_SECRET=leak",
   safe+"\nroute = \"api.example.com/*\""

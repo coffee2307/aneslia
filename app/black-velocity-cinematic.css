@@ -166,3 +166,10 @@
 
 /* Keep chapter copy below the sticky showroom header during mid-chapter scroll. */
 @media(min-width:761px){.ix-auto-showroom .bv-cinematic-step .bv-cinematic-copy{position:sticky;top:clamp(132px,18svh,190px)}}
+
+/* Film-style chapter captions: preserve the stage, reveal the text with each shot. */
+.ix-auto-showroom .bv-cinematic-copy{transform:translate3d(0,14px,0);transition:opacity .52s cubic-bezier(.2,.8,.2,1),transform .62s cubic-bezier(.2,.8,.2,1),visibility .52s}
+.ix-auto-showroom .bv-cinematic-copy.is-current{transform:translate3d(0,0,0)}
+.ix-auto-showroom .bv-cinematic-track .ix-hero-copy{transition:opacity .45s ease,visibility .45s ease}
+.ix-auto-showroom .bv-cinematic-nav button{transition:background-color .22s,border-color .22s,color .22s}
+@media(prefers-reduced-motion:reduce){.ix-auto-showroom .bv-cinematic-copy,.ix-auto-showroom .bv-cinematic-track .ix-hero-copy,.ix-auto-showroom .bv-cinematic-nav button{transition:none!important;transform:none!important}}

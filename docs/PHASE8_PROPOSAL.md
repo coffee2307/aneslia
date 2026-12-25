@@ -1,11 +1,11 @@
-# ANESLIA STUDIO — ĐỀ XUẤT PHASE 8
+# ATHENA STUDIO — ĐỀ XUẤT PHASE 8
 ## Tích hợp phát hành, vận hành thực tế và sẵn sàng thương mại
 Ngày soạn: 20/10/2026 · **Phạm vi Phase 8 đã được chủ dự án duyệt để triển khai vào 20/10/2026.** Vẫn yêu cầu kiểm định và phê duyệt riêng cho production, DNS, chi phí, migration trên dữ liệu thật và release SHA.
 Cơ sở: [Master roadmap được duyệt](ATHENA_MASTER_ROADMAP.md), nguyên gốc kết thúc tại Phase 7 và đã được bổ sung Phase 8 sau chấp thuận ngày 20/10/2026. Việc chấp thuận phạm vi **không tự động cho phép** giải ngân, deploy production, DNS, merge main hoặc migration trên dữ liệu thật.
 
 ## 1. Quyết định và sự thật hiện tại
 
-Aneslia có bốn trụ cột: thiết kế và phát triển website; Website Care; AI Integration; Product Lab/Micro-SaaS. Các Phase 0–7 đã xây dựng nhiều tính năng và vượt các cửa kiểm thử mã nguồn, nhưng nghiệm thu vận hành không tương đương nghiệm thu build/CI.
+Athena có bốn trụ cột: thiết kế và phát triển website; Website Care; AI Integration; Product Lab/Micro-SaaS. Các Phase 0–7 đã xây dựng nhiều tính năng và vượt các cửa kiểm thử mã nguồn, nhưng nghiệm thu vận hành không tương đương nghiệm thu build/CI.
 
 | Hạng mục | Đã có bằng chứng | Điều kiện còn thiếu |
 |---|---|---|
@@ -21,14 +21,14 @@ Aneslia có bốn trụ cột: thiết kế và phát triển website; Website C
 
 ## 2. Mục tiêu và cấu trúc đề xuất
 
-Mục tiêu Phase 8 là chuyển Aneslia từ **mã nguồn đã kiểm thử** sang **nền tảng có thể chứng minh độ tin cậy và nhận khách hàng có trách nhiệm**, với hai luồng phát hành tách biệt:
+Mục tiêu Phase 8 là chuyển Athena từ **mã nguồn đã kiểm thử** sang **nền tảng có thể chứng minh độ tin cậy và nhận khách hàng có trách nhiệm**, với hai luồng phát hành tách biệt:
 - **Track A — Website studio V1:** trang công khai, portfolio minh bạch và tiếp nhận tư vấn thực tế. Ưu tiên hoàn thành và vận hành ít rủi ro.
 - **Track B — Tài khoản và Product Lab V2:** Auth, Dashboard, SitePulse; chỉ mở dần khi đã kiểm tra phân quyền, phương án dữ liệu và chứng minh nhu cầu. SitePulse không bắt buộc phải ra mắt để website studio hoạt động.
 
 ### Workstream 8A — Release integration và quản trị thay đổi (ưu tiên P0; độ phức tạp cao)
 **Mục tiêu:** tạo một release candidate duy nhất có truy xuất commit, thay vì deploy trực tiếp từ chuỗi Draft PR.
 **Phạm vi:** kiểm tra toàn bộ PR #2–#12 và phụ thuộc; xác định thứ tự tích hợp, tình trạng review, khác biệt so với `main`, xung đột và phát hiện thông tin nhạy cảm; lập bản ghi release SHA; thống nhất tài liệu, điều khoản, route và phiên bản Node/Next.
-**Frontend/UX:** xác minh nhận diện Aneslia, sitemap/noindex đúng, không phát sinh đổi màu/animation không được chấp thuận; kiểm thử desktop/mobile.
+**Frontend/UX:** xác minh nhận diện Athena, sitemap/noindex đúng, không phát sinh đổi màu/animation không được chấp thuận; kiểm thử desktop/mobile.
 **Backend/DB:** chặn bật feature flag khi chưa đủ điều kiện, xác minh migration không phá dữ liệu cũ; không áp dụng migration live.
 **Công cụ:** Git/GitHub Actions, ESLint, TypeScript, Playwright, axe-core, Lighthouse, npm audit. Không cần thay framework.
 **Rủi ro:** PR chain chưa merge, drift giữa branch và main; rollback khó nếu migration đã chạy. Xử lý bằng nhánh tích hợp riêng, tag/commit bất biến, CI đầy đủ và không deploy khi thiếu sign-off.
@@ -59,7 +59,7 @@ Mục tiêu Phase 8 là chuyển Aneslia từ **mã nguồn đã kiểm thử** 
 **Phụ thuộc:** staging 8B và chủ dự án/đầu mối vận hành.
 
 ### Workstream 8D — Dịch vụ thương mại và thực chứng SitePulse (ưu tiên P1; trung bình–cao)
-**Mục tiêu:** Aneslia có lời chào dịch vụ rõ ràng, có thể thực thi; chỉ thương mại hóa Micro-SaaS khi đủ bằng chứng.
+**Mục tiêu:** Athena có lời chào dịch vụ rõ ràng, có thể thực thi; chỉ thương mại hóa Micro-SaaS khi đủ bằng chứng.
 **Phạm vi:** gói thiết kế website, Website Care và AI Integration: phạm vi, đầu ra, SLA *có thể thực hiện*, điều kiện cung cấp, báo giá/đề nghị hợp tác; quy trình lead → tư vấn → đề xuất → bàn giao → hỗ trợ. Không tạo doanh thu/kết quả giả.
 **SitePulse:** tiếp tục pilot PHAM đang có **một phép kiểm tra không nhận HTTP**, phân loại lỗi lần sau, thực hiện thủ công dưới quyền đã xác nhận, không vượt quota; bổ sung tối đa 1–2 website khác **sau khi có phép riêng**; phỏng vấn 5–10 người, đo chi phí và cảnh báo sai, thử báo cáo khách hàng.
 **Frontend/UX:** CTA dịch vụ rõ, giá minh bạch nếu đã có cấu trúc thật và xét pháp lý; không thêm checkout đăng ký thuê bao giả.

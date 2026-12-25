@@ -6,14 +6,14 @@ export const metadata=createMetadata("Dịch vụ","Aneslia Studio thiết kế 
 export default function ServicesPage(){
  return <div className="dna-services-page">
   <section className="dna-services-hero"><div className="container dna-services-heading">
-   <div><p className="dna-eyebrow">GIẢI PHÁP / ANESLIA STUDIO</p><h1>Chọn điều bạn<br/><em>muốn thay đổi.</em></h1></div>
-   <div><p>Một website đáng nhớ, một hệ thống hoạt động ổn định hoặc một quy trình bớt thủ công. Bắt đầu từ đúng nhu cầu của bạn.</p><Link className="dna-button dna-button-primary" href="/start">Gửi yêu cầu</Link></div>
+   <div><h1>Dịch vụ Aneslia</h1></div>
+   <div><p>Thiết kế website, bảo trì và ứng dụng AI theo nhu cầu.</p><Link className="dna-button dna-button-primary" href="/start">Gửi yêu cầu</Link></div>
   </div></section>
-  <section className="dna-services-catalog"><div className="container"><div className="dna-section-intro dna-services-catalog-heading"><div><p className="dna-eyebrow">01 / DỊCH VỤ</p><h2>Từ ý tưởng<br/><em>đến vận hành.</em></h2></div><p>Khám phá từng dịch vụ để xem phạm vi, quy trình và kết quả có thể bàn giao.</p></div><AnesliaServiceShowcase mode="catalog"/></div></section>
+  <section className="dna-services-catalog"><div className="container"><div className="dna-section-intro dna-services-catalog-heading"><div><h2>Chọn dịch vụ</h2></div><p>Xem công việc và hạng mục bàn giao.</p></div><AnesliaServiceShowcase mode="catalog"/></div></section>
   <section className="dna-services-closing"><div className="container dna-services-closing-inner">
-   <div><p className="dna-eyebrow">02 / LÀM VIỆC CÙNG NHAU</p><h2>Bài toán của bạn<br/>không phải một mẫu có sẵn.</h2><p>Chúng mình sẽ xác định rõ nhu cầu, phạm vi và điều kiện triển khai trước khi đưa ra phương án hoặc báo giá.</p></div>
-   <Link href="/contact" className="dna-button dna-button-secondary">Kể cho Aneslia nghe</Link>
+   <div><h2>Bạn cần tư vấn?</h2><p>Trao đổi nhu cầu trước khi chọn phương án.</p></div>
+   <Link href="/contact" className="dna-button dna-button-secondary">Liên hệ Aneslia</Link>
   </div></section>
-  <section className="dna-lab-notice"><div className="container"><p><strong>Product Lab</strong> — Các sản phẩm Micro-SaaS đang được nghiên cứu, chưa mở bán.</p><Link href="/products">Tìm hiểu thêm <span aria-hidden="true">→</span></Link></div></section>
+  <section className="dna-lab-notice"><div className="container"><p><strong>Phòng nghiên cứu sản phẩm (Product Lab)</strong> — Nơi Aneslia thử nghiệm công cụ số độc lập, chưa mở bán.</p><Link href="/products">Tìm hiểu thêm <span aria-hidden="true"><svg className="athena-arrow-icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{display:"inline-block",verticalAlign:"-.16em",flexShrink:0}}><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></Link></div></section>
  </div>;
 }

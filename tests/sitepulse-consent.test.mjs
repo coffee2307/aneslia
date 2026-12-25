@@ -39,9 +39,9 @@ test("Past checks enforce minimum interval and 24-hour per-target budget",()=>{
  assert.equal(eligibleForManualCheck({targetId:"pham-home",history:daily.map(x=>({...x,pilotId:"older-pilot"})),authorization:auth,now}).allowed,true);
 });
 test("Operator run refuses absent/mismatched/expired permission before any HTTP activity",async()=>{
- const env={ANESLIA_SITEPULSE_ENABLED:"true",ANESLIA_SITEPULSE_TARGETS_JSON:JSON.stringify(targets),
-  ANESLIA_SITEPULSE_APPROVED_HOSTS:"authorized.test",
-  ANESLIA_SITEPULSE_CONSENT_FILE:".qa/private-owner-approval.json"};
+ const env={ATHENA_SITEPULSE_ENABLED:"true",ATHENA_SITEPULSE_TARGETS_JSON:JSON.stringify(targets),
+  ATHENA_SITEPULSE_APPROVED_HOSTS:"authorized.test",
+  ATHENA_SITEPULSE_CONSENT_FILE:".qa/private-owner-approval.json"};
  let probes=0;
  const opts={env,probe:async()=>{probes++;throw Error("SHOULD NEVER PROBE");},
   historyLoader:async()=>[],writer:async()=>{},clock:()=>now,lockEnabled:false};
@@ -51,8 +51,8 @@ test("Operator run refuses absent/mismatched/expired permission before any HTTP 
  assert.equal(probes,0);
 });
 test("Operator run enforces rate limits and stores pilot scope with no response bodies",async()=>{
- const env={ANESLIA_SITEPULSE_ENABLED:"true",ANESLIA_SITEPULSE_TARGETS_JSON:JSON.stringify(targets),
-  ANESLIA_SITEPULSE_APPROVED_HOSTS:"authorized.test",ANESLIA_SITEPULSE_REPORT_FILE:".qa/sitepulse-results-test.jsonl"};
+ const env={ATHENA_SITEPULSE_ENABLED:"true",ATHENA_SITEPULSE_TARGETS_JSON:JSON.stringify(targets),
+  ATHENA_SITEPULSE_APPROVED_HOSTS:"authorized.test",ATHENA_SITEPULSE_REPORT_FILE:".qa/sitepulse-results-test.jsonl"};
  const history=[{pilotId:"research-one",id:"pham-home",checkedAt:"2026-10-20T11:58:00Z",state:"down"}];
  let count=0,writes=[];
  const base={env,authorizationLoader:async()=>valid,historyLoader:async()=>history,

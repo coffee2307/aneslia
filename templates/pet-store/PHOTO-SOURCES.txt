@@ -1,0 +1,7 @@
+Stock reference photographs (Pexels); example products, not actual Poppy inventory. Existing hero photo library retained.
+product-1.webp https://www.pexels.com/photo/12180851/
+product-2.webp https://www.pexels.com/photo/11533580/
+product-3.webp https://www.pexels.com/photo/7017669/
+product-4.webp https://www.pexels.com/photo/12928244/
+product-5.webp https://www.pexels.com/photo/7726310/
+product-6.webp https://www.pexels.com/photo/4887107/

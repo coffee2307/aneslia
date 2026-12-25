@@ -12,7 +12,7 @@ test("Production public pages load styled CSS and JS assets",async({page})=>{
  await expect(page.locator(".dna-home-hero")).toBeVisible();
  const state=await page.evaluate(()=>{
   const hero=document.querySelector(".dna-home-hero")!;
-  const card=document.querySelector(".dna02-preview-window.is-front")!;
+  const card=document.querySelector(".hero-preview-window.is-primary")!;
   return {
    bodyFont:getComputedStyle(document.body).fontFamily,
    heroBackground:getComputedStyle(hero).backgroundColor,
@@ -28,9 +28,9 @@ test("Production public pages load styled CSS and JS assets",async({page})=>{
 });
 test("Navigating between public pages does not revert to unstyled HTML",async({page,isMobile})=>{
  await page.goto("/");
- if(isMobile){await page.locator(".agency-menu-toggle").click();await page.locator("#aneslia-mobile-menu a[href='/services']").click();}
+ if(isMobile){await page.locator(".agency-menu-toggle").click();await page.locator("#athena-mobile-menu a[href='/services']").click();}
  else await page.locator(".agency-desktop-nav a[href='/projects']").click();
  await expect(page).toHaveURL(isMobile?/\/services/:/\/projects/);
- await expect(page.locator(".aneslia-header")).toBeVisible();
+ await expect(page.locator(".athena-header")).toBeVisible();
  expect(await page.locator("body").evaluate(x=>getComputedStyle(x).fontFamily)).toContain("Be Vietnam Pro");
 });

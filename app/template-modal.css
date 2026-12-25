@@ -58,3 +58,5 @@ dialog.template-demo-modal::backdrop{background:#070808b8;backdrop-filter:blur(5
  .template-demo-note{margin-bottom:0}
 }
 @media(prefers-reduced-motion:reduce){dialog.template-demo-modal *,dialog.template-demo-modal *:before,dialog.template-demo-modal *:after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
+@media(prefers-reduced-motion:no-preference){.template-demo-modal[open] .template-demo-info{animation:athenaInfoRise .46s cubic-bezier(.2,1,.3,1) both}@keyframes athenaInfoRise{from{opacity:0;transform:translate3d(0,26px,0)}to{opacity:1;transform:translate3d(0,0,0)}}}

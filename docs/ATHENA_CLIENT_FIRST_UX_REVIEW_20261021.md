@@ -1,4 +1,4 @@
-ANESLIA STUDIO — CUSTOMER-FIRST UX / VIETNAMESE TYPOGRAPHY CORRECTION
+ATHENA STUDIO — CUSTOMER-FIRST UX / VIETNAMESE TYPOGRAPHY CORRECTION
 Date: 2026-10-21
 Status: REVIEW CANDIDATE. Part of approved Phase 8. NOT a new phase.
 
@@ -15,7 +15,7 @@ Implemented:
 
 QA rules:
 - Run Next.js build, lint, types, unit tests, Playwright/axe E2E and compare desktop/mobile screenshots from a real browser.
-- Avoid port 3000 (another locally running project). The Aneslia preview uses 3182 or a QA port.
+- Avoid port 3000 (another locally running project). The Athena preview uses 3182 or a QA port.
 - Keep server-side Auth/SMTP and customer data flags OFF; these are separate deployment gates.
 
 This is NOT a production or DNS change. No VPS, commercial contract, customer database or OAuth/SMTP provider has been activated. Review preview content and typography before any merge/main deployment.

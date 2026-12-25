@@ -1,4 +1,4 @@
--- Aneslia Studio Phase 8B, hardening existing migrated staging schema only.
+-- Athena Studio Phase 8B, hardening existing migrated staging schema only.
 -- Apply AFTER phase6_storage.sql; never run on a production project without review.
 -- No application/customer records are inserted, updated or deleted.
 -- Existing cleanup authorization still requires an admin, original uploader,

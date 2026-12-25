@@ -41,7 +41,7 @@ export function AutoShowroomSubpages({section,itemIndex=1,world,extra}:Props){
   {section==="detail"&&<>
    <section className="velar-detail-head">
     <Breadcrumb label={"Study 0"+(current+1)}/>
-    <div className="velar-detail-back"><Link href={base+"/work"}>← TRỞ LẠI DESIGN STUDIES</Link><Pad number={"0"+(current+1)}/></div>
+    <div className="velar-detail-back"><Link href={base+"/work"}><svg className="athena-arrow-icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{display:"inline-block",verticalAlign:"-.16em",flexShrink:0}}><path d="M19 12H5m6-6-6 6 6 6"/></svg> TRỞ LẠI DESIGN STUDIES</Link><Pad number={"0"+(current+1)}/></div>
     <span className="velar-detail-tag">{card.label}</span>
     <h1>{card.title}</h1><p>{card.text}</p>
    </section>

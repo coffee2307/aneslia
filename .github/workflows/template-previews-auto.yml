@@ -1,4 +1,4 @@
-name: Aneslia — automatically refresh real template previews
+name: Athena — automatically refresh real template previews
 on:
   push:
     branches:
@@ -21,6 +21,9 @@ on:
       - "app/template-worlds.css"
       - "app/template-demos/**"
       - "app/template-demo.css"
+      - "data/template-locales.json"
+      - "components/templates/TemplateLocaleBridge.tsx"
+      - "scripts/capture-template-locales-prod.mjs"
       - "data/templates.json"
       - "data/sovereign-site-registry.ts"
       - "scripts/sovereign-refresh-previews.mjs"

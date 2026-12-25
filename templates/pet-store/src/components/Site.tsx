@@ -1,57 +1,59 @@
 "use client";
 import Link from "next/link";
-import {useState,useEffect} from "react";
+import {useEffect,useState,useRef,type ReactNode} from "react";
 import site from "../data/site.json";
-import style from "./pets-sovereign.module.css";
 import {PoppyMarket} from "./PoppyMarket";
-import frame from "./PoppyFrame.module.css";
+import {PoppyLanding} from "./PoppyLanding";
+import {products,money,ProductPhoto} from "./PoppyProducts";
+import s from "./PinkPoppy.module.css";
+import "@fontsource/noto-serif/latin-400.css";
+import "@fontsource/noto-serif/vietnamese-400.css";
+import "@fontsource/be-vietnam-pro/latin-400.css";
+import "@fontsource/be-vietnam-pro/vietnamese-400.css";
+import "@fontsource/be-vietnam-pro/latin-500.css";
+import "@fontsource/be-vietnam-pro/vietnamese-500.css";
+import "@fontsource/be-vietnam-pro/latin-600.css";
+import "@fontsource/be-vietnam-pro/vietnamese-600.css";
 type Section="home"|"work"|"services"|"about"|"contact"|"detail";
-const navItems:[string,string][]=[["Cửa hàng","/work"],["Cẩm nang","/services"],["Nhà Poppy","/about"],["Liên hệ","/contact"]];
-const artifacts=[{"title":"For dogs","description":"Sản phẩm và hoạt động mô phỏng dành cho chó: đồ chơi, vận động, chăm sóc."},{"title":"For cats","description":"Những sản phẩm, góc nghỉ và hoạt động phù hợp với mèo trong không gian sống."},{"title":"Play & care","description":"Khám phá đồ chơi và phụ kiện qua các thẻ sản phẩm minh họa, không phát sinh mua bán."}];
-export function Site({section="home",itemIndex=1,basePath="",assetBase=""}:{section?:Section;itemIndex?:number;basePath?:string;assetBase?:string}){
- const [menu,setMenu]=useState(false);
- const [selected,setSelected]=useState(0);
- const [inquiry,setInquiry]=useState("");
- const media=site.images.map(path=>assetBase+path);
- const go=(path:string)=>basePath+(path==="/"?"":path);
- useEffect(()=>{setMenu(false)},[section]);
- useEffect(()=>{if(!menu)return;const close=(event:KeyboardEvent)=>{if(event.key==="Escape")setMenu(false)};window.addEventListener("keydown",close);return()=>window.removeEventListener("keydown",close)},[menu]);
-
-
-
- return <div className={style.root} id="pet-store-top">
-<header className={frame.header}><Link className={frame.logo} href={go("/")}>{site.brand}<i aria-hidden="true"/></Link><nav aria-label="Poppy">{navItems.slice(0,3).map(([label,path])=><Link key={path} href={go(path)}>{label}</Link>)}</nav><Link className={frame.hello} href={go("/contact")}>Say hello! <span aria-hidden="true">♥</span></Link><button className={frame.menu} aria-expanded={menu} onClick={()=>setMenu(v=>!v)}>{menu?"Đóng":"Menu"}</button></header>
- {menu&&<nav className={frame.menuPanel} aria-label="Poppy mobile">{navItems.map(([label,path])=><Link key={path} href={go(path)} onClick={()=>setMenu(false)}>{label}</Link>)}</nav>}
- <main>
- {section==="home"&&<>
-  <section className={style.poppyScene} data-dna04-artifact="pet-store-poppyScene">
-   <div className={style.poppyKicker}><span>LITTLE THINGS, BIG FEELINGS</span><span>MADE FOR YOUR FAVOURITE SIDEKICK</span></div>
-   <figure className={style.heroFigure}>
-    <img key={selected} src={media[selected%media.length]} alt={"Ảnh minh họa "+artifacts[selected].title} fetchPriority="high"/>
-    <div className={style.poppyPhotoBadge} aria-hidden="true"><span>100%</span>GOOD<br/>BOY<br/>ENERGY</div>
-    <figcaption><span>THE POPPY DIARY</span><strong>0{selected+1} / 0{artifacts.length}</strong></figcaption>
-   </figure>
-   <div className={style.heroWords}>
-    <span className={style.poppyOverline}><i aria-hidden="true"/> HELLO, LITTLE FRIEND!</span>
-    <h1>Little <em>joys.</em><br/>Big <span>love.</span></h1>
-    <p>All the little things that make life with your pet wonderfully, wildly happy. Find a new favourite for your furry companion.</p>
-    <div className={style.poppyChips} role="group" aria-label="Chọn người bạn thú cưng">{artifacts.map((item,i)=><button key={item.title} type="button" aria-pressed={selected===i} onClick={()=>setSelected(i)}><span>{["DOG DAYS","CAT NAPS","PLAY TIME"][i]}</span><small>0{i+1}</small></button>)}</div>
-    <Link href={go("/work")} className={style.poppyShopAction}>DISCOVER THE HAPPY STUFF <span aria-hidden="true">●</span></Link>
-    <small className={style.poppyDemoLabel}>A playful boutique concept · No real orders or checkout</small>
-   </div>
-   <div className={style.poppyBottomStrip} aria-hidden="true"><span>PETS FIRST</span><span>♥</span><span>PLAY EVERY DAY</span><span>♥</span><span>SMALL JOYS, BIG HEARTS</span><span>♥</span><span>POPPY & CO.</span></div>
-  </section>
-  <section className={style.petPaths} data-dna04-artifact="pet-store-petPaths">
-   <h2>WHO ARE WE SHOPPING FOR?</h2>
-   <div className={style.interactive} role="group" aria-label="Khám phá nội dung">{artifacts.map((item,i)=><button type="button" key={item.title} aria-pressed={selected===i} onClick={()=>setSelected(i)}><span>0{i+1}</span><b>{item.title}</b></button>)}</div>
-  </section>
- </>}
- {section==="work"&&<PoppyMarket section="work" itemIndex={itemIndex} basePath={basePath} assetBase={assetBase} images={site.images}/>}
- {section==="detail"&&<PoppyMarket section="detail" itemIndex={itemIndex} basePath={basePath} assetBase={assetBase} images={site.images}/>}
- {section==="services"&&<PoppyMarket section="services" itemIndex={itemIndex} basePath={basePath} assetBase={assetBase} images={site.images}/>}
- {section==="about"&&<PoppyMarket section="about" itemIndex={itemIndex} basePath={basePath} assetBase={assetBase} images={site.images}/>}
- {section==="contact"&&<PoppyMarket section="contact" itemIndex={itemIndex} basePath={basePath} assetBase={assetBase} images={site.images}/>}
- </main>
-<footer className={frame.footer}><div className={frame.footerGraphic}>GOOD <em>PET</em> DAYS.</div><div className={frame.footerContent}><div><strong>{site.brand}</strong><p>Một góc nhỏ về tình bạn với thú cưng, được thiết kế như một cửa hàng concept vui nhộn.</p></div><nav aria-label="Điều hướng cuối trang">{navItems.map(([label,path])=><Link href={go(path)} key={path}>{label}</Link>)}</nav></div><small>ANESLIA STUDIO — WEBSITE DEMO. Không có sản phẩm thực tế, đơn hàng hoặc thanh toán.</small></footer>
- </div>;
+const ext="https://polo-pecan-73837341.figma.site/_assets/v11/";
+const art=[ext+"8d44b25186ef45a5789c74668fb781cea4e1ff49.png",ext+"96745c4e72ad5c5208e53a885df797fd82cd854a.png?h=1024",ext+"81bd2e7a66b58f3d8f3ad78fd1ebf01af8dfdee1.png"];
+const cat="https://images.pexels.com/photos/11533580/pexels-photo-11533580.jpeg?auto=compress&cs=tinysrgb&w=900",review=ext+"76be6ec3a93a703b15e9cc01e764a4e3f9d7d2c0.png",avatar=ext+"e62173d41f91350a59628e8a9a55ae078a886fb9.png?w=128";
+function Icon({name,size=20}:{name:string;size?:number}){const paths:Record<string,ReactNode>={search:<><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></>,heart:<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0l-1 1-1-1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/>,cart:<><path d="M2 3h3l3 13h10l3-10H6"/><circle cx="9" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></>,arrow:<path d="M4 12h15m-6-6 6 6-6 6"/>,up:<path d="M6 18 18 6M6 6h12v12"/>,play:<path d="m9 5 11 7-11 7Z" fill="currentColor" stroke="none"/>,star:<path d="m12 2 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z" fill="currentColor" stroke="none"/>,plus:<path d="M12 5v14M5 12h14"/>,menu:<path d="M4 8h16M4 16h16"/>,close:<path d="m6 6 12 12M6 18 18 6"/>,user:<><circle cx="12" cy="8" r="4"/><path d="M4 21v-3a8 8 0 0 1 16 0v3"/></>};return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]}</svg>}
+function Brand(){return <span className={s.brand} data-template-no-translate><svg viewBox="0 0 56 56" fill="none" aria-hidden="true"><path d="M28 48C20 48 7 41 7 30c0-6 4-10 10-10 4 0 8 3 11 7 3-4 7-7 11-7 6 0 10 4 10 10 0 11-13 18-21 18Z" fill="#d75b85"/><ellipse cx="14" cy="13" rx="5.4" ry="7" transform="rotate(-24 14 13)" fill="#d75b85"/><ellipse cx="26" cy="8" rx="5" ry="7" fill="#d75b85"/><ellipse cx="39" cy="12" rx="5.4" ry="7" transform="rotate(24 39 12)" fill="#d75b85"/><path d="M23 35q5 5 10 0" stroke="#fff5f8" strokeWidth="2.2" strokeLinecap="round"/></svg><span>poppy<span>& co.</span></span></span>}
+export function Site({section="home",itemIndex=1,basePath="",assetBase="",embedded}:{section?:Section;itemIndex?:number;basePath?:string;assetBase?:string;embedded?:boolean}){
+ const [mounted,setMounted]=useState(false);
+ const [panel,setPanel]=useState(""),[query,setQuery]=useState(""),[cart,setCart]=useState<Record<number,number>>({}),[fav,setFav]=useState(false),[vi,setVi]=useState(true);
+ const dialog=useRef<HTMLDialogElement>(null);
+ const go=(p="")=>(basePath+p||"/")+(vi?"?lang=vi":"?lang=en");
+ const t=(v:string,e:string)=>vi?v:e;
+ const nav=[[t("Trang chủ","Home"),""],[t("Cửa hàng","Shop"),"/work"],[t("Cẩm nang","Journal"),"/services"],[t("Về Poppy","About Poppy"),"/about"],[t("Hỗ trợ","Support"),"/contact"]];
+ const count=Object.values(cart).reduce((a,b)=>a+b,0);
+ const media=(i:number)=>assetBase+site.images[i%site.images.length];
+ useEffect(()=>{setMounted(true);const lang=new URLSearchParams(location.search).get("lang");setVi(lang!=="en");const read=()=>{try{const raw=JSON.parse(sessionStorage.getItem("poppy-demo-cart")||"{}");const clean:Record<number,number>={};for(const [id,n] of Object.entries(raw||{})){if(/^[0-5]$/.test(id)&&Number.isInteger(n)&&Number(n)>0&&Number(n)<=20)clean[Number(id)]=Number(n)}setCart(clean);setFav(sessionStorage.getItem("poppy-favorite")==="1")}catch{}};read();window.addEventListener("poppy-cart-change",read);return()=>window.removeEventListener("poppy-cart-change",read)},[]);
+ useEffect(()=>{const d=dialog.current;if(panel&&d&&!d.open)d.showModal();if(!panel&&d?.open)d.close()},[panel]);
+ function photo(src:string,i:number,cls?:string,alt=""){return <img className={cls} src={src===cat?cat:media(i)} data-reference-src={src} alt={alt} loading="eager" onError={e=>{if(!e.currentTarget.dataset.fallback){e.currentTarget.dataset.fallback="true";e.currentTarget.src=media(i)}}}/>}
+ function favorite(){const v=!fav;setFav(v);try{sessionStorage.setItem("poppy-favorite",v?"1":"0")}catch{}}
+ function changeCart(id:number,delta:number){const next={...cart};next[id]=Math.max(0,Math.min(20,(next[id]||0)+delta));if(!next[id])delete next[id];setCart(next);sessionStorage.setItem("poppy-demo-cart",JSON.stringify(next));window.dispatchEvent(new Event("poppy-cart-change"))}
+ return <div className={s.root} data-poppy-pink data-ready={mounted?"true":"false"} data-world="pet-store" lang={vi?"vi":"en"}><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&display=swap"/>
+ <div className={s.headerWrap}><div className={s.announcement}>{t("Một chút yêu thương, mỗi ngày cùng Poppy.","A little love, every day with Poppy.")}</div><header className={s.header}><Link href={go()} aria-label="Poppy & Co."><Brand/></Link><nav className={s.nav}>{nav.map(([name,path])=><Link key={path} href={go(path)} aria-current={(section==="home"&&path===""||((section==="work"||section==="detail")&&path==="/work")||section==="services"&&path==="/services"||section==="about"&&path==="/about"||section==="contact"&&path==="/contact")?"page":undefined}>{name}</Link>)}</nav><div className={s.controls}>
+ <button className={s.search} aria-label={t("Tìm kiếm","Search")} onClick={()=>setPanel("search")}><Icon name="search"/></button>
+ <button className={s.favorite} aria-label={t("Yêu thích","Favorites")} onClick={()=>setPanel("favorites")}><Icon name="heart"/>{fav&&<b>1</b>}</button>
+ <button aria-label={t("Giỏ hàng","Cart")} onClick={()=>setPanel("cart")}><Icon name="cart"/>{count>0&&<b>{count}</b>}</button>
+ <button className={s.avatar} aria-label={t("Tài khoản","Account")} onClick={()=>setPanel("account")}><Icon name="user"/></button>
+ <button className={s.mobileMenu} aria-label="Menu" onClick={()=>setPanel("menu")}><Icon name="menu"/></button></div></header></div>
+ {section==="home"?<><main className={s.hero} data-dna04-artifact="pet-store-poppyScene">
+ <div className={s.title}><h1><span>{t("Mọi điều bé yêu","Everything")}</span><span>{t("đều có ở đây.","Your Pets Love")}</span></h1><p>{t("Những món đồ nhỏ cho niềm vui thật lớn.","Little things for your very best friend.")}</p><Link className={s.mobileExplore} href={go("/work")}>{t("Khám phá cửa hàng","Explore products")}<Icon name="arrow"/></Link></div>
+ <div className={s.sideCards}><article className={s.productCard}><Link href={go("/work/2")} className={s.cardPhoto}><ProductPhoto assetBase={assetBase} index={1}/><span className={s.round}><Icon name="up"/></span></Link><div className={s.productInfo}><div>{t("Nhà mèo Cozy","Cozy cat house")}<strong>{t("249.000 ₫","249,000 VND")}</strong></div><button aria-label={t("Lưu yêu thích","Save favorite")} aria-pressed={fav} onClick={favorite}><Icon name="heart" size={17}/></button></div></article>
+ <article className={s.videoCard}><button className={s.cardPhoto} onClick={()=>setPanel("review")}>{photo(review,4,undefined,"")}<span className={s.play}><Icon name="play"/></span></button><p>{t("Góc khám phá & đánh giá sản phẩm","Explore product reviews")}</p></article></div>
+ <div className={s.mobileStats}><span><Icon name="heart" size={17}/>{t("Yêu từng khoảnh khắc","Made with love")}</span><span><Icon name="star" size={17}/>{t("Chọn đồ thật xinh","Pet-friendly picks")}</span></div>
+ <div className={s.photos}>{art.map((src,i)=><div className={s.photo} key={src}>{photo(src,[0,2,3][i],undefined,t("Thú cưng","Pet companion"))}{i===0&&<div className={s.overlay}><div className={s.avatarStack}>{photo(avatar,0)}<span><Icon name="plus" size={17}/></span></div><strong>{t("Yêu từng chút","Made with love")}</strong></div>}{i===1&&<div className={s.centerOverlay}><h2>{t("Điều tốt nhất cho bé","Best for your pet")}</h2><Link href={go("/work")}>{t("Khám phá sản phẩm","Explore products")}<Icon name="arrow"/></Link></div>}{i===2&&<div className={s.overlay}><Icon name="star" size={26}/><strong>{t("Bạn nhỏ, niềm vui lớn","Small paws, big joy")}</strong></div>}</div>)}</div>
+ </main><PoppyLanding basePath={basePath} assetBase={assetBase} vi={vi} onAdd={i=>{changeCart(i,1);setPanel("cart")}}/></>:<><main className={s.inner}><PoppyMarket section={section} itemIndex={itemIndex} basePath={basePath} assetBase={assetBase} images={site.images}/>{section==="contact"&&<section className={s.delivery}><h2>{t("Giao hàng & thanh toán","Delivery & payment")}</h2><div><article><h3>{t("Giao hàng","Shipping")}</h3><p>{t("Thời gian và phí giao hàng được xác nhận theo địa chỉ khi đặt hàng. Đây là chính sách minh họa.","Delivery time and fees are confirmed according to your address. This is an illustrative policy.")}</p></article><article><h3>{t("Thanh toán","Payment")}</h3><p>{t("Giỏ hàng dùng để trải nghiệm giao diện. Không thu tiền hoặc lưu thông tin thanh toán.","The basket is an interface demo. No payment or payment details are collected.")}</p></article><article><h3>{t("Hỗ trợ","Support")}</h3><p>{t("Sử dụng biểu mẫu phía trên để trải nghiệm quy trình liên hệ.","Use the form above to explore the contact experience.")}</p></article></div></section>}</main></>}<footer className={s.footer}><div><Link href={go()}><Brand/></Link><p>{t("Những điều nhỏ làm nên một tình bạn lớn.","Little things make a big friendship.")}</p></div><nav>{nav.map(([name,path])=><Link key={path} href={go(path)}>{name}</Link>)}</nav><small>{t("Bản demo của Athena Studio · Không bán hàng thật","Athena Studio demo · No real orders")}</small></footer>
+ <dialog ref={dialog} className={s.dialog} onCancel={()=>setPanel("")} onClose={()=>setPanel("")} onClick={e=>{if(e.target===e.currentTarget)setPanel("")}}><div className={s.drawer}><div className={s.drawerTop}><Brand/><button onClick={()=>setPanel("")} aria-label={t("Đóng","Close")}><Icon name="close"/></button></div>
+ {panel==="menu"&&<nav className={s.drawerNav}><button className={s.mobileSearch} onClick={()=>setPanel("search")}><Icon name="search"/>{t("Tìm kiếm sản phẩm","Search products")}</button>{nav.map(([name,path])=><Link key={path} onClick={()=>setPanel("")} href={go(path)}>{name}<Icon name="arrow"/></Link>)}</nav>}
+ {panel==="search"&&<><h2>{t("Tìm món bé thích","Find a favorite")}</h2><input autoFocus value={query} onChange={e=>setQuery(e.target.value)} placeholder={t("Tìm sản phẩm...","Search products...")}/>{products.map((p,i)=>({n:vi?p.name:p.en,i})).filter(x=>x.n.toLocaleLowerCase().includes(query.toLocaleLowerCase())).map(x=><Link key={x.i} className={s.result} href={go("/work/"+(x.i+1))} onClick={()=>setPanel("")}>{x.n}<Icon name="arrow"/></Link>)}</>}
+ {panel==="favorites"&&<><h2>{t("Món yêu thích","Favorites")}</h2>{fav?<><Link href={go("/work/2")}><div className={s.drawerImage}><ProductPhoto assetBase={assetBase} index={1}/></div>{t("Nhà mèo Cozy","Cozy cat house")}</Link><button className={s.action} onClick={favorite}>{t("Bỏ yêu thích","Remove favorite")}</button></>:<p>{t("Bạn chưa lưu sản phẩm nào.","No saved products yet.")}</p>}<Link className={s.action} href={go("/work")}>{t("Khám phá cửa hàng","Shop now")}</Link></>}
+ {panel==="cart"&&<><h2>{t("Giỏ nhỏ của bạn","Your little basket")}</h2>{!count?<p>{t("Giỏ hàng đang trống.","Your basket is empty.")}</p>:Object.entries(cart).map(([id,q])=><div className={s.result} key={id}><Link href={go("/work/"+(Number(id)+1))}>{vi?products[Number(id)].name:products[Number(id)].en}</Link><div className={s.stepper}><button onClick={()=>changeCart(Number(id),-1)}>−</button>{q}<button onClick={()=>changeCart(Number(id),1)}>+</button></div></div>)}<div className={s.cartSubtotal}><strong>{t("Tạm tính","Subtotal")}</strong><strong>{money(Object.entries(cart).reduce((a,[id,q])=>a+products[Number(id)].price*q,0))}</strong></div><p>{t("Giỏ hàng minh họa, không thanh toán thật.","Demo cart; no actual payments.")}</p><Link className={s.action} href={go("/work")}>{t("Tiếp tục mua sắm","Continue shopping")}</Link></>}
+ {panel==="account"&&<><h2>{t("Xin chào, bạn nhỏ!","Hello, little friend!")}</h2><p>{t("Đây là cửa hàng minh họa, chưa kết nối tài khoản thật.","This demo does not connect real accounts.")}</p><Link className={s.action} href={go("/contact")}>{t("Liên hệ Poppy","Contact Poppy")}</Link></>}
+ {panel==="review"&&<><h2>{t("Góc review của Poppy","Poppy’s review corner")}</h2>{photo(review,1,s.drawerImage)}<p>{t("Khám phá các món đồ và mẹo chọn sản phẩm cho thú cưng. Chưa có video đánh giá thật trong bản demo.","Explore products and pet-care tips. No review video is available in this demo.")}</p><Link className={s.action} href={go("/services")}>{t("Đọc cẩm nang","Read the guide")}</Link></>}
+ </div></dialog></div>
 }

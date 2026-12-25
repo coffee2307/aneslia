@@ -1,4 +1,4 @@
-# Aneslia — Profile/session & GitHub OAuth callback diagnostics
+# Athena — Profile/session & GitHub OAuth callback diagnostics
 
 ## Authenticated navigation
 - Root layout uses a single `AuthSessionProvider` shared by desktop header, mobile menu, and footer. The source of truth is Better Auth's server-verified `GET /api/identity/get-session`, not localStorage.
@@ -7,7 +7,7 @@
 - Local password signup/signin relies on Better Auth's successful issuance, then navigates to `/profile` which performs the authoritative session check. Avoid issuing multiple `get-session` calls immediately after login; the local rate limiter is limited to 10 requests/minute.
 
 ## GitHub `/login?error=invalid_code`
-Better Auth emits `invalid_code` at the OAuth authorization-code exchange step when its GitHub provider cannot exchange the *single-use* code for valid tokens, or the exchange throws. This is distinct from a successful Aneslia session and distinct from an OAuth state mismatch. Do not disable state/PKCE or CSRF protections to bypass it.
+Better Auth emits `invalid_code` at the OAuth authorization-code exchange step when its GitHub provider cannot exchange the *single-use* code for valid tokens, or the exchange throws. This is distinct from a successful Athena session and distinct from an OAuth state mismatch. Do not disable state/PKCE or CSRF protections to bypass it.
 
 Checklist for a **new** login attempt:
 1. Start in a fresh normal Chrome tab at **`http://127.0.0.1:3182/login`**, never alternate with `localhost:3182` during the same sign-in.

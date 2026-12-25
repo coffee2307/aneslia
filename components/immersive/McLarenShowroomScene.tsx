@@ -7,8 +7,9 @@ import {DRACOLoader} from "three/addons/loaders/DRACOLoader.js";
 import {RoomEnvironment} from "three/addons/environments/RoomEnvironment.js";
 import type {WorldSceneProps} from "./WorldScene";
 import {McLarenLoadingUI} from "./McLarenLoadingUI";
-import {CHAPTER_YAWS,CHAPTER_ELEVATIONS,CHAPTER_DISTANCES,narrativeOrbit,wrapOrbit,shortestOrbitDelta,nextScrollChapter,clamp01,smooth} from "@/lib/showroom-orbit";
+import {CHAPTER_ELEVATIONS,CHAPTER_DISTANCES,narrativeOrbit,wrapOrbit,shortestOrbitDelta,cinematicHandoff} from "@/lib/showroom-orbit";
 import {buildCarSilhouetteSupports,projectCarSilhouette} from "@/lib/showroom-framing";
+import {batchShowroomMeshes,createShowroomBudget} from "@/lib/showroom-performance";
 import {showroomZoomFactor,showroomZoomRadius} from "@/lib/showroom-camera-controls";
 
 const MODEL_PATH="/models/mclaren.glb?v=20261029-p1-vecarz";
@@ -119,8 +120,10 @@ export function McLarenShowroomScene({preset,enabled=true,scrollRootId,onRequest
  useEffect(()=>{
   const canvas=canvasRef.current;
   if(!canvas||!enabled)return;
-  const slowTimer=window.setTimeout(()=>setSlow(true),8500);
-  const finishLoading=()=>window.clearTimeout(slowTimer);
+  const slowTimer=window.setTimeout(()=>setSlow(true),5500);
+  const prewarm=scrollRootId==="velar-inline-track";
+  const deadline=window.setTimeout(()=>setStatus("fallback"),prewarm?24000:12000);
+  const finishLoading=()=>{window.clearTimeout(slowTimer);window.clearTimeout(deadline);};
   const motion=window.matchMedia("(prefers-reduced-motion: reduce)");
   if(motion.matches){setStatus("fallback");finishLoading();return;}
   const mobileQuery=window.matchMedia("(max-width:760px)");
@@ -136,8 +139,7 @@ export function McLarenShowroomScene({preset,enabled=true,scrollRootId,onRequest
     powerPreference:isMobile?"low-power":"high-performance",preserveDrawingBuffer:false
    });
   }catch(error){
-   (window as Window & {AthenaAnalytics?:{reportResourceError?(kind:string):void}}).AthenaAnalytics?.reportResourceError?.("model");
-   console.warn("Aneslia McLaren: WebGL unavailable",error);
+   console.warn("Athena McLaren: WebGL unavailable",error);
    setStatus("fallback");finishLoading();
    mobileQuery.removeEventListener("change",onBreakpointChange);
    return;
@@ -191,8 +193,7 @@ export function McLarenShowroomScene({preset,enabled=true,scrollRootId,onRequest
   const manager=new THREE.LoadingManager();
   manager.onError=url=>{
    assetErrors+=1;
-   (window as Window & {AthenaAnalytics?:{reportResourceError?(kind:string):void}}).AthenaAnalytics?.reportResourceError?.("model");
-   console.warn("Aneslia McLaren asset failed:",url.startsWith("blob:")?"embedded texture":url);
+   console.warn("Athena McLaren asset failed:",url.startsWith("blob:")?"embedded texture":url);
   };
   const loader=new GLTFLoader(manager);
   const draco=new DRACOLoader(manager);
@@ -209,45 +210,49 @@ export function McLarenShowroomScene({preset,enabled=true,scrollRootId,onRequest
   let silhouetteSupports:THREE.Vector3[]=[];
   let loaded=false,disposed=false,model:THREE.Object3D|null=null;
   let request=0,visible=true,frameTime=0,drawn=false;
-  let expensiveFrames=0,preferImmediateCamera=softwareRenderer;
+  const preferImmediateCamera=softwareRenderer;
+  const budget=createShowroomBudget(isMobile,softwareRenderer,prewarm);
+  let pendingResize=false;
   let queuedContinuation=false;
   let drag=false,dragPointer:number|null=null,previousX=0;
-  let cameraYaw=.72,manualMode=false,manualRadius=0,manualHeight=0;
+  let cameraYaw=.72,manualGoalYaw=.72,manualMode=false,manualRadius=0,manualHeight=0;
+  const wanted=new THREE.Vector3();
   // Canonical radius excludes zoom. Never capture camera.position after zoom as a base.
   let unzoomedRadius=8.2;
-  let yawTransition:{start:number;end:number;startP:number;endP:number;direction:1|-1;radius:number;height:number;startedAt:number}|null=null;
+  let yawTransition:{start:number;end:number;radius:number;height:number;startedAt:number}|null=null;
   let currentMode=modeRef.current,currentProgress=0,goalProgress=0;
-  // Desktop renders on every requested RAF during active interaction, not at an
-  // artificial 38 FPS ceiling. Mobile retains a 30 FPS cap and pixel budget.
-  // Offscreen/idle rendering remains stopped by schedule()/IntersectionObserver.
-  const limit=isMobile?30:softwareRenderer?100:0;
-  // The former 650k desktop pixel ceiling rendered a 1440x900 chapter below
-  // native 1x resolution. Preserve sharp geometry on a capable GPU; on a
-  // software renderer retain the bounded compatibility tier used by CI.
-  let renderBudget=softwareRenderer?(isMobile?140000:240000):isMobile?1600000:4700000;
-
+  // Match the display refresh on hardware; no irregular mobile frame cap.
+  // Only CPU-backed WebGL uses a compatibility ceiling.
+  const limit=softwareRenderer?65:0;
   const schedule=()=>{
-   if(!disposed&&loaded&&visible&&!document.hidden&&!request)request=requestAnimationFrame(draw);
+   if(!disposed&&loaded&&(visible||!drawn&&prewarm)&&!document.hidden&&!request)request=requestAnimationFrame(draw);
   };
   wakeRef.current=schedule;
 
+  const inline=scrollRootId==="velar-inline-track"&&window.parent!==window;
+  let scrollWindow:Window=window;
+  if(inline){try{if(window.parent.document.getElementById(scrollRootId))scrollWindow=window.parent;}catch{/* iframe can only read same-origin parent */}}
   const measureProgress=()=>{
-   const el=scrollRootId?document.getElementById(scrollRootId):canvas;
+   const el=scrollRootId?scrollWindow.document.getElementById(scrollRootId):canvas;
    if(!el)return;
+   if(inline&&el.closest("[inert]")){goalProgress=0;return;}
    const rect=el.getBoundingClientRect();
-   goalProgress=clamp(-rect.top/Math.max(1,scrollRootId?rect.height-innerHeight:rect.height),0,1);
+   const sticky=inline?el.querySelector(".vModelSticky"):null;
+   const offset=inline?(scrollWindow.document.querySelector("header")?.clientHeight||0):0;
+   goalProgress=clamp((offset-rect.top)/Math.max(1,scrollRootId?rect.height-(sticky?.clientHeight||scrollWindow.innerHeight):rect.height),0,1);
   };
   const resize=()=>{
    const rect=canvas.getBoundingClientRect();
    if(rect.width<5||rect.height<5)return;
-   const natural=Math.min(window.devicePixelRatio||1,isMobile?1.7:2);
-   const fit=Math.min(1,Math.sqrt(renderBudget/Math.max(1,rect.width*rect.height*natural*natural)));
+   const natural=prewarm&&!softwareRenderer?(isMobile?Math.min(window.devicePixelRatio||1,1.8):Math.min(2,Math.max(window.devicePixelRatio||1,1920/rect.width))):Math.min(window.devicePixelRatio||1,isMobile?1.25:1.7);
+   const fit=Math.min(1,Math.sqrt(budget.pixels/Math.max(1,rect.width*rect.height*natural*natural)));
    const effectiveDpr=natural*fit;
    renderer.setPixelRatio(effectiveDpr);
    renderer.setSize(Math.round(rect.width),Math.round(rect.height),false);
    canvas.dataset.renderDpr=effectiveDpr.toFixed(3);
    canvas.dataset.renderPixels=String(Math.round(rect.width*rect.height*effectiveDpr*effectiveDpr));
    canvas.dataset.renderQuality=softwareRenderer?"compatibility":"adaptive-high";
+   canvas.dataset.renderBudget=String(budget.pixels);
    if(camera instanceof THREE.PerspectiveCamera){
     camera.aspect=rect.width/rect.height;
     camera.filmOffset=heroWide?-4:0;
@@ -263,29 +268,19 @@ export function McLarenShowroomScene({preset,enabled=true,scrollRootId,onRequest
   };
   function draw(now:number){
    request=0;
-   if(disposed||!loaded||!visible||document.hidden)return;
+   if(disposed||!loaded||(!visible&&(drawn||!prewarm))||document.hidden)return;
    const elapsed=now-frameTime;
    if(elapsed<limit){schedule();return;}
-   // GPU submission can return quickly even when rasterization/compositing
-   // stalls subsequent animation frames. Catch that signal as well as slow
-   // synchronous renders, and finish each camera move without an easing loop.
-   if(!preferImmediateCamera&&queuedContinuation&&elapsed>150){
-    preferImmediateCamera=true;
-    renderBudget=isMobile?180000:300000;
-    resize();
-   }
+   const continuous=queuedContinuation;
    queuedContinuation=false;
    frameTime=now;
-   // A software WebGL renderer can spend hundreds of milliseconds on each
-   // frame. Repeated camera easing would monopolize the main thread and
-   // delay real controls, so settle camera moves in one frame after two
-   // consecutive slow renders. Fast GPUs keep the cinematic easing.
+   if(pendingResize){pendingResize=false;resize();}
    const lerp=preferImmediateCamera?1:clamp(elapsed*.007,.07,.23);
    // Follow the native scroll target with a short, frame-rate-independent
    // camera glide. Cap idle gaps so the first frame after a wheel event cannot
    // consume the entire transition. The initial frame starts at the true pose.
-   const travelStep=Math.min(Math.max(elapsed,0),48);
-   const scrollFollow=preferImmediateCamera?1:1-Math.exp(-travelStep/145);
+   const travelStep=continuous?clamp(elapsed,8,80):16.7;
+   const scrollFollow=preferImmediateCamera?1:1-Math.exp(-travelStep/(inline?(isMobile?155:185):(isMobile?90:120)));
    currentMode=scrollRootId?modeRef.current:currentMode+(modeRef.current-currentMode)*lerp;
    currentProgress=scrollRootId
     ?(drawn?currentProgress+(goalProgress-currentProgress)*scrollFollow:goalProgress)
@@ -299,12 +294,12 @@ export function McLarenShowroomScene({preset,enabled=true,scrollRootId,onRequest
    const journeyDistances=CHAPTER_DISTANCES;
    const journeyX=[0,.12,-.08,-.12,0];
    const journeyZ=[0,-.08,.02,.08,0];
-   const journeyYaw=[0,-.09,.06,.11,0];
+   const journeyYaw=[0,.025,.05,.025,0];
    const position=clamp(currentProgress*4,0,4);
    const lower=Math.min(3,Math.floor(position));
    const fraction=position-lower;
    const smoothFraction=fraction*fraction*(3-2*fraction);
-   const scrollOrbit=narrativeOrbit(currentProgress);
+   const scrollOrbit=inline?wrapOrbit(.72+Math.PI*2*(currentProgress-.16*Math.sin(2*Math.PI*currentProgress)/(2*Math.PI))):narrativeOrbit(currentProgress);
    const scrollHeight=THREE.MathUtils.lerp(journeyElevations[lower],journeyElevations[lower+1],smoothFraction);
    const scrollDistance=THREE.MathUtils.lerp(journeyDistances[lower],journeyDistances[lower+1],smoothFraction);
    if(scrollRootId){
@@ -341,22 +336,25 @@ export function McLarenShowroomScene({preset,enabled=true,scrollRootId,onRequest
      radius=manualRadius;height=manualHeight;
     }else if(yawTransition){
      const tx=yawTransition;
-     const phase=clamp01((currentProgress-tx.startP)/Math.max(.00001,Math.abs(tx.endP-tx.startP))*(tx.direction));
-     // Prevent an oversized wheel delta from completing an orbit in one GPU frame.
-     const fraction=smooth(Math.min(phase,clamp01((now-tx.startedAt)/420)));
-     // Angle, radius and elevation share the same bounded transition fraction.
-     cameraYaw=wrapOrbit(tx.start+shortestOrbitDelta(tx.start,tx.end)*fraction);
+     const fraction=preferImmediateCamera?1:cinematicHandoff(now-tx.startedAt);
+     // Blend the bounded offset back into the live authored track.
+     // No discontinuity when the user scrolls across multiple chapters.
+     cameraYaw=wrapOrbit(scrollOrbit+shortestOrbitDelta(tx.end,tx.start)*(1-fraction));
      radius=THREE.MathUtils.lerp(tx.radius,authoredRadius,fraction);
      height=THREE.MathUtils.lerp(tx.height,scrollHeight,fraction);
      if(fraction>=.9999)yawTransition=null;
     }else cameraYaw=scrollOrbit;
    }else if(!manualMode)cameraYaw=wrapOrbit(heroOrbit+currentProgress*.20);
+   if(manualMode){
+    const delta=shortestOrbitDelta(cameraYaw,manualGoalYaw);
+    cameraYaw=Math.abs(delta)<.001?manualGoalYaw:wrapOrbit(cameraYaw+delta*(preferImmediateCamera?1:1-Math.exp(-travelStep/38)));
+   }
    // Store the canonical radius BEFORE zoom. Only the projection uses the zoom factor.
    // A drag or scroll snap must never bake an already magnified radius into manual state.
    unzoomedRadius=radius;
    const zoomFactor=isMobile?1:showroomZoomFactor(zoomRef.current);
    const displayedRadius=showroomZoomRadius(radius,isMobile?0:zoomRef.current);
-   const wanted=new THREE.Vector3(Math.cos(cameraYaw)*displayedRadius,height,Math.sin(cameraYaw)*displayedRadius);
+   wanted.set(Math.cos(cameraYaw)*displayedRadius,height,Math.sin(cameraYaw)*displayedRadius);
    if(scrollRootId)camera.position.copy(wanted);
    else camera.position.lerp(wanted,lerp);
    camera.lookAt(target);
@@ -387,7 +385,7 @@ export function McLarenShowroomScene({preset,enabled=true,scrollRootId,onRequest
      camera.right+=raw.centerX*halfWidth;
      camera.updateProjectionMatrix();
     }
-    const framed=isMobile?projectCarSilhouette(silhouetteSupports,car,camera):raw;
+    const framed=isMobile?{...raw,left:raw.left-raw.centerX,right:raw.right-raw.centerX,centerX:0}:raw;
     // NDC 0.84 reserves an 8% safe margin on both sides.
     const safeX=isMobile?.84:.90,safeTop=isMobile?.82:.87,safeBottom=isMobile?.82:.85;
     if(canvas){
@@ -402,43 +400,44 @@ export function McLarenShowroomScene({preset,enabled=true,scrollRootId,onRequest
    }
    // As the camera reaches the rear, dim broad studio-panel reflections so
    // black bodywork stays graphite instead of turning silver from that angle.
-   scene.environmentIntensity=scrollRootId?THREE.MathUtils.lerp(.95,.5,currentProgress):.95;
+   scene.environmentIntensity=scrollRootId?THREE.MathUtils.lerp(.95,.64,currentProgress):.95;
+   // A restrained studio lighting cue, tied to camera progress (no postprocessing).
+   if(scrollRootId){
+    const sweep=Math.sin(Math.PI*currentProgress);
+    key.intensity=2.55-.22*sweep;
+    rim.intensity=1.3+.48*sweep;
+    cool.intensity=1.15+.15*sweep;
+    renderer.toneMappingExposure=1.02-.025*sweep;
+   }
    const renderStarted=performance.now();
    renderer.render(scene,camera);
-   if(!preferImmediateCamera){
-    expensiveFrames=performance.now()-renderStarted>120?expensiveFrames+1:0;
-    if(expensiveFrames>=2){
-     preferImmediateCamera=true;
-     // Software WebGL can monopolize the main thread at the normal pixel
-     // budget. Lower only slow renderers so buttons remain responsive, while
-     // hardware-accelerated browsers retain the original full-resolution art.
-     renderBudget=isMobile?220000:420000;
-     resize();
-    }
-   }
+   const cpuMs=performance.now()-renderStarted;
+   if(canvas)canvas.dataset.frameMs=(continuous?elapsed:cpuMs).toFixed(1);
+   if(canvas)canvas.dataset.drawCalls=String(renderer.info.render.calls);
+   if(continuous&&budget.sample(Math.max(elapsed,cpuMs),now))pendingResize=true;
    if(!drawn){drawn=true;if(canvas)canvas.dataset.firstFrameMs=performance.now().toFixed(1);finishLoading();setPercent(100);setStatus("ready");}
    const movement=Math.abs(currentMode-modeRef.current)+Math.abs(currentProgress-goalProgress)+(scrollRootId?0:camera.position.distanceTo(wanted));
-   if(movement>.006||yawTransition){queuedContinuation=true;schedule();}
+   if(movement>.0005||yawTransition||pendingResize||(manualMode&&Math.abs(shortestOrbitDelta(cameraYaw,manualGoalYaw))>.001)){queuedContinuation=true;schedule();}
   }
 
   const pointerDown=(event:PointerEvent)=>{
    if(event.pointerType==="mouse"&&event.button!==0)return;
    drag=true;dragPointer=event.pointerId;previousX=event.clientX;
    manualMode=true;yawTransition=null;
-   cameraYaw=wrapOrbit(Math.atan2(camera.position.z,camera.position.x));
+   cameraYaw=wrapOrbit(Math.atan2(camera.position.z,camera.position.x));manualGoalYaw=cameraYaw;
    manualRadius=unzoomedRadius;
    manualHeight=camera.position.y;
    canvas.setPointerCapture(event.pointerId);
   };
   const pointerMove=(event:PointerEvent)=>{
    if(!drag||dragPointer!==event.pointerId)return;
-   const delta=clamp(event.clientX-previousX,-45,45);
+   const delta=event.clientX-previousX;
    previousX=event.clientX;
    if(Math.abs(delta)<.01)return;
    // Rotate immediately around the true model pivot. Normalizing at every
    // move guarantees three complete turns still have a bounded angle.
-   cameraYaw=wrapOrbit(cameraYaw+delta*(isMobile?.0075:.0065));
-   canvas.dataset.orbitOffset=cameraYaw.toFixed(5);
+   manualGoalYaw=wrapOrbit(manualGoalYaw+delta*(isMobile?.0075:.0065));
+   canvas.dataset.orbitOffset=manualGoalYaw.toFixed(5);
    schedule();
   };
   const pointerUp=(event:PointerEvent)=>{
@@ -450,13 +449,9 @@ export function McLarenShowroomScene({preset,enabled=true,scrollRootId,onRequest
    const previous=goalProgress;
    measureProgress();
    if(scrollRootId&&!drag&&Math.abs(goalProgress-previous)>.00015){
-    const direction:1|-1=goalProgress>previous?1:-1;
-    if(manualMode||yawTransition&&yawTransition.direction!==direction){
-     const destination=nextScrollChapter(previous,direction);
-     const endpoint=destination/4;
+    if(manualMode){
      yawTransition={
-      start:cameraYaw,end:CHAPTER_YAWS[destination],
-      startP:previous,endP:endpoint,direction,
+      start:cameraYaw,end:narrativeOrbit(currentProgress),
       radius:unzoomedRadius,
       height:camera.position.y,startedAt:performance.now()
      };
@@ -466,15 +461,15 @@ export function McLarenShowroomScene({preset,enabled=true,scrollRootId,onRequest
    schedule();
   };
   const onVisibility=()=>{if(document.hidden){cancelAnimationFrame(request);request=0;}else schedule();};
-  const onLost=(event:Event)=>{event.preventDefault();(window as Window & {AthenaAnalytics?:{reportResourceError?(kind:string):void}}).AthenaAnalytics?.reportResourceError?.("model");finishLoading();setStatus("fallback");cancelAnimationFrame(request);request=0;visible=false;};
+  const onLost=(event:Event)=>{event.preventDefault();finishLoading();setStatus("fallback");cancelAnimationFrame(request);request=0;visible=false;};
   const onMotion=()=>{if(motion.matches){finishLoading();setStatus("fallback");visible=false;cancelAnimationFrame(request);request=0;}};
   const intersection=new IntersectionObserver(entries=>{
    visible=entries.some(item=>item.isIntersecting);
-   if(visible){measureProgress();schedule();}else{cancelAnimationFrame(request);request=0;}
+   if(visible||prewarm&&!drawn){measureProgress();schedule();}else{cancelAnimationFrame(request);request=0;}
   },{rootMargin:"30px"});
   const resizeObserver=new ResizeObserver(()=>{resize();schedule();});
   intersection.observe(canvas);resizeObserver.observe(canvas);
-  window.addEventListener("scroll",onScroll,{passive:true});
+  scrollWindow.addEventListener("scroll",onScroll,{passive:true});
   document.addEventListener("visibilitychange",onVisibility);
   canvas.addEventListener("webglcontextlost",onLost);
   canvas.addEventListener("pointerdown",pointerDown);
@@ -491,7 +486,7 @@ export function McLarenShowroomScene({preset,enabled=true,scrollRootId,onRequest
    canvas.dataset.modelDecodedMs=performance.now().toFixed(1);
    if(assetErrors>0){
     finishLoading();
-    console.warn("Aneslia McLaren: refusing an incomplete 3D render because embedded textures did not load.");
+    console.warn("Athena McLaren: refusing an incomplete 3D render because embedded textures did not load.");
     setStatus("fallback");
     return;
    }
@@ -507,6 +502,9 @@ export function McLarenShowroomScene({preset,enabled=true,scrollRootId,onRequest
    car.add(model);
    car.updateMatrixWorld(true);
    silhouetteSupports=buildCarSilhouetteSupports(model,car);
+   const batches=batchShowroomMeshes(model);
+   canvas.dataset.originalMeshes=String(batches.before);
+   canvas.dataset.batchedMeshes=String(batches.after);
    canvas.dataset.silhouetteReadyMs=performance.now().toFixed(1);
    loaded=true;resize();measureProgress();schedule();
   },event=>{
@@ -516,7 +514,7 @@ export function McLarenShowroomScene({preset,enabled=true,scrollRootId,onRequest
    if(next>=87)setPhase("Đang xử lý hình học và texture");
   },error=>{
    if(disposed)return;
-   console.warn("Aneslia McLaren model unavailable:",error);
+   console.warn("Athena McLaren model unavailable:",error);
    finishLoading();setStatus("fallback");
   });
 
@@ -524,7 +522,7 @@ export function McLarenShowroomScene({preset,enabled=true,scrollRootId,onRequest
    disposed=true;finishLoading();wakeRef.current=()=>{};
    cancelAnimationFrame(request);
    intersection.disconnect();resizeObserver.disconnect();
-   window.removeEventListener("scroll",onScroll);
+   scrollWindow.removeEventListener("scroll",onScroll);
    document.removeEventListener("visibilitychange",onVisibility);
    canvas.removeEventListener("webglcontextlost",onLost);
    canvas.removeEventListener("pointerdown",pointerDown);

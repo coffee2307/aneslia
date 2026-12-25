@@ -1,54 +1,51 @@
 [
   {
     "slug": "creative-studio",
-    "title": "Studio sáng tạo",
-    "category": "Portfolio / Studio",
-    "industry": "Sáng tạo",
-    "style": "Editorial",
-    "purpose": "Giới thiệu năng lực và dự án",
-    "description": "Một portfolio có nhịp đọc tạp chí, đặt tuyên ngôn và dự án nổi bật cạnh nhau.",
+    "title": "SORA — Logistics & vận tải",
+    "category": "Immersive / Logistics",
+    "industry": "Logistics & vận tải",
+    "style": "Scroll-driven freight / Product render",
+    "purpose": "Giới thiệu mạng lưới vận tải và dịch vụ logistics",
+    "description": "SORA — website logistics với hero video tương tác, hệ thống dịch vụ, dự án, gói dịch vụ, câu chuyện và yêu cầu vận chuyển.",
     "variant": "portfolio",
     "tags": [
-      "Portfolio",
-      "Creative Studio",
-      "Editorial"
+      "Logistics",
+      "Scroll-driven",
+      "Product render"
     ],
     "pages": [
       "Trang chủ",
+      "Dịch vụ",
       "Dự án",
       "Chi tiết dự án",
-      "Chuyên môn",
-      "Studio",
-      "Liên hệ"
+      "Bảng giá",
+      "Câu chuyện",
+      "Liên hệ",
+      "FAQ"
     ],
     "features": [
-      "Bố cục dự án bất đối xứng",
-      "Typography tiêu đề lớn",
-      "Trang case study theo cấu trúc bài toán và giải pháp",
-      "Website demo nhiều trang với điều hướng desktop/mobile",
-      "Trang chi tiết, biểu mẫu tương tác và footer đầy đủ",
-      "Trải nghiệm trong popup hoặc mở toàn màn hình"
+      "Video bốc xếp container SORA điều khiển bằng cuộn",
+      "Dải dịch vụ ngang và landing page mở rộng",
+      "Các trang dịch vụ, dự án, bảng giá, câu chuyện và liên hệ",
+      "Menu chuyển động, VI/EN và yêu cầu vận chuyển minh họa",
+      "Khung hình Full HD khi dừng cuộn, bộ đệm tối ưu chuyển động"
     ],
     "modules": [
       "content",
       "contact"
     ],
-    "version": "2.0.0",
+    "version": "3.0.0",
     "status": "interactive-demo",
     "compatibility": {
       "starter": "web-foundation@1",
       "next": "15.5.x",
       "react": "19.x"
     },
-    "estimatedPrice": "18–32 triệu đồng",
+    "estimatedPrice": "4,9–8,9 triệu đồng",
     "qualityTier": "Studio",
     "demoPath": "/template-demos/creative-studio",
     "images": [
-      "/template-demos/creative-studio/image-1.jpg",
-      "/template-demos/creative-studio/image-2.jpg",
-      "/template-demos/creative-studio/image-3.jpg",
-      "/template-demos/creative-studio/image-4.jpg",
-      "/template-demos/creative-studio/image-5.jpg"
+      "/immersive/sora/poster.jpg"
     ],
     "reference": {
       "name": "startbootstrap-freelancer",
@@ -58,54 +55,49 @@
   },
   {
     "slug": "modern-corporate",
-    "title": "Doanh nghiệp hiện đại",
-    "category": "Doanh nghiệp",
-    "industry": "Dịch vụ B2B",
-    "style": "Modern Corporate",
-    "purpose": "Trình bày dịch vụ và tạo yêu cầu tư vấn",
-    "description": "Kiến trúc thông tin rõ ràng cho doanh nghiệp cần giải thích dịch vụ, quy trình và năng lực.",
+    "title": "Mỳ Kayyy — Nhà hàng Hàn Quốc",
+    "category": "Nhà hàng / Dịch vụ",
+    "industry": "Nhà hàng & ẩm thực",
+    "style": "Korean street food / Cinematic menu",
+    "purpose": "Giới thiệu nhà hàng, thực đơn, gọi món và đặt bàn",
+    "description": "Mỳ Kayyy — website nhà hàng với ba video chế biến món ăn, thực đơn 30 lựa chọn, gọi món và đặt bàn minh họa.",
     "variant": "corporate",
     "tags": [
-      "Corporate",
-      "B2B",
-      "Rõ ràng"
+      "Restaurant",
+      "Korean Food",
+      "Cinematic"
     ],
     "pages": [
       "Trang chủ",
-      "Giải pháp",
-      "Chi tiết giải pháp",
-      "Dịch vụ",
-      "Về NORTH",
+      "Thực đơn",
+      "Câu chuyện",
+      "Đặt bàn & lịch hẹn",
       "Liên hệ"
     ],
     "features": [
-      "Điều hướng theo nhu cầu",
-      "Khối dịch vụ theo vấn đề",
-      "Lời kêu gọi tư vấn rõ ràng",
-      "Website demo nhiều trang với điều hướng desktop/mobile",
-      "Trang chi tiết, biểu mẫu tương tác và footer đầy đủ",
-      "Trải nghiệm trong popup hoặc mở toàn màn hình"
+      "Ba video chế biến món ăn với chuyển cảnh từng màn",
+      "Thực đơn 30 lựa chọn, lọc nhóm và tìm kiếm",
+      "Tùy chọn độ cay, sốt, số lượng và giỏ gọi món",
+      "Đặt bàn, lên lịch hẹn và Google Calendar",
+      "Landing page mở rộng, VI/EN và responsive"
     ],
     "modules": [
       "content",
-      "contact"
+      "contact",
+      "booking"
     ],
-    "version": "2.0.0",
+    "version": "3.0.0",
     "status": "interactive-demo",
     "compatibility": {
       "starter": "web-foundation@1",
       "next": "15.5.x",
       "react": "19.x"
     },
-    "estimatedPrice": "22–45 triệu đồng",
-    "qualityTier": "Business",
+    "estimatedPrice": "3,9–7,9 triệu đồng",
+    "qualityTier": "Hospitality",
     "demoPath": "/template-demos/modern-corporate",
     "images": [
-      "/template-demos/modern-corporate/image-1.jpg",
-      "/template-demos/modern-corporate/image-2.jpg",
-      "/template-demos/modern-corporate/image-3.jpg",
-      "/template-demos/modern-corporate/image-4.jpg",
-      "/template-demos/modern-corporate/image-5.jpg"
+      "/immersive/my-kayyy/bowl-end.webp"
     ],
     "reference": {
       "name": "startbootstrap-agency",
@@ -115,12 +107,12 @@
   },
   {
     "slug": "commerce-standard",
-    "title": "Cửa hàng trực tuyến",
+    "title": "MỘC — Vật dụng & nội thất",
     "category": "Thương mại điện tử",
     "industry": "Bán lẻ",
-    "style": "Minimalist",
+    "style": "Botanical Editorial / Olive & Natural Wood",
     "purpose": "Trưng bày sản phẩm và dẫn tới nền tảng thanh toán",
-    "description": "Một mặt tiền thương mại gọn, ưu tiên danh mục, hình ảnh sản phẩm và khả năng khám phá.",
+    "description": "MỘC — cửa hàng vật dụng với sắc olive, kem ngà, ảnh chất liệu tự nhiên và trải nghiệm cuộn nhiều phân cảnh.",
     "variant": "commerce",
     "tags": [
       "E-commerce",
@@ -129,32 +121,32 @@
     ],
     "pages": [
       "Trang chủ",
-      "Cửa hàng",
+      "Menu / Cửa hàng",
       "Chi tiết sản phẩm",
-      "Bộ sưu tập",
+      "Bảng giá",
+      "Chất liệu & bảo quản",
       "Câu chuyện",
       "Liên hệ"
     ],
     "features": [
-      "Lưới sản phẩm linh hoạt",
-      "Trang chi tiết có thông tin rõ",
-      "Có thể kết nối Shopify hoặc backend riêng sau khi chốt phạm vi",
-      "Website demo nhiều trang với điều hướng desktop/mobile",
-      "Trang chi tiết, biểu mẫu tương tác và footer đầy đủ",
-      "Trải nghiệm trong popup hoặc mở toàn màn hình"
+      "Ba phân cảnh sticky và chuyển động theo cuộn",
+      "Ảnh sản phẩm hòa nền, typography Didone và phối màu blush",
+      "Danh mục lọc, xem nhanh, chi tiết và giỏ hàng",
+      "Bảng giá, câu chuyện, bảo quản, liên hệ và FAQ",
+      "Hỗ trợ responsive và giảm chuyển động"
     ],
     "modules": [
       "catalog",
       "commerce"
     ],
-    "version": "2.0.0",
+    "version": "5.0.0",
     "status": "interactive-demo",
     "compatibility": {
       "starter": "web-foundation@1",
       "next": "15.5.x",
       "react": "19.x"
     },
-    "estimatedPrice": "28–60 triệu đồng",
+    "estimatedPrice": "3,9–8,9 triệu đồng",
     "qualityTier": "Commerce",
     "demoPath": "/template-demos/commerce-standard",
     "images": [
@@ -171,13 +163,77 @@
     }
   },
   {
+    "slug": "mellow-cafe",
+    "title": "Mellow — Cà phê & trà sữa",
+    "category": "Food & Beverage / Commerce",
+    "industry": "Đồ uống & F&B",
+    "style": "Café editorial",
+    "purpose": "Giới thiệu thực đơn và đặt đồ uống",
+    "description": "Trải nghiệm matcha xay đá bằng phim tương tác khi cuộn, thực đơn cà phê và trà sữa, cửa hàng matcha, giỏ hàng và đặt chỗ minh họa.",
+    "variant": "commerce",
+    "tags": [
+      "Cafe",
+      "Coffee",
+      "Milk tea",
+      "Matcha",
+      "Trà sữa",
+      "F&B"
+    ],
+    "pages": [
+      "Trang chủ",
+      "Thực đơn",
+      "Cửa hàng",
+      "Câu chuyện",
+      "Đặt chỗ",
+      "Yêu thích",
+      "Thanh toán",
+      "FAQ"
+    ],
+    "features": [
+      "Thực đơn lọc theo nhóm đồ uống",
+      "Chọn size, đường, đá và topping",
+      "Giỏ hàng, số lượng và tổng giá tương tác",
+      "Giao diện tiếng Việt và tiếng Anh",
+      "Demo đặt món, không thanh toán thật",
+      "Hành trình video Grind – Pour – Sip – Shop",
+      "Tìm kiếm và lưu món yêu thích",
+      "Đặt chỗ và thanh toán minh họa"
+    ],
+    "modules": [
+      "catalog",
+      "commerce"
+    ],
+    "version": "1.0.0",
+    "status": "interactive-demo",
+    "compatibility": {
+      "starter": "web-foundation@2",
+      "next": "15.5.x",
+      "react": "19.x"
+    },
+    "estimatedPrice": "3,9–7,9 triệu đồng",
+    "qualityTier": "Studio",
+    "demoPath": "/template-demos/mellow-cafe",
+    "images": [
+      "/template-demos/mellow-cafe/image-1.jpg",
+      "/template-demos/mellow-cafe/image-2.jpg",
+      "/template-demos/mellow-cafe/image-3.jpg",
+      "/template-demos/mellow-cafe/image-4.jpg",
+      "/template-demos/mellow-cafe/image-5.jpg"
+    ],
+    "reference": {
+      "name": "Aneslia Studio original demo",
+      "url": "https://athena-studio-staging.onrender.com/template-demos/mellow-cafe",
+      "license": "Owner project"
+    }
+  },
+  {
     "slug": "fashion-archive",
-    "title": "Thương hiệu thời trang",
+    "title": "ORVANE — Thương hiệu thời trang",
     "category": "Fashion / Luxury",
     "industry": "Thời trang",
-    "style": "Luxury",
+    "style": "Editorial / 3D",
     "purpose": "Kể câu chuyện bộ sưu tập và bán sản phẩm",
-    "description": "Thời trang 3D: ba tạo hình người mẫu xoay trục Z, chuyển mẫu qua ba chấm, typography Be Vietnam Pro và bộ sưu tập tương tác.",
+    "description": "ORVANE — bản demo editorial, quả cầu ảnh tương tác, ba mô hình 3D tự xoay, bộ sưu tập và giỏ hàng minh họa.",
     "variant": "fashion",
     "tags": [
       "Fashion",
@@ -193,12 +249,11 @@
       "Liên hệ"
     ],
     "features": [
-      "Hero 3D với ba người mẫu GLB nén Draco",
-      "Tự xoay quanh trục Z, dừng khi tab ẩn hoặc giảm chuyển động",
-      "Ba chấm để chuyển người mẫu, có trạng thái và hỗ trợ bàn phím",
-      "Bộ sưu tập và chi tiết look, atelier và biểu mẫu riêng",
-      "Font Be Vietnam Pro hỗ trợ đầy đủ dấu tiếng Việt",
-      "Ghi nguồn mô hình CC BY 4.0"
+      "Quả cầu ảnh 3D tương tác cuộn và kéo",
+      "Ba mô hình GLB và lựa chọn tư thế",
+      "Bộ sưu tập, chi tiết, giỏ hàng minh họa",
+      "Thiết kế responsive, giảm chuyển động",
+      "Ghi nguồn CC BY 4.0"
     ],
     "modules": [
       "catalog",
@@ -212,7 +267,7 @@
       "next": "15.5.x",
       "react": "19.x"
     },
-    "estimatedPrice": "25–55 triệu đồng",
+    "estimatedPrice": "5,9–9,9 triệu đồng",
     "qualityTier": "Editorial Commerce",
     "demoPath": "/template-demos/fashion-archive",
     "images": [
@@ -266,7 +321,7 @@
       "next": "15.5.x",
       "react": "19.x"
     },
-    "estimatedPrice": "Theo phạm vi tùy biến",
+    "estimatedPrice": "2,9–5,9 triệu đồng",
     "qualityTier": "Original Project / QR",
     "demoPath": "/template-demos/saas-product",
     "images": [
@@ -335,12 +390,12 @@
   },
   {
     "slug": "hospitality-booking",
-    "title": "Nhà hàng và đặt lịch",
+    "title": "Bếp & Chuyện — Nhà hàng và đặt bàn",
     "category": "Nhà hàng / Dịch vụ",
     "industry": "Nhà hàng",
-    "style": "Warm Dining Editorial / Table Invitation",
+    "style": "Ẩm thực biên tập / Plum & Cream",
     "purpose": "Giới thiệu địa điểm và nhận đặt chỗ",
-    "description": "Bếp & Chuyện — trải nghiệm nhà hàng phong cách biên tập ẩm thực, ảnh không gian tràn khung và tấm thiệp thực đơn đặt nổi, có bộ lọc món và bản nháp đặt bàn.",
+    "description": "Nhà hàng phong cách tạp chí ẩm thực màu mận trầm, thực đơn theo mùa, sự kiện, trải nghiệm gian bếp và đặt bàn minh họa.",
     "variant": "hospitality",
     "tags": [
       "Hospitality",
@@ -356,11 +411,12 @@
       "Đặt bàn"
     ],
     "features": [
-      "Hero ảnh nhà hàng tràn khung và thiệp thực đơn phủ trên ảnh",
-      "Bộ ảnh bàn ăn thay đổi có điều khiển rõ ràng",
-      "Thực đơn có bộ lọc món và các trang món ăn",
-      "Biểu mẫu đặt bàn tạo bản nháp, không giữ chỗ thực tế",
-      "Bố cục mobile dạng tạp chí ẩm thực, hỗ trợ giảm chuyển động"
+      "Landing page 11 chương với hiệu ứng cuộn 8B",
+      "Thực đơn, tìm kiếm và bộ lọc món",
+      "Tám trang chi tiết món ăn",
+      "Tiệc riêng, trải nghiệm và câu chuyện gian bếp",
+      "Đặt bàn demo và lịch ICS",
+      "Giao diện tiếng Việt, font local"
     ],
     "modules": [
       "content",
@@ -374,7 +430,7 @@
       "next": "15.5.x",
       "react": "19.x"
     },
-    "estimatedPrice": "20–42 triệu đồng",
+    "estimatedPrice": "3,9–7,9 triệu đồng",
     "qualityTier": "Hospitality",
     "demoPath": "/template-demos/hospitality-booking",
     "images": [
@@ -395,14 +451,14 @@
     "title": "Kiến trúc & không gian",
     "category": "Kiến trúc / Nội thất",
     "industry": "Kiến trúc",
-    "style": "Architectural Blueprint / Technical Monograph",
+    "style": "Spatial Atelier / Architectural Editorial",
     "purpose": "Trưng bày công trình, quy trình và năng lực thiết kế",
-    "description": "FORMA — studio kiến trúc trình bày theo tinh thần bản vẽ kỹ thuật: nền xanh than, lưới tọa độ, chú thích hình và hành trình từ phác thảo đến vật liệu.",
+    "description": "FORMA — kiến trúc cao cấp, bố cục editorial, hồ sơ công trình và nghiên cứu vật liệu.",
     "variant": "architecture",
     "tags": [
       "Architecture",
-      "Blueprint",
-      "Material Study"
+      "Editorial",
+      "Luxury"
     ],
     "pages": [
       "Trang chủ",
@@ -430,7 +486,7 @@
       "next": "15.5.x",
       "react": "19.x"
     },
-    "estimatedPrice": "24–52 triệu đồng",
+    "estimatedPrice": "4,9–8,9 triệu đồng",
     "qualityTier": "Architecture",
     "demoPath": "/template-demos/architecture-studio",
     "images": [
@@ -448,55 +504,54 @@
   },
   {
     "slug": "wellness-clinic",
-    "title": "Chăm sóc sức khỏe",
-    "category": "Sức khỏe / Chăm sóc",
-    "industry": "Sức khỏe",
-    "style": "Organic Calm",
-    "purpose": "Giới thiệu liệu trình và giúp khách đặt lịch tư vấn",
-    "description": "Trải nghiệm nhẹ nhàng, thông tin dịch vụ rõ ràng và hành trình đặt lịch phù hợp trên điện thoại.",
+    "title": "AVJ — Trang sức cao cấp",
+    "category": "Thời trang / Trang sức",
+    "industry": "Trang sức",
+    "style": "Ruby / Fine Jewellery",
+    "purpose": "Giới thiệu bộ sưu tập, mua sắm trang sức và đặt lịch tư vấn",
+    "description": "AVJ — thương hiệu trang sức concept, hành trình ruby điều khiển trực tiếp bằng cuộn trang, 18 sản phẩm và trải nghiệm mua sắm.",
     "variant": "wellness",
     "tags": [
-      "Wellness",
-      "Clinic",
-      "Booking"
+      "Jewellery",
+      "Ruby",
+      "Commerce"
     ],
     "pages": [
       "Trang chủ",
-      "Liệu trình",
-      "Chi tiết liệu trình",
-      "Dịch vụ",
-      "Về chúng tôi",
-      "Đặt lịch"
+      "Bộ sưu tập",
+      "18 trang sản phẩm",
+      "Đặt hàng",
+      "Đặt lịch riêng",
+      "Journal",
+      "Câu chuyện",
+      "Bảo quản"
     ],
     "features": [
-      "Danh mục liệu trình",
-      "Hồ sơ đội ngũ",
-      "Biểu mẫu đặt lịch mô phỏng",
-      "Website demo nhiều trang với điều hướng desktop/mobile",
-      "Trang chi tiết, biểu mẫu tương tác và footer đầy đủ",
-      "Trải nghiệm trong popup hoặc mở toàn màn hình"
+      "Hành trình ruby cuộn liên tục, đảo chiều tự nhiên",
+      "Biểu tượng đá quý AVJ và nhận diện ruby–champagne",
+      "18 mẫu trang sức, tìm kiếm, lọc, sắp xếp và yêu thích",
+      "Chọn size, chất liệu, giỏ hàng và bản nháp đặt hàng",
+      "Đặt lịch tư vấn riêng, Google Calendar, responsive và VI/EN"
     ],
     "modules": [
       "content",
       "contact",
       "booking"
     ],
-    "version": "2.0.0",
+    "version": "3.1.0",
     "status": "interactive-demo",
     "compatibility": {
       "starter": "web-foundation@1",
       "next": "15.5.x",
       "react": "19.x"
     },
-    "estimatedPrice": "20–44 triệu đồng",
-    "qualityTier": "Wellness",
+    "estimatedPrice": "3,9–7,9 triệu đồng",
+    "qualityTier": "Fine Jewellery",
     "demoPath": "/template-demos/wellness-clinic",
     "images": [
-      "/template-demos/wellness-clinic/image-1.jpg",
-      "/template-demos/wellness-clinic/image-2.jpg",
-      "/template-demos/wellness-clinic/image-3.jpg",
-      "/template-demos/wellness-clinic/image-4.jpg",
-      "/template-demos/wellness-clinic/image-5.jpg"
+      "/immersive/an-nhien/ruby-p-14058109.webp",
+      "/immersive/an-nhien/ruby-p-14265443.webp",
+      "/immersive/an-nhien/ruby-p-16082503.webp"
     ],
     "reference": {
       "name": "startbootstrap-freelancer",
@@ -506,12 +561,12 @@
   },
   {
     "slug": "property-showcase",
-    "title": "Bất động sản cao cấp",
+    "title": "Meridian Estates — Bất động sản cao cấp",
     "category": "Bất động sản",
     "industry": "Bất động sản",
-    "style": "Quiet Luxury",
+    "style": "Architectural / Institutional Luxury",
     "purpose": "Giới thiệu dự án, tiện ích và nhận yêu cầu xem nhà",
-    "description": "Cách trình bày bất động sản theo từng không gian, bản đồ tiện ích và thông tin có thể so sánh.",
+    "description": "Meridian Estates — trải nghiệm bất động sản cao cấp với sáu hồ sơ, Villa Sera, hành trình kiến trúc, công cụ đầu tư và thư mời tham quan minh họa.",
     "variant": "property",
     "tags": [
       "Real Estate",
@@ -527,12 +582,12 @@
       "Liên hệ"
     ],
     "features": [
-      "Lọc căn theo diện tích và mức giá",
-      "Thư viện ảnh công trình",
-      "Đăng ký lịch tham quan mô phỏng",
-      "Website demo nhiều trang với điều hướng desktop/mobile",
-      "Trang chi tiết, biểu mẫu tương tác và footer đầy đủ",
-      "Trải nghiệm trong popup hoặc mở toàn màn hình"
+      "Lối vào chìa khóa và điều hướng thang máy",
+      "Sáu bất động sản, bộ lọc, danh sách lưu",
+      "Villa Sera: ngày–đêm, gallery, mặt bằng SVG",
+      "Biểu đồ minh họa và máy tính khoản vay",
+      "Đặt lịch demo, thư mời và lịch ICS",
+      "Giao diện song ngữ desktop/mobile"
     ],
     "modules": [
       "content",
@@ -546,7 +601,7 @@
       "next": "15.5.x",
       "react": "19.x"
     },
-    "estimatedPrice": "25–58 triệu đồng",
+    "estimatedPrice": "3,9–7,9 triệu đồng",
     "qualityTier": "Property",
     "demoPath": "/template-demos/property-showcase",
     "images": [
@@ -604,7 +659,7 @@
       "next": "15.5.x",
       "react": "19.x"
     },
-    "estimatedPrice": "22–48 triệu đồng",
+    "estimatedPrice": "2,9–5,9 triệu đồng",
     "qualityTier": "Education",
     "demoPath": "/template-demos/education-platform",
     "images": [
@@ -625,43 +680,43 @@
     "title": "Cửa hàng thú cưng Poppy",
     "category": "Lifestyle / Retail",
     "industry": "Thú cưng",
-    "style": "Playful Pet Zine / Sticker Collage",
+    "style": "Pastel Pink / Pet Boutique",
     "purpose": "Website trình diễn với trải nghiệm theo ngành",
-    "description": "Poppy & Co. — cửa hàng thú cưng minh họa với ảnh vui nhộn, nhãn dán, hình khối tự do và bộ chọn trải nghiệm cho chó, mèo, vui chơi.",
+    "description": "Poppy & Co. — cửa hàng thú cưng hồng pastel với landing page dài, danh mục mua sắm, ảnh chụp sản phẩm tham khảo và giỏ hàng tương tác.",
     "variant": "petshop",
     "tags": [
       "Pet Boutique",
-      "Playful",
-      "Sticker Collage"
+      "Pastel Pink",
+      "Responsive"
     ],
     "pages": [
       "Trang chủ",
-      "Danh mục / Dự án",
-      "3 trang chi tiết",
-      "Dịch vụ / Giải pháp",
-      "Về chúng tôi",
+      "Cửa hàng",
+      "6 trang sản phẩm",
+      "Cẩm nang",
+      "Thương hiệu",
       "Liên hệ"
     ],
     "features": [
-      "Hero ảnh bo tự do, nhãn dán và phong cách tạp chí thú cưng",
-      "Chọn ba câu chuyện về chó, mèo và vui chơi ngay tại trang đầu",
-      "Danh mục nội dung và trang chi tiết độc lập",
-      "Thiết kế responsive, hiệu ứng nhẹ có giảm chuyển động",
-      "Đây là bản demo, không nhận đơn hàng hoặc thanh toán"
+      "Hero ba khung ảnh và landing page nhiều khu vực",
+      "Header cố định, logo dấu chân trái tim, nhận diện hồng pastel",
+      "Danh mục tìm kiếm, lọc, sắp xếp và chi tiết sản phẩm",
+      "Giỏ hàng mô phỏng, hiệu ứng cuộn và hỗ trợ responsive",
+      "Demo không xử lý thanh toán thật"
     ],
     "modules": [
       "content",
       "contact",
       "catalog"
     ],
-    "version": "4.0.0",
+    "version": "5.0.0",
     "status": "interactive-demo",
     "compatibility": {
       "starter": "web-foundation@2",
       "next": "15.5.x",
       "react": "19.x"
     },
-    "estimatedPrice": "12–24 triệu đồng",
+    "estimatedPrice": "2,9–5,9 triệu đồng",
     "qualityTier": "Tailored Concept",
     "demoPath": "/template-demos/pet-store",
     "images": [
@@ -679,46 +734,49 @@
   },
   {
     "slug": "auto-showroom",
-    "title": "Showroom ô tô Velar",
+    "title": "VELAR R — Performance Coupé",
     "category": "Automotive",
     "industry": "Ô tô",
-    "style": "Performance Luxury",
-    "purpose": "Website trình diễn với trải nghiệm theo ngành",
-    "description": "Không gian chọn xe cao cấp với thông tin cấu hình, chi tiết thiết kế và lịch trải nghiệm rõ ràng.",
+    "style": "Crimson / Performance Luxury",
+    "purpose": "Khám phá xe concept, tùy chỉnh và đặt lịch lái thử",
+    "description": "VELAR R — hành trình cấu hình tự động chuyển bước khi cuộn, landing page mở rộng và mô hình McLaren P1 3D xoay theo cuộn ngay trên landing page.",
     "variant": "automotive",
     "tags": [
-      "Ô tô",
-      "Performance Luxury",
-      "Interactive multi-page"
+      "Automotive",
+      "Configurator",
+      "Performance Luxury"
     ],
     "pages": [
-      "Trang chủ",
-      "Danh mục / Dự án",
-      "3 trang chi tiết",
-      "Dịch vụ / Giải pháp",
-      "Về chúng tôi",
-      "Liên hệ"
+      "Cấu hình xe",
+      "Khám phá",
+      "Thiết kế",
+      "Hiệu năng",
+      "Thương hiệu",
+      "Đặt lịch lái thử"
     ],
     "features": [
-      "Bố cục chuyên biệt theo ngành",
-      "Header, footer và menu điện thoại",
-      "Trang chi tiết & lọc nội dung",
-      "Biểu mẫu demo, không gửi dữ liệu thật",
-      "Hiệu ứng phản hồi và xem trước trực tiếp"
+      "Bốn màu sơn, ba mâm xe, năm vật liệu nội thất",
+      "Hiệu ứng mặt nạ tròn, camera zoom và mâm quay độc lập",
+      "Tổng kết cấu hình, lưu lựa chọn và yêu cầu đặt hàng minh họa",
+      "Website thương hiệu đồng bộ, đặt lịch và Google Calendar",
+      "Responsive, VI/EN, hỗ trợ giảm chuyển động",
+      "Cuộn tự động chuyển tab và tiếp tục xuống landing page",
+      "Model McLaren P1 3D xoay theo cuộn ngay trên landing page"
     ],
     "modules": [
       "content",
       "contact",
-      "catalog"
+      "catalog",
+      "booking"
     ],
-    "version": "3.0.0",
+    "version": "4.3.0",
     "status": "interactive-demo",
     "compatibility": {
       "starter": "web-foundation@2",
       "next": "15.5.x",
       "react": "19.x"
     },
-    "estimatedPrice": "25–48 triệu đồng",
+    "estimatedPrice": "6,9–12,9 triệu đồng",
     "qualityTier": "Tailored Concept",
     "demoPath": "/template-demos/auto-showroom",
     "images": [
@@ -732,7 +790,8 @@
       "name": "Original Aneslia demo; inspiration: MIT templates",
       "url": "https://pixelandoak.com/templates/",
       "license": "MIT"
-    }
+    },
+    "brand": "VELAR"
   },
   {
     "slug": "construction-firm",
@@ -775,7 +834,7 @@
       "next": "15.5.x",
       "react": "19.x"
     },
-    "estimatedPrice": "22–45 triệu đồng",
+    "estimatedPrice": "2,9–5,9 triệu đồng",
     "qualityTier": "Tailored Concept",
     "demoPath": "/template-demos/construction-firm",
     "images": [
@@ -830,7 +889,7 @@
       "next": "15.5.x",
       "react": "19.x"
     },
-    "estimatedPrice": "Theo phạm vi tùy biến",
+    "estimatedPrice": "3,9–7,9 triệu đồng",
     "qualityTier": "Immersive Studio",
     "demoPath": "/template-demos/digital-creators",
     "images": [],

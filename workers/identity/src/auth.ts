@@ -8,7 +8,7 @@ import {gmailOtpTransport} from "../../../lib/identity/gmail-core.ts";
 import type {AuthMailTransport} from "../../../lib/identity/types.ts";
 
 /**
- * Cloudflare D1 holds Aneslia identities, hashed verification codes, sessions
+ * Cloudflare D1 holds Athena identities, hashed verification codes, sessions
  * and rate limits. This does NOT use Supabase Auth or node:sqlite.
  */
 export function createCloudIdentity(config:WorkerIdentityConfig,mailOverride?:AuthMailTransport){
@@ -16,7 +16,7 @@ export function createCloudIdentity(config:WorkerIdentityConfig,mailOverride?:Au
  // Explicit in-memory sender override is only passed by offline integration tests.
  const transport=mailOverride??(config.gmail?gmailOtpTransport(config.gmail):null);
  const auth=betterAuth({
-  appName:"Aneslia Studio",
+  appName:"Athena Studio",
   baseURL:config.origin,
   basePath:"/api/identity",
   secret:config.secret,

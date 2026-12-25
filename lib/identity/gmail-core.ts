@@ -11,7 +11,7 @@ export function gmailOtpTransport(settings:GmailSecrets,http:typeof fetch=fetch)
  return {
   async send(email:string,otp:string,purpose:OtpPurpose){
    if(!safeEmail(email)||!safeEmail(settings.sender)||!/^\d{6}$/.test(otp))
-    throw new Error("ANESLIA_MAIL_INVALID_INPUT");
+    throw new Error("ATHENA_MAIL_INVALID_INPUT");
    const labels:Record<OtpPurpose,string>={
     "sign-in":"Mã đăng nhập Aneslia","email-verification":"Xác minh email Aneslia",
     "forget-password":"Khôi phục tài khoản Aneslia","change-email":"Xác minh đổi email Aneslia"
@@ -27,7 +27,7 @@ export function gmailOtpTransport(settings:GmailSecrets,http:typeof fetch=fetch)
     '<p style="font-size:32px;font-weight:700;letter-spacing:.18em">'+otp+'</p>'+
     '<p style="font-size:12px;color:#555;line-height:1.8">Mã hết hạn sau 5 phút. Nếu không yêu cầu, hãy bỏ qua email. Aneslia không yêu cầu chia sẻ mã qua tin nhắn.</p>'+
     '</main></body></html>';
-   const boundary="aneslia-otp-"+crypto.randomUUID();
+   const boundary="athena-otp-"+crypto.randomUUID();
    const subject="=?UTF-8?B?"+encode64(title)+"?=";
    const mime=[
     "From: Aneslia Studio <"+settings.sender+">","To: <"+email+">","Subject: "+subject,
@@ -52,12 +52,12 @@ export function gmailOtpTransport(settings:GmailSecrets,http:typeof fetch=fetch)
       try{response=await http("https://oauth2.googleapis.com/token",{
        method:"POST",headers:{"content-type":"application/x-www-form-urlencoded"},
        body:params,signal,cache:"no-store"
-      });}catch{throw new Error("ANESLIA_MAIL_TOKEN_UNAVAILABLE");}
-      if(!response.ok)throw new Error("ANESLIA_MAIL_TOKEN_UNAVAILABLE");
+      });}catch{throw new Error("ATHENA_MAIL_TOKEN_UNAVAILABLE");}
+      if(!response.ok)throw new Error("ATHENA_MAIL_TOKEN_UNAVAILABLE");
       const data:unknown=await response.json().catch(()=>null);
       if(!data||typeof data!=="object"||!("access_token" in data)||
         typeof data.access_token!=="string"||!data.access_token)
-       throw new Error("ANESLIA_MAIL_TOKEN_INVALID");
+       throw new Error("ATHENA_MAIL_TOKEN_INVALID");
       const fresh=data.access_token;
       if("expires_in" in data&&typeof data.expires_in==="number"&&
          Number.isFinite(data.expires_in)&&data.expires_in>=120){
@@ -73,20 +73,20 @@ export function gmailOtpTransport(settings:GmailSecrets,http:typeof fetch=fetch)
    try{sent=await http("https://gmail.googleapis.com/gmail/v1/users/me/messages/send",{
     method:"POST",headers:{"authorization":"Bearer "+token,"content-type":"application/json"},
     body:JSON.stringify({raw:Buffer.from(mime,"utf8").toString("base64url")}),signal,cache:"no-store"
-   });}catch{throw new Error("ANESLIA_MAIL_UNCERTAIN");}
+   });}catch{throw new Error("ATHENA_MAIL_UNCERTAIN");}
    if(!sent.ok){
     if(sent.status===401){
      tokenCache=null;
-     throw new Error("ANESLIA_MAIL_AUTH_REJECTED");
+     throw new Error("ATHENA_MAIL_AUTH_REJECTED");
     }
-    if(sent.status===429)throw new Error("ANESLIA_MAIL_QUOTA");
+    if(sent.status===429)throw new Error("ATHENA_MAIL_QUOTA");
     // A Gmail 5xx could occur after message acceptance: never failover.
-    if(sent.status>=500)throw new Error("ANESLIA_MAIL_UNCERTAIN");
-    throw new Error("ANESLIA_MAIL_UNAVAILABLE");
+    if(sent.status>=500)throw new Error("ATHENA_MAIL_UNCERTAIN");
+    throw new Error("ATHENA_MAIL_UNAVAILABLE");
    }
    const accepted:unknown=await sent.json().catch(()=>null);
    if(!accepted||typeof accepted!=="object"||!("id" in accepted)||typeof accepted.id!=="string")
-    throw new Error("ANESLIA_MAIL_UNCERTAIN");
+    throw new Error("ATHENA_MAIL_UNCERTAIN");
   }
  };
 }

@@ -5,7 +5,7 @@ export default function ErrorPage({error,reset}:{error:Error & {digest?:string};
  useEffect(()=>{if(error.digest)console.error("Aneslia page error",error.digest);},[error.digest]);
  return <section className="page-section not-found" role="alert">
   <div className="container">
-   <p className="page-kicker">LỖI TẠM THỜI / ANESLIA</p>
+   <p className="page-kicker">Lỗi tạm thời</p>
    <h2>Trang đang gặp<br/><em>một sự cố.</em></h2>
    <p style={{margin:"25px 0",color:"#666",maxWidth:550,lineHeight:1.8}}>Bạn có thể thử tải lại hoặc quay về trang chủ. Nếu sự cố tiếp diễn, vui lòng liên hệ Aneslia qua email.</p>
    <div style={{display:"flex",gap:16,flexWrap:"wrap"}}>

@@ -16,3 +16,10 @@
 .root :global([data-bv-reveal="pending"]){opacity:0;transform:translateY(24px)}
 .root :global([data-bv-reveal="seen"]){opacity:1;transform:none;transition:opacity .7s ease,transform .7s cubic-bezier(.2,.65,.25,1)}
 @media(prefers-reduced-motion:reduce){.root :global([data-bv-reveal]){opacity:1;transform:none;transition:none}}
+
+/* V18 independent refinement */
+.root{background:#0d1011;color:#f3f4f2}.header{background:#0d1011;border-color:#ffffff26}.desktop a,.footer a{font-size:12px;line-height:1.5}.mobile a{min-height:44px}
+
+/* V20: independent composition and interaction polish. */
+.desktop a{transition:color .18s}.desktop a:hover{color:#f0a36e}.toggle{min-height:44px;min-width:44px}.mobile a{padding-block:12px}.footer{line-height:1.6}
+@media(prefers-reduced-motion:reduce){ .root :is(img,button,a){transition:none!important}}

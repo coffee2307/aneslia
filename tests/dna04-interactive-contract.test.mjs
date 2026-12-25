@@ -4,17 +4,18 @@ import {readFileSync,existsSync,readdirSync} from "node:fs";
 const read=path=>readFileSync(path,"utf8");
 const list=JSON.parse(read("data/templates.json"));
 const slugs=list.map(x=>x.slug);
-test("DNA04 About has its own interactive desk, separate from Process",()=>{
+test("About presents studio services, direction and values, separate from Process",()=>{
  const about=read("app/about/page.tsx");
  const process=read("app/process/page.tsx");
- assert.match(about,/AboutStudioDesk/);
- assert.match(about,/AboutPrinciples/);
+ assert.match(about,/about-v22-services/);
+ assert.match(about,/about-v22-vision/);assert.match(about,/about-v22-values/);assert.doesNotMatch(about,/publicProjects|ProjectArtwork/);
  assert.doesNotMatch(about,/StudioHeroScene/);
  assert.match(process,/ProcessBlueprint/);
  assert.doesNotMatch(process,/StudioHeroScene/);
- assert.match(read("components/experience/AboutStudioDesk.tsx"),/onPointerMove/);
- assert.match(read("components/experience/ProcessBlueprint.tsx"),/IntersectionObserver/);
- assert.match(read("components/experience/ProcessBlueprint.tsx"),/requestedStage/);
+
+ assert.match(read("components/experience/ProcessBlueprint.tsx"),/<details><summary>/);
+ assert.match(read("components/experience/ProcessBlueprint.tsx"),/s\.deliverable/);
+ assert.match(read("components/experience/StudioScrollEffects.tsx"),/IntersectionObserver/);
 });
 test("all independent templates keep stable panels without cursor-driven tilt",()=>{
  for(const slug of slugs.filter(x=>x!=="digital-creators"&&x!=="auto-showroom")){
@@ -27,6 +28,7 @@ test("all independent templates keep stable panels without cursor-driven tilt",(
   assert.doesNotMatch(site,/dna04Pointer|onPointerMove=\{dna04Pointer\}|onPointerOut=\{dna04PointerOut\}/,"Unwanted pointer-driven panel transforms in "+slug);
   assert.doesNotMatch(css,/--dna04-(?:shift|tilt|small-rotate|point)|transform:[^;{}]*rotate[XY]?\(var\(--dna04/,"Cursor-driven transforms must be absent in "+slug);
   const newExperience={
+   "mellow-cafe":["heroVisual","options","stepper"],
    "property-showcase":["stage","photoNavigation"],
    "wellness-clinic":["finder","answer"],
    "education-platform":["classroom","exercise"],
@@ -57,14 +59,14 @@ test("NORTH and MỘC own their dropdown components",()=>{
  }
 });
 test("all DNA04 skeleton experiments are removed without deleting existing loading routes",()=>{
- assert.equal(slugs.length,15);
+ assert.equal(slugs.length,16);
  for(const slug of slugs.filter(x=>x!=="digital-creators")){
   const base="templates/"+slug+"/src/";
   for(const file of ["app/loading.tsx","components/Loading.tsx","components/Loading.module.css"]){
    assert.equal(existsSync(base+file),false,"Unexpected generated skeleton "+base+file);
   }
  }
- for(const path of ["components/experience/AnesliaRouteSkeleton.tsx",
+ for(const path of ["components/experience/AthenaRouteSkeleton.tsx",
    "components/sovereign/SovereignLoadingRoute.tsx",
    "templates/digital-creators/src/components/SceneSkeleton.tsx",
    "templates/digital-creators/src/components/SceneSkeleton.css",
@@ -76,6 +78,6 @@ test("all DNA04 skeleton experiments are removed without deleting existing loadi
   assert.ok(existsSync(path),"Original loader should be preserved "+path);
  const modal=read("components/templates/TemplateDemoModal.tsx");
  assert.doesNotMatch(modal,/SovereignLoadingRoute|dna04-iframe-loading/);
- assert.doesNotMatch(read("app/aneslia-dna04.css"),/dna04-route-loader|dna04-iframe-loading/);
+ assert.doesNotMatch(read("app/athena-dna04.css"),/dna04-route-loader|dna04-iframe-loading/);
  assert.doesNotMatch(read("templates/digital-creators/src/App.tsx"),/SceneSkeleton/);
 });

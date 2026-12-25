@@ -37,7 +37,7 @@ export function smtpOtpTransport(
  return {
   async send(email,otp,purpose){
    if(!validEmail(email)||!validEmail(config.sender)||!(/^\d{6}$/).test(otp)||
-    !subjects[purpose])throw new Error("ANESLIA_MAIL_INVALID_INPUT");
+    !subjects[purpose])throw new Error("ATHENA_MAIL_INVALID_INPUT");
    const intro=subjects[purpose];
    try{
     const info=await transport.sendMail({
@@ -49,10 +49,10 @@ export function smtpOtpTransport(
      headers:{"Auto-Submitted":"auto-generated","X-Auto-Response-Suppress":"All"}
     });
     if(!info.accepted.includes(email))
-     throw new Error("ANESLIA_MAIL_UNCERTAIN");
+     throw new Error("ATHENA_MAIL_UNCERTAIN");
    }catch{
     // SMTP may accept DATA before a socket fails. Never silently retry.
-    throw new Error("ANESLIA_MAIL_UNCERTAIN");
+    throw new Error("ATHENA_MAIL_UNCERTAIN");
    }
   }
  };

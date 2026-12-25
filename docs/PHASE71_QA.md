@@ -1,4 +1,4 @@
-# ANESLIA Studio — Phase 7.1 QA: SitePulse pilot readiness
+# ATHENA Studio — Phase 7.1 QA: SitePulse pilot readiness
 
 Date: 2026-10-20
 Base: Phase 7 commit d31c0cd

@@ -4,17 +4,17 @@ import {publicReleaseDecision} from "../lib/release/public.ts";
 
 const env=(patch={})=>({
  NEXT_PUBLIC_SITE_URL:"https://athenastudio.com",
- ANESLIA_PUBLIC_SITE_RELEASE_APPROVED:"true",
+ ATHENA_PUBLIC_SITE_RELEASE_APPROVED:"true",
  ...patch
 });
 test("Public indexing must be owner-approved, even with an HTTPS site URL",()=>{
- assert.deepEqual(publicReleaseDecision(env({ANESLIA_PUBLIC_SITE_RELEASE_APPROVED:"false"})),{
+ assert.deepEqual(publicReleaseDecision(env({ATHENA_PUBLIC_SITE_RELEASE_APPROVED:"false"})),{
   approved:false,reason:"not_approved",origin:null
  });
- assert.equal(publicReleaseDecision(env({ANESLIA_PUBLIC_SITE_RELEASE_APPROVED:undefined})).approved,false);
+ assert.equal(publicReleaseDecision(env({ATHENA_PUBLIC_SITE_RELEASE_APPROVED:undefined})).approved,false);
 });
 test("Read-only preview always stays noindex, regardless of a mistaken release flag",()=>{
- const result=publicReleaseDecision(env({NEXT_PUBLIC_ANESLIA_READ_ONLY_PREVIEW:"true"}));
+ const result=publicReleaseDecision(env({NEXT_PUBLIC_ATHENA_READ_ONLY_PREVIEW:"true"}));
  assert.equal(result.approved,false);
  assert.equal(result.reason,"preview_mode");
 });
@@ -37,7 +37,7 @@ test("Reject localhost, temporary tunnels, invalid URLs and credential-bearing U
  }
 });
 test("Public release decision does not enable VPS identity or any customer feature",()=>{
- const result=publicReleaseDecision(env({ANESLIA_VPS_IDENTITY_ENABLED:"false"}));
+ const result=publicReleaseDecision(env({ATHENA_VPS_IDENTITY_ENABLED:"false"}));
  assert.equal(result.approved,true);
  assert.equal("authEnabled" in result,false);
 });

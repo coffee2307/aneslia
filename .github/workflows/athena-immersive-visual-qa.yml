@@ -1,4 +1,4 @@
-name: Aneslia Immersive — visual evidence
+name: Athena Immersive — visual evidence
 on:
   push:
     branches:
@@ -9,7 +9,7 @@ on:
       - "components/templates/WorldImmersiveHome.tsx"
       - "components/templates/WorldEditorialInterlude.tsx"
       - "components/templates/WorldSubpageFeature.tsx"
-      - "app/aneslia-world-editorial.css"
+      - "app/athena-world-editorial.css"
       - "app/black-velocity.css"
       - "public/template-demos/**"
       - "public/models/**"
@@ -24,7 +24,7 @@ on:
       - "components/templates/WorldImmersiveHome.tsx"
       - "components/templates/WorldEditorialInterlude.tsx"
       - "components/templates/WorldSubpageFeature.tsx"
-      - "app/aneslia-world-editorial.css"
+      - "app/athena-world-editorial.css"
       - "app/black-velocity.css"
       - "public/template-demos/**"
       - "public/models/**"
@@ -65,7 +65,7 @@ jobs:
           exit 1
       - name: Capture real scene frames and interactions
         env:
-          ANESLIA_QA_BASE_URL: http://127.0.0.1:3189
+          ATHENA_QA_BASE_URL: http://127.0.0.1:3189
         run: node scripts/immersive-visual-qa.mjs
       - name: Upload visual QA screenshots and report
         if: always()

@@ -1,0 +1,24 @@
+/* Aneslia Motion 3: progressive, non-blocking, independent of native cinematic scenes. */
+*,*::before,*::after{-webkit-tap-highlight-color:transparent!important}
+:where(button,a,summary,[role=button],[role=tab],[role=menuitem],label):not([contenteditable=true]){-webkit-user-select:none;user-select:none}
+:where(button,a,summary,[role=button],[role=tab],[role=menuitem]):focus:not(:focus-visible){outline:none!important}
+html[data-athena-input=pointer] :is(button,a,summary,[role=button],[role=tab],[role=menuitem]):focus{outline:none!important}
+html[data-athena-input=keyboard] :is(button,a,summary,[role=button],[role=tab],[role=menuitem],input,select,textarea):focus-visible{outline:2px solid currentColor!important;outline-offset:4px!important}
+::selection{background:#8886;color:inherit}
+/* Distinct timing per brand world, not a one-size-fits-all animation. */
+html[data-athena-motion-profile=editorial]{--atm-enter-duration:.78s;--atm-heading-duration:.9s;--atm-picture-duration:1s;--atm-rise:14px;--atm-title-rise:.19em;--atm-image-rise:10px}
+html[data-athena-motion-profile=industrial]{--atm-enter-duration:.48s;--atm-heading-duration:.6s;--atm-picture-duration:.65s;--atm-rise:19px;--atm-title-rise:.2em;--atm-image-rise:13px;--atm-ease:cubic-bezier(.22,.8,.2,1)}
+html[data-athena-motion-profile=playful]{--atm-enter-duration:.64s;--atm-heading-duration:.73s;--atm-picture-duration:.75s;--atm-rise:18px;--atm-title-rise:.26em;--atm-image-rise:14px}
+html[data-athena-motion-profile=technical]{--atm-enter-duration:.48s;--atm-heading-duration:.58s;--atm-picture-duration:.7s;--atm-rise:10px;--atm-title-rise:.16em;--atm-image-rise:7px}
+/* Never hide pending content; only animate an observed, unowned element once. */
+[data-ath-template-motion] .atm-animating{animation:atm-enter var(--atm-enter-duration,.68s) var(--atm-ease,cubic-bezier(.16,1,.3,1)) both;animation-delay:var(--atm-delay,0ms)}
+[data-ath-template-motion] .atm-title.atm-animating{animation-name:atm-heading;animation-duration:var(--atm-heading-duration,.78s)}
+[data-ath-template-motion] .atm-image.atm-animating{animation-name:atm-picture;animation-duration:var(--atm-picture-duration,.9s)}
+@keyframes atm-enter{from{opacity:.72;translate:0 var(--atm-rise,16px)}to{opacity:1;translate:0 0}}
+@keyframes atm-heading{from{opacity:.65;translate:0 var(--atm-title-rise,.24em)}to{opacity:1;translate:0 0}}
+@keyframes atm-picture{from{opacity:.75;translate:0 var(--atm-image-rise,10px)}to{opacity:1;translate:0 0}}
+[data-ath-template-motion] .atm-animating:focus-within{animation:none}
+[data-ath-template-motion] .atm-progress{position:fixed;inset:0 0 auto;height:2px;z-index:10001;pointer-events:none;opacity:.7;overflow:hidden}
+[data-ath-template-motion] .atm-progress i{display:block;width:100%;height:100%;background:var(--atm-accent,#a89980);transform:scaleX(0);transform-origin:left}
+@media(max-width:760px){[data-ath-template-motion] .atm-animating{animation-duration:.54s;animation-delay:min(var(--atm-delay,0ms),90ms)}}
+@media(prefers-reduced-motion:reduce){[data-ath-template-motion] .atm-animating{animation:none!important}[data-ath-template-motion] .atm-progress{display:none}}

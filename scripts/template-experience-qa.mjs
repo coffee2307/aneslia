@@ -1,9 +1,8 @@
-import {normalizeAnesliaEnv as __anEnvCompat} from "../lib/env-compat.mjs";__anEnvCompat();
 import {chromium} from "@playwright/test";
 import {readFileSync,mkdirSync} from "node:fs";
 const templates=JSON.parse(readFileSync(new URL("../data/templates.json",import.meta.url),"utf8"));
 const slugs=templates.map(x=>x.slug).filter(x=>x!=="digital-creators");
-const base=process.env.ANESLIA_QA_ORIGIN||"http://127.0.0.1:3182";
+const base=process.env.ATHENA_QA_ORIGIN||"http://127.0.0.1:3182";
 const browser=await chromium.launch({channel:process.platform==="win32"?"chrome":undefined,headless:true});
 const failures=[],identities=new Set(),revealed=new Set();
 mkdirSync(".qa/template-experience",{recursive:true});

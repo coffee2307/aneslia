@@ -1,4 +1,4 @@
-# Aneslia Studio Phase 8C.5 — Reliability and low-resource acceptance
+# Athena Studio Phase 8C.5 — Reliability and low-resource acceptance
 
 **Date:** 2026-10-21. **Status:** engineering/CI candidate only; NO-GO for public identity.
 **Parent:** Phase 8C.4 self-hosted VPS core, Draft PR #22.

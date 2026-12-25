@@ -1,17 +1,18 @@
 {
   "slug": "hospitality-booking",
-  "title": "Nhà hàng và đặt lịch",
+  "title": "Bếp & Chuyện — Nhà hàng và đặt bàn",
   "industry": "Nhà hàng",
-  "style": "Warm Dining Editorial / Table Invitation",
+  "style": "Ẩm thực biên tập / Plum & Cream",
   "purpose": "Giới thiệu địa điểm và nhận đặt chỗ",
-  "description": "Bếp & Chuyện — trải nghiệm nhà hàng phong cách biên tập ẩm thực, ảnh không gian tràn khung và tấm thiệp thực đơn đặt nổi, có bộ lọc món và bản nháp đặt bàn.",
+  "description": "Nhà hàng phong cách tạp chí ẩm thực màu mận trầm, thực đơn theo mùa, sự kiện, trải nghiệm gian bếp và đặt bàn minh họa.",
   "variant": "hospitality",
   "features": [
-    "Hero ảnh nhà hàng tràn khung và thiệp thực đơn phủ trên ảnh",
-    "Bộ ảnh bàn ăn thay đổi có điều khiển rõ ràng",
-    "Thực đơn có bộ lọc món và các trang món ăn",
-    "Biểu mẫu đặt bàn tạo bản nháp, không giữ chỗ thực tế",
-    "Bố cục mobile dạng tạp chí ẩm thực, hỗ trợ giảm chuyển động"
+    "Landing page 11 chương với hiệu ứng cuộn 8B",
+    "Thực đơn, tìm kiếm và bộ lọc món",
+    "Tám trang chi tiết món ăn",
+    "Tiệc riêng, trải nghiệm và câu chuyện gian bếp",
+    "Đặt bàn demo và lịch ICS",
+    "Giao diện tiếng Việt, font local"
   ],
   "modules": [
     "content",

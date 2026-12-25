@@ -1,4 +1,4 @@
-# ANESLIA SITEPULSE — Phase 7.3: Diagnosing an inconclusive manual check
+# ATHENA SITEPULSE — Phase 7.3: Diagnosing an inconclusive manual check
 
 Date: 20/10/2026. Phase 7.2 PR #11 remains the source of approved pilot scope; this technical update changes diagnostic classification only.
 

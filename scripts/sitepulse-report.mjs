@@ -1,4 +1,3 @@
-import {normalizeAnesliaEnv as __anEnvCompat} from "../lib/env-compat.mjs";__anEnvCompat();
 /** Operator-facing markdown export from already measured local JSONL results. */
 import {readFile,writeFile,mkdir} from "node:fs/promises";
 import path from "node:path";
@@ -27,9 +26,9 @@ export function formatPilotReport(rows){
  return lines.join("\n");
 }
 export async function exportPilotReport(env=process.env){
- if(env.ANESLIA_SITEPULSE_ENABLED!=="true")return {enabled:false};
- const input=privateReportPath(env.ANESLIA_SITEPULSE_REPORT_FILE);
- const output=path.resolve(env.ANESLIA_SITEPULSE_MARKDOWN_FILE||".qa/sitepulse-report.md");
+ if(env.ATHENA_SITEPULSE_ENABLED!=="true")return {enabled:false};
+ const input=privateReportPath(env.ATHENA_SITEPULSE_REPORT_FILE);
+ const output=path.resolve(env.ATHENA_SITEPULSE_MARKDOWN_FILE||".qa/sitepulse-report.md");
  if(!output.startsWith(path.resolve(".qa")+path.sep)||!output.endsWith(".md"))throw Error("Báo cáo phải nằm trong thư mục riêng tư .qa/");
  let raw="";
  try{raw=await readFile(input,"utf8");}

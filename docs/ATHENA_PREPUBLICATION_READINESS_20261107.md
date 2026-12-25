@@ -1,4 +1,4 @@
-# ANESLIA STUDIO — Local pre-publication hardening / 2026-11-07
+# ATHENA STUDIO — Local pre-publication hardening / 2026-11-07
 
 **Status: Engineering verification in progress; PRODUCTION NO-GO.** Scope explicitly excludes hosting, domain, DNS, paid services, public tunnels, public indexing, production deploy and merging into `main`. This is not owner, legal, asset-rights, or launch approval.
 

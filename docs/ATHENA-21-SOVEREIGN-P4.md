@@ -19,7 +19,7 @@ Date: 2026-10-31. Branch: `feat/athena-dna03-living-creative-20261030`. This is 
 - Native Vite standalone: `npm ci --prefix templates/digital-creators`, `npm run build --prefix templates/digital-creators`: **PASS**.
 - `scripts/sovereign-p2-p3-qa.mjs`: **38/38** browser cases PASS for 19 migrated sites at 390×844 mobile and 1440×900 desktop. Checks mobile menu, overflow, media, header/footer, five subpages and P2-specific interactions.
 - `scripts/sovereign-route-smoke.mjs`: **125/125** URL checks PASS.
-- `scripts/sovereign-native-qa.mjs`: **2/2** Chromium mobile cases PASS for native Digital Creators Vite preview at localhost 5178 and its Aneslia demo redirect.
+- `scripts/sovereign-native-qa.mjs`: **2/2** Chromium mobile cases PASS for native Digital Creators Vite preview at localhost 5178 and its Athena demo redirect.
 - `scripts/sovereign-audit.mjs --check`: 20 sovereign, 1 legacy, 0 duplicate UI source groups, 0 duplicate CSS groups, 0 structural failures. `--strict` intentionally FAILS for `auto-showroom`: release remains BLOCKED.
 
 The browser results are from **LAB_DESKTOP** and **LAB_MOBILE_EMULATED**. Neither physical Safari/iPhone GPU metrics nor 200% text zoom/accessible contrast across all pages have been verified, so neither can be described as PASS.

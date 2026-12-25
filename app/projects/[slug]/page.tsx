@@ -28,11 +28,11 @@ export default async function ProjectArticle({params}:Props){
  if(!p)notFound();
  const others=publicProjects.filter(item=>item.slug!==p.slug);
  const hasScreenshots=p.gallery.some(item=>item.rightsVerified);
- return <div className="ae-article">
+ return <div className="ae-article athena-project-detail-refined">
   <div className="ae-article-shell">
    <aside className="ae-article-navigation" aria-label="Mục lục hồ sơ dự án">
     <div className="ae-article-sticky">
-     <Link className="ae-article-back" href="/projects">← Tất cả dự án</Link>
+     <Link className="ae-article-back" href="/projects"><svg className="athena-arrow-icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{display:"inline-block",verticalAlign:"-.16em",flexShrink:0}}><path d="M19 12H5m6-6-6 6 6 6"/></svg> Tất cả dự án</Link>
      <span className="ae-article-nav-title">Mục lục</span>
      <nav aria-label="Đi đến từng mục"><ol>{sections.map((s,i)=><li key={s.id}><a href={"#"+s.id}><small>{String(i+1).padStart(2,"0")}</small>{s.label}</a></li>)}</ol></nav>
      <p className="ae-article-nav-note">Hồ sơ công khai. Không bao gồm mã nguồn hay thông tin nội bộ của dự án.</p>
@@ -48,7 +48,7 @@ export default async function ProjectArticle({params}:Props){
     </header>
     <figure className="ae-article-feature">
      <ProjectArtwork project={p}/>
-     <figcaption>{hasScreenshots?"Hình đại diện: giao diện dự án đã được phép công bố.":"Đồ họa nhận diện dự án; không phải ảnh chụp sản phẩm."}<span>ANESLIA / {p.slug.toUpperCase()}</span></figcaption>
+     <figcaption>{hasScreenshots?"Hình đại diện: giao diện dự án đã được phép công bố.":"Đồ họa nhận diện dự án; không phải ảnh chụp sản phẩm."}</figcaption>
     </figure>
     <details className="ae-article-mobile-toc"><summary>Mục lục bài viết <span aria-hidden="true">⌄</span></summary><nav aria-label="Mục lục trên điện thoại">{sections.map((s,i)=><a key={s.id} href={"#"+s.id}>{String(i+1).padStart(2,"0")} — {s.label}</a>)}</nav></details>
     <section id="tong-quan" className="ae-article-section">
@@ -76,7 +76,7 @@ export default async function ProjectArticle({params}:Props){
      {p.websiteUrl&&<a className="ae-article-website" href={p.websiteUrl} target="_blank" rel="noopener noreferrer">Truy cập website dự án <span aria-hidden="true"></span></a>}
     </section>
     <section id="du-an-khac" className="ae-article-section ae-article-related"><h2>Dự án liên quan</h2><ul>{others.map(item=><li key={item.slug}><Link href={"/projects/"+item.slug}><strong>{item.title}</strong><span>{item.category}</span><span aria-hidden="true"></span></Link></li>)}</ul></section>
-    <footer className="ae-article-end"><Link href="/projects">← Quay lại thư viện dự án</Link><Link href="/contact">Liên hệ Aneslia </Link></footer>
+    <footer className="ae-article-end"><Link href="/projects"><svg className="athena-arrow-icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{display:"inline-block",verticalAlign:"-.16em",flexShrink:0}}><path d="M19 12H5m6-6-6 6 6 6"/></svg> Quay lại thư viện dự án</Link><Link href="/contact">Liên hệ Aneslia </Link></footer>
    </article>
    <aside className="ae-article-info" aria-label="Thông tin nhanh"><div className="ae-article-sticky">
     <span className="ae-article-info-label">THÔNG TIN DỰ ÁN</span>

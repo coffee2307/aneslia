@@ -1,4 +1,4 @@
-name: Aneslia — capture true immersive demo thumbnails
+name: Athena — capture true immersive demo thumbnails
 on:
   push:
     branches: [feat/athena-immersive-phase0-20261024]
@@ -29,11 +29,11 @@ jobs:
         with:
           node-version: '22'
           cache: npm
-      - name: Install Aneslia dependencies and screenshot browser
+      - name: Install Athena dependencies and screenshot browser
         run: |
           npm ci --no-audit --no-fund
           npx playwright install --with-deps chromium
-      - name: Start exact same Aneslia demo website on loopback
+      - name: Start exact same Athena demo website on loopback
         run: |
           npm run dev > /tmp/athena-thumbnails-next.log 2>&1 &
           echo $! > /tmp/athena-thumbnails-server.pid

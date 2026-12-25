@@ -1,4 +1,4 @@
-# ANESLIA STUDIO — PHASE 4 LIGHTHOUSE LAB BASELINE
+# ATHENA STUDIO — PHASE 4 LIGHTHOUSE LAB BASELINE
 Date: 2026-10-20 (measured in local Windows environment)
 Source: production build `next build`, `next start` on localhost `http://127.0.0.1:3199`, Lighthouse 13.5.0, installed Google Chrome (emulated device/network throttling).
 **Not an external deployed staging system and not p75 real-user Core Web Vitals.**

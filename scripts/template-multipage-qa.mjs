@@ -1,8 +1,7 @@
-import {normalizeAnesliaEnv as __anEnvCompat} from "../lib/env-compat.mjs";__anEnvCompat();
 import {chromium} from "@playwright/test";
 import {strict as assert} from "node:assert";
 import fs from "node:fs/promises";
-const origin=process.env.ANESLIA_TEST_ORIGIN||"http://127.0.0.1:3182";
+const origin=process.env.ATHENA_TEST_ORIGIN||"http://127.0.0.1:3182";
 const slugs=["creative-studio","modern-corporate","commerce-standard","fashion-archive","saas-product","campaign-landing","hospitality-booking","editorial-journal","architecture-studio","wellness-clinic","property-showcase","education-platform"];
 const sections=["","work","services","about","contact","work/1","work/2","work/3"];
 await fs.mkdir(".qa/template-worlds",{recursive:true});

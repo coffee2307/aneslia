@@ -3,9 +3,9 @@ import assert from "node:assert/strict";
 import {MARKETING_ONLY_DISABLED_FLAGS,enabledNonMarketingFlags} from "../lib/release/marketing-only-flags.mjs";
 
 test("public marketing release must keep independent and password auth offline",()=>{
- assert.ok(MARKETING_ONLY_DISABLED_FLAGS.includes("ANESLIA_INDEPENDENT_AUTH_ENABLED"));
- assert.ok(MARKETING_ONLY_DISABLED_FLAGS.includes("ANESLIA_LOCAL_PASSWORD_AUTH_ENABLED"));
- assert.ok(MARKETING_ONLY_DISABLED_FLAGS.includes("ANESLIA_IDENTITY_LOCAL_ONLY"));
+ assert.ok(MARKETING_ONLY_DISABLED_FLAGS.includes("ATHENA_INDEPENDENT_AUTH_ENABLED"));
+ assert.ok(MARKETING_ONLY_DISABLED_FLAGS.includes("ATHENA_LOCAL_PASSWORD_AUTH_ENABLED"));
+ assert.ok(MARKETING_ONLY_DISABLED_FLAGS.includes("ATHENA_IDENTITY_LOCAL_ONLY"));
  assert.deepEqual(enabledNonMarketingFlags({}),[]);
  for(const key of MARKETING_ONLY_DISABLED_FLAGS){
   assert.deepEqual(enabledNonMarketingFlags({[key]:"true"}),[key],key);

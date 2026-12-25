@@ -63,7 +63,7 @@ test.describe("Black Velocity / approved motor-sport composition",()=>{
  }
  test("cinematic page has five reversible chapters, no fake speed telemetry",async({page})=>{
   await page.goto("/template-demos/auto-showroom/experience",{waitUntil:"domcontentloaded"});
-  const journey=page.locator(".aneslia-journey-auto-showroom");
+  const journey=page.locator(".athena-journey-auto-showroom");
   await expect(journey.locator(".journey-step")).toHaveCount(5);
   const chapters=journey.locator(".journey-chapter-nav button");
   await expect(chapters).toHaveCount(5);

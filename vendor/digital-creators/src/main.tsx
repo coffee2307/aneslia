@@ -1,4 +1,3 @@
-import CloudAnalytics from './components/CloudAnalytics'
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import App from './App'
@@ -8,7 +7,7 @@ import './three-stories.css'
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
-    <App /><CloudAnalytics />
+    <App />
   </React.StrictMode>,
 )
 

@@ -9,7 +9,7 @@ Type=oneshot
 User=root
 Group=root
 EnvironmentFile=/etc/athena/backup.env
-Environment=ANESLIA_BACKUP_MAX_AGE_HOURS=36
+Environment=ATHENA_BACKUP_MAX_AGE_HOURS=36
 ExecStart=/usr/bin/node /opt/athena/current/deploy/vps/scripts/backup-status.mjs
 NoNewPrivileges=true
 PrivateTmp=true

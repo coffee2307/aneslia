@@ -1,4 +1,4 @@
-# ANESLIA STUDIO — PHASE 1 / DESIGN SYSTEM & MOTION
+# ATHENA STUDIO — PHASE 1 / DESIGN SYSTEM & MOTION
 Date: 2026-10-19
 Approved source of truth: [Master Roadmap](./ATHENA_MASTER_ROADMAP.md)
 Branch: `feat/athena-phase1-brand-motion-20261019`
@@ -20,7 +20,7 @@ Branch: `feat/athena-phase1-brand-motion-20261019`
 - `app/manifest.ts` sets Vietnamese language, white theme and correct generated icons. No residual A-letter favicon is used by current metadata.
 - Existing supplied wordmark and negative SVG variants remain in `public/branding/` for future use.
 
-## Signature motion: Aneslia Intelligence Field
+## Signature motion: Athena Intelligence Field
 - Geometry inspired by owl eyes, symmetry and converging vector trajectories; visually and technically different from PHAM Orbit.
 - Vector components are authored as SVG curves with fine monochrome strokes. The official owl mark occupies the central circular focus.
 - `HeroField.tsx` responds to fine-pointer movements via CSS variables `--field-x/y` updated through `requestAnimationFrame`. Movement remains bounded, with easing and no React state loop.

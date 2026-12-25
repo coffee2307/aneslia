@@ -3,6 +3,7 @@ import type {SovereignSection,SovereignSlug} from "@/data/sovereign-site-registr
 import {Site as Sora} from "@/templates/creative-studio/src/components/Site";
 import {Site as North} from "@/templates/modern-corporate/src/components/Site";
 import {Site as Moc} from "@/templates/commerce-standard/src/components/Site";
+import {Site as Mellow} from "@/templates/mellow-cafe/src/components/Site";
 
 import {Site as FashionArchiveSite} from "@/templates/fashion-archive/src/components/Site";
 import {Site as SaasProductSite} from "@/templates/saas-product/src/components/Site";
@@ -29,6 +30,7 @@ export const sovereignRenderers:Partial<Record<SovereignSlug,IndependentRenderer
  "creative-studio":Sora,
  "modern-corporate":North,
  "commerce-standard":Moc,
+ "mellow-cafe":Mellow,
  "fashion-archive":FashionArchiveSite,
  "saas-product":SaasProductSite,
  "campaign-landing":CampaignLandingSite,

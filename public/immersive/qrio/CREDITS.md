@@ -1,4 +1,4 @@
-﻿# Qrio native interface mirror â€” Aneslia Studio
+# Qrio native interface mirror â€” Aneslia Studio
 
 The user owns the original Qrio project (private repository: coffee2307/Qrio).
 This showcase mirrors only its **client-facing HTML, CSS and JavaScript** from

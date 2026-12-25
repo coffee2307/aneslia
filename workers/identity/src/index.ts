@@ -1,6 +1,6 @@
 import {eq} from "drizzle-orm";
 import {createCloudIdentity} from "./auth.ts";
-import {resolveWorkerIdentityConfig,type AnesliaWorkerEnv} from "./gate.ts";
+import {resolveWorkerIdentityConfig,type AthenaWorkerEnv} from "./gate.ts";
 import {workspace,workspaceMembership} from "./schema.ts";
 
 const NO_STORE={"Cache-Control":"no-store","X-Content-Type-Options":"nosniff"};
@@ -44,7 +44,7 @@ async function requireSameOriginPost(request:Request,origin:string):Promise<Resp
  * Independent identity and read-only tenant directory. NO mutation API for
  * memberships or repos. Authenticated users see only their own membership.
  */
-export async function handleIdentityRequest(request:Request,env:AnesliaWorkerEnv):Promise<Response>{
+export async function handleIdentityRequest(request:Request,env:AthenaWorkerEnv):Promise<Response>{
  const url=new URL(request.url);
  if(request.method==="GET"&&url.pathname==="/healthz"){
   const configured=!!resolveWorkerIdentityConfig(env,request.url);
@@ -53,7 +53,7 @@ export async function handleIdentityRequest(request:Request,env:AnesliaWorkerEnv
  const permitted=routeIsAuth(url.pathname)||url.pathname==="/api/workspaces";
  if(!permitted)return json({ok:false,error:"Không tìm thấy đường dẫn."},404);
  const config=resolveWorkerIdentityConfig(env,request.url);
- if(!config)return json({ok:false,error:"Aneslia Identity chưa được kích hoạt."},503);
+ if(!config)return json({ok:false,error:"Athena Identity chưa được kích hoạt."},503);
  if(request.method!=="GET"&&request.method!=="POST")
   return json({ok:false,error:"Phương thức không được phép."},405);
  const prohibited=await requireSameOriginPost(request,config.origin);

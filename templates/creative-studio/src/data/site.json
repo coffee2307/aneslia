@@ -1,18 +1,17 @@
 {
   "slug": "creative-studio",
-  "title": "Studio sáng tạo",
-  "industry": "Sáng tạo",
-  "style": "Editorial",
-  "purpose": "Giới thiệu năng lực và dự án",
-  "description": "Một portfolio có nhịp đọc tạp chí, đặt tuyên ngôn và dự án nổi bật cạnh nhau.",
+  "title": "SORA — Logistics & vận tải",
+  "industry": "Logistics & vận tải",
+  "style": "Scroll-driven freight / Product render",
+  "purpose": "Giới thiệu mạng lưới vận tải và dịch vụ logistics",
+  "description": "SORA — website logistics với hero video tương tác, hệ thống dịch vụ, dự án, gói dịch vụ, câu chuyện và yêu cầu vận chuyển.",
   "variant": "portfolio",
   "features": [
-    "Bố cục dự án bất đối xứng",
-    "Typography tiêu đề lớn",
-    "Trang case study theo cấu trúc bài toán và giải pháp",
-    "Website demo nhiều trang với điều hướng desktop/mobile",
-    "Trang chi tiết, biểu mẫu tương tác và footer đầy đủ",
-    "Trải nghiệm trong popup hoặc mở toàn màn hình"
+    "Video bốc xếp container SORA điều khiển bằng cuộn",
+    "Dải dịch vụ ngang và landing page mở rộng",
+    "Các trang dịch vụ, dự án, bảng giá, câu chuyện và liên hệ",
+    "Menu chuyển động, VI/EN và yêu cầu vận chuyển minh họa",
+    "Video 720p riêng và tối ưu tua trên mobile"
   ],
   "modules": [
     "content",
@@ -24,12 +23,18 @@
     "license": "MIT"
   },
   "brand": "SORA",
-  "layout": "editorial",
+  "layout": "freight-scroll",
   "images": [
-    "/images/image-1.jpg",
-    "/images/image-2.jpg",
-    "/images/image-3.jpg",
-    "/images/image-4.jpg",
-    "/images/image-5.jpg"
+    "/freight/poster.jpg"
+  ],
+  "pages": [
+    "Trang chủ",
+    "Dịch vụ",
+    "Dự án",
+    "Chi tiết dự án",
+    "Bảng giá",
+    "Câu chuyện",
+    "Liên hệ",
+    "FAQ"
   ]
 }

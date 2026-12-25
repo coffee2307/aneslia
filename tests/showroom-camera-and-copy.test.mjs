@@ -30,7 +30,7 @@ test("manual drag and scroll transition capture canonical unzoomed radius, never
  assert.match(code,/cameraBaseRadius=unzoomedRadius\.toFixed/);
  assert.doesNotMatch(code,/manualRadius=Math\.hypot/);
  assert.doesNotMatch(code,/radius:Math\.hypot\(camera\.position/);
- assert.match(code,/shortestOrbitDelta\(tx.start,tx.end\)\*fraction/);
+ assert.match(code,/shortestOrbitDelta\(tx.end,tx.start\)\*\(1-fraction\)/);
 });
 test("BLACK VELOCITY is the singular public identity, source attribution remains",()=>{
  const site=source("components/templates/WorldImmersiveHome.tsx");

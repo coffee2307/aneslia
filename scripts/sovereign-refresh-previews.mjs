@@ -1,4 +1,3 @@
-import {normalizeAnesliaEnv as __anEnvCompat} from "../lib/env-compat.mjs";__anEnvCompat();
 /**
  * True browser screenshot pipeline for the active template catalog.
  * node scripts/sovereign-refresh-previews.mjs --apply [--slugs=comma-separated|all]
@@ -10,7 +9,7 @@ import {readFileSync,mkdirSync,writeFileSync,copyFileSync,existsSync} from "node
 import {resolve,join} from "node:path";
 import {createHash} from "node:crypto";
 const root=resolve(import.meta.dirname,"..");
-const origin=process.env.ANESLIA_QA_ORIGIN||"http://127.0.0.1:3182";
+const origin=process.env.ATHENA_QA_ORIGIN||"http://127.0.0.1:3182";
 const apply=process.argv.includes("--apply");
 const all=JSON.parse(readFileSync(join(root,"data/templates.json"),"utf8")).map(x=>x.slug);
 const arg=process.argv.find(x=>x.startsWith("--slugs="));

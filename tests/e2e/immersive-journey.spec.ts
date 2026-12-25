@@ -9,7 +9,7 @@ for (const slug of scenes) {
     await expect(launch).toHaveAttribute("href","/template-demos/" + slug + "/experience");
     await launch.click();
     await expect(page).toHaveURL(new RegExp("/template-demos/" + slug + "/experience"));
-    const journey = page.locator(".aneslia-journey");
+    const journey = page.locator(".athena-journey");
     const stage = journey.locator(".journey-stage");
     const renderer = stage.locator("canvas.ix-3d-canvas");
     await expect(journey.locator("#journey-title")).toBeVisible();
@@ -38,8 +38,8 @@ test("reduced motion preserves all story content and native scrolling",async({pa
   await page.emulateMedia({reducedMotion:"reduce"});
   await page.setViewportSize({width:390,height:844});
   await page.goto("/template-demos/architecture-studio/experience");
-  await expect(page.locator(".aneslia-journey .journey-step")).toHaveCount(3);
-  await expect(page.locator(".aneslia-journey canvas.ix-3d-canvas")).toHaveAttribute("data-renderer","fallback");
+  await expect(page.locator(".athena-journey .journey-step")).toHaveCount(3);
+  await expect(page.locator(".athena-journey canvas.ix-3d-canvas")).toHaveAttribute("data-renderer","fallback");
   await page.getByRole("button",{name:"Đến chương 3"}).click();
   await expect(page.getByRole("button",{name:"Đến chương 3"})).toHaveAttribute("aria-current","step");
 });

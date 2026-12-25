@@ -1,4 +1,4 @@
-# Aneslia SitePulse — Phase 7.1: Pilot có ủy quyền
+# Athena SitePulse — Phase 7.1: Pilot có ủy quyền
 
 Ngày: 20/10/2026. Nguồn mã kế thừa Phase 7. Chưa có khách hàng/pilot được phê duyệt. Chưa thử website bên ngoài. KHÔNG dùng bản này như sản phẩm SaaS 24/7 hoặc báo cáo SLA.
 
@@ -15,7 +15,7 @@ Sau khi được phê duyệt, sao chép file mẫu trong docs/PHASE71_CONSENT_T
 
 Ví dụ cấu hình PowerShell sau CHỈ minh họa cú pháp, example.com KHÔNG được xem là đã cho phép:
 
-    cd 'F:\Aneslia Studio'
+    cd 'F:\Athena Studio'
     $env:ATHENA_SITEPULSE_ENABLED='true'
     $env:ATHENA_SITEPULSE_APPROVED_HOSTS='example.com'
     $env:ATHENA_SITEPULSE_TARGETS_JSON='[{"id":"approved-site","label":"Website được cấp phép","url":"https://example.com/"}]'

@@ -1,10 +1,9 @@
-import {normalizeAnesliaEnv as __anEnvCompat} from "../lib/env-compat.mjs";__anEnvCompat();
 import {chromium} from "@playwright/test";
 import {mkdir, writeFile} from "node:fs/promises";
 import {resolve} from "node:path";
 
-const baseURL = (process.env.ANESLIA_QA_BASE_URL || "http://127.0.0.1:3189").replace(/\/$/, "");
-const output = resolve(process.env.ANESLIA_QA_OUTPUT || "artifacts/immersive-qa");
+const baseURL = (process.env.ATHENA_QA_BASE_URL || "http://127.0.0.1:3189").replace(/\/$/, "");
+const output = resolve(process.env.ATHENA_QA_OUTPUT || "artifacts/immersive-qa");
 const worlds = ["creative-studio", "architecture-studio", "auto-showroom"];
 const viewports = [
   {name: "desktop", width: 1440, height: 900, isMobile: false},

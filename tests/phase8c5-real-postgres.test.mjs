@@ -12,9 +12,9 @@ import {getMigrations} from "better-auth/db/migration";
  * Deliberately refuses the production database name or non-loopback host.
  * No migration is applied to user's local/staging/production data.
  */
-const enabled=process.env.ANESLIA_CI_REAL_POSTGRES==="true"&&
- process.env.ANESLIA_CI_PG_HOST==="127.0.0.1"&&
- process.env.ANESLIA_CI_PG_DATABASE==="athena_ci"&&
+const enabled=process.env.ATHENA_CI_REAL_POSTGRES==="true"&&
+ process.env.ATHENA_CI_PG_HOST==="127.0.0.1"&&
+ process.env.ATHENA_CI_PG_DATABASE==="athena_ci"&&
  process.env.CI==="true";
 test("Linux PostgreSQL 17 integration: real OTP, session, schema and tenant isolation",{
  skip:!enabled?"Requires isolated loopback CI PostgreSQL":undefined
@@ -22,7 +22,7 @@ test("Linux PostgreSQL 17 integration: real OTP, session, schema and tenant isol
  const pool=new Pool({
   host:"127.0.0.1",port:5432,
   database:"athena_ci",user:"postgres",
-  password:process.env.ANESLIA_CI_PG_PASSWORD||"",
+  password:process.env.ATHENA_CI_PG_PASSWORD||"",
   max:3,connectionTimeoutMillis:3000
  });
  try{
@@ -35,7 +35,7 @@ test("Linux PostgreSQL 17 integration: real OTP, session, schema and tenant isol
   }
   const outgoing=[];
   const auth=createVpsIdentityAuth({
-   origin:"https://aneslia-ci.example.invalid",
+   origin:"https://athena-ci.example.invalid",
    secret:randomBytes(48).toString("base64url"),
    pool,
    mail:{async send(email,otp,type){outgoing.push({email,otp,type});}}

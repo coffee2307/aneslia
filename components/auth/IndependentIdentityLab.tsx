@@ -115,12 +115,12 @@ export function IndependentIdentityLab({
   finally{setPending(false);}
  }
  return <div className="identity-lab">
-  <p className="small-index">ANESLIA CORE / IDENTITY LAB</p>
+
   <h1>Truy cập <em>đơn giản.</em></h1>
   <p className="identity-lab-caption">Thử nghiệm đăng nhập độc lập: Google, GitHub hoặc email OTP. Không kết nối với tài khoản Supabase, chưa mở cho khách hàng.</p>
   {stage==="authenticated"?<>
    <div className="identity-lab-confirmed" role="status">Danh tính đã được xác minh. Quyền truy cập dự án vẫn cần được cấp riêng.</div>
-   <button className="pill-link pill-dark identity-lab-button" type="button" disabled={pending} onClick={signOut}>Đăng xuất phiên thử nghiệm →</button>
+   <button className="pill-link pill-dark identity-lab-button" type="button" disabled={pending} onClick={signOut}>Đăng xuất phiên thử nghiệm <svg className="athena-arrow-icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{display:"inline-block",verticalAlign:"-.16em",flexShrink:0}}><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
   </>:<>
    {(googleEnabled||githubEnabled)&&<div className="identity-lab-social">
     {googleEnabled&&<button type="button" disabled={pending} onClick={()=>startSocial("google")}>Tiếp tục với Google </button>}

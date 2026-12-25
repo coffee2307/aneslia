@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 import {stageHostIsolated,stagingReadiness,migrationsWithSha256,REQUIRED_MIGRATIONS} from "../scripts/phase8-staging-preflight.mjs";
 const good=()=>{
  const env={
-  ANESLIA_STAGING_APPROVED:"true",
-  ANESLIA_STAGING_ORIGIN:"https://staging.athena-studio.dev/",
+  ATHENA_STAGING_APPROVED:"true",
+  ATHENA_STAGING_ORIGIN:"https://staging.athena-studio.dev/",
   NEXT_PUBLIC_SITE_URL:"https://staging.athena-studio.dev/",
   SUPABASE_URL:"https://staging-project.supabase.co",
   NEXT_PUBLIC_SUPABASE_URL:"https://staging-project.supabase.co",
@@ -18,11 +18,11 @@ const good=()=>{
   INQUIRY_RATE_SALT:"PRETEND_LENGTH_SALT_1234567890",
   TURNSTILE_SECRET_KEY:"PLACEHOLDER_SECRET",
   NEXT_PUBLIC_TURNSTILE_SITE_KEY:"PLACEHOLDER_SITE_KEY",
-  ANESLIA_STAGING_PROJECT_REF:"isolated-only-test-ref",
-  NEXT_PUBLIC_ANESLIA_AUTH_ENABLED:"false",
-  NEXT_PUBLIC_ANESLIA_GOOGLE_ENABLED:"false",
-  ANESLIA_OPERATIONS_ENABLED:"false",
-  ANESLIA_SITEPULSE_ENABLED:"false"
+  ATHENA_STAGING_PROJECT_REF:"isolated-only-test-ref",
+  NEXT_PUBLIC_ATHENA_AUTH_ENABLED:"false",
+  NEXT_PUBLIC_ATHENA_GOOGLE_ENABLED:"false",
+  ATHENA_OPERATIONS_ENABLED:"false",
+  ATHENA_SITEPULSE_ENABLED:"false"
  };
  return env;
 };
@@ -60,7 +60,7 @@ test("No secrets in inventory JSON; missing/invalid provider values are reported
   const modified={...env,[key]:""};
   assert.equal(stagingReadiness(modified,migrationsWithSha256()).readyForProviderIntegration,false);
  }
- assert.equal(stagingReadiness({...env,ANESLIA_OPERATIONS_ENABLED:"true"},migrationsWithSha256()).readyForProviderIntegration,false);
+ assert.equal(stagingReadiness({...env,ATHENA_OPERATIONS_ENABLED:"true"},migrationsWithSha256()).readyForProviderIntegration,false);
 });
 test("Ordered migration inventory hashes real source; altered list fails preflight",()=>{
  const m=migrationsWithSha256();

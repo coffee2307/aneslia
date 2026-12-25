@@ -1,8 +1,7 @@
-import {normalizeAnesliaEnv as __anEnvCompat} from "../lib/env-compat.mjs";__anEnvCompat();
 import {chromium} from "@playwright/test";
 import assert from "node:assert/strict";
 import {mkdirSync} from "node:fs";
-const origin=process.env.ANESLIA_QA_ORIGIN||"http://127.0.0.1:3182";
+const origin=process.env.ATHENA_QA_ORIGIN||"http://127.0.0.1:3182";
 const root=origin+"/template-demos/hospitality-booking";
 const routes=["","work","work/1","services","about","contact","booking"];
 const widths=[320,390,428,768,1440];

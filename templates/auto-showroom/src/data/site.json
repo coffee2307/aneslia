@@ -1,29 +1,32 @@
 {
   "slug": "auto-showroom",
-  "title": "Showroom ô tô Velar",
+  "title": "VELAR R — Performance Coupé",
   "industry": "Ô tô",
-  "style": "Performance Luxury",
-  "purpose": "Website trình diễn với trải nghiệm theo ngành",
-  "description": "Không gian chọn xe cao cấp với thông tin cấu hình, chi tiết thiết kế và lịch trải nghiệm rõ ràng.",
+  "style": "Crimson / Performance Luxury",
+  "purpose": "Khám phá xe concept, tùy chỉnh và đặt lịch lái thử",
+  "description": "VELAR R — hành trình cấu hình tự động chuyển bước khi cuộn, landing page mở rộng và mô hình McLaren P1 3D xoay theo cuộn ngay trên landing page.",
   "variant": "automotive",
   "features": [
-    "Bố cục chuyên biệt theo ngành",
-    "Header, footer và menu điện thoại",
-    "Trang chi tiết & lọc nội dung",
-    "Biểu mẫu demo, không gửi dữ liệu thật",
-    "Hiệu ứng phản hồi và xem trước trực tiếp"
+    "Bốn màu sơn, ba mâm xe, năm vật liệu nội thất",
+    "Hiệu ứng mặt nạ tròn, camera zoom và mâm quay độc lập",
+    "Tổng kết cấu hình, lưu lựa chọn và yêu cầu đặt hàng minh họa",
+    "Website thương hiệu đồng bộ, đặt lịch và Google Calendar",
+    "Responsive, VI/EN, hỗ trợ giảm chuyển động",
+    "Cuộn tự động chuyển tab và tiếp tục xuống landing page",
+    "Model McLaren P1 3D xoay theo cuộn ngay trên landing page"
   ],
   "modules": [
     "content",
     "contact",
-    "catalog"
+    "catalog",
+    "booking"
   ],
   "reference": {
-    "name": "Original Aneslia demo; inspiration: MIT templates",
+    "name": "Original Athena demo; inspiration: MIT templates",
     "url": "https://pixelandoak.com/templates/",
     "license": "MIT"
   },
-  "brand": "Showroom ô tô Velar",
+  "brand": "VELAR",
   "layout": "cinematic",
   "images": [
     "/images/image-1.jpg",
@@ -31,5 +34,19 @@
     "/images/image-3.jpg",
     "/images/image-4.jpg",
     "/images/image-5.jpg"
+  ],
+  "pages": [
+    "Cấu hình xe",
+    "Khám phá",
+    "Thiết kế",
+    "Hiệu năng",
+    "Thương hiệu",
+    "Đặt lịch lái thử"
+  ],
+  "version": "4.3.0",
+  "tags": [
+    "Automotive",
+    "Configurator",
+    "Performance Luxury"
   ]
 }

@@ -1,0 +1,23 @@
+Hero imagery: supplied Higgsfield URLs, remotely loaded through images.higgs.ai.
+Catalog reference photography (Pexels, illustrative not real inventory):
+p-32806535.webp https://www.pexels.com/photo/32806535/
+p-32423413.webp https://www.pexels.com/photo/32423413/
+p-14058109.webp https://www.pexels.com/photo/14058109/
+p-8281882.webp https://www.pexels.com/photo/8281882/
+p-17486880.webp https://www.pexels.com/photo/17486880/
+p-14265443.webp https://www.pexels.com/photo/14265443/
+p-9073784.webp https://www.pexels.com/photo/9073784/
+p-11444927.webp https://www.pexels.com/photo/11444927/
+p-32700179.webp https://www.pexels.com/photo/32700179/
+p-11444939.webp https://www.pexels.com/photo/11444939/
+p-5370643.webp https://www.pexels.com/photo/5370643/
+p-16082503.webp https://www.pexels.com/photo/16082503/
+p-25533554.webp https://www.pexels.com/photo/25533554/
+p-10640630.webp https://www.pexels.com/photo/10640630/
+p-11425855.webp https://www.pexels.com/photo/11425855/
+p-8281878.webp https://www.pexels.com/photo/8281878/
+p-32382389.webp https://www.pexels.com/photo/32382389/
+p-29986284.webp https://www.pexels.com/photo/29986284/
+Ruby campaign imagery: user-supplied Ruby_Gold_Collection.zip (SHA-256 5071b9458884e00e83dc7401765e35c8019fdc43839dd94695753a2a2a1dfa68). Original bare-hand asset retained; background masks prepared for cinematic transitions.
+
+Ruby catalog reference assets: digitally color-graded variants of the corresponding Pexels images above; illustrative concepts, not verified ruby jewelry. Royal ring extracted from user-supplied ruby cards image. Original files retained.

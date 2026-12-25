@@ -1,10 +1,10 @@
-# Phase 8C.1 — Aneslia Identity Resilience Foundation
+# Phase 8C.1 — Athena Identity Resilience Foundation
 
 Status: **STAGING / DRAFT, NO-GO for production**. Public Auth, Google, operations, and SitePulse flags remain OFF.
 Branch: `feat/athena-phase8c-auth-resilience-20261020` stacked on Phase 8B typography PR #18.
 
 ## Why
-Aneslia should own its customer experience and business-level identity workflow while keeping the existing verified provider adapter until a replacement is fully tested. A Supabase email `HTTP 429 over_email_send_rate_limit` must not become a vague request to try again repeatedly.
+Athena should own its customer experience and business-level identity workflow while keeping the existing verified provider adapter until a replacement is fully tested. A Supabase email `HTTP 429 over_email_send_rate_limit` must not become a vague request to try again repeatedly.
 
 ## Boundary and behavior
 - Vendor-independent identity contract, workflow and safe error normalization: `lib/core/auth/core.ts`; actual Supabase calls isolated in `lib/auth/provider-adapter.ts`.

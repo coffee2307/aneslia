@@ -31,7 +31,7 @@ test("Phase6 actual SQL: tenant A/B isolation, restricted edits, audit and notif
   await db.exec(`insert into auth.users(id,raw_user_meta_data) values
   ('${ADMIN}','{"full_name":"Operator"}'),('${A}','{"full_name":"Client A"}'),('${B}','{"full_name":"Client B"}');
   insert into public.athena_workspaces(id,name,kind) values
-  ('${STUDIO}','Aneslia Studio','studio'),('${WA}','Company A','client'),('${WB}','Company B','client');
+  ('${STUDIO}','Athena Studio','studio'),('${WA}','Company A','client'),('${WB}','Company B','client');
   insert into public.athena_memberships(workspace_id,user_id,role) values
   ('${STUDIO}','${ADMIN}','admin'),('${WA}','${A}','client'),('${WB}','${B}','client');`);
   const asUser=async(id,callback)=>{

@@ -2,13 +2,13 @@ import {test,expect} from "@playwright/test";
 
 test("homepage advertises the same complete library as the template index",async({page})=>{
  await page.goto("/");
- await expect(page.locator(".home-demo-facts")).toContainText("21");
- await expect(page.getByRole("link",{name:"Xem toàn bộ 21 mẫu"})).toBeVisible();
+ await expect(page.locator(".home-demo-facts")).toContainText("15");
+ await expect(page.getByRole("link",{name:"Xem toàn bộ 15 mẫu"})).toBeVisible();
 });
 
-test("template library presents 21 concepts, search and industry filters",async({page})=>{
+test("template library presents 15 concepts, search and industry filters",async({page})=>{
  await page.goto("/services/web-development/templates");
- await expect(page.locator(".template-card")).toHaveCount(21);
+ await expect(page.locator(".template-card")).toHaveCount(15);
  await expect(page.getByRole("heading",{name:/Chọn cảm hứng/})).toBeVisible();
  await page.getByLabel("Ngành nghề").selectOption({label:"Thời trang"});
  await expect(page.locator(".template-card")).toHaveCount(1);
@@ -69,7 +69,7 @@ test("five-minute visitor prompt is accessible but creates no booking",async({pa
  await expect(page.locator(".ix-scene-rail .ix-mode-list button").nth(1)).toHaveAttribute("aria-pressed","true");
  await page.clock.fastForward(5*60*1000);
  await expect(page.getByRole("dialog",{name:/Bạn có thích mẫu này/})).toBeVisible();
- await expect(page.getByRole("link",{name:/Trao đổi với Aneslia/})).toHaveAttribute("href",/template=creative-studio/);
+ await expect(page.getByRole("link",{name:/Trao đổi với Athena/})).toHaveAttribute("href",/template=creative-studio/);
 });
 
 test("detail pages preserve chosen template and scope",async({page})=>{
@@ -94,7 +94,7 @@ test("contact brief includes current template version and does not submit to API
  const posts:string[]=[];
  page.on("request",request=>{if(request.url().includes("/api/inquiry"))posts.push(request.url());});
  await page.goto("/contact?service=web-development&template=creative-studio");
- const form=page.locator(".aneslia-email-brief-form");
+ const form=page.locator(".athena-email-brief-form");
  await expect(form).toBeVisible();
  await form.getByLabel("Họ tên").fill("Nguyễn Coffee");
  await form.getByLabel("Email liên hệ").fill("coffee@example.com");
@@ -103,7 +103,7 @@ test("contact brief includes current template version and does not submit to API
  await form.getByLabel("Thời gian mong muốn").selectOption("1-3-months");
  await form.getByLabel("Nhu cầu và mục tiêu").fill("Tôi muốn một website giới thiệu năng lực và các dự án đã làm.");
  await form.getByRole("button",{name:/Chuẩn bị nội dung email/}).click();
- const result=page.locator(".aneslia-email-brief-result");
+ const result=page.locator(".athena-email-brief-result");
  await expect(result).toContainText("chưa gửi");
  const preview=page.getByLabel("Nội dung bản nháp");
  await expect(preview).toHaveValue(/creative-studio · v2.0.0/);
@@ -117,7 +117,7 @@ test("contact brief includes current template version and does not submit to API
 
 test("contact preselects website-care service",async({page})=>{
  await page.goto("/contact?service=website-care");
- await expect(page.locator(".aneslia-email-brief-form").getByLabel("Dịch vụ quan tâm")).toHaveValue("website-care");
+ await expect(page.locator(".athena-email-brief-form").getByLabel("Dịch vụ quan tâm")).toHaveValue("website-care");
 });
 
 test("empty search resets filters and templates sort by name",async({page})=>{
@@ -144,7 +144,7 @@ test("template layouts avoid horizontal overflow and support reduced motion",asy
  }
  await page.emulateMedia({reducedMotion:"reduce"});
  await page.goto("/");
- await expect(page.locator(".aneslia-ticker-track")).toHaveCSS("animation-name","none");
+ await expect(page.locator(".athena-ticker-track")).toHaveCSS("animation-name","none");
 });
 
 

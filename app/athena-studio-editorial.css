@@ -1,0 +1,169 @@
+/* Restored Aneslia composition, cool slate + ink + porcelain. Commercial fixes are retained. */
+.dna-home-hero,.dna-home-services,.dna-services-page{--dna-cream:#edf2f8;--dna-ink:#17263b;--dna-coral:#34598b;--dna-muted:#465970;--dna-line:#d3ddea}
+.dna-home-hero{background:#edf2f8;color:#17263b}
+.dna-home-hero h1{font-size:clamp(44px,4.8vw,77px);letter-spacing:-.052em}
+.dna-home-hero h1 em{color:#34598b}
+.dna-home-hero-grid{min-height:clamp(540px,52vw,700px);padding-block:clamp(42px,5vw,76px)}
+.dna-home-hero-copy>p:not(.dna-eyebrow){color:#465970}
+.dna-button-primary,.dna-button-primary:hover{background:#284e7f;color:#fff!important;box-shadow:none}
+.dna-button-secondary,.dna-button-secondary:hover{background:#17263b;color:#fff!important}
+.dna-button-quiet{background:#f9fbfd;color:#17263b!important;border-color:#b9c9dc}
+.athena-hero-price{margin-top:23px;gap:5px}
+.athena-hero-price>span{font-size:13px;color:#465970}
+.athena-hero-price>strong{font-size:clamp(49px,5.1vw,79px);font-weight:750;letter-spacing:-.06em;line-height:1.04;color:#284e7f}
+.athena-hero-price>small{font-size:12px;color:#465970}
+.athena-hero-contact{color:#284e7f}
+.dna-hero-art{aspect-ratio:1.07}
+.dna02-preview-stack{inset:0 0 8%}
+.dna02-preview-window.is-front{transform:rotate(-2deg);box-shadow:0 20px 40px #17263b24}
+.dna02-preview-window.is-back{transform:rotate(4deg);box-shadow:0 12px 28px #17263b26}
+.dna-hero-window-picture{background:#e5ebf2}
+.dna-hero-art-bottom>span{font-size:11px;letter-spacing:0;text-transform:none;color:#465970}
+.dna-hero-art-bottom a{color:#284e7f}
+.dna02-preview-tag{background:#17263b;color:#fff;text-transform:none;letter-spacing:0}
+.dna-hero-art-bottom a:focus-visible,.dna02-preview-window:focus-visible{outline:2px solid #34598b}
+.athena-editorial-seam{background:#17263b;color:#f3f6fa}
+.athena-editorial-seam-inner span{color:#f3f6fa}
+.athena-home-pricing{background:#f9fbfd;padding-block:clamp(34px,4vw,65px)}
+.athena-home-pricing h2{font-size:clamp(30px,4vw,58px);color:#17263b}
+.athena-sales-packages{gap:16px}
+.athena-sales-package{border:1px solid #d3ddea;border-radius:14px;background:#fff;gap:10px}
+.athena-sales-package:first-child{background:#172f50;border-color:#172f50;color:#fff}
+.athena-sales-package:first-child :is(p,small,.athena-package-name,.athena-package-fit){color:#e5edf7}
+.athena-sales-package:first-child strong{color:#fff;font-size:clamp(27px,3vw,42px)}
+.athena-sales-package:first-child a{background:#f2f6fb;color:#172f50!important}
+.athena-sales-package a{min-height:44px}
+.athena-sales-note{color:#465970}
+.home-demo-section{background:#edf2f8;border-color:#d3ddea}
+.home-demo-layout{grid-template-columns:minmax(0,.73fr) minmax(0,1.27fr)}
+.home-demo-intro h2{color:#17263b}
+.home-demo-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+.home-demo-card{border-radius:12px;overflow:hidden;border-color:#d3ddea;background:#fff}
+.home-demo-picture{height:auto;aspect-ratio:1.6;background:#e2e9f1}
+.home-demo-picture img{object-fit:contain!important;object-position:center!important}
+.home-demo-all,.home-demo-filters button[aria-pressed=true]{background:#284e7f;border-color:#284e7f;color:#fff!important}
+.home-demo-filters button{min-height:44px;background:#fff;border-color:#bdcada;color:#344960}
+.home-demo-meta{color:#51637a}
+.home-demo-card:hover,.dna-service-card:hover{transform:none;box-shadow:0 8px 24px #17263b12}
+.home-demo-card:hover .home-demo-picture img{transform:none}
+.dna-home-services{background:#f9fbfd}
+.dna-service-card{background:#fff;border:1px solid #d3ddea;border-radius:18px}
+.dna-scene-web,.dna-service-web-development .dna-scene-web{background:#e1eaf5}
+.dna-scene-care{background:#e4ebf4}
+.dna-scene-ai{background:#213953}
+.athena-ai-paper{background:#f8fafc;color:#17263b;border-color:#b8c9dc}
+.athena-ai-paper h4{font-size:clamp(17px,1.8vw,24px)}
+.athena-ai-paper>div{border-color:#ccd7e4}
+.athena-ai-paper>div strong{font-size:11px;color:#284e7f}
+.athena-ai-paper>div p{font-size:11px}
+.dna03-service-hero{background:#edf2f8}
+.athena-service-evidence{grid-column:2;grid-row:1/span 3;background:#e1eaf5;border:1px solid #d3ddea;border-radius:18px;box-shadow:none;min-height:0;padding:24px;gap:12px}
+.athena-service-preview{position:relative;aspect-ratio:1.6;overflow:hidden;background:#fff;border-radius:8px}
+.athena-service-evidence figcaption{display:flex;justify-content:space-between;gap:12px;color:#465970;font-size:12px}
+.athena-service-notes{background:#e4ebf4;color:#17263b}
+.athena-notes-title{font-size:17px;font-weight:650;margin:0}
+.athena-service-notes dl{margin:0}.athena-service-notes dl>div{padding:13px 0;border-top:1px solid #bfcddd}
+.athena-service-notes dt{font-size:15px;font-weight:650;color:#284e7f}
+.athena-service-notes dd{margin:5px 0 0;font-size:13px;line-height:1.65;color:#465970}
+.athena-notes-disclaimer{margin:0;font-size:11px;color:#465970}
+.dna-method-section{background:#e5edf6}
+.dna-method-section .method-item{background:#f9fbfd;border-color:#cbd7e4;border-radius:14px}
+.dna-product-lab:has(.athena-lab-inline){background:#e2eaf4}
+.closing-block{background:#17263b}
+.closing-inner h2 span{color:#b8cde8}
+.athena-home-closing{padding-block:46px}
+.agency-footer-cta{padding-block:35px}
+.athena-contact-single{display:flex;align-items:center;gap:8px;background:#17263b;color:#fff;border:0;min-height:44px;padding:0 15px;border-radius:6px;font:600 12px "Be Vietnam Pro",sans-serif;cursor:pointer}
+.agency-contact-dock .agency-contact-shortcuts{display:none}
+.agency-pricing-page .page-hero{background:#edf2f8;min-height:0!important;padding-block:clamp(36px,4vw,65px)!important}
+.agency-pricing-page .page-hero::before,.agency-pricing-page .page-hero::after{display:none}
+.agency-pricing-page .page-hero h1{font-size:clamp(34px,4.6vw,65px);color:#17263b}
+.agency-pricing-page .page-hero-lede p{font-size:15px;line-height:1.65}
+.agency-pricing-page .page-section{padding-block:clamp(27px,4vw,60px)}
+.agency-pricing-page .page-section:has(#website-packages){padding-top:20px}
+.agency-pricing-page .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.agency-pricing-page .agency-faq-title{font-size:clamp(28px,3.5vw,49px)}
+.dna04-process-intro{background:#edf2f8;padding-block:clamp(35px,5vw,78px)}
+.dna04-process-intro-grid{padding:0;align-items:center;grid-template-columns:1.15fr .85fr;gap:35px}
+.dna04-process-intro h1{font-size:clamp(38px,5vw,74px);margin:0;line-height:1.13;color:#17263b}
+.dna04-process-intro-aside{padding:0;border:0}
+.dna04-process-intro-aside>p{margin:0;max-width:48ch}
+.dna04-process-journey{background:#f9fbfd;padding:30px 0 60px}
+.athena-process-steps{list-style:none;display:grid;gap:12px;margin:0;padding:0}
+.athena-process-step{display:grid;grid-template-columns:48px minmax(0,1.5fr) minmax(0,1fr);gap:24px;padding:24px;background:#fff;border:1px solid #d3ddea;border-radius:14px;align-items:start}
+.athena-step-number{font-size:23px;color:#34598b;font-weight:650}
+.athena-process-step h2{font-size:clamp(20px,2.1vw,29px);margin:0 0 10px;line-height:1.3;color:#17263b}
+.athena-process-step p,.athena-process-step dd{font-size:14px;line-height:1.65;color:#465970;margin:0}
+.athena-process-step details{margin-top:12px}
+.athena-process-step summary{cursor:pointer;font-size:13px;font-weight:600;padding:10px 0;min-height:44px;color:#284e7f}
+.athena-process-step dl{margin:4px 0 0}.athena-process-step dl>div{padding:9px 0;border-top:1px solid #d3ddea}
+.athena-process-step dt{font-size:12px;font-weight:600;margin-bottom:4px}
+.athena-step-output{padding:15px;background:#edf2f8;border-radius:8px}
+.athena-step-output>span{display:block;font-size:12px;font-weight:650;color:#284e7f;margin-bottom:7px}
+.page-transition,.reveal,.reveal.is-visible{animation:none!important;opacity:1!important;transform:none!important;filter:none!important;transition:none!important}
+.dna04-about-copy h1 em,.dna04-about h2 em,.dna04-process h1 em,.dna04-process h2 em{color:#34598b}
+@media(max-width:1120px){.home-demo-layout{grid-template-columns:1fr}}
+@media(max-width:760px){
+ .dna-home-hero-grid{min-height:0;padding-block:32px 46px;gap:23px}
+ .dna-home-hero h1{font-size:clamp(36px,9.2vw,53px);margin:0 0 16px}
+ .athena-hero-price>strong{font-size:clamp(49px,14vw,67px)}
+ .dna-hero-art{aspect-ratio:1.35;min-height:245px}
+ .dna02-preview-stack{inset:0 0 9%}
+ .dna02-preview-window.is-front{transform:rotate(-1.4deg)}
+ .dna02-preview-window.is-back{transform:rotate(3deg)}
+ .athena-sales-package{padding:20px}
+ .dna-service-card{grid-template-columns:1fr}
+ .dna-service-scene{min-height:170px}
+ .athena-ai-paper{padding:12px}
+ .athena-service-evidence{grid-column:1;grid-row:auto;padding:15px}
+ .agency-contact-dock{position:static;display:flex;visibility:visible!important;opacity:1!important;transform:none!important;align-items:flex-start;margin:0 auto;padding:16px 5vw;max-width:1440px}
+ .agency-contact-dock.is-footer-visible{pointer-events:auto!important}
+ .dna04-process-intro-grid{grid-template-columns:1fr;gap:12px}
+ .athena-process-step{grid-template-columns:30px minmax(0,1fr);gap:9px 12px;padding:17px}
+ .athena-step-output{grid-column:2}
+ .athena-process-step h2{font-size:19px}
+ .athena-process-step p,.athena-process-step dd{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){.dna02-preview-window,.dna-service-card,.home-demo-card{transition:none!important}}
+
+.athena-package-features{list-style:none;display:grid;gap:9px;margin:0;padding:12px 0;border-top:1px solid #d3ddea;color:inherit;font-size:12px;line-height:1.5}
+.athena-package-features li{display:flex;gap:8px;align-items:baseline}
+.athena-package-features li::before{content:"";flex:0 0 5px;width:5px;height:5px;border-radius:50%;background:currentColor;transform:translateY(-2px)}
+.athena-sales-package:first-child .athena-package-features{border-color:#526b89}
+.athena-sales-package .athena-ai-terms{font-size:12px;background:#edf2f8;padding:12px;border-radius:6px;color:#17263b}
+.athena-cost-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+.athena-selected-package p{margin:0 0 6px}.athena-selected-package p:last-child{margin-bottom:0}
+@media(max-width:760px){.athena-cost-list{grid-template-columns:1fr}}
+
+.athena-service-price-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.athena-service-pricing .athena-sales-package strong{font-size:clamp(22px,2.4vw,35px)}.athena-service-pricing{padding-block:clamp(32px,4vw,60px)}@media(max-width:760px){.athena-service-price-grid{grid-template-columns:1fr}}
+
+.athena-pay-after{font-size:12px;font-weight:650;color:#284e7f;margin:6px 0}
+.athena-package-doc{padding:30px 0 65px;background:#f9fbfd;color:#17263b}
+.package-breadcrumb{display:flex;gap:10px;font-size:13px;color:#465970;margin-bottom:22px}
+.package-breadcrumb a,.package-doc-content a:not(.dna-button){color:#284e7f;text-decoration:underline;text-underline-offset:3px}
+.package-doc-header{display:flex;justify-content:space-between;align-items:flex-end;gap:25px;padding:15px 0 25px;border-bottom:1px solid #b9c9dc}
+.package-doc-header h1{font-size:clamp(38px,5vw,70px);letter-spacing:-.045em;line-height:1.12;margin:0 0 10px}
+.package-doc-header p{font-size:16px;margin:0;color:#465970}
+.package-doc-header>div:last-child{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.package-doc-header strong{font-size:clamp(25px,3.5vw,48px);letter-spacing:-.04em;line-height:1.1;color:#284e7f;white-space:nowrap}
+.package-doc-layout{display:grid;grid-template-columns:minmax(160px,230px) minmax(0,1fr);gap:clamp(24px,5vw,80px);padding-top:30px}
+.package-doc-toc nav{position:sticky;top:100px;display:flex;flex-direction:column;border-right:1px solid #d3ddea;padding-right:20px}
+.package-doc-toc h2{font-size:16px;margin:0 0 10px}
+.package-doc-toc a{font-size:13px;color:#344960;padding:9px 0;text-decoration:none;line-height:1.5}
+.package-doc-toc a:hover{text-decoration:underline}
+.package-doc-content{min-width:0;max-width:850px}
+.package-doc-content section{padding:0 0 26px;margin:0 0 26px;border-bottom:1px solid #d3ddea;scroll-margin-top:110px}
+.package-doc-content h2{font-size:clamp(24px,3vw,36px);letter-spacing:-.03em;line-height:1.3;margin:0 0 15px}
+.package-doc-content h3{font-size:17px;margin:20px 0 10px}
+.package-doc-content p,.package-doc-content li,.package-doc-content dd{font-size:14px;line-height:1.8;color:#344960;overflow-wrap:anywhere}
+.package-doc-content ul,.package-doc-content ol{padding-left:23px;margin:12px 0}
+.package-doc-content li{margin:7px 0;padding-left:4px}
+.package-doc-facts{margin:20px 0 0;border-top:1px solid #d3ddea}
+.package-doc-facts>div{display:grid;grid-template-columns:minmax(90px,160px) 1fr;gap:16px;padding:12px 0;border-bottom:1px solid #d3ddea}
+.package-doc-facts dt{font-size:13px;font-weight:600}
+.package-doc-facts dd{margin:0}
+.package-doc-steps strong{font-size:15px;color:#17263b}
+.package-doc-steps p{margin:3px 0 13px}
+.package-doc-content .package-payment-promise{font-size:17px;color:#17263b;font-weight:650;border-left:3px solid #34598b;background:#edf2f8;padding:14px 18px}
+.package-doc-end{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+@media(max-width:760px){.athena-package-doc{padding:20px 0 36px}.package-doc-header{align-items:flex-start;flex-direction:column;gap:18px}.package-doc-header>div:last-child{align-items:flex-start}.package-doc-layout{grid-template-columns:1fr;gap:24px;padding-top:20px}.package-doc-toc nav{position:static;border:0;border-bottom:1px solid #d3ddea;padding:0 0 14px;display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.package-doc-toc h2{grid-column:1/-1}.package-doc-toc a{padding:9px 0;min-height:44px}.package-doc-content section{scroll-margin-top:85px}.package-doc-facts>div{grid-template-columns:100px minmax(0,1fr)}}

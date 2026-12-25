@@ -1,4 +1,4 @@
--- Aneslia Studio Phase 3 - run ONLY in the owner's authorized Supabase project
+-- Athena Studio Phase 3 - run ONLY in the owner's authorized Supabase project
 -- Requires Supabase/PostgreSQL, no public user access.
 create extension if not exists pgcrypto;
 create table if not exists public.athena_inquiries(
@@ -21,4 +21,4 @@ alter table public.athena_inquiries enable row level security;
 revoke all on public.athena_inquiries from anon,authenticated;
 -- Service-role bypasses RLS; key MUST remain strictly server-side.
 -- No policies to expose inquiries through browser-facing roles.
-comment on table public.athena_inquiries is 'Private Aneslia lead intake; retention policy and deletion workflow require owner approval before production.';
+comment on table public.athena_inquiries is 'Private Athena lead intake; retention policy and deletion workflow require owner approval before production.';

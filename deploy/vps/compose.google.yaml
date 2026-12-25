@@ -2,8 +2,8 @@
 services:
   web:
     environment:
-      ANESLIA_GOOGLE_OAUTH_CLIENT_ID: ${ANESLIA_GOOGLE_OAUTH_CLIENT_ID:?Set approved Google OAuth client ID}
-      ANESLIA_GOOGLE_OAUTH_CLIENT_SECRET_FILE: /run/secrets/athena_google_secret
+      ATHENA_GOOGLE_OAUTH_CLIENT_ID: ${ATHENA_GOOGLE_OAUTH_CLIENT_ID:?Set approved Google OAuth client ID}
+      ATHENA_GOOGLE_OAUTH_CLIENT_SECRET_FILE: /run/secrets/athena_google_secret
     secrets: [athena_google_secret]
 secrets:
   athena_google_secret:

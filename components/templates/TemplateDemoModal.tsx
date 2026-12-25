@@ -26,7 +26,7 @@ export function TemplateDemoModal({template,onClose,language="vi"}:{template:Tem
   return()=>{dialog.removeEventListener("cancel",cancel);if(template)document.body.style.overflow=originalOverflow;};
  },[template,onClose]);
  const realSite=template?.slug==="digital-creators"?"/immersive/digital-creators/index.html":template?.slug==="saas-product"?"/immersive/qrio/index.html":template?.demoPath;
- const localized=template&&!["wellness-clinic","property-showcase","education-platform","pet-store","construction-firm"].includes(template.slug);
+ const localized=Boolean(template);
  const publicSite=realSite+(localized?"?lang="+language:"");
  const embeddedSite=template?.slug==="digital-creators"?publicSite:template?.slug==="saas-product"?realSite+"?embed=1&lang="+language:realSite+"?embed=1"+(localized?"&lang="+language:"");
  const inquiry=template?"/contact?service=web-development&template="+encodeURIComponent(template.slug):"/contact";
@@ -43,7 +43,7 @@ export function TemplateDemoModal({template,onClose,language="vi"}:{template:Tem
    </div>
   </section>
   <aside className="template-demo-info">
-   <p className="template-demo-eyebrow">MẪU THIẾT KẾ ANESLIA STUDIO</p><span className="template-demo-index">{template.industry} · {template.style}</span>
+   <p className="template-demo-eyebrow">MẪU THIẾT KẾ ANESLIA STUDIO</p>
    <h2 id="template-demo-title">{template.title}</h2>
    <p className="template-demo-description">{template.description}</p>
    <div className="template-demo-price"><span>CHI PHÍ DỰ KIẾN</span><strong>{template.estimatedPrice}</strong><small>Ước tính sơ bộ, chưa phải báo giá chính thức.</small></div>

@@ -1,8 +1,8 @@
-# Phase 8C.2 — Independent Aneslia Identity (LOCAL-ONLY)
+# Phase 8C.2 — Independent Athena Identity (LOCAL-ONLY)
 
 **Status:** engineering proof-of-concept, **NO-GO for staging/production**. No customer account migrations, hosting changes, Supabase SQL changes, email delivery, OAuth application authorization, GitHub App installation or paid services.
 
-**Owner goal:** Aneslia owns account and session policies; Google and GitHub may attest identity; Gmail API delivers OTP; repo access requires separate explicit customer consent. Do not make the customer experience depend on one vendor's default Auth mail quota.
+**Owner goal:** Athena owns account and session policies; Google and GitHub may attest identity; Gmail API delivers OTP; repo access requires separate explicit customer consent. Do not make the customer experience depend on one vendor's default Auth mail quota.
 
 ## Delivered
 
@@ -36,7 +36,7 @@ The current `node:sqlite` API is experimental and writes to a local disk; never 
 
 - Provider OAuth callbacks (Google/GitHub), secure access to `gmail.send`, verified domain/sending reputation and rate-limit abuse controls.
 - Portable durable database not tied to the app server's filesystem; backups, transactional migrations, audit, session rotation/revocation, disaster recovery.
-- Integrate new verified identity with Aneslia's own Client Portal authorization and re-verify cross-tenant access. Never treat an independent user ID as equivalent to an existing Supabase UUID.
+- Integrate new verified identity with Athena's own Client Portal authorization and re-verify cross-tenant access. Never treat an independent user ID as equivalent to an existing Supabase UUID.
 - Separately build the customer-selected GitHub App installation flow, repo allowlist, read-only operations, opt-in write operations and permission revocation.
 - Negative E2E tests with live identity providers, consent/privacy review, incident handling, and full release acceptance.
 

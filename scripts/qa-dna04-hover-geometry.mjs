@@ -1,4 +1,3 @@
-import {normalizeAnesliaEnv as __anEnvCompat} from "../lib/env-compat.mjs";__anEnvCompat();
 import {chromium} from "@playwright/test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
@@ -14,7 +13,7 @@ const files={
  "commerce-standard":"Moc.module.css",
  "creative-studio":"Sora.module.css",
 };
-const origin=process.env.ANESLIA_QA_ORIGIN||"http://127.0.0.1:3182";
+const origin=process.env.ATHENA_QA_ORIGIN||"http://127.0.0.1:3182";
 let sourcePass=0, visualPass=0;
 for(const [slug,name] of Object.entries(files)){
  const css=readFileSync("templates/"+slug+"/src/components/"+name,"utf8");

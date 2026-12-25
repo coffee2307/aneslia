@@ -1,4 +1,4 @@
-# Aneslia Studio — self-hosted VPS candidate (Phase 8C.4)
+# Athena Studio — self-hosted VPS candidate (Phase 8C.4)
 
 **No deployment has occurred.** Identity gates default OFF. The current live website and Supabase staging remain untouched.
 
@@ -36,7 +36,7 @@ Run these commands from repository root:
     node --test tests/phase8c4-vps-core.test.mjs
     docker compose --env-file deploy/vps/config.example -f deploy/vps/compose.yaml config --quiet
     bash -n deploy/vps/init/01-roles.sh deploy/vps/scripts/*.sh
-    ANESLIA_VPS_STANDALONE_BUILD=true npm run build
+    ATHENA_VPS_STANDALONE_BUILD=true npm run build
 
 Integration tests use PGlite in-memory PostgreSQL and a local wire-protocol socket. **This is NOT equivalent to a real PostgreSQL Docker/VPS load test.** Docker Engine was unavailable on the Windows development computer.
 
@@ -45,7 +45,7 @@ Integration tests use PGlite in-memory PostgreSQL and a local wire-protocol sock
 1. Verify Ubuntu host OS, cloud firewall, RAM, SSD and SSH key access. Public ports 80/443 only; never expose PostgreSQL 5432 or Node 3000.
 2. Build the reviewed image outside the VPS using: docker build -f deploy/vps/Dockerfile --build-arg SITE_ORIGIN=https://your-approved-domain -t athena-web:reviewed-sha .
    Rebuild when changing the public site origin; Next.js client-side environment variables are embedded at build time.
-3. Copy config.example to gitignored config.local and replace the example hostname/email/image digest. Keep ANESLIA_VPS_IDENTITY_ENABLED=false and ANESLIA_VPS_RELEASE_APPROVED=false.
+3. Copy config.example to gitignored config.local and replace the example hostname/email/image digest. Keep ATHENA_VPS_IDENTITY_ENABLED=false and ATHENA_VPS_RELEASE_APPROVED=false.
 4. Generate three independent high-entropy credentials in gitignored deploy/vps/secrets/ (athena_auth_secret, athena_pg_admin_password, athena_pg_password). **Docker Compose local-file secrets are bind mounts:** file-level uid/gid/mode remapping may be ignored; a root:root 0600 file is unreadable by the non-root Next.js process. On an audited Linux host, protect the secret **parent directory** as root:root 0700 and place the three bind-mounted secret files with mode 0444 (read-only inside their specific containers). Only the root-owned Docker Compose operator should access the host parent directory; audit with docker compose exec -T web node /app/healthcheck.cjs and re-check secret accessibility after upgrades. Alternative orchestrators with true 0400 per-container secret ownership are preferable where available. Never log or commit secret values.
 5. Start the reviewed staging stack with docker compose --env-file config.local -f compose.yaml up -d. On an empty DB volume, Postgres bootstrap creates the athena_app account without superuser privileges. Explicitly review migrations and run scripts/migrate.sh --apply-reviewed-staging with ATHENA_VPS_MIGRATION_APPROVED=reviewed-staging-only and ATHENA_COMPOSE_CONFIG=config.local. The operator script records SHA256 checksums in athena_schema_migrations, skips identical replays and aborts if a previously applied file changed. Each unapplied SQL file runs as a single PostgreSQL transaction. Database migrations NEVER run at app startup.
 6. To test Google/GitHub login, register exact HTTPS callback URLs, place secrets in the corresponding private files, and add -f compose.google.yaml or -f compose.github.yaml. Never request GitHub repo contents permission merely to log in.
@@ -81,7 +81,7 @@ Full acceptance checklist: ../../docs/PHASE8C5_VPS_RELIABILITY.md.
 
 - SMTP is an **optional** transport, not a mandatory paid service. Leave the main Compose file untouched; after obtaining explicit approval, add the overlay named compose.smtp.yaml with ATHENA_SMTP_HOST (approved FQDN), ATHENA_SMTP_PORT (587 or 465), ATHENA_SMTP_SENDER (verified From address), ATHENA_SMTP_USERNAME and a private secret file secrets/athena_smtp_password. Do not commit the secret; keep the host secrets directory inaccessible to ordinary users.
 - Gmail can remain the primary method while SMTP is a fallback, or SMTP can be used **without any Google API app**. If both are configured, the From address must match to prevent identity confusion.
-- Aneslia falls back **only** for definite rejection before acceptance (Gmail OAuth refresh failure, Gmail 401 or explicit quota 429). No automatic retry or second provider is used after an uncertain SMTP/Gmail send, avoiding double codes and out-of-order emails.
+- Athena falls back **only** for definite rejection before acceptance (Gmail OAuth refresh failure, Gmail 401 or explicit quota 429). No automatic retry or second provider is used after an uncertain SMTP/Gmail send, avoiding double codes and out-of-order emails.
 - Gmail short-lived access tokens are cached in process memory and concurrent token refreshes are coalesced; no refresh token is persisted in a separate cache.
 - The localhost-only Identity Lab adds a 60-second resend countdown; this is merely a UX convenience. Backend OTP attempt and request rate limits remain enforced in Better Auth's database tables.
 - Real OAuth callbacks and transactional inbox deliverability have **not** been checked. Do not activate public signup until the customer-facing portal, verified mail sender, recovery behavior and real TLS cookies have all passed separate acceptance.

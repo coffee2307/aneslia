@@ -1,6 +1,6 @@
 import {test,expect} from "@playwright/test";
 
-test("Independent Aneslia Identity remains disabled by default and never leaks auth secrets",async({request})=>{
+test("Independent Athena Identity remains disabled by default and never leaks auth secrets",async({request})=>{
  for(const method of ["GET","POST"]){
   const path=method==="GET"
    ?"/api/identity/get-session":"/api/identity/email-otp/send-verification-otp";

@@ -1,16 +1,16 @@
 import {expect,test} from "@playwright/test";
 
-test("five-minute Aneslia invitation keeps white CTA text on dark background in desktop and mobile",async({page})=>{
+test("five-minute Athena invitation keeps white CTA text on dark background in desktop and mobile",async({page})=>{
  test.setTimeout(60000);
  // Use a genuine elapsed session timestamp instead of mocking React/Next.js
  // timers; this exercises the real 5-minute prompt logic without clock races.
  await page.addInitScript(()=>{
-  sessionStorage.setItem("aneslia-demo-interest-start-creative-studio",String(Date.now()-5*60*1000-5000));
+  sessionStorage.setItem("athena-demo-interest-start-creative-studio",String(Date.now()-5*60*1000-5000));
  });
  await page.goto("/template-demos/creative-studio",{waitUntil:"domcontentloaded"});
  const dialog=page.getByRole("dialog",{name:/Bạn có thích mẫu này/});
  await expect(dialog).toBeVisible();
- const action=dialog.getByRole("link",{name:/Trao đổi với Aneslia/});
+ const action=dialog.getByRole("link",{name:/Trao đổi với Athena/});
  await expect(action).toHaveAttribute("href",/template=creative-studio/);
  for(const width of [1440,390]){
   await page.setViewportSize({width,height:844});

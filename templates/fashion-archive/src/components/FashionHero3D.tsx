@@ -12,9 +12,9 @@ const MODELS=[
 ] as const;
 
 type ThreeEngine={switchModel:(index:number)=>void;rotateBy:(deltaX:number)=>void;releaseDrag:()=>void;dispose:()=>void};
-type Props={modelBase:string;collectionUrl:string};
+type Props={modelBase:string;collectionUrl:string;onProgress?:(loaded:number,failed?:boolean)=>void};
 
-export default function FashionHero3D({modelBase,collectionUrl}:Props){
+export default function FashionHero3D({modelBase,collectionUrl,onProgress}:Props){
  const canvas=useRef<HTMLCanvasElement>(null);
  const host=useRef<HTMLDivElement>(null);
  const engine=useRef<ThreeEngine|null>(null);
@@ -22,6 +22,9 @@ export default function FashionHero3D({modelBase,collectionUrl}:Props){
  const pointerRef=useRef<{id:number;x:number}|null>(null);
  const [active,setActive]=useState(0);
  const [status,setStatus]=useState<"loading"|"ready"|"unavailable">("loading");
+ const [enabled,setEnabled]=useState(true);
+ const [attempt,setAttempt]=useState(0);
+ const fallbackImage=modelBase.replace(/\/models$/,"")+"/editorial/look-"+(active+2)+".webp";
 
 
  useEffect(()=>{
@@ -33,8 +36,12 @@ export default function FashionHero3D({modelBase,collectionUrl}:Props){
  },[]);
 
  useEffect(()=>{
-  if(!canvas.current||!host.current)return;
+  if(!enabled||!canvas.current||!host.current)return;
   let destroyed=false,renderer:THREE.WebGLRenderer|null=null,raf=0;
+  let deadline=0,failed=false;
+  const fallback=()=>{if(destroyed||failed)return;failed=true;window.clearTimeout(deadline);cancelAnimationFrame(raf);setStatus("unavailable");setEnabled(false);onProgress?.(0,true);};
+  const armDeadline=()=>{window.clearTimeout(deadline);deadline=window.setTimeout(fallback,60000);};
+  armDeadline();
   let observer:IntersectionObserver|null=null,resize:ResizeObserver|null=null;
   let loaderDispose:(()=>void)|null=null;
   let isVisible=true,reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -42,7 +49,7 @@ export default function FashionHero3D({modelBase,collectionUrl}:Props){
   const onReduce=()=>{reduced=reduceQuery.matches;syncLoop()};
   const onVisibility=()=>syncLoop();
   let syncLoop=()=>{};
-  const onContextLost=(event:Event)=>{event.preventDefault();cancelAnimationFrame(raf);setStatus("unavailable")};
+  const onContextLost=(event:Event)=>{event.preventDefault();fallback()};
   canvas.current.addEventListener("webglcontextlost",onContextLost);
   const watchedCanvas=canvas.current;
 
@@ -53,9 +60,9 @@ export default function FashionHero3D({modelBase,collectionUrl}:Props){
     import("three/examples/jsm/libs/meshopt_decoder.module.js")
    ]);
    if(destroyed)return;
-   const gl=new T.WebGLRenderer({canvas:watchedCanvas,alpha:true,antialias:true,powerPreference:"high-performance"});
+   const gl=new T.WebGLRenderer({canvas:watchedCanvas,alpha:true,antialias:window.innerWidth>760,powerPreference:"low-power"});
    renderer=gl;
-   gl.outputColorSpace=T.SRGBColorSpace;
+   gl.setClearColor(0x000000,0);gl.outputColorSpace=T.SRGBColorSpace;
    gl.toneMapping=T.ACESFilmicToneMapping;
    gl.toneMappingExposure=1.13;
    const scene=new T.Scene();
@@ -94,7 +101,7 @@ export default function FashionHero3D({modelBase,collectionUrl}:Props){
     const node=host.current;
     if(!node||destroyed)return;
     const width=Math.max(1,node.clientWidth),height=Math.max(1,node.clientHeight);
-    gl.setPixelRatio(Math.min(window.devicePixelRatio||1,width<520?1.3:1.6));
+    gl.setPixelRatio(Math.min(window.devicePixelRatio||1,width<760?1:1.35));
     gl.setSize(width,height,false);
     camera.aspect=width/height;
     camera.updateProjectionMatrix();
@@ -113,55 +120,43 @@ export default function FashionHero3D({modelBase,collectionUrl}:Props){
    }
    const render=(timestamp:number)=>{
     raf=0;
-    if(destroyed||document.hidden||!isVisible)return;
+    if(destroyed||failed||document.hidden||!isVisible)return;
     const dt=frameBefore?Math.min((timestamp-frameBefore)/1000,.05):0;
     frameBefore=timestamp;
     // Clockwise viewed from the Z+ end: negative world-Z yaw.
-    if(!reduced&&objectLoaded&&!dragging&&timestamp>=freezeUntil){pivot.rotation.z-=dt*.28}
+    if(!reduced&&objectLoaded&&!dragging&&timestamp>=freezeUntil){pivot.rotation.z-=dt*.36}
     if(host.current)host.current.dataset.rotation=pivot.rotation.z.toFixed(4);
     gl.render(scene,camera);
-    if(!reduced)raf=requestAnimationFrame(render);
+    // Continue only while an actual model is visible and motion is permitted.
+    if(!reduced&&objectLoaded&&!destroyed&&!failed&&isVisible&&!document.hidden)raf=requestAnimationFrame(render);
    };
    syncLoop=()=>{
     cancelAnimationFrame(raf);raf=0;frameBefore=0;
-    if(!destroyed&&!document.hidden&&isVisible)raf=requestAnimationFrame(render);
+    if(!destroyed&&!failed&&!document.hidden&&isVisible)raf=requestAnimationFrame(render);
    };
    function show(index:number){
-    activeModelIndex=index;
-    const serial=++requestId;
-    setStatus("loading");
-    function present(item:{group:THREE.Group;radius:number}){
-     if(destroyed||serial!==requestId)return;
-     while(pivot.children.length)pivot.remove(pivot.children[0]);
-     pivot.add(item.group);currentRadius=item.radius;
-     pivot.rotation.z=0;dragging=false;freezeUntil=0;objectLoaded=true;fit();setStatus("ready");syncLoop();
-    }
-    if(cache.has(index)){present(cache.get(index)!);return}
-    const beginLoad=()=>{
-    if(destroyed||serial!==requestId)return;
-    gltfLoader.load(modelBase+"/"+MODELS[index].file,gltf=>{
-     if(destroyed){disposeScene(gltf.scene);return}
-     const group=new T.Group();
-     const subject=gltf.scene;
-     subject.updateMatrixWorld(true);
-     const bounds=new T.Box3().setFromObject(subject);
-     const size=bounds.getSize(new T.Vector3()),center=bounds.getCenter(new T.Vector3());
-     const longest=Math.max(size.x,size.y,size.z);
-     if(!isFinite(longest)||longest<=.001){setStatus("unavailable");return}
-     subject.position.sub(center);
-     // GLTF is Y-up. Orient it once into our Z-up showroom coordinate system.
-     const orient=new T.Group();orient.rotation.x=Math.PI/2;orient.add(subject);
-     group.add(orient);
-     const scale=3.3/longest;group.scale.setScalar(scale);
-     const radius=Math.max(.7,Math.hypot(size.x,size.y,size.z)*scale/2);
-     cache.set(index,{group,radius});
-     present({group,radius});
-    },undefined,err=>{if(!destroyed&&serial===requestId){console.error("FASHION_MODEL_LOAD",MODELS[index].id,err);(window as Window & {AnesliaAnalytics?:{reportResourceError?:(kind:string)=>void}}).AnesliaAnalytics?.reportResourceError?.("model");setStatus("unavailable")}});
-    };
-    if(index===1)void ensureDraco().then(beginLoad).catch(error=>{
-     if(!destroyed&&serial===requestId){console.error("FASHION_DRACO_INIT",error);(window as Window & {AnesliaAnalytics?:{reportResourceError?:(kind:string)=>void}}).AnesliaAnalytics?.reportResourceError?.("model");setStatus("unavailable")}
-    });
-    else beginLoad();
+    activeModelIndex=index;const item=cache.get(index);if(!item)return;
+    while(pivot.children.length)pivot.remove(pivot.children[0]);
+    pivot.add(item.group);currentRadius=item.radius;pivot.rotation.z=0;dragging=false;freezeUntil=0;objectLoaded=true;fit();setStatus("ready");syncLoop();
+   }
+   async function preload(){
+    try{
+     for(const index of [0,1,2]){
+      if(destroyed||failed)return;
+      if(index===1)await ensureDraco();
+      const gltf=await gltfLoader.loadAsync(modelBase+"/"+MODELS[index].file);
+      if(destroyed||failed){disposeScene(gltf.scene);return}
+      const group=new T.Group(),subject=gltf.scene;subject.updateMatrixWorld(true);
+      const bounds=new T.Box3().setFromObject(subject),size=bounds.getSize(new T.Vector3()),center=bounds.getCenter(new T.Vector3()),longest=Math.max(size.x,size.y,size.z);
+      if(!isFinite(longest)||longest<=.001)throw new Error("Invalid model bounds");
+      subject.position.sub(center);const orient=new T.Group();orient.rotation.x=Math.PI/2;orient.add(subject);group.add(orient);const scale=3.3/longest;group.scale.setScalar(scale);
+      const radius=Math.max(.7,Math.hypot(size.x,size.y,size.z)*scale/2);cache.set(index,{group,radius});
+      if(host.current)host.current.dataset.modelsLoaded=String(cache.size);
+      if(cache.size<3)onProgress?.(cache.size);
+     }
+     if(destroyed||failed)return;
+     window.clearTimeout(deadline);show(activeRef.current);onProgress?.(3);
+    }catch(err){if(!destroyed){console.warn("FASHION_MODEL_LOAD",err);fallback()}}
    }
    engine.current={switchModel:show,rotateBy:(deltaX:number)=>{
     if(!objectLoaded)return;
@@ -182,16 +177,16 @@ export default function FashionHero3D({modelBase,collectionUrl}:Props){
     reduceQuery.removeEventListener("change",onReduce);
     draco?.dispose();
     for(const entry of cache.values())disposeScene(entry.group);
-    cache.clear();gl.dispose();gl.forceContextLoss();
+    cache.clear();gl.dispose();
    };
-   fit();show(activeRef.current);
+   fit();void preload();
   }
-  initialize().catch(error=>{if(!destroyed){console.error("FASHION_WEBGL_INIT",error);(window as Window & {AnesliaAnalytics?:{reportResourceError?:(kind:string)=>void}}).AnesliaAnalytics?.reportResourceError?.("model");setStatus("unavailable")}});
+  initialize().catch(error=>{if(!destroyed){console.warn("FASHION_WEBGL_INIT",error);fallback()}});
   return()=>{
-   destroyed=true;engine.current=null;cancelAnimationFrame(raf);
-   loaderDispose?.();watchedCanvas.removeEventListener("webglcontextlost",onContextLost);
+   destroyed=true;window.clearTimeout(deadline);engine.current=null;cancelAnimationFrame(raf);
+   watchedCanvas.removeEventListener("webglcontextlost",onContextLost);if(loaderDispose)loaderDispose();else renderer?.dispose();
   };
- },[modelBase]);
+ },[modelBase,enabled,attempt]);
 
  function finishDrag(){
   if(pointerRef.current)engine.current?.releaseDrag();
@@ -199,7 +194,7 @@ export default function FashionHero3D({modelBase,collectionUrl}:Props){
   if(host.current)host.current.dataset.dragging="false";
  }
  function onPointerDown(event:React.PointerEvent<HTMLDivElement>){
-  if(event.pointerType==="mouse"&&event.button!==0)return;
+  if(status!=="ready"||(event.pointerType==="mouse"&&event.button!==0))return;
   pointerRef.current={id:event.pointerId,x:event.clientX};
   event.currentTarget.setPointerCapture(event.pointerId);
   event.currentTarget.dataset.dragging="true";
@@ -217,22 +212,22 @@ export default function FashionHero3D({modelBase,collectionUrl}:Props){
   finishDrag();
  }
  function onKeyDown(event:React.KeyboardEvent<HTMLDivElement>){
-  if(event.key!=="ArrowLeft"&&event.key!=="ArrowRight")return;
+  if(status!=="ready"||(event.key!=="ArrowLeft"&&event.key!=="ArrowRight"))return;
   event.preventDefault();
   engine.current?.rotateBy(event.key==="ArrowRight"?40:-40);
   engine.current?.releaseDrag();
  }
  function choose(index:number){
-  if(index===active)return;
+  if(index===active||status!=="ready")return;
   activeRef.current=index;setActive(index);engine.current?.switchModel(index);
  }
  return <section className={s.hero} aria-labelledby="fashion-hero-title" data-fashion-3d-hero>
   <div className={s.heroGrid}>
    <div className={s.copy}>
-    <div className={s.index}><span>ATELIER ARCHIVE</span><span>STUDY / 01—03</span></div>
-    <h1 id="fashion-hero-title">FORM<br/><em>IN MOTION.</em></h1>
+    <div className={s.index}><span>ORVANE</span><span>STUDY / 01—03</span></div>
+    <h2 id="fashion-hero-title">FORM<br/><em>IN MOTION.</em></h2>
     <p>Khám phá hình thể, tỷ lệ và phom dáng qua ba nghiên cứu thời trang trong không gian 3D.</p>
-    <div className={s.actions}><Link href={collectionUrl} className={s.primary}>KHÁM PHÁ BỘ SƯU TẬP <span aria-hidden="true"></span></Link><a className={s.secondary} href="#fashion-collection">XEM CÁC LOOK <span aria-hidden="true">↓</span></a></div>
+    <div className={s.actions}><Link href={collectionUrl} className={s.primary}>KHÁM PHÁ BỘ SƯU TẬP <span aria-hidden="true"></span></Link><a className={s.secondary} href="#fashion-collection">XEM CÁC LOOK <span aria-hidden="true"><svg className="athena-arrow-icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{display:"inline-block",verticalAlign:"-.16em",flexShrink:0}}><path d="M12 5v14m-6-6 6 6 6-6"/></svg></span></a></div>
     <div className={s.edition}><span>THREE FIGURES</span><span>ONE MOVING GALLERY</span></div>
    </div>
    <div className={s.modelColumn}>
@@ -242,13 +237,15 @@ export default function FashionHero3D({modelBase,collectionUrl}:Props){
       onPointerUp={onPointerUp} onPointerCancel={finishDrag}
       onKeyDown={onKeyDown} data-dragging="false"
       data-model-state={status} data-active-model={MODELS[active].id}>
-      <canvas ref={canvas} className={s.canvas} aria-label={MODELS[active].caption} role="img"/>
-      {status!=="ready"&&<div className={s.loading} role="status">{status==="loading"?"ĐANG DỰNG MÔ HÌNH 3D":"KHÔNG THỂ HIỂN THỊ 3D TRÊN THIẾT BỊ NÀY"}</div>}
-      <span className={s.dragHint}>KÉO NGANG ĐỂ XOAY 360°</span>
+      {status!=="ready"&&<div className={s.photoFallback}><img src={fallbackImage} alt="Ảnh lookbook minh họa" fetchPriority="high"/><span>Ảnh lookbook</span></div>}
+      {enabled&&<canvas ref={canvas} className={s.canvas} style={{visibility:status==="ready"?"visible":"hidden"}} aria-label={MODELS[active].caption} role="img"/>}
+      {status==="ready"&&<span className={s.dragHint}>Kéo ngang để xoay</span>}
+      {status==="loading"&&<button type="button" className={s.fallbackAction} onClick={()=>{setEnabled(false);setStatus("unavailable");onProgress?.(0,true)}}>Xem ảnh</button>}
+      {status==="unavailable"&&<button type="button" className={s.fallbackAction} onClick={()=>{setStatus("loading");setAttempt(v=>v+1);setEnabled(true)}}>Thử 3D</button>}
     </div>
     <div className={s.modelFooter}>
      <div className={s.modelText}><span>SCULPTURAL STUDIES / {MODELS[active].id.toUpperCase()}</span><strong>{MODELS[active].title}</strong><p>{MODELS[active].caption}</p></div>
-     <div className={s.controls} role="group" aria-label="Chọn mô hình 3D">{MODELS.map((model,index)=><button type="button" key={model.id} onClick={()=>choose(index)} aria-label={`Mô hình ${index+1}: ${model.caption}`} aria-pressed={active===index} data-selected={active===index}><span/></button>)}</div>
+     <div className={s.controls} role="group" aria-label="Chọn mô hình 3D">{MODELS.map((model,index)=><button type="button" key={model.id} onClick={()=>choose(index)} aria-label={`Mô hình ${index+1}: ${model.caption}`} aria-pressed={active===index} disabled={status!=="ready"} data-selected={active===index}><span/></button>)}</div>
     </div>
     <div className={s.attribution}><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">Models: CC BY 4.0</a><a href="https://sketchfab.com/3d-models/woman-posing-sitting-on-the-floor-d2cb341b9ff44f04ac5cb92ad69a1161" target="_blank" rel="noopener noreferrer">Pose: ustunmesut0</a><a href="https://sketchfab.com/3d-models/woman-picking-flowers-low-poly-f39b34790d464ad7ae84f504413ffc60" target="_blank" rel="noopener noreferrer">Flowers: Fadly.W</a><a href="https://sketchfab.com/3d-models/graceful-squatting-female-2c75128e56224662a5f27d613dd0f505" target="_blank" rel="noopener noreferrer">Squatting: Fadly.W</a></div>
    </div>

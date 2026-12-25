@@ -1,8 +1,7 @@
-import {normalizeAnesliaEnv as __anEnvCompat} from "../lib/env-compat.mjs";__anEnvCompat();
 import {chromium} from "playwright";
 import assert from "node:assert/strict";
 import {mkdirSync} from "node:fs";
-const origin=process.env.ANESLIA_QA_ORIGIN||"http://127.0.0.1:3182";
+const origin=process.env.ATHENA_QA_ORIGIN||"http://127.0.0.1:3182";
 const route="/template-demos/architecture-studio";
 const browser=await chromium.launch({headless:true,channel:process.platform==="win32"?"chrome":undefined});
 mkdirSync(".qa/forma-v2",{recursive:true});

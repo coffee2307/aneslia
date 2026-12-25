@@ -60,7 +60,7 @@ export function ImmersiveJourney({slug}: {slug: World}) {
   const [enabled, setEnabled] = useState(true);
   const progressFillRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLElement>(null);
-  const rootId = "aneslia-journey-" + slug;
+  const rootId = "athena-journey-" + slug;
   useEffect(() => {
     let raf = 0;
     const update = () => {
@@ -96,15 +96,15 @@ export function ImmersiveJourney({slug}: {slug: World}) {
     window.scrollTo({top: target, behavior: "instant"});
   }, [chapterCount]);
 
-  return <main id="main-content" className={"aneslia-journey aneslia-journey-" + slug}>
+  return <main id="main-content" className={"athena-journey athena-journey-" + slug}>
     <div className="journey-topline">
-      <Link href={"/template-demos/" + slug} aria-label="Quay lại website mẫu">← TRỞ VỀ WEBSITE MẪU</Link>
+      <Link href={"/template-demos/" + slug} aria-label="Quay lại website mẫu"><svg className="athena-arrow-icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{display:"inline-block",verticalAlign:"-.16em",flexShrink:0}}><path d="M19 12H5m6-6-6 6 6 6"/></svg> TRỞ VỀ WEBSITE MẪU</Link>
       <span>ANESLIA / IMMERSIVE WORLDS</span>
     </div>
     <section className="journey-intro" aria-labelledby="journey-title">
       <div><span>{story.kicker}</span><h1 id="journey-title">{story.title}</h1></div>
       <p>{story.intro}</p>
-      <a href={"#" + rootId} className="journey-enter">BẮT ĐẦU KHÁM PHÁ <span aria-hidden="true">↓</span></a>
+      <a href={"#" + rootId} className="journey-enter">BẮT ĐẦU KHÁM PHÁ <span aria-hidden="true"><svg className="athena-arrow-icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{display:"inline-block",verticalAlign:"-.16em",flexShrink:0}}><path d="M12 5v14m-6-6 6 6 6-6"/></svg></span></a>
     </section>
     <section className="journey-scroll" ref={trackRef} id={rootId} aria-label="Hành trình 3D theo cuộn trang">
       <div className="journey-stage">

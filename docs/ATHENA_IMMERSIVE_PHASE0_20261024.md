@@ -1,4 +1,4 @@
-# Aneslia Studio Phase 0 — 21 Immersive Websites
+# Athena Studio Phase 0 — 21 Immersive Websites
 
 Source revision: 2026-10-24. Feature branch only, not a production deployment.
 
@@ -27,6 +27,6 @@ Do not merge to main or deploy until design review and soft-launch gates are com
 - `vendor/digital-creators/` now contains the original editable source checked out at e25ebc0, including app, scenes, data, docs and artwork.
 - GitHub Actions compiles this exact source unchanged to `public/immersive/digital-creators/`.
 - The template gallery thumbnail is an actual Playwright screenshot of that running website, stored as `public/template-previews/digital-creators.png` — no simulated Rubik cards.
-- The gallery modal opens `/immersive/digital-creators/index.html` directly (single iframe). Full-screen `/template-demos/digital-creators` redirects to the same original site with no Aneslia chrome.
-- The original website must be embeddable in Aneslia's own origin; route-scoped X-Frame-Options/CSP preserve the security boundary.
+- The gallery modal opens `/immersive/digital-creators/index.html` directly (single iframe). Full-screen `/template-demos/digital-creators` redirects to the same original site with no Athena chrome.
+- The original website must be embeddable in Athena's own origin; route-scoped X-Frame-Options/CSP preserve the security boundary.
 - Updating upstream requires a reviewed commit pin and re-running the import workflow. Do not edit the vendored scenes to imitate a replacement design.

@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Villa Sera · Chốn nghỉ riêng tư</title>
+<meta name="description" content="Khám phá biệt thự nghỉ dưỡng Villa Sera, trải nghiệm nội thất, mặt bằng và dự toán sở hữu.">
+
+
+<style>
+:root{--bg:#e8e9df;--paper:#f5f5ed;--stone:#d9dbce;--ink:#202b25;--mute:rgba(32,43,37,.6);--line:rgba(32,43,37,.14);--brass:#877547;--brass2:#c8b687;--olive:#364b3c;--night:#202e28;
+  --g:clamp(18px,4vw,64px);--ease:cubic-bezier(.16,1,.3,1);--serif:"Cormorant Garamond",Georgia,serif;--sans:"Manrope",ui-sans-serif,system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}button,input,select{font:inherit;color:inherit}
+h1,h2,h3,h4,p{margin:0}
+h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:-.02em;line-height:.92;text-wrap:balance}
+h2{font-size:clamp(52px,7.4vw,124px)}
+em{font-family:var(--serif);font-style:italic;font-weight:300}
+.mono{font:500 11px/1.4 var(--mono);letter-spacing:.18em;text-transform:uppercase}
+.lede{color:var(--mute);font-size:clamp(16px,1.25vw,19px);max-width:46ch}
+.wrap{max-width:1360px;margin:0 auto;padding-left:max(var(--g),env(safe-area-inset-left,0px));padding-right:max(var(--g),env(safe-area-inset-right,0px))}
+section{position:relative}
+.tag{display:flex;align-items:center;gap:12px;color:var(--mute)}.tag i{width:30px;height:1px;background:currentColor}
+.btn{position:relative;display:inline-flex;align-items:center;gap:12px;padding:15px 26px;border-radius:99px;border:0;text-decoration:none;font:500 14.5px var(--sans);letter-spacing:.01em;cursor:pointer;overflow:hidden;isolation:isolate;transition:color .5s var(--ease),transform .5s var(--ease)}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--brass);transform:translateY(101%);transition:transform .6s var(--ease)}
+.btn:hover::before{transform:none}.btn:hover{color:#fff}
+.btn.dark{background:var(--ink);color:var(--paper)}.btn.light{background:var(--paper);color:var(--ink)}
+.btn.line{box-shadow:inset 0 0 0 1px currentColor;background:transparent}
+.btn .ar{transition:transform .5s var(--ease)}.btn:hover .ar{transform:translateX(4px)}
+.ln{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .5s var(--ease),color .3s}
+.ln:hover{background-size:100% 1px;color:var(--brass)}
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1.1s var(--ease),transform 1.3s var(--ease);transition-delay:calc(var(--i,0)*90ms)}.rv.in{opacity:1;transform:none}
+.split{text-wrap:wrap}.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}.split .w>span{display:inline-block;transform:translateY(105%);transition:transform 1.2s var(--ease);transition-delay:calc(var(--d,0)*55ms)}
+.split.in .w>span{transform:none}
+
+/* ---------- 1. the front door ---------- */
+#door{position:fixed;inset:0;z-index:100;background:#151210;overflow:hidden;perspective:1600px}
+#door .scene{position:absolute;left:50%;top:50%;transform-origin:var(--ox,50%) var(--oy,50%);will-change:transform}
+#door .wall{position:absolute;inset:0;background:url(img/door.webp) center/100% 100% no-repeat}
+#door .hole{position:absolute;overflow:hidden;background:#25251e}
+#door .hole-in{position:absolute;inset:0;background:url(img/living.webp) 50% 50%/cover no-repeat;transform:scale(1);transition:transform 2.4s var(--ease)}
+#door .hole .glow{position:absolute;inset:0;background:radial-gradient(90% 70% at 50% 60%,rgba(255,214,150,.0),rgba(20,14,8,.65));transition:opacity 1.6s}
+#door .leaf{position:absolute;transform-origin:0 50%;transform-style:preserve-3d;will-change:transform;box-shadow:0 0 0 rgba(0,0,0,0);transition:box-shadow 1s}
+#door .leaf .f{position:absolute;inset:0;background-image:url(img/door.webp);background-repeat:no-repeat;backface-visibility:hidden}
+#door .leaf .b{position:absolute;inset:0;transform:rotateY(180deg);backface-visibility:hidden;background:linear-gradient(90deg,#2b2017,#3b2c1f 60%,#2b2017)}
+#door .leaf .edge{position:absolute;top:0;bottom:0;right:-1px;width:3px;background:#1a130d}
+#door .spill{position:absolute;pointer-events:none;mix-blend-mode:screen;opacity:0;background:radial-gradient(60% 60% at 0% 50%,rgba(255,206,140,.55),transparent 70%);transition:opacity 1.6s}
+#door .ui{position:absolute;left:0;right:0;bottom:max(26px,5vh);display:grid;justify-items:center;gap:14px;color:#f3ead9;text-align:center;transition:opacity .6s}
+#door .ui b{font:300 clamp(30px,3.6vw,52px)/1 var(--serif);letter-spacing:-.01em;text-shadow:0 4px 30px rgba(0,0,0,.4)}
+#door .ui .mono{color:rgba(243,234,217,.75)}
+#keyhole{position:relative;width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e7cf9e,#877547 55%,#6d5226);box-shadow:0 12px 30px rgba(0,0,0,.45),inset 0 2px 3px rgba(255,255,255,.5),inset 0 -4px 8px rgba(0,0,0,.35);touch-action:none;cursor:grab;outline:none}
+#keyhole:focus-visible{box-shadow:0 0 0 3px #fff,0 12px 30px rgba(0,0,0,.45)}
+#keyhole .k{position:absolute;inset:0;display:grid;place-items:center;transition:transform .15s}
+#keyhole svg{width:62px;height:62px}
+#keyhole .arc{position:absolute;inset:-12px;border-radius:50%;background:conic-gradient(from -90deg,rgba(243,234,217,.85) var(--p,0%),rgba(243,234,217,.15) 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 0);mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 0)}
+#skip{position:absolute;right:max(18px,env(safe-area-inset-right,0px));top:max(18px,env(safe-area-inset-top,0px));background:rgba(20,16,12,.45);color:#f3ead9;border:1px solid rgba(243,234,217,.3);border-radius:99px;padding:9px 16px;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#door.open .ui{opacity:0;pointer-events:none}
+#door.gone{opacity:0;pointer-events:none;transition:opacity .9s}
+html.intro{overflow:hidden}
+
+/* ---------- nav ---------- */
+.top{position:fixed;z-index:40;top:max(14px,env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(1200px,calc(100% - 28px));display:flex;align-items:center;gap:18px;padding:8px 8px 8px 22px;border-radius:99px;background:rgba(245,245,237,.72);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);box-shadow:0 0 0 1px var(--line),0 18px 40px rgba(32,43,37,.10);transition:transform .6s var(--ease),opacity .6s}
+.top.hide{transform:translate(-50%,-150%)}
+html.intro .top{opacity:0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 24px/1 var(--serif);letter-spacing:.01em}
+.brand svg{width:22px;height:22px}
+.top nav{display:flex;gap:4px;margin-left:auto;position:relative}
+.top nav a{position:relative;z-index:1;text-decoration:none;font-size:14px;padding:9px 14px;border-radius:99px;color:var(--mute);transition:color .3s}
+.top nav a:hover{color:var(--ink)}
+.top nav .pill{position:absolute;top:0;bottom:0;border-radius:99px;background:rgba(32,43,37,.07);opacity:0;transition:transform .45s var(--ease),width .45s var(--ease),opacity .3s}
+@media (max-width:900px){.top nav{display:none}.top .btn{margin-left:auto}}
+@media (max-width:420px){.top .btn{padding:12px 16px;font-size:13px}.brand{font-size:21px}}
+
+/* ---------- 2. hero ---------- */
+.hero{height:100vh;height:100svh;min-height:600px;color:#fff;overflow:hidden;isolation:isolate}
+.hero .ph{position:absolute;inset:-3%;background:url(img/day.webp) 50% 60%/cover no-repeat;will-change:transform;transform:scale(1.12);transition:transform 2.6s cubic-bezier(.2,.7,.1,1)}
+html.ready .hero .ph{transform:scale(1.02)}
+.hero::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(15,12,8,.35),transparent 28%,transparent 42%,rgba(15,12,8,.78))}
+.hero-in{position:relative;z-index:1;height:100%;display:grid;align-content:end;gap:clamp(16px,2.4vh,26px);padding-top:100px;padding-bottom:clamp(26px,5vh,50px)}
+.hero h1{font-size:clamp(60px,9.6vw,168px);line-height:.84;font-weight:300;text-shadow:0 6px 40px rgba(0,0,0,.35)}
+.hero h1 em{color:var(--brass2)}
+.hero .row{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.hero .lede{color:rgba(255,255,255,.86)}
+.specs{display:grid;grid-template-columns:repeat(5,auto);gap:clamp(16px,3vw,44px);border-top:1px solid rgba(255,255,255,.35);padding-top:16px}
+.specs div{display:grid;gap:2px}.specs b{font:300 clamp(28px,2.8vw,44px)/1 var(--serif);font-variant-numeric:tabular-nums}.specs span{color:rgba(255,255,255,.75)}
+@media (max-width:760px){.specs{grid-template-columns:repeat(3,auto)}.specs div:nth-child(n+4){display:none}}
+.price-tag{display:grid;justify-items:end;text-align:right;gap:6px}
+.price-tag b{font:300 clamp(36px,3.6vw,58px)/1 var(--serif)}
+
+/* ---------- 3. day to night ---------- */
+.dn{padding-block:clamp(90px,14vh,160px) 0}
+.dn .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,48px)}
+.sky{position:relative;aspect-ratio:1926/1074;max-height:88vh;width:100%;overflow:hidden;border-radius:clamp(14px,1.6vw,24px);touch-action:pan-y;user-select:none;cursor:ew-resize;background:#000}
+.sky>div{position:absolute;inset:0;background:center/cover no-repeat}
+.sky .sk-d{background-image:url(img/day.webp)}
+.sky .sk-n{background-image:url(img/night.webp);clip-path:inset(0 0 0 var(--x,50%))}
+.sky .bar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:1px;background:rgba(255,255,255,.75);box-shadow:0 0 18px rgba(255,255,255,.6)}
+.sky .knob{position:absolute;top:50%;left:var(--x,50%);width:74px;height:74px;margin:-37px 0 0 -37px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.18);-webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4);box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),0 10px 30px rgba(0,0,0,.25);transition:transform .3s var(--ease)}
+.sky:active .knob{transform:scale(.92)}
+.sky .knob svg{width:34px;height:34px;color:#fff}
+.sky .lbl{position:absolute;top:18px;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.45)}.sky .l1{left:20px}.sky .l2{right:20px}
+.sky .clock{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);color:#fff;background:rgba(15,12,8,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:9px 16px;border-radius:99px;white-space:nowrap}
+.sky .clock b{font:500 13px var(--mono);letter-spacing:.1em;margin-right:8px}
+
+/* ---------- 4. walk through ---------- */
+.walk{height:520vh;margin-top:clamp(90px,14vh,160px);background:var(--ink);color:var(--paper)}
+.walk .stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;grid-template-rows:auto 1fr;grid-template-columns:minmax(0,1fr);padding-top:clamp(96px,14vh,130px)}
+.walk .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.walk .lede{color:rgba(245,245,237,.65)}
+.track{display:flex;gap:clamp(18px,2.4vw,36px);align-items:center;padding-left:max(var(--g),env(safe-area-inset-left,0px));will-change:transform}
+.room{position:relative;flex:none;width:min(72vw,980px);height:min(62vh,600px);border-radius:clamp(12px,1.4vw,22px);overflow:hidden}
+.room .p{position:absolute;inset:0 -12%;background:center/cover no-repeat;will-change:transform}
+.room::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(10,8,6,.65))}
+.room .cap{position:absolute;z-index:1;left:clamp(16px,2vw,28px);right:clamp(16px,2vw,28px);bottom:clamp(16px,2vw,26px);display:flex;justify-content:space-between;align-items:end;gap:18px;color:#fff}
+.room .cap h3{font-size:clamp(36px,4.4vw,72px)}
+.room .cap p{color:rgba(255,255,255,.8);max-width:36ch;font-size:15px}
+.room .n{font:300 clamp(80px,10vw,170px)/.8 var(--serif);color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.55);position:absolute;z-index:1;right:clamp(16px,2vw,28px);top:clamp(10px,1.6vw,22px)}
+.walk .prog{position:absolute;left:max(var(--g),env(safe-area-inset-left,0px));right:max(var(--g),env(safe-area-inset-right,0px));bottom:clamp(20px,4vh,40px);height:1px;background:rgba(245,245,237,.2)}
+.walk .prog i{position:absolute;left:0;top:-1px;height:3px;width:100%;background:var(--brass2);transform-origin:0 50%;transform:scaleX(0)}
+@media (max-width:760px){.room{width:84vw;height:58vh}.room .cap{flex-direction:column;align-items:start}}
+
+/* ---------- 5. floor plan ---------- */
+.plan{padding-block:clamp(90px,14vh,160px)}
+.plan .grid{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(24px,4vw,64px);align-items:start;margin-top:clamp(28px,4vw,48px)}
+.plan svg{width:100%;height:auto;display:block;background:var(--paper);border-radius:22px;box-shadow:0 0 0 1px var(--line)}
+.plan .wall{fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:square;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset 2.6s var(--ease)}
+.plan .thin{fill:none;stroke:var(--ink);stroke-width:1.4;opacity:.45;stroke-dasharray:4 5}
+.plan.in .wall{stroke-dashoffset:0}
+.plan .rm{fill:rgba(168,131,74,0);stroke:none;cursor:pointer;transition:fill .4s}
+.plan .rm:hover,.plan .rm.on{fill:rgba(168,131,74,.16)}
+.plan .rl{font:500 11px var(--mono);letter-spacing:.14em;fill:var(--ink);text-transform:uppercase;pointer-events:none;opacity:0;transition:opacity 1s 1.4s}
+.plan .ra{font:300 15px var(--serif);fill:var(--mute);pointer-events:none;opacity:0;transition:opacity 1s 1.6s}
+.plan.in .rl,.plan.in .ra{opacity:1}
+.plan .list{display:grid;gap:0;border-top:1px solid var(--line)}
+.plan .list button{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:baseline;padding:16px 4px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;cursor:pointer;transition:padding .45s var(--ease),color .3s}
+.plan .list button:hover,.plan .list button.on{padding-left:14px;color:var(--brass)}
+.plan .list b{font:300 26px/1 var(--serif)}.plan .list span:last-child{font:500 12px var(--mono);color:var(--mute)}
+.plan .total{display:flex;justify-content:space-between;padding-top:18px;color:var(--mute)}
+#lens{position:fixed;left:0;top:0;z-index:60;width:260px;height:170px;margin:-190px 0 0 -130px;border-radius:14px;background:center/cover no-repeat;box-shadow:0 20px 50px rgba(32,43,37,.3),0 0 0 4px var(--paper);pointer-events:none;opacity:0;transform:scale(.8);transition:opacity .3s,transform .4s var(--ease)}
+#lens.on{opacity:1;transform:none}
+@media (max-width:900px){.plan .grid{grid-template-columns:1fr}#lens{display:none}}
+
+/* ---------- 6. details ---------- */
+.det{padding-block:0 clamp(90px,14vh,160px)}
+.det .cols{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.det .cols>div{padding:clamp(22px,2.4vw,34px) clamp(14px,1.6vw,24px) 0 0;display:grid;gap:8px}
+.det .cols b{font:300 clamp(54px,5.4vw,92px)/.9 var(--serif);font-variant-numeric:tabular-nums}
+.det .cols p{color:var(--mute);font-size:15px}
+.amen{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(30px,4vw,50px)}
+.amen span{padding:10px 16px;border-radius:99px;box-shadow:inset 0 0 0 1px var(--line);font-size:14px;transition:background .3s,color .3s,transform .4s var(--ease)}
+.amen span:hover{background:var(--ink);color:var(--paper);transform:translateY(-3px)}
+@media (max-width:860px){.det .cols{grid-template-columns:1fr 1fr;gap:20px 0}}
+
+/* ---------- 7. calculator ---------- */
+.calc{background:var(--paper);padding-block:clamp(90px,14vh,150px)}
+.calc .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px);align-items:center}
+.fld{display:grid;gap:10px;margin-top:26px}
+.fld .top-r{display:flex;justify-content:space-between;align-items:baseline}
+.fld output{font:400 22px var(--serif)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:24px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,var(--ink) var(--f,50%),var(--line) 0)}
+input[type=range]::-moz-range-track{height:2px;background:var(--line)}
+input[type=range]::-moz-range-progress{height:2px;background:var(--ink)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-10px;border-radius:50%;background:var(--paper);box-shadow:0 0 0 1px var(--ink),0 4px 10px rgba(0,0,0,.15);transition:transform .3s var(--ease)}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.25)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--paper);border:1px solid var(--ink)}
+.pay{border-radius:24px;background:var(--ink);color:var(--paper);padding:clamp(26px,3vw,44px);display:grid;gap:20px;box-shadow:0 30px 60px rgba(32,43,37,.25)}
+.pay .big{font:300 clamp(64px,7vw,116px)/.9 var(--serif);font-variant-numeric:tabular-nums;display:flex;align-items:baseline;gap:4px}
+.pay .big small{font:400 18px var(--sans);color:rgba(245,245,237,.6);margin-left:10px}
+.pay .rows{display:grid;gap:10px;border-top:1px solid rgba(245,245,237,.15);padding-top:16px}
+.pay .rows div{display:flex;justify-content:space-between;color:rgba(245,245,237,.7)}.pay .rows b{color:var(--paper);font-weight:500}
+.pay .bars{display:flex;height:8px;border-radius:9px;overflow:hidden;background:rgba(245,245,237,.1)}
+.pay .bars i{display:block;height:100%;transition:width .6s var(--ease)}.pay .bars i:first-child{background:var(--brass2)}.pay .bars i:last-child{background:rgba(245,245,237,.5)}
+@media (max-width:900px){.calc .grid{grid-template-columns:1fr}}
+
+/* ---------- 8. viewing ---------- */
+.view{padding-block:clamp(90px,14vh,160px)}
+.view .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px);align-items:start;margin-top:clamp(28px,4vw,48px)}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}.days::-webkit-scrollbar{display:none}
+.day{flex:none;width:72px;padding:12px 0;border-radius:16px;border:0;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);display:grid;gap:2px;justify-items:center;cursor:pointer;transition:background .3s,color .3s,transform .4s var(--ease)}
+.day small{font:500 10px var(--mono);letter-spacing:.14em;color:var(--mute);text-transform:uppercase}.day b{font:300 30px/1 var(--serif)}
+.day:hover{transform:translateY(-3px)}
+.day[aria-pressed=true]{background:var(--ink);color:var(--paper)}.day[aria-pressed=true] small{color:rgba(245,245,237,.6)}
+.slots{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.slot{padding:10px 16px;border-radius:99px;border:0;background:none;box-shadow:inset 0 0 0 1px var(--line);cursor:pointer;font-size:14px;transition:background .3s,color .3s}
+.slot[aria-pressed=true]{background:var(--brass);color:#fff;box-shadow:none}
+.slot:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.form{display:grid;gap:18px;margin-top:26px}
+.form label{display:grid;gap:6px;color:var(--mute);font-size:13px}
+.form input{border:0;border-bottom:1px solid var(--ink);background:transparent;padding:10px 0;font-size:19px;outline:none;border-radius:0}
+.form input:focus{border-color:var(--brass)}
+.keycard{position:relative;aspect-ratio:1.6;max-width:520px;width:100%;perspective:1400px}
+.keycard .c{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 1.2s var(--ease)}
+.keycard.done .c{transform:rotateY(180deg)}
+.keycard .s{position:absolute;inset:0;border-radius:22px;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:clamp(20px,2.4vw,30px);display:grid;align-content:space-between;overflow:hidden}
+.keycard .fr{background:linear-gradient(140deg,#2a241c,#14110d);color:var(--paper);box-shadow:0 30px 60px rgba(32,43,37,.3)}
+.keycard .fr::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 80% 0%,rgba(207,174,116,.35),transparent 60%)}
+.keycard .fr::after{content:"";position:absolute;right:-30%;top:-60%;width:80%;height:220%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.08),transparent);transform:rotate(12deg)}
+.keycard .bk{transform:rotateY(180deg);background:var(--paper);box-shadow:0 30px 60px rgba(32,43,37,.2),inset 0 0 0 1px var(--line)}
+.keycard h4{font:300 clamp(30px,3vw,44px)/1 var(--serif)}
+.keycard .chip{width:46px;height:34px;border-radius:7px;background:linear-gradient(135deg,#e6cd96,#877547);box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
+.keycard .row{display:flex;justify-content:space-between;align-items:end;gap:12px;position:relative}
+.keycard .ok{color:#2f6b45;border:2px solid currentColor;border-radius:10px;padding:6px 12px;font:600 12px var(--mono);letter-spacing:.14em;transform:rotate(-6deg);display:inline-block}
+.view .grid>div{min-width:0}
+@media (max-width:900px){.view .grid{grid-template-columns:1fr}}
+
+/* ---------- 9. end + footer ---------- */
+.end{height:min(92vh,860px);overflow:hidden;color:#fff;display:grid;align-items:end;isolation:isolate}
+.end .ph{position:absolute;inset:0;background:url(img/pool.webp) center/cover no-repeat;z-index:-1;will-change:transform}
+.end::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 35%,rgba(10,10,16,.8))}
+.end-in{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;padding-bottom:clamp(30px,6vh,60px)}
+.end h2{font-size:clamp(56px,8vw,140px)}
+footer{background:var(--ink);color:rgba(245,245,237,.7);padding-block:clamp(60px,9vh,100px) 28px}
+footer .cols{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:28px}
+footer .big{font:300 clamp(34px,3.4vw,54px)/1 var(--serif);color:var(--paper)}
+footer h4{font:500 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;margin-bottom:14px;color:rgba(245,245,237,.45)}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+footer a{text-decoration:none;color:var(--paper)}
+footer .bot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:60px;padding-top:20px;border-top:1px solid rgba(245,245,237,.12);font-size:13px}
+@media (max-width:860px){footer .cols{grid-template-columns:1fr 1fr}footer .cols>div:first-child{grid-column:1/-1}}
+
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:90;transform:translate(-50%,160%);background:var(--ink);color:var(--paper);padding:14px 22px;border-radius:99px;transition:transform .6s var(--ease);max-width:calc(100% - 32px)}
+.toast.on{transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.rv,.split .w>span{opacity:1;transform:none;transition:none}.hero .ph{transition:none}.plan .wall{transition:none;stroke-dashoffset:0}#door{display:none}html.intro{overflow:auto}}
+</style>
+<link rel="stylesheet" href="fonts.css"><meta name="robots" content="noindex,nofollow"><script defer src="/athena-demo-info.js?v=5" data-slug="property-showcase"></script><style>h1,h2,h3{line-height:1.09;font-weight:400;letter-spacing:-.035em}.split .w{padding-bottom:.16em;margin-bottom:-.16em;line-height:1.13}.split .w>span{line-height:inherit}.hero h1{line-height:1.06}.hero h1 em{color:#e5e3c9}.mono{letter-spacing:.1em}.top nav a{font-size:13px}.hero .specs span{line-height:1.45}.hero .lede{max-width:55ch}.room h3{line-height:1.15}.keycard h4{line-height:1.2}.plan .rl{font-size:15px}.view .day small{letter-spacing:0}.view .day{min-width:48px}.hero .ph{background-position:center 52%}@media(max-width:760px){.hero h1{font-size:clamp(48px,12vw,82px)}.hero .specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.hero .specs b{font-size:25px}.hero .specs span{font-size:10px}.hero .specs>div{display:block}.hero .lede{font-size:14px}.top .btn{font-size:11px}h2{font-size:clamp(39px,10vw,76px)}}@media(prefers-reduced-motion:reduce){.hero .ph,.end .ph,.room .p{transform:none!important}.keycard .c{transition:none!important}}</style><style>.hero h1{font-size:clamp(52px,9.5vw,158px)}.hero h1 .w{vertical-align:baseline}.hero h1 em{white-space:nowrap}.top nav a{color:#354239}@media(max-width:760px){.hero h1{font-size:clamp(47px,12vw,82px)}.hero h1 em{white-space:normal}}</style><link rel="icon" type="image/png" href="villa-sera-icon.png"><style>.top .brand img{width:clamp(135px,14vw,200px);height:auto;object-fit:contain}.top .brand{flex:none}.sera-footer-brand{width:min(100%,350px);height:auto;display:block;margin-bottom:24px}.sera-card-brand{width:145px;height:auto;filter:brightness(0) invert(1);object-fit:contain}.sera-intro-brand{display:block;width:190px;max-width:70vw;margin:0 auto 15px;filter:brightness(0) invert(1)}@media(max-width:760px){.top .brand img{width:120px}.top .brand{gap:0}.top .btn{font-size:10px}}</style><style>.sera-footer-brand{filter:brightness(0) invert(.92);width:min(100%,300px)}.sera-entry-logo{position:absolute;top:25px;left:28px;width:170px;height:auto;filter:brightness(0) invert(1);pointer-events:none;z-index:5}.keycard .sera-card-brand{width:145px;max-width:56%;height:auto}@media(max-width:760px){.sera-entry-logo{top:18px;left:16px;width:120px}.sera-card-brand{width:110px!important}}</style><link rel="stylesheet" href="/athena-template-motion.css"><script defer src="/athena-template-motion.js"></script></head>
+<body>
+
+<!-- 1. the front door -->
+<div id="door" aria-label="Cửa chính. Xoay chìa khóa để vào." role="dialog">
+  <div class="scene" id="scene">
+    <div class="wall"></div>
+    <div class="hole" id="hole"><div class="hole-in" id="holeIn"></div><div class="glow" id="holeGlow"></div></div>
+    <div class="leaf" id="leaf"><div class="f" id="leafF"></div><div class="b"></div><i class="edge"></i></div>
+    <div class="spill" id="spill"></div>
+  </div>
+  <div class="ui">
+    <div id="keyhole" tabindex="0" role="slider" aria-label="Xoay chìa khóa" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i class="arc"></i><div class="k" id="keyK"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="20" cy="32" r="11" fill="none" stroke="#25342a" stroke-width="5"/><path d="M31 32h26M48 32v8M54 32v6" stroke="#25342a" stroke-width="5" stroke-linecap="round"/></svg></div></div>
+    <b>Xoay chìa khóa.</b>
+    <span class="mono">Xoay quanh chìa khóa · hoặc nhấn Enter</span>
+  </div>
+  <button id="skip" type="button" class="mono">Bỏ qua</button>
+</div>
+
+<header class="top" id="top">
+  <a class="brand" href="#home" aria-label="Villa Sera"><img src="villa-sera-logo.png" alt="Villa Sera" width="220" height="48"></a>
+  <nav aria-label="Điều hướng chính" id="nav"><i class="pill" id="pill"></i><a href="#light">Ánh sáng</a><a href="#rooms">Không gian</a><a href="#plan">Mặt bằng</a><a href="#numbers">Thông số</a><a href="#viewing">Tham quan</a></nav>
+  <a class="btn dark" href="#viewing">Đặt lịch tham quan <span class="ar" aria-hidden="true">→</span></a>
+</header>
+
+<main>
+  <!-- 2. hero -->
+  <section class="hero" id="home">
+    <div class="ph" id="heroPh"></div>
+    <div class="hero-in wrap">
+      <p class="mono tag rv" style="color:rgba(255,255,255,.8)"><i></i><span data-cfg="kicker">Biệt thự nghỉ dưỡng · Mallorca</span></p>
+      <h1 class="split" id="heroH">Chạm đến <em>bình yên.</em></h1>
+      <div class="row">
+        <p class="lede rv" style="--i:2">980 m² không gian sống, nơi đá tự nhiên, gỗ và ánh sáng hòa quyện. Một chốn nghỉ riêng tư, mở ra cảnh quan và nhịp sống thư thái.</p>
+        <div class="price-tag rv" style="--i:3"><span class="mono" style="color:rgba(255,255,255,.75)">Giá tham khảo</span><b id="heroPrice">€14.500.000</b></div>
+      </div>
+      <div class="specs rv" style="--i:4"><div><b>6</b><span>Phòng ngủ</span></div><div><b>7</b><span>Phòng tắm</span></div><div><b>980</b><span>m² nội thất</span></div><div><b>2,4</b><span>Hecta đất</span></div><div><b>40</b><span>Mét trên mực biển</span></div></div>
+    </div>
+  </section>
+
+  <!-- 3. day to night -->
+  <section class="dn wrap" id="light">
+    <div class="head"><div><p class="mono tag rv"><i></i><span>Ánh sáng</span></p><h2 class="split" style="margin-top:16px">Từ ban ngày <em>đến chạng vạng.</em></h2></div><p class="lede rv" style="--i:2">Kéo mặt trời để cảm nhận sự chuyển đổi ánh sáng trên cùng một góc kiến trúc. Cảnh đêm là mô phỏng màu sắc.</p></div>
+    <div class="sky rv" id="sky" role="slider" tabindex="0" aria-label="Thời điểm trong ngày" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+      <div class="sk-d"></div><div class="sk-n"></div><i class="bar"></i>
+      <div class="knob" id="knob"><svg id="knobI" viewBox="0 0 24 24" aria-hidden="true"></svg></div>
+      <span class="lbl l1 mono">Buổi chiều</span><span class="lbl l2 mono">Chạng vạng</span>
+      <span class="clock mono"><b id="clockT">19:12</b><span id="clockN">Giờ vàng</span></span>
+    </div>
+  </section>
+
+  <!-- 4. walk through -->
+  <section class="walk" id="rooms">
+    <div class="stick" id="walkStick">
+      <div class="head wrap"><div><p class="mono tag" style="color:rgba(245,245,237,.55)"><i></i><span>Hành trình khám phá</span></p><h2 style="margin-top:16px">Từng <em>không gian.</em></h2></div><p class="lede">Tiếp tục cuộn để bước vào từng không gian sống.</p></div>
+      <div class="track" id="track"></div>
+      <div class="prog"><i id="walkBar"></i></div>
+    </div>
+  </section>
+
+  <!-- 5. floor plan -->
+  <section class="plan wrap" id="plan">
+    <p class="mono tag rv"><i></i><span>Tầng trệt</span></p>
+    <h2 class="split" style="margin-top:16px">Khám phá <em>mặt bằng.</em></h2>
+    <div class="grid">
+      <svg id="planSvg" viewBox="0 0 900 560" role="img" aria-label="Mặt bằng ý tưởng tầng trệt Villa Sera"></svg>
+      <div><div class="list" id="planList"></div><div class="total mono"><span>Tầng trệt</span><span id="planTotal"></span></div></div>
+    </div>
+  </section>
+  <div id="lens" aria-hidden="true"></div>
+
+  <!-- 6. numbers -->
+  <section class="det wrap" id="numbers">
+    <p class="mono tag rv" style="margin-bottom:22px"><i></i><span>Những con số</span></p>
+    <div class="cols">
+      <div class="rv"><b data-count="980">0</b><p>Mét vuông nội thất trên ba tầng.</p></div>
+      <div class="rv" style="--i:1"><b data-count="25">0</b><p>Mét chiều dài hồ bơi vô cực.</p></div>
+      <div class="rv" style="--i:2"><b data-count="140">0</b><p>Cây olive trong khuôn viên.</p></div>
+      <div class="rv" style="--i:3"><b data-count="12">0</b><p>Phút tới bến cảng.</p></div>
+    </div>
+    <div class="amen rv"><span>Lối ra biển riêng</span><span>Hầm rượu</span><span>Nhà khách</span><span>Điện mặt trời</span><span>Gym và spa</span><span>Garage hai xe</span><span>Khu nhân viên</span><span>Sưởi sàn</span><span>Internet cáp quang</span><span>Bãi đáp trực thăng (ý tưởng)</span></div>
+  </section>
+
+  <!-- 7. calculator -->
+  <section class="calc" id="calc">
+    <div class="wrap grid">
+      <div>
+        <p class="mono tag rv"><i></i><span>Dự toán sở hữu</span></p>
+        <h2 class="split" style="margin-top:16px;font-size:clamp(48px,6vw,96px)">Chi phí <em>sở hữu.</em></h2>
+        <div class="fld"><div class="top-r"><span class="mono" style="color:var(--mute)">Trả trước</span><output id="oDep">30%</output></div><input type="range" id="dep" min="10" max="70" step="5" value="30" aria-label="Tỷ lệ trả trước"></div>
+        <div class="fld"><div class="top-r"><span class="mono" style="color:var(--mute)">Lãi suất</span><output id="oRate">3,4%</output></div><input type="range" id="rate" min="1.5" max="7" step="0.1" value="3.4" aria-label="Lãi suất"></div>
+        <div class="fld"><div class="top-r"><span class="mono" style="color:var(--mute)">Thời hạn</span><output id="oTerm">25 năm</output></div><input type="range" id="term" min="10" max="35" step="1" value="25" aria-label="Thời hạn vay (năm)"></div>
+      </div>
+      <div class="pay rv" style="--i:2">
+        <span class="mono" style="color:rgba(245,245,237,.55)">Trả hàng tháng</span>
+        <div class="big"><span id="mo">€0</span><small>/ tháng</small></div>
+        <div class="bars"><i id="bP"></i><i id="bI"></i></div>
+        <div class="rows"><div><span>Trả trước</span><b id="rDep">€0</b></div><div><span>Khoản vay</span><b id="rLoan">€0</b></div><div><span>Tổng tiền lãi</span><b id="rInt">€0</b></div></div>
+        <span class="mono" style="color:rgba(245,245,237,.45)">Ước tính minh họa, chưa gồm thuế và phí</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. viewing -->
+  <section class="view wrap" id="viewing">
+    <p class="mono tag rv"><i></i><span>Tham quan riêng</span></p>
+    <h2 class="split" style="margin-top:16px">Hẹn gặp <em>tại Villa Sera.</em></h2>
+    <div class="grid">
+      <div>
+        <p class="mono" style="color:var(--mute);margin-bottom:12px">Chọn ngày</p>
+        <div class="days" id="days"></div>
+        <div class="slots" id="slots"></div>
+        <form class="form" id="vf" novalidate><p style="font-size:12px;color:var(--mute)">Bản trình diễn, không gửi thông tin cá nhân.</p>
+          <label>Họ và tên<input id="vn" autocomplete="name" placeholder="Nguyễn An" required></label>
+          <label>Email<input id="ve" type="email" autocomplete="email" placeholder="alex@example.com" required></label>
+          <div><button class="btn dark" type="submit">Tạo lịch mô phỏng <span class="ar" aria-hidden="true">→</span></button></div>
+        </form>
+      </div>
+      <div class="keycard rv" id="card" style="--i:2">
+        <div class="c">
+          <div class="s fr"><div class="row"><img class="sera-card-brand" src="villa-sera-logo.png" alt="Villa Sera"><div class="chip"></div></div><h4 id="cName">Tên của bạn</h4><div class="row"><span class="mono" id="cWhen" style="color:rgba(245,245,237,.75)">Chọn ngày và giờ</span><span class="mono" style="color:var(--brass2)">Số 001</span></div></div>
+          <div class="s bk"><span class="mono" style="color:var(--mute)">Lịch minh họa</span><h4 id="bWhen">—</h4><div class="row"><p style="color:var(--mute);font-size:14px;max-width:28ch">Đây là bản demo. Chưa gửi yêu cầu hoặc xác nhận lịch hẹn thực tế.</p><span class="ok">Thẻ mô phỏng</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="end" id="end"><div class="ph" id="endPh"></div><div class="end-in wrap"><div><p class="mono" style="color:rgba(255,255,255,.75)">Sân hồ bơi · 21:40</p><h2 style="margin-top:12px">Giữ lại <em>một chiều yên.</em></h2></div><a class="btn light" href="#viewing">Đặt lịch tham quan <span class="ar" aria-hidden="true">→</span></a></div></section>
+</main>
+
+<footer>
+  <div class="wrap"><img class="sera-footer-brand" src="villa-sera-logo.png" alt="Villa Sera">
+    <div class="cols">
+      <div><p class="big">Một chốn riêng.<br><em>Một nhịp sống.</em></p><p style="margin-top:14px;max-width:34ch">Giới thiệu bởi <span data-cfg="agency">Meridian Estates</span>. Tham quan theo lịch hẹn mô phỏng.</p></div>
+      <div><h4>Biệt thự</h4><ul><li><a class="ln" href="#light">Ánh sáng</a></li><li><a class="ln" href="#rooms">Không gian</a></li><li><a class="ln" href="#plan">Mặt bằng</a></li><li><a class="ln" href="#numbers">Những con số</a></li></ul></div>
+      <div><h4>Sở hữu</h4><ul><li><a class="ln" href="#calc">Chi phí hàng tháng</a></li><li><a class="ln" href="#viewing">Đặt lịch tham quan</a></li><li><a class="ln" href="https://en.wikipedia.org/wiki/Mallorca" target="_blank" rel="noopener">Về Mallorca</a></li><li><a class="ln" href="https://en.wikipedia.org/wiki/Serra_de_Tramuntana" target="_blank" rel="noopener">Dãy Tramuntana</a></li></ul></div>
+      <div><h4>Liên hệ</h4><ul><li><a class="ln" href="#viewing" data-cfg="email">Đặt lịch riêng</a></li><li><a class="ln" href="/template-demos/property-showcase/work">Danh mục bất động sản</a></li><li><a class="ln" href="#home">Về đầu trang</a></li></ul></div>
+    </div>
+    <div class="bot"><span><span data-cfg="name">Villa Sera</span> · Sử dụng mẫu Keys của Belfry Blocks</span><span>Dự án hư cấu. Ảnh, giá và thông số chỉ mang tính minh họa.</span></div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ============ everything you need to change is in this block ============ */
+window.SITE = {
+  name: "Villa Sera", kicker: "Biệt thự nghỉ dưỡng · Mallorca", agency: "Meridian Estates", email: "Đặt lịch riêng",
+  price: 14500000, currency: "€",
+  rooms: [
+    { name: "Phòng khách", img: "living.webp", area: "96 m²", text: "Không gian mở với đá tự nhiên, gỗ và kính lớn." },
+    { name: "Nhà bếp", img: "kitchen.webp", area: "48 m²", text: "Vật liệu đá sáng màu, đường nét tối giản và ánh sáng tự nhiên." },
+    { name: "Phòng ngủ chính", img: "bedroom.webp", area: "62 m²", text: "Không gian riêng tư, thanh lịch với ánh sáng dịu nhẹ." },
+    { name: "Sân hồ bơi", img: "pool2.webp", area: "210 m²", text: "Hồ bơi ngoài trời, nơi mặt nước nối tiếp không gian sống." },
+    { name: "Phòng sinh hoạt chung", img: "living2.webp", area: "71 m²", text: "Gỗ ấm, vải linen và những khoảng nhìn rộng mở." },
+  ],
+};
+</script>
+<script>
+(() => {
+  const S = window.SITE, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), ease = k => 1 - Math.pow(1 - k, 3);
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches, fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
+  const money = n => S.currency + Math.round(n).toLocaleString("vi-VN");
+  $$("[data-cfg]").forEach(e => { const v = S[e.dataset.cfg]; if (v) e.textContent = v; });
+  $("#heroPrice").textContent = money(S.price);
+  const toast = m => { const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), 2600); };
+
+  /* split headings into words that rise */
+  $$(".split").forEach(h => { let d = 0; const walk = n => [...n.childNodes].forEach(c => { if (c.nodeType === 3) { const f = document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(w => { if (!w.trim()) { f.append(w); return; } const s = document.createElement("span"); s.className = "w"; s.innerHTML = `<span style="--d:${d++}">${w}</span>`; f.append(s); }); c.replaceWith(f); } else walk(c); }); walk(h); });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -10% 0px" });
+  $$(".rv,.split:not(#heroH),.plan").forEach(e => io.observe(e));
+
+  /* ---------- sound: a soft click and a low latch ---------- */
+  let AC = null; const ac = () => AC || (AC = new (window.AudioContext || window.webkitAudioContext)());
+  const click = (f = 1800, d = .04, g = .12) => { try { const a = ac(), o = a.createOscillator(), v = a.createGain(); o.type = "square"; o.frequency.value = f; v.gain.setValueAtTime(g, a.currentTime); v.gain.exponentialRampToValueAtTime(.0001, a.currentTime + d); o.connect(v).connect(a.destination); o.start(); o.stop(a.currentTime + d); } catch (e) {} };
+  const thud = () => { try { const a = ac(), n = a.sampleRate * .35, b = a.createBuffer(1, n, a.sampleRate), x = b.getChannelData(0); for (let i = 0; i < n; i++) x[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3); const s = a.createBufferSource(), f = a.createBiquadFilter(), v = a.createGain(); f.type = "lowpass"; f.frequency.value = 220; v.gain.value = .5; s.buffer = b; s.connect(f).connect(v).connect(a.destination); s.start(); } catch (e) {} };
+
+  /* ---------- 1. the front door ---------- */
+  const door = $("#door"), scene = $("#scene"), leaf = $("#leaf"), hole = $("#hole"), spill = $("#spill");
+  const IW = 1926, IH = 1074, D = { l: 756, t: 134, r: 1170, b: 932 }; // door leaf in the photo, in pixels
+  let opened = false, sc = 1, ox = 0, oy = 0;
+  const layout = () => { if(!door.isConnected)return; const W = innerWidth, H = innerHeight; sc = Math.max(W / IW, H / IH) * (W < 700 ? 1.6 : 1); const w = IW * sc, h = IH * sc;
+    scene.style.width = w + "px"; scene.style.height = h + "px"; scene.style.marginLeft = -w / 2 + "px"; scene.style.marginTop = -h / 2 + "px";
+    const r = { left: D.l * sc + "px", top: D.t * sc + "px", width: (D.r - D.l) * sc + "px", height: (D.b - D.t) * sc + "px" };
+    Object.assign(hole.style, r); Object.assign(leaf.style, r); Object.assign(spill.style, { left: D.r * sc + "px", top: D.t * sc - 40 + "px", width: (D.r - D.l) * sc * 1.6 + "px", height: (D.b - D.t) * sc + 80 + "px" });
+    const f = $("#leafF"); f.style.backgroundSize = `${w}px ${h}px`; f.style.backgroundPosition = `${-D.l * sc}px ${-D.t * sc}px`;
+    scene.style.setProperty("--ox", ((D.l + D.r) / 2) / IW * 100 + "%"); scene.style.setProperty("--oy", ((D.t + D.b) / 2) / IH * 100 + "%"); };
+  layout(); addEventListener("resize", layout);
+  const finish = () => { opened=true; removeEventListener("resize",layout); door.classList.add("gone"); document.documentElement.classList.remove("intro"); document.documentElement.classList.add("ready"); $("#heroH").classList.add("in"); $$(".hero .rv").forEach(e => e.classList.add("in")); setTimeout(() => door.remove(), 1000); };
+  const openDoor = () => { if (opened) return; opened = true; door.classList.add("open"); thud(); click(420, .09, .2);
+    const t0 = performance.now(), T = 2100;
+    const step = now => { const k = cl((now - t0) / T), a = ease(cl(k / .55)), z = cl((k - .35) / .65), zz = z * z * (3 - 2 * z);
+      leaf.style.transform = `rotateY(${-104 * a}deg)`; spill.style.opacity = a; $("#holeGlow").style.opacity = 1 - a; $("#holeIn").style.transform = `scale(${1})`;
+      scene.style.transform = `scale(${1 + zz * .38})`; door.style.background = `rgba(21,18,16,${1 - zz})`;
+      if(k>=.66){door.style.opacity=String(1-ease(cl((k-.66)/.34)));} if (k < 1 && door.isConnected && !door.classList.contains("gone")) requestAnimationFrame(step); else if(!door.classList.contains("gone")) finish(); };
+    requestAnimationFrame(step); };
+  if (reduce || ["embed","rec"].some(k=>new URLSearchParams(location.search).get(k)==="1") || new URLSearchParams(location.search).get("view")==="listing") { finish(); } else {
+    document.documentElement.classList.add("intro");
+    const kh = $("#keyhole"), kk = $("#keyK"); let ang = 0, drag = false, last = null;
+    const setA = a => { ang = cl(a, 0, 90); kk.style.transform = `rotate(${ang}deg)`; kh.style.setProperty("--p", ang / 90 * 25 + "%"); kh.setAttribute("aria-valuenow", Math.round(ang / .9)); if (ang >= 88) { click(); setTimeout(openDoor, 180); } };
+    const angAt = e => { const r = kh.getBoundingClientRect(); return Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180 / Math.PI; };
+    kh.addEventListener("pointerdown", e => { drag = true; last = angAt(e); kh.setPointerCapture(e.pointerId); kh.style.cursor = "grabbing"; });
+    kh.addEventListener("pointermove", e => { if (!drag || opened) return; const a = angAt(e); let d = a - last; if (d > 180) d -= 360; if (d < -180) d += 360; last = a; const before = Math.floor(ang / 15); setA(ang + d); if (Math.floor(ang / 15) !== before) click(2400, .02, .05); });
+    kh.addEventListener("pointerup", () => { drag = false; kh.style.cursor = ""; if (!opened && ang < 88) { const s = ang, t0 = performance.now(); const back = n => { const k = cl((n - t0) / 400); setA(s * (1 - ease(k))); if (k < 1 && !opened) requestAnimationFrame(back); }; requestAnimationFrame(back); } });
+    kh.addEventListener("click", () => { if (!opened && ang < 5 && !drag) { const t0 = performance.now(); const go = n => { const k = cl((n - t0) / 700); setA(90 * ease(k)); if (k < 1 && !opened) requestAnimationFrame(go); }; requestAnimationFrame(go); } });
+    kh.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setA(90); } if (e.key === "ArrowRight") setA(ang + 15); });
+    $("#skip").addEventListener("click", () => { opened = true; finish(); });
+    setTimeout(() => kh.focus({ preventScroll: true }), 400);
+  }
+
+  /* ---------- nav: hides on the way down, sliding pill ---------- */
+  const top = $("#top"), nav = $("#nav"), pill = $("#pill"); let ly = 0;
+  addEventListener("scroll", () => { const y = scrollY; top.classList.toggle("hide", y > ly && y > 300); ly = y; }, { passive: true });
+  $$("#nav a").forEach(a => a.addEventListener("mouseenter", () => { const r = a.getBoundingClientRect(), n = nav.getBoundingClientRect(); pill.style.width = r.width + "px"; pill.style.transform = `translateX(${r.left - n.left}px)`; pill.style.opacity = 1; }));
+  nav.addEventListener("mouseleave", () => pill.style.opacity = 0);
+
+  /* ---------- 3. day to night ---------- */
+  const sky = $("#sky"), knobI = $("#knobI");
+  const SUN = '<circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/></g>';
+  const MOON = '<path d="M15.5 3.5a8.5 8.5 0 1 0 5 15.2A7 7 0 0 1 15.5 3.5z" fill="currentColor"/>';
+  let sx = 50, dragging = false, touched=false;
+  const setX = p => { sx = cl(p, 0, 100); sky.style.setProperty("--x", sx + "%"); sky.setAttribute("aria-valuenow", Math.round(sx));
+    const night = 100 - sx; const mins = 15 * 60 + 30 + night / 100 * (5 * 60 + 30); const h = Math.floor(mins / 60), m = Math.floor(mins % 60);
+    $("#clockT").textContent = `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`; $("#clockN").textContent = night < 30 ? "Buổi chiều" : night < 60 ? "Giờ vàng" : night < 85 ? "Hoàng hôn" : "Chạng vạng";
+    const want = night > 55 ? MOON : SUN; if (knobI.dataset.k !== want.length + "") { knobI.innerHTML = want; knobI.dataset.k = want.length; } };
+  setX(50);
+  const xAt = e => { const r = sky.getBoundingClientRect(); return (e.clientX - r.left) / r.width * 100; };
+  sky.addEventListener("pointerdown", e => { touched=true; dragging = true; sky.setPointerCapture(e.pointerId); setX(xAt(e)); });
+  sky.addEventListener("pointermove", e => { if (dragging) setX(xAt(e)); else if (fine && e.buttons === 0) {} });
+  sky.addEventListener("pointerup", () => dragging = false);
+  sky.addEventListener("keydown", e => { if (["ArrowLeft","ArrowRight","Home","End"].includes(e.key)){e.preventDefault();touched=true} if (e.key === "ArrowLeft") setX(sx - 5); if (e.key === "ArrowRight") setX(sx + 5); if(e.key==="Home")setX(0); if(e.key==="End")setX(100); });
+  /* it drifts once from day toward evening the first time you see it */
+  new IntersectionObserver(([en], ob) => { if (!en.isIntersecting || reduce) return; ob.disconnect(); const t0 = performance.now(); const go = n => { if (dragging||touched) return; const k = cl((n - t0) / 2600); setX(92 - 64 * ease(k)); if (k < 1) requestAnimationFrame(go); }; requestAnimationFrame(go); }, { threshold: .5 }).observe(sky);
+
+  /* ---------- 4. walk through ---------- */
+  const track = $("#track"); track.innerHTML = S.rooms.map((r, i) => `<article class="room"><div class="p" style="background-image:url('img/${r.img}')"></div><span class="n">0${i + 1}</span><div class="cap"><div><p class="mono" style="color:rgba(255,255,255,.7);margin-bottom:8px">${r.area}</p><h3>${r.name}</h3></div><p>${r.text}</p></div></article>`).join("");
+  const walk = $("#rooms"), rooms = $$(".room .p"), bar = $("#walkBar");
+  const walkF = () => { const r = walk.getBoundingClientRect(), span = walk.offsetHeight - innerHeight, p = cl(-r.top / span); const max = track.scrollWidth - innerWidth + 40;
+    track.style.transform = `translate3d(${-max * p}px,0,0)`; bar.style.transform = `scaleX(${p})`;
+    rooms.forEach(el => { const b = el.parentElement.getBoundingClientRect(); const c = (b.left + b.width / 2 - innerWidth / 2) / innerWidth; el.style.transform = `translate3d(${c * -9}%,0,0)`; }); };
+
+  /* ---------- 5. floor plan ---------- */
+  const R = [ // x, y, w, h, name, area, photo
+    [40, 40, 330, 250, "Phòng khách", 96, "living.webp"], [370, 40, 200, 160, "Bếp", 48, "kitchen.webp"], [570, 40, 290, 250, "Phòng ngủ chính", 62, "bedroom.webp"],
+    [370, 200, 200, 90, "Sảnh", 22, "door.webp"], [40, 290, 230, 230, "Phòng sinh hoạt", 71, "living2.webp"], [270, 290, 300, 230, "Sân hiên", 110, "pool.webp"], [570, 290, 290, 230, "Phòng ngủ khách", 44, "bedroom2.webp"] ];
+  const svg = $("#planSvg"); let out = `<rect x="0" y="0" width="900" height="560" fill="transparent"/>`;
+  out += R.map((r, i) => `<rect class="rm" data-i="${i}" x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3]}"/>`).join("");
+  const walls = ["M40 40H860V520H40Z", "M370 40V290", "M570 40V520", "M40 290H330M390 290H860", "M270 290V520", "M370 200H570", "M150 40V40"];
+  out += walls.map(d => `<path class="wall" d="${d}"/>`).join("");
+  out += `<path class="thin" d="M270 520 A60 60 0 0 1 330 460"/><path class="thin" d="M370 200 A40 40 0 0 1 410 240"/><path class="thin" d="M860 120V200"/><path class="thin" d="M40 360V440"/>`;
+  out += R.map(r => `<text class="rl" x="${r[0] + 18}" y="${r[1] + 30}">${r[4]}</text><text class="ra" x="${r[0] + 18}" y="${r[1] + 52}">${r[5]} m²</text>`).join("");
+  svg.innerHTML = out; svg.querySelectorAll(".wall").forEach(p => p.style.setProperty("--len", Math.ceil(p.getTotalLength() + 2)));
+  $("#planList").innerHTML = R.map((r, i) => `<button type="button" data-i="${i}"><span class="mono" style="color:var(--mute)">0${i + 1}</span><b>${r[4]}</b><span>${r[5]} m²</span></button>`).join("");
+  $("#planTotal").textContent = R.reduce((a, r) => a + r[5], 0) + " m²";
+  const lens = $("#lens"); let lx = 0, ly2 = 0;
+  const hi = (i, on) => { $$(`#planSvg .rm, #planList button`).forEach(e => e.classList.toggle("on", on && +e.dataset.i === i)); if (on) lens.style.backgroundImage = `url('img/${R[i][6]}')`; lens.classList.toggle("on", on && fine); };
+  $$("#planSvg .rm, #planList button").forEach(e => { e.addEventListener("mouseenter", () => hi(+e.dataset.i, true)); e.addEventListener("mouseleave", () => hi(+e.dataset.i, false)); e.addEventListener("focus", () => hi(+e.dataset.i, true)); e.addEventListener("blur", () => hi(+e.dataset.i, false)); });
+  addEventListener("pointermove", e => { lx = e.clientX; ly2 = e.clientY; if (lens.classList.contains("on")) lens.style.translate = `${lx}px ${ly2}px`; }, { passive: true });
+
+  /* ---------- 6. count up ---------- */
+  const cio = new IntersectionObserver(es => es.forEach(en => { if (!en.isIntersecting) return; cio.unobserve(en.target); const el = en.target, to = +el.dataset.count, t0 = performance.now(); const go = n => { const k = reduce?1:cl((n - t0) / 1600); el.textContent = Math.round(to * ease(k)); if (k < 1) requestAnimationFrame(go); }; requestAnimationFrame(go); }), { threshold: .6 });
+  $$("[data-count]").forEach(e => cio.observe(e));
+
+  /* ---------- 7. calculator with rolling numbers ---------- */
+  const shown = {}; const roll = (id, v) => { const el = $("#" + id), from = shown[id] || 0; shown[id] = v; const t0 = performance.now(); cancelAnimationFrame(el._r); const go = n => { const k = reduce?1:cl((n - t0) / 600); el.textContent = money(from + (v - from) * ease(k)); if (k < 1) el._r = requestAnimationFrame(go); }; el._r = requestAnimationFrame(go); };
+  const calc = () => { const dep = +$("#dep").value, rate = +$("#rate").value, yrs = +$("#term").value;
+    ["dep", "rate", "term"].forEach(id => { const r = $("#" + id); r.style.setProperty("--f", (r.value - r.min) / (r.max - r.min) * 100 + "%"); });
+    $("#oDep").textContent = dep + "%"; $("#oRate").textContent = rate.toFixed(1).replace(".",",") + "%"; $("#oTerm").textContent = yrs + " năm";
+    const D0 = S.price * dep / 100, L = S.price - D0, i = rate / 100 / 12, n = yrs * 12, M = i===0?L/n:L * i / (1 - Math.pow(1 + i, -n)), I = M * n - L;
+    roll("mo", M); roll("rDep", D0); roll("rLoan", L); roll("rInt", I); $("#bP").style.width = L / (L + I) * 100 + "%"; $("#bI").style.width = I / (L + I) * 100 + "%"; };
+  ["dep", "rate", "term"].forEach(id => $("#" + id).addEventListener("input", calc));
+  new IntersectionObserver(([en], ob) => { if (en.isIntersecting) { ob.disconnect(); calc(); } }, { threshold: .3 }).observe($("#calc"));
+
+  /* ---------- 8. viewing ---------- */
+  const days = $("#days"), slots = $("#slots"), DN = ["CN","T2","T3","T4","T5","T6","T7"], MN = ["Th 1","Th 2","Th 3","Th 4","Th 5","Th 6","Th 7","Th 8","Th 9","Th 10","Th 11","Th 12"];
+  let pickD = null, pickT = null; const today = new Date();
+  const list = Array.from({ length: 14 }, (_, k) => { const d = new Date(today); d.setDate(today.getDate() + k + 1); return d; }).filter(d => d.getDay() !== 0);
+  days.innerHTML = list.map((d, i) => `<button type="button" class="day" data-i="${i}" aria-pressed="false"><small>${DN[d.getDay()]}</small><b>${d.getDate()}</b><small>${MN[d.getMonth()]}</small></button>`).join("");
+  const TIMES = ["10:00", "11:30", "13:00", "15:30", "17:00", "18:30"];
+  const card = () => { $("#cWhen").textContent = pickD ? `${DN[pickD.getDay()]} ${pickD.getDate()} ${MN[pickD.getMonth()]}${pickT ? " · " + pickT : ""}` : "Chọn ngày và giờ"; };
+  const drawSlots = i => { slots.innerHTML = TIMES.map((t, k) => `<button type="button" class="slot" aria-pressed="false" ${((i * 7 + k * 3) % 5 === 0) ? "disabled" : ""}>${t}</button>`).join("");
+    $$(".slot").forEach(b => b.addEventListener("click", () => { $$(".slot").forEach(x => x.setAttribute("aria-pressed", x === b)); pickT = b.textContent; card(); click(1600, .03, .06); })); };
+  $$(".day").forEach(b => b.addEventListener("click", () => { $$(".day").forEach(x => x.setAttribute("aria-pressed", x === b)); pickD = list[+b.dataset.i]; pickT = null; drawSlots(+b.dataset.i); card(); }));
+  $(".day").click();
+  $("#vn").addEventListener("input", e => $("#cName").textContent = e.target.value || "Tên của bạn");
+  $("#vf").addEventListener("submit", e => { e.preventDefault(); const n = $("#vn").value.trim(), m = $("#ve").value.trim();
+    if (!n || !/^\S+@\S+\.\S+$/.test(m)) { toast("Nhập họ tên và email hợp lệ"); return; } if (!pickT) { toast("Chọn giờ tham quan"); return; }
+    $("#bWhen").textContent = $("#cWhen").textContent; $("#card").classList.add("done"); thud(); toast("Thẻ khách mô phỏng đã sẵn sàng. Chưa gửi yêu cầu."); });
+
+  /* ---------- scroll loop: only runs while something on screen needs it ---------- */
+  const heroPh = $("#heroPh"), endPh = $("#endPh"); let raf = 0;
+  const frame = () => { raf = 0; const y = scrollY;
+    if (!reduce && y < innerHeight * 1.2) heroPh.style.transform = `translate3d(0,${y * .25}px,0) scale(1.02)`;
+    walkF(); const er = $("#end").getBoundingClientRect(); if (!reduce && er.top < innerHeight && er.bottom > 0) endPh.style.transform = `translate3d(0,${(er.top - innerHeight) * -.12}px,0) scale(1.12)`; };
+  addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(frame); }, { passive: true }); addEventListener("resize", frame); frame();
+})();
+</script>
+</body>
+</html>

@@ -14,13 +14,7 @@ const canonical=join(root,"vendor/digital-creators");
 const target=join(root,"templates/digital-creators");
 const apply=process.argv.includes("--apply");
 const listed=["src","index.html","vite.config.ts","tsconfig.json","package.json",".gitignore"];
-const textExtensions=/\.(?:ts|tsx|js|jsx|mjs|cjs|css|html|json|svg|md|txt)$/i;
-// Text sources are compared with canonical LF so Git CRLF/LF checkout does not look like drift.
-const digest=path=>{
- const bytes=readFileSync(path);
- const data=textExtensions.test(path)?Buffer.from(bytes.toString("utf8").replace(/\r\n/g,"\n"),"utf8"):bytes;
- return createHash("sha256").update(data).digest("hex");
-};
+const digest=path=>createHash("sha256").update(readFileSync(path)).digest("hex");
 const walk=path=>!existsSync(path)?[]:readdirSync(path,{withFileTypes:true}).flatMap(x=>x.isDirectory()?walk(join(path,x.name)):[join(path,x.name)]);
 const sourceSitePath=join(target,"src/data/site.json");
 const previousSite=existsSync(sourceSitePath)?readFileSync(sourceSitePath,"utf8"):null;
@@ -40,7 +34,7 @@ if(apply){
  }
  for(const name of ["next-env.d.ts","next.config.ts"])rmSync(join(target,name),{force:true});
  const pkgFile=join(target,"package.json"),pkg=JSON.parse(readFileSync(pkgFile,"utf8"));
- pkg.name="aneslia-template-digital-creators";
+ pkg.name="athena-template-digital-creators";
  writeFileSync(pkgFile,JSON.stringify(pkg,null,2)+"\n");
  const manifestFile=join(target,"template.manifest.json");
  const manifest=JSON.parse(readFileSync(manifestFile,"utf8"));
@@ -49,7 +43,7 @@ if(apply){
  manifest.runtime="vite";
  manifest.version="0.2.0";
  writeFileSync(manifestFile,JSON.stringify(manifest,null,2)+"\n");
- writeFileSync(join(target,"README.md"),"# Digital Creators — Independent Vite source\n\nThis is the native Digital Creators interactive website (Rubik 3D, brush illustration, LEGO city), not a generic Next.js scaffold. Site interface belongs to this project only.\n\nRun: `npm ci`, `npm run build`, then `npm run preview`. Default deployment base is `/`. Hash routes work with static hosting. External fonts may require a network connection. No production deployment is performed by this export.\n\nThe original owner project remains at `vendor/digital-creators` inside Aneslia. To update this exported project, run `node scripts/sovereign-digital-creators-sync.mjs --apply` from Aneslia root, then regenerate its package lock. `--check` blocks accidental drift. The project's design copy is authored and is not automatically replaced by a changed `site.brand` in the generic scaffolder.\n\nSee `public/ASSET-SOURCES.md` and upstream provenance.\n");
+ writeFileSync(join(target,"README.md"),"# Digital Creators — Independent Vite source\n\nThis is the native Digital Creators interactive website (Rubik 3D, brush illustration, LEGO city), not a generic Next.js scaffold. Site interface belongs to this project only.\n\nRun: `npm ci`, `npm run build`, then `npm run preview`. Default deployment base is `/`. Hash routes work with static hosting. External fonts may require a network connection. No production deployment is performed by this export.\n\nThe original owner project remains at `vendor/digital-creators` inside Athena. To update this exported project, run `node scripts/sovereign-digital-creators-sync.mjs --apply` from Athena root, then regenerate its package lock. `--check` blocks accidental drift. The project's design copy is authored and is not automatically replaced by a changed `site.brand` in the generic scaffolder.\n\nSee `public/ASSET-SOURCES.md` and upstream provenance.\n");
  console.log("DIGITAL_CREATORS_APPLIED native Vite source; run npm install --package-lock-only --prefix templates/digital-creators");
 }
 const problems=[];

@@ -1,8 +1,8 @@
-# Aneslia interactive template library — sources
+# Athena interactive template library — sources
 
-These repositories were downloaded to review their information architecture and responsive patterns. The Aneslia demos are rebuilt as original React pages; the upstream HTML, CSS, JavaScript, and bundled stock photos are not copied into the public demo routes.
+These repositories were downloaded to review their information architecture and responsive patterns. The Athena demos are rebuilt as original React pages; the upstream HTML, CSS, JavaScript, and bundled stock photos are not copied into the public demo routes.
 
-| Aneslia direction | Reference template | License |
+| Athena direction | Reference template | License |
 |---|---|---|
 | Studio portfolio | [Start Bootstrap Freelancer](https://github.com/StartBootstrap/startbootstrap-freelancer) | MIT |
 | B2B company | [Start Bootstrap Agency](https://github.com/StartBootstrap/startbootstrap-agency) | MIT |
@@ -17,7 +17,7 @@ The four added directions extend the same visual research: architecture, wellnes
 
 ## Demo photography
 
-The local demo images are downloaded from Unsplash and stored under `public/template-demos/<slug>/`. Unsplash allows free commercial and non-commercial use under its current license; attribution is appreciated. These are illustrative demo images, not Aneslia client work.
+The local demo images are downloaded from Unsplash and stored under `public/template-demos/<slug>/`. Unsplash allows free commercial and non-commercial use under its current license; attribution is appreciated. These are illustrative demo images, not Athena client work.
 
 Source: [Unsplash License](https://unsplash.com/license).
 

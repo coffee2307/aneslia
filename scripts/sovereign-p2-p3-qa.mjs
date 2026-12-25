@@ -1,11 +1,10 @@
-import {normalizeAnesliaEnv as __anEnvCompat} from "../lib/env-compat.mjs";__anEnvCompat();
 import {chromium} from "@playwright/test";
 import {readFileSync,mkdirSync,writeFileSync} from "node:fs";
-const origin=process.env.ANESLIA_QA_ORIGIN||"http://127.0.0.1:3182";
+const origin=process.env.ATHENA_QA_ORIGIN||"http://127.0.0.1:3182";
 const slugs=JSON.parse(readFileSync(new URL("../data/templates.json",import.meta.url),"utf8")).map(x=>x.slug).filter(x=>!["auto-showroom","digital-creators"].includes(x));
 const browser=await chromium.launch({headless:true,channel:process.platform==="win32"?"chrome":undefined});
 const results=[],failures=[];
-mkdirSync(".qa/aneslia-21-sovereign/p2-p3",{recursive:true});
+mkdirSync(".qa/athena-21-sovereign/p2-p3",{recursive:true});
 for(const size of [{name:"mobile",width:390,height:844},{name:"desktop",width:1440,height:900}]){
  const page=await browser.newPage({viewport:{width:size.width,height:size.height},reducedMotion:"reduce"});
  const errors=[];
@@ -27,7 +26,7 @@ for(const size of [{name:"mobile",width:390,height:844},{name:"desktop",width:14
    if(meta.scrollWidth-meta.viewport>3)throw Error("Horizontal overflow "+(meta.scrollWidth-meta.viewport));
    if(!meta.h1||!meta.footer)throw Error("Missing home headline/footer");
    if(meta.images.length===0||meta.images.some(x=>!x.loaded))throw Error("Missing media "+JSON.stringify(meta.images));
-   await page.screenshot({path:".qa/aneslia-21-sovereign/p2-p3/"+slug+"-"+size.name+"-home.png",animations:"disabled",timeout:25000});
+   await page.screenshot({path:".qa/athena-21-sovereign/p2-p3/"+slug+"-"+size.name+"-home.png",animations:"disabled",timeout:25000});
    if(size.name==="mobile"){
     const button=page.locator("header button[aria-expanded]").first();
     await button.click({timeout:10000});
@@ -67,6 +66,6 @@ for(const size of [{name:"mobile",width:390,height:844},{name:"desktop",width:14
  await page.close();
 }
 await browser.close();
-writeFileSync(".qa/aneslia-21-sovereign/p2-p3/qa.json",JSON.stringify({plan:"ATHENA-21-SOVEREIGN/v2.0",results,failures},null,2)+"\n");
+writeFileSync(".qa/athena-21-sovereign/p2-p3/qa.json",JSON.stringify({plan:"ATHENA-21-SOVEREIGN/v2.0",results,failures},null,2)+"\n");
 console.log("SOVEREIGN_P2_P3_QA",JSON.stringify({passed:results.length,failed:failures.length,required:slugs.length*2}));
 if(failures.length||results.length!==slugs.length*2)process.exitCode=1;

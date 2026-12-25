@@ -1,14 +1,14 @@
-# Aneslia Studio — Phase 8B live Supabase Auth and tenant-isolation QA
+# Athena Studio — Phase 8B live Supabase Auth and tenant-isolation QA
 
 Date: 2026-10-20 (Asia/Ho_Chi_Minh)
-Project: Aneslia Studio isolated Supabase staging `vsykqdlfmtndjwnfmfph` (Mumbai, `ap-south-1`).
+Project: Athena Studio isolated Supabase staging `vsykqdlfmtndjwnfmfph` (Mumbai, `ap-south-1`).
 Git: stacked Draft PR #17 on Draft PR #16. **No production deployment, DNS changes, public web Auth, paid service or real customer data.**
 
 ## Scope and observed results
 
 | Gate | Live observation | Assessment |
 | --- | --- | --- |
-| Anonymous REST boundary | 11/11 Aneslia tables returned HTTP 401 | PASS, endpoint boundary only |
+| Anonymous REST boundary | 11/11 Athena tables returned HTTP 401 | PASS, endpoint boundary only |
 | Owner-approved test Auth | 2 independently confirmed email identities, 2 profiles | PASS |
 | JWT sign-in | 2/2 successful Supabase email+password sessions with real JWTs | PASS |
 | Workspace A/B RLS | A sees only A, B sees only B: 4/4 read assertions | PASS |
@@ -48,7 +48,7 @@ Git: stacked Draft PR #17 on Draft PR #16. **No production deployment, DNS chang
 2. **Provider integration:** Validate real browser login sessions, Google OAuth callbacks, custom SMTP/transactional email, spam controls and failure handling on isolated HTTPS staging.
 3. **Recovery/compliance:** Perform backup/restore rehearsal, retention/deletion cleanup, human accessibility/security QA, privacy notice and consent acceptance.
 4. **Security advisor:** Supabase currently also reports WARN `auth_leaked_password_protection`. The leaked-password protection option requires Pro plan or above; no paid upgrade is authorized. Staging uses random high-entropy passwords but cannot claim full production security acceptance. [Supabase password security guidance](https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection).
-5. **Public signup:** `disable_signup=false` was observed on the Supabase Auth API, although the Aneslia web Auth feature flag remains OFF. Before production, explicitly manage provider-level signup eligibility, abuse protection and deployment gates; a disabled website UI is not a complete provider-level signup block.
+5. **Public signup:** `disable_signup=false` was observed on the Supabase Auth API, although the Athena web Auth feature flag remains OFF. Before production, explicitly manage provider-level signup eligibility, abuse protection and deployment gates; a disabled website UI is not a complete provider-level signup block.
 6. **Change control:** Keep PR #17 as Draft, do not merge into `main`, do not connect production customers, and do not turn on Client Dashboard yet.
 
 **Current result:** Phase 8B *real JWT A/B read, controlled write authorization and negative Storage-upload scope* have live evidence, but **Phase 8B overall remains NO-GO** until privileged Storage, mail/OAuth, operational recovery and production controls pass.

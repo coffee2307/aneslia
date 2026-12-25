@@ -1,4 +1,4 @@
-/* ANESLIA: 20 independent navigation art directions.
+/* ATHENA: 20 independent navigation art directions.
  * Digital Creators is the 21st, independently vendored experience.
  * Only interaction primitives and accessibility behavior are shared.
  */
@@ -307,3 +307,5 @@
 }
 @media(max-width:375px){.world-site[data-world="auto-showroom"] .world-mobile-nav{width:100vw;padding-inline:18px}.world-site[data-world="auto-showroom"] .world-mobile-nav-links>a{font-size:20px}}
 @media(prefers-reduced-motion:reduce){.world-site[data-world="auto-showroom"] .world-mobile-nav,.world-site[data-world="auto-showroom"] .bv-mobile-nav-bar button{transition:none!important}}
+
+.world-site[data-nav-style="beverage"]{--world-cta-round:40px;--world-display:"Noto Serif",serif}

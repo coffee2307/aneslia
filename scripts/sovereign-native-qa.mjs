@@ -1,15 +1,14 @@
-import {normalizeAnesliaEnv as __anEnvCompat} from "../lib/env-compat.mjs";__anEnvCompat();
 /** Physical source parity is checked by sovereign-digital-creators-sync.mjs.
- * This browser QA checks native Vite preview AND Aneslia demo redirect independently.
+ * This browser QA checks native Vite preview AND Athena demo redirect independently.
  * Both run on localhost only; emulated mobile is not physical iPhone Safari.
  */
 import {chromium} from "@playwright/test";
 import {mkdirSync,writeFileSync} from "node:fs";
 const websites=[
  {name:"native-export",url:process.env.DIGITAL_EXPORT_URL||"http://127.0.0.1:5178/#/"},
- {name:"aneslia-demo",url:process.env.ANESLIA_DIGITAL_URL||"http://127.0.0.1:3182/template-demos/digital-creators"}
+ {name:"athena-demo",url:process.env.ATHENA_DIGITAL_URL||"http://127.0.0.1:3182/template-demos/digital-creators"}
 ];
-const dir=".qa/aneslia-21-sovereign/p4-digital-native";
+const dir=".qa/athena-21-sovereign/p4-digital-native";
 mkdirSync(dir,{recursive:true});
 const browser=await chromium.launch({headless:true,channel:process.platform==="win32"?"chrome":undefined});
 const results=[],failures=[];

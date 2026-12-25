@@ -16,25 +16,25 @@ function scan(dir,out=[]){
  }
  return out;
 }
-test("Aneslia authored UI and template locales contain no forbidden diagonal action glyph",()=>{
+test("Athena authored UI and template locales contain no forbidden diagonal action glyph",()=>{
  const violations=["app","components","templates","data","lib","public"].flatMap(root=>scan(root));
  assert.deepEqual(violations,[],"Disallowed glyph found in authored frontend: "+violations.join(", "));
 });
 test("Distinct standalone templates use different hero structures and interaction metaphors",()=>{
  const pet=read("templates/pet-store/src/components/Site.tsx");
- const petStyle=read("templates/pet-store/src/components/pets-sovereign.module.css");
+ const petStyle=read("templates/pet-store/src/components/PinkPoppy.module.css");
  const architecture=read("templates/architecture-studio/src/components/ArchitectureExperience.tsx");
  const archStyle=read("templates/architecture-studio/src/components/architecture-experience.module.css");
  const hospitality=read("templates/hospitality-booking/src/components/Site.tsx");
  const hosStyle=read("templates/hospitality-booking/src/components/hospitality-sovereign.module.css");
  const campaign=read("templates/campaign-landing/src/components/hiven/HivenStory.tsx");
- assert.match(pet,/className=\{style\.poppyChips\}/);
- assert.match(pet,/aria-pressed=\{selected===i\}/);
- assert.match(petStyle,/grid-template-areas:"eyebrow" "picture" "copy" "ticker"/);
- assert.match(petStyle,/POPPY V3 \/ expressive pet-zine/);
- assert.match(architecture,/className=\{s\.heroCrosshair\}/);
- assert.match(archStyle,/FORMA V3 \/ technical monograph/);
- assert.match(archStyle,/background-size:46px 46px/);
+ assert.match(pet,/className=\{s\.photos\}/);
+ assert.match(pet,/aria-pressed=\{fav\}/);
+ assert.match(petStyle,/100svh/);
+ assert.match(petStyle,/Pastel|#fff1f5/);
+ assert.match(architecture,/data-forma-marquee/);
+ assert.match(archStyle,/background:#fff/);
+ assert.match(architecture,/setPointerCapture/);
  assert.match(hospitality,/className=\{s\.photoControls\}/);
  assert.match(hosStyle,/BẾP & CHUYỆN V3 \/ restaurant storytelling/);
  assert.match(hosStyle,/grid-row:2;z-index:4/);
@@ -53,7 +53,7 @@ test("Template style metadata identifies different archetypes, not an interchang
  assert.equal(new Set(values).size,values.length,"Different industries must not share a generic style");
  for(const slug of ["pet-store","architecture-studio","hospitality-booking"]){
   const item=registry.find(e=>e.slug===slug);
-  assert.equal(item.version,"4.0.0");
+  assert.equal(item.version,slug==="pet-store"?"5.0.0":"4.0.0");
   assert.equal(item.features.length,5);
  }
 });

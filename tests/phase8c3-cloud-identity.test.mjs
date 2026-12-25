@@ -13,11 +13,11 @@ const freshSecret=()=>randomBytes(32).toString("base64url");
 const fakeOAuth={clientId:"local-oauth-client",clientSecret:"local-oauth-secret"};
 function enabledEnv(db,secret){
  return {
-  ANESLIA_IDENTITY_DB:db,ANESLIA_CLOUD_IDENTITY_ENABLED:"true",
-  ANESLIA_AUTH_ORIGIN:ORIGIN,ANESLIA_CLOUD_LOCAL_DEV:"true",
+  ATHENA_IDENTITY_DB:db,ATHENA_CLOUD_IDENTITY_ENABLED:"true",
+  ATHENA_AUTH_ORIGIN:ORIGIN,ATHENA_CLOUD_LOCAL_DEV:"true",
   BETTER_AUTH_SECRET:secret,
-  ANESLIA_GOOGLE_OAUTH_CLIENT_ID:fakeOAuth.clientId,
-  ANESLIA_GOOGLE_OAUTH_CLIENT_SECRET:fakeOAuth.clientSecret
+  ATHENA_GOOGLE_OAUTH_CLIENT_ID:fakeOAuth.clientId,
+  ATHENA_GOOGLE_OAUTH_CLIENT_SECRET:fakeOAuth.clientSecret
  };
 }
 async function isolatedDatabase(t){
@@ -26,7 +26,7 @@ async function isolatedDatabase(t){
   remoteBindings:false,persist:false
  });
  t.after(async()=>{await proxy.dispose();});
- const db=proxy.env.ANESLIA_IDENTITY_DB;
+ const db=proxy.env.ATHENA_IDENTITY_DB;
  assert.ok(db);
  const migrationDir=new URL("../workers/identity/migrations/",import.meta.url);
  const sqlFiles=(await readdir(migrationDir)).filter(name=>/^\d+_[\w-]+\.sql$/.test(name));
@@ -42,16 +42,16 @@ test("Cloud gate rejects disabled, missing DB, weak secrets, remote-origin spoof
  const base=enabledEnv(db,freshSecret());
  assert.ok(resolveWorkerIdentityConfig(base,ORIGIN+"/api/identity/get-session"));
  for(const props of [
-  {ANESLIA_CLOUD_IDENTITY_ENABLED:"false"},
-  {ANESLIA_IDENTITY_DB:undefined},
+  {ATHENA_CLOUD_IDENTITY_ENABLED:"false"},
+  {ATHENA_IDENTITY_DB:undefined},
   {BETTER_AUTH_SECRET:"weak"},
-  {ANESLIA_AUTH_ORIGIN:""},
-  {ANESLIA_AUTH_ORIGIN:"https://example.com"},
-  {ANESLIA_CLOUD_LOCAL_DEV:"false"},
-  {ANESLIA_GOOGLE_OAUTH_CLIENT_SECRET:""},
-  {ANESLIA_GOOGLE_OAUTH_CLIENT_ID:"",ANESLIA_GOOGLE_OAUTH_CLIENT_SECRET:""},
-  {ANESLIA_GMAIL_SENDER_ENABLED:"true",ANESLIA_GMAIL_REFRESH_TOKEN:""},
-  {ANESLIA_AUTH_ORIGIN:"http://evil.example"}
+  {ATHENA_AUTH_ORIGIN:""},
+  {ATHENA_AUTH_ORIGIN:"https://example.com"},
+  {ATHENA_CLOUD_LOCAL_DEV:"false"},
+  {ATHENA_GOOGLE_OAUTH_CLIENT_SECRET:""},
+  {ATHENA_GOOGLE_OAUTH_CLIENT_ID:"",ATHENA_GOOGLE_OAUTH_CLIENT_SECRET:""},
+  {ATHENA_GMAIL_SENDER_ENABLED:"true",ATHENA_GMAIL_REFRESH_TOKEN:""},
+  {ATHENA_AUTH_ORIGIN:"http://evil.example"}
  ]){
   assert.equal(resolveWorkerIdentityConfig({...base,...props},ORIGIN+"/api/identity/get-session"),null,JSON.stringify(props));
  }
@@ -120,7 +120,7 @@ test("Disabled Worker endpoints, cross-origin POSTs and unknown routes fail clos
  const db=await isolatedDatabase(t);
  const secret=freshSecret();
  const env=enabledEnv(db,secret);
- const blocked=await handleIdentityRequest(new Request(ORIGIN+"/api/identity/get-session"),{...env,ANESLIA_CLOUD_IDENTITY_ENABLED:"false"});
+ const blocked=await handleIdentityRequest(new Request(ORIGIN+"/api/identity/get-session"),{...env,ATHENA_CLOUD_IDENTITY_ENABLED:"false"});
  assert.equal(blocked.status,503);
  const data=await blocked.json();
  assert.equal(data.ok,false);
@@ -137,7 +137,7 @@ test("Disabled Worker endpoints, cross-origin POSTs and unknown routes fail clos
 });
 
 
-test("Real D1 sessions enforce workspace isolation at Aneslia Worker API (A/B tenants)",async t=>{
+test("Real D1 sessions enforce workspace isolation at Athena Worker API (A/B tenants)",async t=>{
  const db=await isolatedDatabase(t);
  const secret=freshSecret(), env=enabledEnv(db,secret);
  const config=resolveWorkerIdentityConfig(env,ORIGIN+"/api/identity/get-session");
@@ -201,8 +201,8 @@ test("Real D1 sessions enforce workspace isolation at Aneslia Worker API (A/B te
 test("Cloud Worker default configuration cannot expose a live identity endpoint",async()=>{
  const config=await readFile(new URL("../workers/identity/wrangler.toml",import.meta.url),"utf8");
  assert.match(config,/workers_dev\s*=\s*false/);
- assert.match(config,/ANESLIA_CLOUD_IDENTITY_ENABLED\s*=\s*"false"/);
- assert.match(config,/ANESLIA_AUTH_ORIGIN\s*=\s*""/);
+ assert.match(config,/ATHENA_CLOUD_IDENTITY_ENABLED\s*=\s*"false"/);
+ assert.match(config,/ATHENA_AUTH_ORIGIN\s*=\s*""/);
  assert.match(config,/database_id\s*=\s*"00000000-0000-0000-0000-000000000000"/);
  assert.doesNotMatch(config,/BETTER_AUTH_SECRET\s*=/);
  assert.doesNotMatch(config,/routes?\s*=/);

@@ -1,0 +1,10 @@
+Independent Unsplash reference photos; not FORMA projects. Source image URLs below.
+study-01.webp https://images.unsplash.com/photo-1600607687939-ce8a6c25118c
+study-02.webp https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea
+study-03.webp https://images.unsplash.com/photo-1600607687920-4e2a09cf159d
+study-04.webp https://images.unsplash.com/photo-1600585154340-be6161a56a0c
+study-05.webp https://images.unsplash.com/photo-1600607687644-c7171b42498f
+study-06.webp https://images.unsplash.com/photo-1600210492486-724fe5c67fb0
+study-08.webp https://images.unsplash.com/photo-1600607688969-a5bfcd646154
+study-09.webp https://images.unsplash.com/photo-1600596542815-ffad4c1539a9
+study-10.webp https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3

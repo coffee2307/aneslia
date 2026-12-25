@@ -1,12 +1,12 @@
-# Aneslia Studio — Phase 8C.4: Portable Self-Hosted Core
+# Athena Studio — Phase 8C.4: Portable Self-Hosted Core
 
 **Status:** Draft research build; NO-GO for commercial traffic or customer accounts.
-**Design goal:** Own Aneslia's backend and data on one inexpensive VPS, with third parties as optional identity or email transports, not as hard business-logic dependencies.
+**Design goal:** Own Athena's backend and data on one inexpensive VPS, with third parties as optional identity or email transports, not as hard business-logic dependencies.
 
 ## Decisions
 
 1. Keep **Cloudflare Worker + D1 (Phase 8C.3)** as one valid deployment target, not a prerequisite. Add an independent, single-VPS alternative using **Next.js standalone + Better Auth + private PostgreSQL + Caddy**.
-2. Reuse Next.js for both public website and Aneslia Identity endpoints; **no standalone Auth microservice** needed for low-volume traffic.
+2. Reuse Next.js for both public website and Athena Identity endpoints; **no standalone Auth microservice** needed for low-volume traffic.
 3. Auth accepts Google/GitHub OAuth or email OTP through a swappable delivery transport. Even a self-owned OTP issuer must use Gmail/SMTP/another delivery network to reach an inbox. Gmail quotas and OAuth provider availability cannot be erased by code.
 4. Use ordinary PostgreSQL with parameterized tenant queries, a separate non-superuser runtime role, no publicly exposed database port, max-five connection pool and bounded timeouts. **No Redis** is necessary at current scope.
 5. Keep all new features **OFF by default**. Existing Supabase Auth and Client Portal continue untouched in prior staged state. No automatic user-ID mapping or admin promotion; external GitHub App repo access is NOT implemented.

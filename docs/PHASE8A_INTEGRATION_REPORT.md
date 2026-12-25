@@ -1,4 +1,4 @@
-# ANESLIA STUDIO — Phase 8A Integrated Release Candidate
+# ATHENA STUDIO — Phase 8A Integrated Release Candidate
 
 Date: 2026-10-20
 Branch: `feat/athena-phase8a-integrated-release-20261020`

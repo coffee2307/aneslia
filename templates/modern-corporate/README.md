@@ -1,6 +1,6 @@
 # NORTH — Clear Decisions
 
-NORTH is a standalone Next.js B2B consulting **demo**, implemented within Aneslia Studio. The company, process scenarios and imagery are illustrative, not claims of an existing business or verified customer projects.
+NORTH is a standalone Next.js B2B consulting **demo**, implemented within Athena Studio. The company, process scenarios and imagery are illustrative, not claims of an existing business or verified customer projects.
 
 ## Visitor journey
 
@@ -17,7 +17,7 @@ The previous animated network map, pointer parallax, floating ornaments, redunda
 - /about: three working principles.
 - /contact: accessible form and locally generated email draft. The visitor chooses the recipient. No server submission.
 
-Each route works inside templates/modern-corporate and as /template-demos/modern-corporate within Aneslia.
+Each route works inside templates/modern-corporate and as /template-demos/modern-corporate within Athena.
 
 ## Design and technical boundaries
 

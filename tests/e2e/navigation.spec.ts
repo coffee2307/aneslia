@@ -20,7 +20,7 @@ test("Viewport has no horizontal overflow and all content is reachable",async({p
   const width=await page.evaluate(()=>({screen:innerWidth,document:document.documentElement.scrollWidth}));
   expect(width.document,url+" overflow").toBeLessThanOrEqual(width.screen+1);
   await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
-  await expect(page.locator(".aneslia-footer")).toBeVisible();
+  await expect(page.locator(".athena-footer")).toBeVisible();
  }
 });
 test("Responsive mobile navigation has proper state and keyboard close",async({page,isMobile})=>{

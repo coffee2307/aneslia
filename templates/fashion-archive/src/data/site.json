@@ -1,16 +1,16 @@
 {
   "slug": "fashion-archive",
-  "title": "Thương hiệu thời trang",
+  "title": "ORVANE — Thương hiệu thời trang",
   "industry": "Thời trang",
-  "style": "Luxury",
+  "style": "Editorial / 3D",
   "purpose": "Kể câu chuyện bộ sưu tập và bán sản phẩm",
-  "description": "Thời trang tương tác 3D với ba người mẫu, điều khiển bằng nút chọn và chữ tiếng Việt không bị lỗi font.",
+  "description": "ORVANE — bản demo editorial, quả cầu ảnh tương tác, ba mô hình 3D tự xoay, bộ sưu tập và giỏ hàng minh họa.",
   "variant": "fashion",
   "features": [
-    "3D GLB / Draco / WebP",
-    "Xoay quanh trục Z và ba nút lựa chọn",
-    "Be Vietnam Pro xuyên suốt",
-    "Tôn trọng chế độ giảm chuyển động",
+    "Quả cầu ảnh 3D tương tác cuộn và kéo",
+    "Ba mô hình GLB và lựa chọn tư thế",
+    "Bộ sưu tập, chi tiết, giỏ hàng minh họa",
+    "Thiết kế responsive, giảm chuyển động",
     "Ghi nguồn CC BY 4.0"
   ],
   "modules": [
@@ -23,13 +23,13 @@
     "url": "https://github.com/StartBootstrap/startbootstrap-creative",
     "license": "MIT"
   },
-  "brand": "Atelier Archive",
+  "brand": "ORVANE",
   "layout": "editorial",
   "images": [
-    "/images/image-1.jpg",
-    "/images/image-2.jpg",
-    "/images/image-3.jpg",
-    "/images/image-4.jpg",
-    "/images/image-5.jpg"
+    "/editorial/look-1.webp",
+    "/editorial/look-2.webp",
+    "/editorial/look-3.webp",
+    "/editorial/look-4.webp",
+    "/editorial/look-5.webp"
   ]
 }

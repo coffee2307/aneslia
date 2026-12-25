@@ -1,4 +1,4 @@
-name: Aneslia validation
+name: Athena validation
 
 on:
   push:
@@ -49,10 +49,10 @@ jobs:
           bash -n deploy/vps/init/01-roles.sh deploy/vps/scripts/*.sh
       - name: Validate optional SMTP overlay without secrets or deployment
         env:
-          ANESLIA_SMTP_HOST: smtp.example.invalid
-          ANESLIA_SMTP_PORT: "587"
-          ANESLIA_SMTP_SENDER: security@example.invalid
-          ANESLIA_SMTP_USERNAME: test-owner
+          ATHENA_SMTP_HOST: smtp.example.invalid
+          ATHENA_SMTP_PORT: "587"
+          ATHENA_SMTP_SENDER: security@example.invalid
+          ATHENA_SMTP_USERNAME: test-owner
         run: docker compose --env-file deploy/vps/config.example -f deploy/vps/compose.yaml -f deploy/vps/compose.smtp.yaml config --quiet
       - name: HTTP smoke tests
         run: npm run test:smoke
@@ -110,10 +110,10 @@ jobs:
           --health-timeout 3s
           --health-retries 10
     env:
-      ANESLIA_CI_REAL_POSTGRES: "true"
-      ANESLIA_CI_PG_HOST: "127.0.0.1"
-      ANESLIA_CI_PG_DATABASE: "athena_ci"
-      ANESLIA_CI_PG_PASSWORD: "athena-ci-ephemeral-only-2026"
+      ATHENA_CI_REAL_POSTGRES: "true"
+      ATHENA_CI_PG_HOST: "127.0.0.1"
+      ATHENA_CI_PG_DATABASE: "athena_ci"
+      ATHENA_CI_PG_PASSWORD: "athena-ci-ephemeral-only-2026"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -171,8 +171,8 @@ jobs:
       - name: Apply and replay versioned migrations on isolated containers
         shell: bash
         env:
-          ANESLIA_VPS_MIGRATION_APPROVED: reviewed-staging-only
-          ANESLIA_COMPOSE_CONFIG: config.example
+          ATHENA_VPS_MIGRATION_APPROVED: reviewed-staging-only
+          ATHENA_COMPOSE_CONFIG: config.example
         run: |
           set -euo pipefail
           bash deploy/vps/scripts/migrate.sh --apply-reviewed-staging
@@ -258,8 +258,8 @@ jobs:
           docker exec athena-recovery-source pg_dump -U postgres -d athena_identity --format custom --no-owner --no-acl \
             | age --encrypt --recipient "$(cat .qa/recovery-ci/recipient)" --output "$archive"
           (cd .qa/recovery-ci && sha256sum "$(basename "$archive")" > "$(basename "$archive").sha256")
-          export ANESLIA_RESTORE_DEBUG=true
-          ANESLIA_BACKUP_AGE_IDENTITY="$PWD/.qa/recovery-ci/identity" \
+          export ATHENA_RESTORE_DEBUG=true
+          ATHENA_BACKUP_AGE_IDENTITY="$PWD/.qa/recovery-ci/identity" \
             bash deploy/vps/scripts/restore-drill.sh --drill "$PWD/$archive"
           if docker ps -a --format '{{.Names}}' | grep -q '^athena_restore_drill_'; then
             echo "Restore drill left an isolated container behind" >&2

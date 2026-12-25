@@ -23,7 +23,7 @@ test("PHAM pilot draft remains deliberately unapproved and has only the proposed
 test("PHAM proposal CLI is read-only even when called from Node",()=>{
  const run=spawnSync(process.execPath,["scripts/sitepulse-pham-plan.mjs"],{
   cwd:process.cwd(),encoding:"utf8",timeout:10000,
-  env:{...process.env,ANESLIA_SITEPULSE_ENABLED:"false"}
+  env:{...process.env,ATHENA_SITEPULSE_ENABLED:"false"}
  });
  assert.equal(run.status,0,run.stderr);
  const data=JSON.parse(run.stdout);

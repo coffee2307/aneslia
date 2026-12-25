@@ -2,8 +2,8 @@ import fs from "node:fs";
 import path from "node:path";
 const p=process.cwd();
 const templates=JSON.parse(fs.readFileSync(path.join(p,"data/templates.json"),"utf8"));
-const expected="creative-studio modern-corporate commerce-standard fashion-archive saas-product campaign-landing hospitality-booking architecture-studio wellness-clinic property-showcase education-platform pet-store auto-showroom construction-firm digital-creators".split(" ");
-if(templates.length!==15||new Set(templates.map(t=>t.slug)).size!==15||expected.some(x=>!templates.some(t=>t.slug===x)))throw Error("Catalog is not canonical 15.");
+const expected="creative-studio modern-corporate commerce-standard mellow-cafe fashion-archive saas-product campaign-landing hospitality-booking architecture-studio wellness-clinic property-showcase education-platform pet-store auto-showroom construction-firm digital-creators".split(" ");
+if(templates.length!==16||new Set(templates.map(t=>t.slug)).size!==16||expected.some(x=>!templates.some(t=>t.slug===x)))throw Error("Catalog is not canonical 16.");
 const routes=fs.readFileSync(path.join(p,"components/sovereign/SovereignDemoRoute.tsx"),"utf8");
 const registry=fs.readFileSync(path.join(p,"data/sovereign-site-registry.ts"),"utf8");
 const renderers=fs.readFileSync(path.join(p,"components/sovereign/sovereign-renderers.ts"),"utf8");
@@ -20,4 +20,4 @@ if(imp.startsWith("@/components/templates/"))throw Error("Shared visual shell de
 }
 if(!renderers.includes('"'+slug+'":'))throw Error("Missing direct renderer: "+slug);
 }
-console.log("PASS 15 independent demos; all Next sites own their visual renderer and CSS.");
+console.log("PASS 16 independent demos; all Next sites own their visual renderer and CSS.");

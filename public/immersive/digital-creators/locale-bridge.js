@@ -3,7 +3,7 @@
  const rootPath="/immersive/digital-creators/";
  const locale=new URLSearchParams(location.search).get("lang");
  let language=locale==="en"||locale==="vi"?locale:"vi";
- if(locale!=="en"&&locale!=="vi"){try{let stored=localStorage.getItem("aneslia-studio-language");if(stored===null){stored=localStorage.getItem("athena-studio-language");if(stored!==null)localStorage.setItem("aneslia-studio-language",stored)}language=stored==="en"?"en":"vi"}catch{}}
+ if(locale!=="en"&&locale!=="vi"){try{language=localStorage.getItem("athena-studio-language")==="en"?"en":"vi"}catch{}}
  document.documentElement.lang=language;
  document.documentElement.dataset.templateLanguage=language;
  const attrs=["placeholder","aria-label","title","alt"];
@@ -13,8 +13,9 @@
   const dict=data[language]||{};
   const t=s=>{
    const key=s.trim();
-   if(!key||!dict[key]||dict[key]===key)return s;
-   return s.slice(0,s.indexOf(key))+dict[key]+s.slice(s.indexOf(key)+key.length);
+   const target=dict[key]||dict[key.replace(/\s+/g," ")];
+   if(!key||!target||target===key)return s;
+   return s.slice(0,s.indexOf(key))+target+s.slice(s.indexOf(key)+key.length);
   };
   const edit=(node)=>{
    if(node.nodeType===3){
@@ -55,7 +56,7 @@
   });
   observer.observe(document.body,{subtree:true,characterData:true,childList:true,attributes:true,attributeFilter:attrs});
   addEventListener("storage",e=>{
-   if((e.key!=="aneslia-studio-language"&&e.key!=="athena-studio-language")||!["en","vi"].includes(e.newValue))return;
+   if(e.key!=="athena-studio-language"||!["en","vi"].includes(e.newValue))return;
    const u=new URL(location.href);u.searchParams.set("lang",e.newValue);location.replace(u.toString());
   });
  }).catch(e=>console.warn("[Digital Creators locale]",e.message));

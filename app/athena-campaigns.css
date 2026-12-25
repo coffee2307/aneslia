@@ -1,0 +1,15 @@
+
+/* Full-image advertisements. Every visual element is baked into the asset. */
+.studio-campaigns.campaign-full-image-edition .studio-campaign-viewport{border-radius:0!important;overflow:hidden;aspect-ratio:14/5;touch-action:pan-y}
+.studio-campaigns.campaign-full-image-edition .studio-campaign-track{display:flex;height:100%;align-items:stretch;gap:0;overflow:visible;scroll-snap-type:none;border-radius:0;transition:transform .5s cubic-bezier(.22,.7,.2,1)}
+.studio-campaigns.campaign-full-image-edition .studio-campaign-card{display:block;flex:0 0 100%;width:100%;height:100%;min-width:0;max-width:100%;min-height:0;padding:0;border:0;border-radius:0!important;overflow:hidden;background:#171717}
+.studio-campaigns.campaign-full-image-edition .campaign-full-link,.studio-campaigns.campaign-full-image-edition picture{display:block;width:100%;height:100%;padding:0;margin:0;line-height:0}
+.studio-campaigns.campaign-full-image-edition .campaign-full-link img{display:block;width:100%;height:100%;object-fit:contain;border:0;border-radius:0!important;max-height:none}
+.studio-campaigns.campaign-full-image-edition.campaign-billboard>.campaign-billboard-inner{width:100%;max-width:none;margin:0;padding:0}
+@media(max-width:760px){.studio-campaigns.campaign-full-image-edition .studio-campaign-viewport{aspect-ratio:4/5}}
+@media(prefers-reduced-motion:reduce){.studio-campaigns.campaign-full-image-edition .studio-campaign-track{transition:none!important}}
+
+/* Both languages share the same viewport and contain sizing. */
+
+/* Fallback background for the English launch banner. */
+.studio-campaigns.campaign-full-image-edition[data-campaign-language="en"] .campaign-opening{background:#390a0a}

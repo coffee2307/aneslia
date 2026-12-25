@@ -1,4 +1,4 @@
-# Aneslia Studio — Phase 5 QA / Identity and Access Control
+# Athena Studio — Phase 5 QA / Identity and Access Control
 Date: 2026-10-20
 Branch: `feat/athena-phase5-auth-20261020`
 Base: Phase 4 `3918e4e`

@@ -1,4 +1,4 @@
-# Aneslia Studio — Private mobile preview (CSS and performance)
+# Athena Studio — Private mobile preview (CSS and performance)
 
 ## Why the previous mobile preview broke
 The team used `next dev` on `127.0.0.1:3182` and also ran `next build`/Playwright against the same `.next` directory. Next.js served a valid HTML page referencing development CSS/JS files while those files were gone or replaced. Both localhost and Cloudflare returned missing static assets; browsers fell back to Times New Roman, default blue links and raw HTML layout.
@@ -6,7 +6,7 @@ The team used `next dev` on `127.0.0.1:3182` and also ran `next build`/Playwrigh
 **Never share a Next.js development server as a client preview.** The private preview compiles `NEXT_PUBLIC_ATHENA_READ_ONLY_PREVIEW=true` and runs a fixed production build from `.next-preview`. Ordinary `npm run dev` and `npm run build` use the normal `.next` and cannot overwrite the files serving the preview.
 
 ## Commands on the authorized Windows machine
-In `F:\Aneslia Studio`:
+In `F:\Athena Studio`:
 
 1. `npm run preview:build` — build the isolated production preview in `.next-preview` (requires sufficient free RAM).
 2. `npm run preview:start` — launch the compiled site on `127.0.0.1:3182`. Keep this process running.

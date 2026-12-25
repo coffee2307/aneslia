@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
+import {AnesliaBrandMark} from "@/components/ui/AnesliaBrandMark";
 import {usePathname} from "next/navigation";
 import {useEffect,useRef,useState} from "react";
 import {navigation} from "@/data/navigation";
@@ -15,7 +15,7 @@ import {AnesliaLanguageSwitch} from "@/components/i18n/AnesliaLanguageProvider";
 const solutions=[
  {href:"/services/web-development",title:"Thiết kế website",detail:"Website mới, landing page, trang bán hàng"},
  {href:"/services/web-development/templates",title:"Thư viện mẫu website",detail:"Khám phá bố cục và phong cách theo ngành"},
- {href:"/services/website-care",title:"Chăm sóc website",detail:"Sửa lỗi, cập nhật và tối ưu vận hành"},
+ {href:"/services/website-care",title:"Bảo trì & nâng cấp",detail:"Sửa lỗi hoặc thêm tính năng theo yêu cầu"},
  {href:"/services/ai-integration",title:"Tích hợp AI",detail:"Giảm công việc lặp lại và hỗ trợ nhân sự"}
 ];
 
@@ -65,15 +65,15 @@ export function Navbar(){
   document.addEventListener("keydown",onKey);
   return()=>{document.body.style.overflow=previous;document.removeEventListener("keydown",onKey);};
  },[open]);
- return <header className={scrolled?"aneslia-header agency-header is-scrolled":"aneslia-header agency-header"}>
+ return <header className={scrolled?"athena-header agency-header is-scrolled":"athena-header agency-header"}>
   <div className="agency-topline"><div className="container agency-topline-inner">
    <span>WEBSITE · VẬN HÀNH · ỨNG DỤNG AI</span>
    <div className="agency-topline-contacts"><a href={contactChannels.phone}><Icon name="phone" size={13}/>{siteConfig.phone}</a><a href={contactChannels.email}><Icon name="mail" size={13}/>{siteConfig.email}</a></div>
   </div></div>
   <div className="container agency-nav-shell">
    <Link href="/" className="brand-lockup" aria-label="Aneslia Studio — Trang chủ">
-    <span className="brand-symbol"><Image src="/branding/logo-symbol-black.svg" alt="" width={48} height={48} priority/></span>
-    <span className="brand-wordmark">ANESLIA{" "}<span>STUDIO</span></span>
+    <span className="brand-symbol"><AnesliaBrandMark/></span>
+    <span className="brand-wordmark"><img src="/branding/logo-wordmark-black.svg" alt="Aneslia" style={{width:108,height:18,objectFit:"contain",filter:"var(--aneslia-wordmark-filter, none)"}}/><span>STUDIO</span></span>
    </Link>
    <nav className="agency-desktop-nav" aria-label="Điều hướng chính">
     <details className="agency-service-menu" ref={desktopServices}>
@@ -89,17 +89,17 @@ export function Navbar(){
    <HeaderAccountActions/>
    <div className="agency-mobile-language"><AnesliaLanguageSwitch/></div>
    <button ref={trigger} type="button" className={open?"agency-menu-toggle is-open":"agency-menu-toggle"}
-    aria-label={open?"Đóng menu":"Mở menu"} aria-expanded={open} aria-controls="aneslia-mobile-menu"
+    aria-label={open?"Đóng menu":"Mở menu"} aria-expanded={open} aria-controls="athena-mobile-menu"
     onClick={()=>setOpen(o=>!o)} style={{touchAction:"manipulation"}}>
     <span className="agency-toggle-line"/><span className="agency-toggle-line"/>
    </button>
   </div>
   <button type="button" aria-label="Đóng menu điều hướng" tabIndex={open?0:-1} aria-hidden={!open}
    className={open?"agency-menu-backdrop is-open":"agency-menu-backdrop"} onClick={()=>setOpen(false)}/>
-  <nav ref={panel} id="aneslia-mobile-menu" aria-label="Điều hướng trên điện thoại"
+  <nav ref={panel} id="athena-mobile-menu" aria-label="Điều hướng trên điện thoại"
    className={open?"agency-mobile-panel is-open":"agency-mobile-panel"} inert={!open} onClick={event=>{if((event.target as HTMLElement).closest("a"))setOpen(false);}}>
    <div className="agency-mobile-scroll">
-    <div className="agency-mobile-menu-heading"><span>KHÁM PHÁ ANESLIA</span><span className="agency-mobile-menu-counter">01 / {String(navigation.length).padStart(2,"0")}</span></div>
+    <div className="agency-mobile-menu-heading"><span>KHÁM PHÁ ANESLIA</span></div>
     <p className="agency-mobile-section-label">ĐIỀU HƯỚNG</p>
     <div className="agency-mobile-main-links">
      <Link href="/services" className="agency-mobile-primary"><span>Dịch vụ</span><Icon name="arrow-right" size={19}/></Link>

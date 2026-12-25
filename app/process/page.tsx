@@ -1,7 +1,5 @@
 import {ProcessBlueprint} from "@/components/experience/ProcessBlueprint";
-import {ProcessJourney} from "@/components/experience/ProcessJourney";
 import Link from "next/link";
-import {Icon} from "@/components/ui/Icon";
 import {createMetadata} from "@/lib/metadata";
 
 export const metadata=createMetadata(
@@ -15,7 +13,7 @@ const stages=[
  {n:"03",title:"Báo giá và chốt phạm vi",description:"Hai bên thống nhất đầu ra, lịch trình dự kiến, số vòng chỉnh sửa, tiêu chí nghiệm thu, thanh toán và quyền sở hữu sau bàn giao.",deliverable:"Đề xuất phạm vi công việc và thỏa thuận được xác nhận.",customer:"Duyệt phương án, mức ngân sách và đầu mối phản hồi.",studio:"Không phát sinh hạng mục có phí nếu chưa được thống nhất."},
  {n:"04",title:"Thiết kế, phát triển và cập nhật",description:"Phát triển theo các mốc đã duyệt, có bản xem trước để phản hồi đúng giai đoạn; hạn chế chỉnh sửa phạm vi không kiểm soát.",deliverable:"Bản thiết kế/bản thử và cập nhật tiến độ.",customer:"Phản hồi theo các mốc đã thống nhất.",studio:"Đưa sản phẩm vào môi trường thử nghiệm, không tự ý thay production."},
  {n:"05",title:"Kiểm thử và nghiệm thu",description:"Kiểm tra các luồng quan trọng trên desktop/mobile, điều hướng, bảo mật cơ bản, lỗi hiển thị và những tiêu chí đo lường có thể kiểm chứng.",deliverable:"Danh sách kiểm thử, lỗi còn lại và bản nghiệm thu.",customer:"Thử những tình huống sử dụng thực tế.",studio:"Sửa lỗi thuộc phạm vi; giải thích giới hạn chưa xử lý."},
- {n:"06",title:"Bàn giao và hỗ trợ",description:"Bàn giao tài sản và tài khoản theo quyền sở hữu đã thống nhất; cung cấp hướng dẫn sử dụng và phạm vi hỗ trợ sau bàn giao.",deliverable:"Tài khoản/quyền truy cập, tài liệu bàn giao và hướng dẫn.",customer:"Xác nhận việc tiếp nhận và đầu mối vận hành.",studio:"Hỗ trợ theo phạm vi bảo hành hoặc gói chăm sóc đã ký."}
+ {n:"06",title:"Bàn giao và hỗ trợ",description:"Bàn giao tài sản và tài khoản theo quyền sở hữu đã thống nhất; cung cấp hướng dẫn sử dụng và phạm vi hỗ trợ sau bàn giao.",deliverable:"Tài khoản/quyền truy cập, tài liệu bàn giao và hướng dẫn.",customer:"Xác nhận việc tiếp nhận và đầu mối vận hành.",studio:"Bàn giao đầy đủ trước khi nhận phí triển khai; hỗ trợ theo thỏa thuận."}
 ];
 const faqs=[
  ["Tôi chưa biết chọn dịch vụ nào?","Bạn có thể gửi tình trạng hiện tại và mục tiêu. Aneslia sẽ trao đổi xem nên làm website mới, nâng cấp website cũ hay chỉ cải thiện một bước trong quy trình."],
@@ -27,12 +25,12 @@ const faqs=[
 ];
 export default function WorkflowPage(){
  return <main className="dna04-process">
-  <section className="dna04-process-intro"><div className="container"><div className="dna04-process-index"><span>ANESLIA / THE WORKING METHOD</span><span>EST. BY PROBLEM, NOT BY TEMPLATE</span></div>
-   <div className="dna04-process-intro-grid"><div><p>THE MAKING OF AN IDEA</p><h1>Từ một<br/><em>câu hỏi.</em><br/>Đến sản phẩm.</h1></div><div className="dna04-process-intro-aside"><div className="dna04-process-track" aria-hidden="true"><i/><i/><i/><i/><i/><i/></div><p>Chúng tôi không mở đầu bằng một mẫu giao diện. Trước tiên cần hiểu vấn đề, thống nhất đầu ra, rồi từng bước xây dựng và kiểm chứng.</p><a href="#journey">Khám phá sáu bước <span aria-hidden="true">↓</span></a></div></div>
+  <section className="dna04-process-intro"><div className="container">
+   <div className="dna04-process-intro-grid"><div><h1>Quy trình làm website</h1></div><div className="dna04-process-intro-aside"><p>Sáu bước từ tư vấn đến bàn giao. Mỗi bước ghi rõ việc cần làm và kết quả bạn nhận được.</p></div></div>
   </div></section>
   <section id="journey" className="dna04-process-journey"><div className="container"><ProcessBlueprint stages={stages}/></div></section>
-  <section className="dna04-process-commercial"><div className="container"><span>BEFORE WE START / A CLEAR AGREEMENT</span><div><h2>Không có<br/><em>chi phí mơ hồ.</em></h2><p>Mỗi báo giá dựa trên phạm vi, mức độ phức tạp, tích hợp, nội dung, tiêu chí nghiệm thu và phương án hỗ trợ. Không tự phát sinh công việc có phí khi chưa được xác nhận.</p><Link href="/pricing">Cách Aneslia xây dựng báo giá →</Link></div></div></section>
-  <section className="dna04-process-questions"><div className="container"><div className="dna04-section-heading"><span>THE QUESTIONS / 06</span><h2>Trước khi hợp tác,<br/><em>bạn nên biết.</em></h2></div><div className="dna04-process-accordion">{faqs.map(([q,a],i)=><details key={q}><summary><span>{String(i+1).padStart(2,"0")}</span>{q}<b aria-hidden="true">+</b></summary><p>{a}</p></details>)}</div></div></section>
-  <section className="dna04-process-ending"><div className="container"><span>THE NEXT STEP IS YOURS</span><h2>Hãy gửi vấn đề.<br/><em>Chúng tôi giúp làm rõ hướng đi.</em></h2><Link href="/contact">Bắt đầu bằng cuộc trao đổi →</Link></div></section>
+  <section className="dna04-process-commercial"><div className="container"><div><h2>Chi phí và thanh toán</h2><p>Mỗi báo giá dựa trên phạm vi, mức độ phức tạp, tích hợp, nội dung, tiêu chí nghiệm thu và phương án hỗ trợ. Không tự phát sinh công việc có phí khi chưa được xác nhận. Không đặt cọc phí dịch vụ Aneslia; thanh toán sau nghiệm thu và bàn giao. Phí định kỳ thanh toán sau khi hoàn thành kỳ dịch vụ.</p><Link href="/pricing">Cách Aneslia xây dựng báo giá <svg className="athena-arrow-icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{display:"inline-block",verticalAlign:"-.16em",flexShrink:0}}><path d="M5 12h14m-6-6 6 6-6 6"/></svg></Link></div></div></section>
+  <section className="dna04-process-questions"><div className="container"><div className="dna04-section-heading"><h2>Câu hỏi thường gặp</h2></div><div className="dna04-process-accordion">{faqs.map(([q,a])=><details key={q}><summary>{q}<b aria-hidden="true">+</b></summary><p>{a}</p></details>)}</div></div></section>
+  <section className="dna04-process-ending"><div className="container"><h2>Gửi yêu cầu làm website</h2><Link href="/contact">Bắt đầu bằng cuộc trao đổi <svg className="athena-arrow-icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{display:"inline-block",verticalAlign:"-.16em",flexShrink:0}}><path d="M5 12h14m-6-6 6 6-6 6"/></svg></Link></div></section>
  </main>;
 }

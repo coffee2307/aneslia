@@ -8,7 +8,7 @@ import {PGLiteSocketServer} from "@electric-sql/pglite-socket";
 import {Pool} from "pg";
 import {createVpsIdentityAuth} from "../lib/identity/vps/factory.ts";
 
-const ORIGIN="https://aneslia-qa.example.invalid";
+const ORIGIN="https://athena-qa.example.invalid";
 test("VPS HTTPS session requires a valid cookie, can sign out and rejects forged/revoked sessions",async()=>{
  const server=createServer();
  await new Promise((resolve,reject)=>server.once("error",reject).listen(0,"127.0.0.1",resolve));

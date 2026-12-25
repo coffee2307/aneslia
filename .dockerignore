@@ -24,7 +24,3 @@ deploy/vps/.athena-migration.lock
 *.sqlite-wal
 *.pem
 *.key
-.artifacts/
-.qa-*/
-.release-*
-*.tsbuildinfo

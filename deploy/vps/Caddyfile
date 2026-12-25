@@ -1,7 +1,7 @@
 {
-  email {$ANESLIA_TLS_EMAIL}
+  email {$ATHENA_TLS_EMAIL}
 }
-{$ANESLIA_DOMAIN} {
+{$ATHENA_DOMAIN} {
   encode zstd gzip
 
   @next_static path /_next/static/*

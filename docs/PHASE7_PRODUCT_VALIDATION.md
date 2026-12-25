@@ -1,11 +1,11 @@
-# ANESLIA STUDIO — PHASE 7 PRODUCT LAB: SITEPULSE
+# ATHENA STUDIO — PHASE 7 PRODUCT LAB: SITEPULSE
 
 Ngày: 20/10/2026 · Nhánh: `feat/athena-phase7-sitepulse-pilot-20261020`
 Nền: Phase 6 `46fc89e` · **Trạng thái: nguyên mẫu kỹ thuật, chưa có xác nhận nhu cầu hoặc phát hành thương mại.**
 
 ## 1. Đánh giá thị trường và phản biện
 
-SitePulse xuất phát từ giả thuyết: khách hàng Website Care của Aneslia cần một đầu mối bằng tiếng Việt không chỉ kiểm tra HTTP mà còn lưu bằng chứng và phối hợp xử lý. Chưa phỏng vấn khách hàng thực tế, chưa có người đăng ký trả phí, không có số liệu khảo sát.
+SitePulse xuất phát từ giả thuyết: khách hàng Website Care của Athena cần một đầu mối bằng tiếng Việt không chỉ kiểm tra HTTP mà còn lưu bằng chứng và phối hợp xử lý. Chưa phỏng vấn khách hàng thực tế, chưa có người đăng ký trả phí, không có số liệu khảo sát.
 
 Các đối thủ đã có dịch vụ miễn phí đáng kể (thông tin tại thời điểm nghiên cứu, có thể thay đổi):
 - UptimeRobot: 50 monitors, chu kỳ kiểm tra miễn phí 5 phút — https://help.uptimerobot.com/en/articles/11604710-who-should-use-uptimerobot-s-free-plan

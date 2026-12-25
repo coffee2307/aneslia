@@ -1,11 +1,11 @@
-# Aneslia SitePulse — Bộ phỏng vấn xác thực nhu cầu
+# Athena SitePulse — Bộ phỏng vấn xác thực nhu cầu
 
 Đây là tài liệu nghiên cứu, chưa có bất kỳ cuộc phỏng vấn nào được thực hiện trong Phase 7.1. Mục tiêu: 5–10 người có trách nhiệm thực sự với website của doanh nghiệp/cửa hàng/nhóm nhỏ.
 
 ## Giả thuyết cần kiểm tra
 H1: Chủ website khó phát hiện hoặc xử lý downtime đúng lúc.
 H2: Báo cáo có bằng chứng và người hỗ trợ xử lý tạo giá trị hơn thông báo HTTP thô.
-H3: Giá trị đó đủ để khách hàng cân nhắc trả phí cho dịch vụ Website Care của Aneslia.
+H3: Giá trị đó đủ để khách hàng cân nhắc trả phí cho dịch vụ Website Care của Athena.
 
 ## Hướng dẫn
 Buổi trao đổi 15–20 phút, tham gia tự nguyện và không quảng bá như đang có gói SaaS bán sẵn. Không yêu cầu tài khoản quản trị website, mật khẩu, hóa đơn hoặc dữ liệu khách hàng. Chỉ ghi chép tối thiểu bằng mã người tham gia; không ghi âm nếu chưa được đồng ý. Cho phép rút lui và đề nghị xóa thông tin theo thỏa thuận.
@@ -22,7 +22,7 @@ Buổi trao đổi 15–20 phút, tham gia tự nguyện và không quảng bá 
 9. Điều gì sẽ khiến bạn KHÔNG sử dụng SitePulse, và bạn ưu tiên giải pháp thay thế nào?
 10. Ai sẽ duyệt khoản chi này và bạn muốn có bằng chứng cụ thể nào trước khi cân nhắc trả phí?
 
-Không hỏi dẫn dắt rằng sản phẩm của Aneslia tốt hay khách có muốn mua ở một mức giá do người phỏng vấn gợi ra.
+Không hỏi dẫn dắt rằng sản phẩm của Athena tốt hay khách có muốn mua ở một mức giá do người phỏng vấn gợi ra.
 
 ## Phiếu ghi chép (để trống đến khi có kết quả thật)
 Mã người tham gia:

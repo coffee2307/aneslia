@@ -31,7 +31,7 @@ services:
       options: {max-size: "10m", max-file: "3"}
 
   web:
-    image: ${ANESLIA_WEB_IMAGE:?Supply a reviewed image tag or digest}
+    image: ${ATHENA_WEB_IMAGE:?Supply a reviewed image tag or digest}
     restart: unless-stopped
     depends_on:
       postgres:
@@ -40,22 +40,22 @@ services:
       NODE_ENV: production
       PORT: "3000"
       HOSTNAME: "0.0.0.0"
-      NEXT_PUBLIC_SITE_URL: ${ANESLIA_SITE_ORIGIN:?Set exact HTTPS origin}
-      NEXT_PUBLIC_ANESLIA_AUTH_ENABLED: "false"
-      NEXT_PUBLIC_ANESLIA_GOOGLE_ENABLED: "false"
-      ANESLIA_INDEPENDENT_AUTH_ENABLED: "false"
-      ANESLIA_OPERATIONS_ENABLED: "false"
-      ANESLIA_SITEPULSE_ENABLED: "false"
-      ANESLIA_VPS_IDENTITY_ENABLED: ${ANESLIA_VPS_IDENTITY_ENABLED:-false}
-      ANESLIA_VPS_RELEASE_APPROVED: ${ANESLIA_VPS_RELEASE_APPROVED:-false}
-      ANESLIA_VPS_AUTH_ORIGIN: ${ANESLIA_SITE_ORIGIN:?Set exact HTTPS origin}
-      ANESLIA_VPS_PG_HOST: postgres
-      ANESLIA_VPS_PG_PORT: "5432"
-      ANESLIA_VPS_PG_DATABASE: athena_identity
-      ANESLIA_VPS_PG_USER: athena_app
-      ANESLIA_VPS_PG_PASSWORD_FILE: /run/secrets/athena_pg_password
+      NEXT_PUBLIC_SITE_URL: ${ATHENA_SITE_ORIGIN:?Set exact HTTPS origin}
+      NEXT_PUBLIC_ATHENA_AUTH_ENABLED: "false"
+      NEXT_PUBLIC_ATHENA_GOOGLE_ENABLED: "false"
+      ATHENA_INDEPENDENT_AUTH_ENABLED: "false"
+      ATHENA_OPERATIONS_ENABLED: "false"
+      ATHENA_SITEPULSE_ENABLED: "false"
+      ATHENA_VPS_IDENTITY_ENABLED: ${ATHENA_VPS_IDENTITY_ENABLED:-false}
+      ATHENA_VPS_RELEASE_APPROVED: ${ATHENA_VPS_RELEASE_APPROVED:-false}
+      ATHENA_VPS_AUTH_ORIGIN: ${ATHENA_SITE_ORIGIN:?Set exact HTTPS origin}
+      ATHENA_VPS_PG_HOST: postgres
+      ATHENA_VPS_PG_PORT: "5432"
+      ATHENA_VPS_PG_DATABASE: athena_identity
+      ATHENA_VPS_PG_USER: athena_app
+      ATHENA_VPS_PG_PASSWORD_FILE: /run/secrets/athena_pg_password
       BETTER_AUTH_SECRET_FILE: /run/secrets/athena_auth_secret
-      ANESLIA_GMAIL_SENDER_ENABLED: "false"
+      ATHENA_GMAIL_SENDER_ENABLED: "false"
     secrets: [athena_pg_password,athena_auth_secret]
     volumes: [next_cache:/app/.next/cache]
     read_only: true
@@ -78,8 +78,8 @@ services:
       web:
         condition: service_healthy
     environment:
-      ANESLIA_DOMAIN: ${ANESLIA_DOMAIN:?Set an approved domain}
-      ANESLIA_TLS_EMAIL: ${ANESLIA_TLS_EMAIL:?Set certificate contact email}
+      ATHENA_DOMAIN: ${ATHENA_DOMAIN:?Set an approved domain}
+      ATHENA_TLS_EMAIL: ${ATHENA_TLS_EMAIL:?Set certificate contact email}
     ports: ["80:80","443:443","443:443/udp"]
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro

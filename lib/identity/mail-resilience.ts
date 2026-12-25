@@ -6,10 +6,10 @@ import type {AuthMailTransport,OtpPurpose} from "./types.ts";
  */
 export function canFailoverFromGmail(reason:unknown):boolean{
  return reason instanceof Error&&[
-  "ANESLIA_MAIL_TOKEN_UNAVAILABLE",
-  "ANESLIA_MAIL_TOKEN_INVALID",
-  "ANESLIA_MAIL_AUTH_REJECTED",
-  "ANESLIA_MAIL_QUOTA"
+  "ATHENA_MAIL_TOKEN_UNAVAILABLE",
+  "ATHENA_MAIL_TOKEN_INVALID",
+  "ATHENA_MAIL_AUTH_REJECTED",
+  "ATHENA_MAIL_QUOTA"
  ].includes(reason.message);
 }
 export type TransportState={
@@ -21,15 +21,15 @@ export function resilientOtpTransport(
  secondary:AuthMailTransport|undefined,
  now:()=>number=Date.now
 ):AuthMailTransport&{state:()=>TransportState}{
- if(!primary&&!secondary)throw new Error("ANESLIA_MAIL_NO_PROVIDER");
+ if(!primary&&!secondary)throw new Error("ATHENA_MAIL_NO_PROVIDER");
  let disabledUntil=0;
  let consecutive=0;
  let lastPrimaryFailure:number|undefined;
  const state=()=>({primarySkips:consecutive,lastPrimaryFailure});
  async function sendSecondary(email:string,otp:string,purpose:OtpPurpose){
-  if(!secondary)throw new Error("ANESLIA_MAIL_UNAVAILABLE");
+  if(!secondary)throw new Error("ATHENA_MAIL_UNAVAILABLE");
   try{await secondary.send(email,otp,purpose);}
-  catch{throw new Error("ANESLIA_MAIL_UNAVAILABLE");}
+  catch{throw new Error("ATHENA_MAIL_UNAVAILABLE");}
  }
  return {
   state,
@@ -44,7 +44,7 @@ export function resilientOtpTransport(
    }catch(error){
     // A timed-out POST or a 5xx may have accepted the OTP already.
     if(!canFailoverFromGmail(error))
-     throw new Error("ANESLIA_MAIL_UNAVAILABLE");
+     throw new Error("ATHENA_MAIL_UNAVAILABLE");
     consecutive=Math.min(consecutive+1,6);
     lastPrimaryFailure=now();
     disabledUntil=now()+Math.min(300_000,30_000*2**(consecutive-1));

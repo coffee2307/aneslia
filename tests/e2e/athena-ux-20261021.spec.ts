@@ -46,7 +46,7 @@ test("Desktop services dropdown closes on outside click, Escape, and navigation"
 test("Home hierarchy remains usable without horizontal overflow at mobile width",async({page})=>{
  await page.goto("/");
  await expect(page.locator(".dna-home-hero")).toBeVisible();
- await expect(page.locator(".aneslia-editorial-seam")).toContainText("Kiểm thử trước bàn giao");
+ await expect(page.locator(".athena-editorial-seam")).toContainText("Kiểm thử trước bàn giao");
  await expect(page.locator(".dna-services-grid-home .dna-service-card")).toHaveCount(3);
  const width=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,client:document.documentElement.clientWidth}));
  expect(width.scroll).toBeLessThanOrEqual(width.client+1);

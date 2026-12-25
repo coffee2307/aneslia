@@ -1,4 +1,4 @@
--- Aneslia Phase 5. Apply only in the user's authorized Supabase project.
+-- Athena Phase 5. Apply only in the user's authorized Supabase project.
 -- NO seed admin credentials or automatically promoted first user.
 create extension if not exists pgcrypto;
 create schema if not exists private;

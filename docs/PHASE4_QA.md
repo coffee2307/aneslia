@@ -1,4 +1,4 @@
-# ANESLIA STUDIO — PHASE 4 QA REPORT
+# ATHENA STUDIO — PHASE 4 QA REPORT
 Date: 2026-10-20
 Base: Phase 3 commit `1224e33`; branch `feat/athena-phase4-readiness-20261020`
 
@@ -35,7 +35,7 @@ Base: Phase 3 commit `1224e33`; branch `feat/athena-phase4-readiness-20261020`
 Notes: No observed production p75 INP/LCP/CLS (RUM not connected). Lighthouse TBT must not be interpreted as INP. SEO 66 is expected for preview deliberately disallowed from search indexing; repeat on verified public origin when approved.
 
 ## Accessibility finding and remediation evidence
-The first full automated suite **failed** all 18 axe checks (mostly low contrast across small grey editorial labels and the very low-opacity decorative ANESLIA watermark, plus an invalid ARIA label on a generic Hero div). We did not disable contrast rules or hide meaningful text. Increased text contrast, replaced watermark text by purely decorative pseudo-content, and added `role=img` to the labeled Hero. After a second contact-specific contrast pass, the full suite passed **33/33**.
+The first full automated suite **failed** all 18 axe checks (mostly low contrast across small grey editorial labels and the very low-opacity decorative ATHENA watermark, plus an invalid ARIA label on a generic Hero div). We did not disable contrast rules or hide meaningful text. Increased text contrast, replaced watermark text by purely decorative pseudo-content, and added `role=img` to the labeled Hero. After a second contact-specific contrast pass, the full suite passed **33/33**.
 
 Automated axe is a narrow gate, not a certificate of WCAG 2.2 conformance. Manual keyboard/screen-reader/zoom testing remains required before launch.
 

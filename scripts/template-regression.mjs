@@ -1,7 +1,6 @@
-import {normalizeAnesliaEnv as __anEnvCompat} from "../lib/env-compat.mjs";__anEnvCompat();
 import {chromium} from "@playwright/test";
 import fs from "node:fs/promises";
-const root=process.env.ANESLIA_TEST_ORIGIN||"http://127.0.0.1:3182";
+const root=process.env.ATHENA_TEST_ORIGIN||"http://127.0.0.1:3182";
 const names=JSON.parse(await fs.readFile("data/templates.json","utf8")).map(item=>item.slug);
 await fs.mkdir("public/template-previews",{recursive:true});
 await fs.mkdir(".qa",{recursive:true});

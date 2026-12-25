@@ -1,4 +1,4 @@
-# ANESLIA STUDIO
+# ATHENA STUDIO
 
 > **Current engineering release candidate (03/11/2026):** [Production A RC and remaining GO/NO-GO gates](docs/ATHENA_PRODUCTION_A_RC_20261103.md). Historical [Production A runbook](docs/ATHENA_PRODUCTION_A_RUNBOOK_20261022.md). URL paths are **English**, UI copy stays Vietnamese. Public indexing is OFF unless separately owner-approved. Older phase descriptions below are retained for historical context.
 
@@ -49,9 +49,9 @@ Public URLs use English lowercase slugs, while the interface remains Vietnamese.
 | `/api/inquiry` | Contact intake, closed unless complete backend/spam configuration |
 
 ## Portfolio và nguồn dữ liệu
-Mô hình dữ liệu ở `types/project.ts` và danh mục ở `data/projects.ts`. Mỗi entry yêu cầu phân loại `founder | research | client`, trạng thái, quyền công bố, nguồn minh chứng, vai trò, thách thức, tiếp cận và kết quả *được xác nhận*. Mặc định dự án chưa duyệt phải có `visibility:"review"`. Không tự biến dự án founder thành dự án khách hàng Aneslia.
+Mô hình dữ liệu ở `types/project.ts` và danh mục ở `data/projects.ts`. Mỗi entry yêu cầu phân loại `founder | research | client`, trạng thái, quyền công bố, nguồn minh chứng, vai trò, thách thức, tiếp cận và kết quả *được xác nhận*. Mặc định dự án chưa duyệt phải có `visibility:"review"`. Không tự biến dự án founder thành dự án khách hàng Athena.
 
-PHAM có repository `coffee2307/pham-store` với theme Shopify; ECONITH có repository `coffee2307/econith` ở trạng thái nghiên cứu; Qrio chưa được đối chiếu và không có case study public. Ảnh đại diện là đồ họa CSS của Aneslia, không phải ảnh chụp sản phẩm hoặc chứng cứ kết quả.
+PHAM có repository `coffee2307/pham-store` với theme Shopify; ECONITH có repository `coffee2307/econith` ở trạng thái nghiên cứu; Qrio chưa được đối chiếu và không có case study public. Ảnh đại diện là đồ họa CSS của Athena, không phải ảnh chụp sản phẩm hoặc chứng cứ kết quả.
 
 ## SEO and public release
 
@@ -144,4 +144,4 @@ Chủ dự án đã phê duyệt mở rộng [Phase 8](docs/PHASE8_PROPOSAL.md) 
 
 ### Phase 8B — Real Supabase staging security hardening
 
-Đã khởi tạo 5 migration (Phase 3/5/6/Storage và `phase8b_security_hardening.sql`) trên dự án Supabase Aneslia Studio riêng (Mumbai, Free). Xem [báo cáo môi trường thực](docs/PHASE8B_LIVE_SUPABASE_QA.md). Bộ kiểm tra `npm run staging:inventory` kiểm tra cấu hình của **máy đang chạy**, không tự nhận trạng thái thực tế của dự án Supabase; real Auth/JWT và email vẫn chưa nghiệm thu. Không tự bật dịch vụ hoặc triển khai production.
+Đã khởi tạo 5 migration (Phase 3/5/6/Storage và `phase8b_security_hardening.sql`) trên dự án Supabase Athena Studio riêng (Mumbai, Free). Xem [báo cáo môi trường thực](docs/PHASE8B_LIVE_SUPABASE_QA.md). Bộ kiểm tra `npm run staging:inventory` kiểm tra cấu hình của **máy đang chạy**, không tự nhận trạng thái thực tế của dự án Supabase; real Auth/JWT và email vẫn chưa nghiệm thu. Không tự bật dịch vụ hoặc triển khai production.

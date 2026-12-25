@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-import {normalizeAnesliaEnv as __anEnvCompat} from "../lib/env-compat.mjs";__anEnvCompat();
 /**
  * Production-preview canary. Never deploys, writes records or exposes secrets.
  * Checks private HTTP auth, noindex, route health and hashed stylesheet/script
@@ -9,7 +8,7 @@ import {readFileSync} from "node:fs";
 import {performance} from "node:perf_hooks";
 import {previewRoutes,safePreviewOrigin,approvedPreviewOrigin,extractStaticAssets,latencySummary} from "../lib/preview-canary.mjs";
 
-const raw=process.env.ANESLIA_PRIVATE_PREVIEW_ORIGIN||"http://127.0.0.1:3184";
+const raw=process.env.ATHENA_PRIVATE_PREVIEW_ORIGIN||"http://127.0.0.1:3184";
 const origin=safePreviewOrigin(raw);
 if(origin!=="http://127.0.0.1:3184"){
  let pinned="";

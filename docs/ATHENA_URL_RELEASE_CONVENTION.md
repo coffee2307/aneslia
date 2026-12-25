@@ -1,4 +1,4 @@
-# ANESLIA — Public URL and release policy
+# ATHENA — Public URL and release policy
 
 ## Public URL contract
 

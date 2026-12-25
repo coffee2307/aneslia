@@ -1,4 +1,3 @@
-import {normalizeAnesliaEnv as __anEnvCompat} from "../lib/env-compat.mjs";__anEnvCompat();
 /** Phase 8B: real A/B JWT read-only validation after authorized users and rows exist.
  * DOES NOT create users/workspaces/projects, or perform any writes.
  * JWT values and response bodies are never included in reports.
@@ -10,8 +9,8 @@ const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 function config(env){
  const target=validateLiveTarget(env);
  const users=[
-  {tag:"A",jwt:env.ANESLIA_A_JWT,userId:env.ANESLIA_A_USER_ID,workspaceId:env.ANESLIA_A_WORKSPACE_ID,projectId:env.ANESLIA_A_PROJECT_ID},
-  {tag:"B",jwt:env.ANESLIA_B_JWT,userId:env.ANESLIA_B_USER_ID,workspaceId:env.ANESLIA_B_WORKSPACE_ID,projectId:env.ANESLIA_B_PROJECT_ID}
+  {tag:"A",jwt:env.ATHENA_A_JWT,userId:env.ATHENA_A_USER_ID,workspaceId:env.ATHENA_A_WORKSPACE_ID,projectId:env.ATHENA_A_PROJECT_ID},
+  {tag:"B",jwt:env.ATHENA_B_JWT,userId:env.ATHENA_B_USER_ID,workspaceId:env.ATHENA_B_WORKSPACE_ID,projectId:env.ATHENA_B_PROJECT_ID}
  ];
  for(const u of users){
   if(typeof u.jwt!=="string"||u.jwt.split(".").length!==3||u.jwt.length<35)

@@ -1,13 +1,13 @@
 import {LegalArticle} from "@/components/legal/LegalArticle";
 import {createMetadata} from "@/lib/metadata";
 export const metadata=createMetadata("Điều khoản sử dụng","Quy định truy cập website, thông tin dịch vụ, portfolio, tài khoản, quyền sở hữu và giới hạn của các nội dung Aneslia Studio cung cấp.","/legal/terms");
-export default function Terms(){return <LegalArticle title="Điều khoản sử dụng" label="Những nguyên tắc cần biết khi truy cập website và trao đổi dịch vụ." updated="21/10/2026">
+export default function Terms(){return <LegalArticle title="Điều khoản sử dụng" label="Những nguyên tắc cần biết khi truy cập website và trao đổi dịch vụ." updated="14/12/2026">
  <h2>1. Website cung cấp thông tin gì?</h2>
  <p>Website Aneslia Studio giới thiệu dịch vụ thiết kế website, chăm sóc website, ứng dụng AI, dự án của founder và hướng nghiên cứu sản phẩm. Nội dung mô tả được cung cấp để tìm hiểu năng lực; không tự cấu thành một báo giá ràng buộc, thỏa thuận cung cấp dịch vụ hoặc cam kết kết quả.</p>
  <h2>2. Yêu cầu tư vấn không tự tạo hợp đồng</h2>
  <p>Gửi biểu mẫu, email, tin nhắn hoặc cuộc gọi chỉ khởi tạo một cuộc trao đổi. Việc thực hiện dự án, thời gian, chi phí, hạng mục bàn giao, số lần chỉnh sửa, bảo hành, thông tin pháp nhân và điều kiện thanh toán cần được hai bên xác nhận trong tài liệu riêng trước khi bắt đầu.</p>
  <h2>3. Báo giá và chi phí bên thứ ba</h2>
- <p>Báo giá phụ thuộc yêu cầu, tình trạng hệ thống, khối lượng triển khai và mức hỗ trợ. Phí domain, hosting, dịch vụ email, API, giấy phép phần mềm và các khoản do bên thứ ba thu không mặc nhiên nằm trong giá thiết kế. Aneslia chỉ đề xuất phát sinh chi phí khi bạn biết phạm vi và có sự đồng ý phù hợp.</p>
+ <p>Báo giá phụ thuộc yêu cầu, tình trạng hệ thống, khối lượng triển khai và mức hỗ trợ. Phí domain, hosting, dịch vụ email, API, giấy phép phần mềm và các khoản do bên thứ ba thu không mặc nhiên nằm trong giá thiết kế, ngoại trừ các hạng mục được ghi rõ trong gói dịch vụ và thỏa thuận. Aneslia chỉ đề xuất phát sinh chi phí khi bạn biết phạm vi và có sự đồng ý phù hợp. Aneslia không thu đặt cọc phí dịch vụ; phí triển khai được thanh toán sau nghiệm thu và bàn giao, phí định kỳ sau kỳ dịch vụ. Chi phí bên thứ ba được thống nhất riêng.</p>
  <h2>4. Quyền sở hữu và bàn giao</h2>
  <p>Quyền sở hữu giao diện, tài liệu, mã nguồn, thiết kế, thương hiệu, hình ảnh, thư viện bên thứ ba và quyền quản lý tài khoản cần được định rõ theo thỏa thuận dự án. Việc được xem portfolio không cấp quyền sao chép hoặc sử dụng lại thiết kế và sản phẩm thuộc bên khác.</p>
  <h2>5. Bảo mật thông tin và quyền truy cập</h2>

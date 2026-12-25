@@ -13,13 +13,13 @@ test("Customer can prepare a structured email without submitting to an unconfigu
  page.on("request",req=>{if(req.url().includes("/api/inquiry"))apiCalls.push(req.method());});
  await page.goto("/contact");
  if(isMobile){
-  await expect(page.locator(".aneslia-mobile-contact-channels a")).toHaveCount(3);
-  await expect(page.locator(".aneslia-email-brief-details")).toHaveAttribute("open","");
+  await expect(page.locator(".athena-mobile-contact-channels a")).toHaveCount(3);
+  await expect(page.locator(".athena-email-brief-details")).toHaveAttribute("open","");
  }else{
   await expect(page.locator(".form-offline")).toBeVisible();
-  await page.locator(".aneslia-email-brief-details>summary").click();
+  await page.locator(".athena-email-brief-details>summary").click();
  }
- const form=page.locator(".aneslia-email-brief-form");
+ const form=page.locator(".athena-email-brief-form");
  await expect(form).toBeVisible();
  await form.locator('input[name="name"]').fill("Nguyễn Văn A");
  await form.locator('input[name="email"]').fill("a@example.com");
@@ -29,7 +29,7 @@ test("Customer can prepare a structured email without submitting to an unconfigu
  await expect(page.getByText("Đã chuẩn bị bản nháp — chưa gửi")).toBeVisible();
  const link=page.getByRole("link",{name:/Mở ứng dụng email/});
  await expect(link).toHaveAttribute("href",/^mailto:coffee2307@gmail\.com\?/);
- await expect(page.locator("#aneslia-draft-preview")).toHaveValue(/Website tải chậm/);
+ await expect(page.locator("#athena-draft-preview")).toHaveValue(/Website tải chậm/);
  expect(apiCalls).toEqual([]);
 });
 test("Production visual CSS remains styled after navigation",async({page})=>{

@@ -1,4 +1,4 @@
-/* ANESLIA / commercial website review — monochrome, content-first, accessible.
+/* ATHENA / commercial website review — monochrome, content-first, accessible.
  * Kept separate from the legacy design system for auditability and rollback. */
 .agency-header{
  position:sticky;top:0;z-index:100;background:#fff;
@@ -92,7 +92,7 @@
 .agency-footer-contact a{font-size:13px;display:inline-flex;align-items:center;gap:11px;font-weight:650;word-break:break-word}
 .agency-footer-contact a:hover{text-decoration:underline;text-underline-offset:4px}
 .agency-footer-column{display:flex;flex-direction:column;align-items:flex-start;gap:15px}
-.agency-footer-column h2{font-size:11px;font-weight:750;color:#414445;letter-spacing:.08em;margin-bottom:10px}
+.agency-footer-column h3{font-size:11px;font-weight:750;color:#414445;letter-spacing:.08em;margin-bottom:10px}
 .agency-footer-column a{font-size:12px;color:#505356;line-height:1.5}
 .agency-footer-column a:hover{color:#050505;text-decoration:underline;text-underline-offset:4px}
 .agency-footer-bottom{border-top:1px solid #d2d3d0;display:flex;justify-content:space-between;gap:14px;
@@ -152,7 +152,7 @@
  .agency-footer-cta-button{margin-top:26px;max-width:100%}
  .agency-footer-main{grid-template-columns:repeat(2,minmax(0,1fr));gap:35px 22px;padding:50px 0}
  .agency-footer-brand{grid-column:1/-1}
- .agency-footer-column h2{font-size:10px}
+ .agency-footer-column h3{font-size:10px}
  .agency-footer-bottom{flex-direction:column;align-items:flex-start}
  .agency-contact-dock{right:12px;bottom:max(12px, env(safe-area-inset-bottom));gap:8px}
  .agency-contact-action{width:48px;height:48px;border-radius:14px}

@@ -10,13 +10,13 @@ const PB="dddddddd-dddd-4ddd-8ddd-dddddddddddd";
 const jwtA="header.payload.signature_with_nonlive_dummy_A";
 const jwtB="header.payload.signature_with_nonlive_dummy_B";
 const env=()=>({
- ANESLIA_STAGING_PROJECT_REF:"vsykqdlfmtndjwnfmfph",
+ ATHENA_STAGING_PROJECT_REF:"vsykqdlfmtndjwnfmfph",
  NEXT_PUBLIC_SUPABASE_URL:"https://vsykqdlfmtndjwnfmfph.supabase.co",
  NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:"sb_publishable_NONLIVE_UNIT_TEST_ONLY",
- ANESLIA_A_JWT:jwtA,ANESLIA_B_JWT:jwtB,
- ANESLIA_A_USER_ID:A,ANESLIA_B_USER_ID:B,
- ANESLIA_A_WORKSPACE_ID:WA,ANESLIA_B_WORKSPACE_ID:WB,
- ANESLIA_A_PROJECT_ID:PA,ANESLIA_B_PROJECT_ID:PB
+ ATHENA_A_JWT:jwtA,ATHENA_B_JWT:jwtB,
+ ATHENA_A_USER_ID:A,ATHENA_B_USER_ID:B,
+ ATHENA_A_WORKSPACE_ID:WA,ATHENA_B_WORKSPACE_ID:WB,
+ ATHENA_A_PROJECT_ID:PA,ATHENA_B_PROJECT_ID:PB
 });
 function mockProvider({leak=false,unverified=false}={}){
  const calls=[];
@@ -46,14 +46,14 @@ test("Real A/B verifier checks Auth subjects, own records and invisible cross-te
 test("Verifier fails closed when tenant data leaks or accounts are not configured",async()=>{
  const {fetcher}=mockProvider({leak:true});
  await assert.rejects(()=>runJwtABReadOnly(env(),fetcher),/tenant_read_isolation_failed/);
- await assert.rejects(()=>runJwtABReadOnly({...env(),ANESLIA_A_JWT:""},fetcher),/verified_test_jwts_required/);
+ await assert.rejects(()=>runJwtABReadOnly({...env(),ATHENA_A_JWT:""},fetcher),/verified_test_jwts_required/);
  await assert.rejects(()=>runJwtABReadOnly(env(),mockProvider({unverified:true}).fetcher),/auth_email_unverified/);
- await assert.rejects(()=>runJwtABReadOnly({...env(),ANESLIA_B_USER_ID:A},fetcher),/A_and_B_must_be_distinct/);
- await assert.rejects(()=>runJwtABReadOnly({...env(),NEXT_PUBLIC_ANESLIA_AUTH_ENABLED:"true"},fetcher),/public_features_must_remain_disabled/);
- await assert.rejects(()=>runJwtABReadOnly({...env(),ANESLIA_B_PROJECT_ID:""},fetcher),/both_project_ids_required_or_neither/);
+ await assert.rejects(()=>runJwtABReadOnly({...env(),ATHENA_B_USER_ID:A},fetcher),/A_and_B_must_be_distinct/);
+ await assert.rejects(()=>runJwtABReadOnly({...env(),NEXT_PUBLIC_ATHENA_AUTH_ENABLED:"true"},fetcher),/public_features_must_remain_disabled/);
+ await assert.rejects(()=>runJwtABReadOnly({...env(),ATHENA_B_PROJECT_ID:""},fetcher),/both_project_ids_required_or_neither/);
 });
 test("Workspace-only result cannot claim project row or storage testing",async()=>{
- const e=env();delete e.ANESLIA_A_PROJECT_ID;delete e.ANESLIA_B_PROJECT_ID;
+ const e=env();delete e.ATHENA_A_PROJECT_ID;delete e.ATHENA_B_PROJECT_ID;
  const {fetcher}=mockProvider();
  const result=await runJwtABReadOnly(e,fetcher);
  assert.equal(result.pass,true);

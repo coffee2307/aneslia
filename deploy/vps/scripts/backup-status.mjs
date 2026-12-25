@@ -52,9 +52,9 @@ export async function inspectBackupDirectory(directory,{now=Date.now(),maxAgeHou
  return {status:partial||stale||unverifiedArchives>0?"attention":"ok",validArchives:valid.length,unverifiedArchives,latestAgeHours:ageMs===null?null:Math.round(ageMs/36_000)/100,partialArchive:partial,stale};
 }
 async function main(){
- const directory=process.env.ANESLIA_BACKUP_DIR;
- if(!directory){process.stderr.write("ANESLIA_BACKUP_DIR is required\n");process.exitCode=2;return;}
- const maxAgeHours=Number(process.env.ANESLIA_BACKUP_MAX_AGE_HOURS||DEFAULT_MAX_AGE_HOURS);
+ const directory=process.env.ATHENA_BACKUP_DIR;
+ if(!directory){process.stderr.write("ATHENA_BACKUP_DIR is required\n");process.exitCode=2;return;}
+ const maxAgeHours=Number(process.env.ATHENA_BACKUP_MAX_AGE_HOURS||DEFAULT_MAX_AGE_HOURS);
  try{
   const status=await inspectBackupDirectory(directory,{maxAgeHours});
   process.stdout.write(JSON.stringify(status)+"\n");

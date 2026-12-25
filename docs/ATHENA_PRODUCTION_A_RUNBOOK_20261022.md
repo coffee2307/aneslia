@@ -1,4 +1,4 @@
-# ANESLIA STUDIO — Production A release runbook (22/10/2026)
+# ATHENA STUDIO — Production A release runbook (22/10/2026)
 
 **Cập nhật trạng thái 03/11/2026:** Văn bản này ghi nhận tình trạng ngày 22/10. Hồ sơ `public/models/ATTRIBUTION.md` nay đã có nguồn Sketchfab vecarz, CC Attribution và SHA-256 của GLB. Quyền công bố vẫn cần chủ dự án đối chiếu tệp, chứng cứ, ghi công và phê duyệt riêng theo preflight; không được coi cập nhật tài liệu là tự động GO. Xem `docs/ATHENA_PRODUCTION_A_RC_20261103.md`.
 
@@ -9,7 +9,7 @@
 ## Implemented safeguards on this branch
 
 - PR #33 is merged into `main` as `7c12f54`, resolving the CSS/preview asset collision and mobile authentication buttons.
-- Main global stylesheet `aneslia-monochrome.css` is imported **once**.
+- Main global stylesheet `athena-monochrome.css` is imported **once**.
 - Search indexing is **OFF by default**, including when `NEXT_PUBLIC_SITE_URL` points to an HTTPS staging site. Explicit, reviewed `ATHENA_PUBLIC_SITE_RELEASE_APPROVED=true` and an exact secure public URL are required to permit indexing. Quick tunnels, loopback IPs and preview builds are denied.
 - `scripts/production-preflight.mjs` is a **read-only** go/no-go preparation tool, not a deployment command. Candidate mode runs in GitHub CI; production mode refuses unapproved domain/flags/branch, unbuilt code and missing manual signoffs.
 - When `/api/inquiry` is unconfigured, /contact still offers the existing generic email composer and now an optional structured **email draft**. It does not POST, store, claim successful submission or request credentials. The visitor must send the email separately.
@@ -18,7 +18,7 @@
 ## Commands — safe before purchase or deployment
 
 ```powershell
-cd "F:\Aneslia Studio"
+cd "F:\Athena Studio"
 npm ci
 npm run lint
 npm run typecheck

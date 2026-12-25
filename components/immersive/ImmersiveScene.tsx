@@ -23,28 +23,30 @@ function link(gl:WebGL2RenderingContext){
  if(!gl.getProgramParameter(p,gl.LINK_STATUS)){console.warn("Aneslia program",gl.getProgramInfoLog(p));gl.deleteProgram(p);return null;}
  return p;
 }
-export function ImmersiveScene({slug,preset,enabled=true,scrollRootId}:{
- slug:WorldSlug;preset:number;enabled?:boolean;scrollRootId?:string
+export function ImmersiveScene({slug,preset,enabled=true,scrollRootId,onRequestFallback}:{
+ slug:WorldSlug;preset:number;enabled?:boolean;scrollRootId?:string;onRequestFallback?:()=>void
 }){
  const canvasRef=useRef<HTMLCanvasElement>(null);
  const presetRef=useRef(preset);
  const wakeRef=useRef<()=>void>(()=>{});
  const [status,setStatus]=useState<StageStatus>("loading");
  presetRef.current=preset;
+ const fallbackRef=useRef(onRequestFallback);fallbackRef.current=onRequestFallback;
  useEffect(()=>{wakeRef.current();},[preset]);
  useEffect(()=>{
   const candidate=canvasRef.current;if(!candidate)return;
   const canvas:HTMLCanvasElement=candidate;
-  if(!enabled||window.matchMedia("(prefers-reduced-motion: reduce)").matches){setStatus("fallback");return;}
+  if(!enabled||window.matchMedia("(prefers-reduced-motion: reduce)").matches){setStatus("fallback");if(enabled)fallbackRef.current?.();return;}
+  setStatus("loading");
   const gl=canvas.getContext("webgl2",{
    alpha:false,depth:true,stencil:false,antialias:true,powerPreference:"low-power",preserveDrawingBuffer:false,
   });
-  if(!gl){setStatus("fallback");return;}
+  if(!gl){setStatus("fallback");if(enabled)fallbackRef.current?.();return;}
   const program=link(gl);
-  if(!program){setStatus("fallback");return;}
+  if(!program){setStatus("fallback");if(enabled)fallbackRef.current?.();return;}
   const geometry=makeWorldMesh(slug);
   const buffer=gl.createBuffer();
-  if(!buffer){gl.deleteProgram(program);setStatus("fallback");return;}
+  if(!buffer){gl.deleteProgram(program);setStatus("fallback");if(enabled)fallbackRef.current?.();return;}
   gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,geometry,gl.STATIC_DRAW);
   for(let i=0;i<3;i++){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,3,gl.FLOAT,false,36,i*12);}
   gl.useProgram(program);
@@ -107,9 +109,9 @@ export function ImmersiveScene({slug,preset,enabled=true,scrollRootId}:{
   };
   const onScroll=()=>{measure();schedule();};
   const onVisibility=()=>{if(document.hidden){cancelAnimationFrame(frame);frame=0;}else schedule();};
-  const onLoss=(event:Event)=>{event.preventDefault();alive=false;cancelAnimationFrame(frame);setStatus("fallback");};
+  const onLoss=(event:Event)=>{event.preventDefault();alive=false;cancelAnimationFrame(frame);setStatus("fallback");if(enabled)fallbackRef.current?.();};
   const motion=window.matchMedia("(prefers-reduced-motion: reduce)");
-  const onMotion=()=>{if(motion.matches){alive=false;cancelAnimationFrame(frame);setStatus("fallback");}};
+  const onMotion=()=>{if(motion.matches){alive=false;cancelAnimationFrame(frame);setStatus("fallback");if(enabled)fallbackRef.current?.();}};
   const observer=new IntersectionObserver(entries=>{
    onScreen=entries.some(e=>e.isIntersecting);
    if(onScreen){measure();schedule();}else{cancelAnimationFrame(frame);frame=0;}

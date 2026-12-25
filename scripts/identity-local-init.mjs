@@ -1,5 +1,5 @@
 /**
- * Explicit LOCAL-ONLY Aneslia Auth SQLite schema initialization.
+ * Explicit LOCAL-ONLY Athena Auth SQLite schema initialization.
  * No credentials, user profiles, tokens or sessions are created by this tool.
  * Usage (in a separately configured local shell):
  *   node --env-file=.env.local scripts/identity-local-init.mjs --initialize

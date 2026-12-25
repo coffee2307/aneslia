@@ -125,3 +125,10 @@
  .heroFigure img{animation:poppy-snapshot 620ms cubic-bezier(.2,.75,.2,1) both}
  @keyframes poppy-snapshot{from{opacity:.2;transform:rotate(-1.4deg) scale(1.05)}to{opacity:1;transform:rotate(0) scale(1)}}
 }
+
+/* V18 independent refinement */
+.root{--ink:#513443;--paper:#fff8ef;--accent:#e5abb5}.header{border-bottom-color:#d6bcb8}
+
+/* V20: independent composition and interaction polish. */
+.poppyChips button{min-height:44px;transition:background .18s,color .18s,transform .18s}.poppyShopAction{min-height:48px}.poppyPhotoBadge{line-height:1.4}.catalogGrid{gap:clamp(14px,2vw,26px)}.artifact img{transition:scale .35s ease}@media(hover:hover){.artifact:hover img{scale:1.025}}
+@media(prefers-reduced-motion:reduce){ .root :is(img,button,a){transition:none!important}}

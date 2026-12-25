@@ -16,3 +16,10 @@
  @keyframes nest-image-reveal{from{opacity:.68;transform:scale(1.035)}to{opacity:1;transform:scale(1)}}
  @keyframes nest-notes-slide{from{opacity:.1;transform:translateX(-9px)}to{opacity:1;transform:translateX(0)}}
 }
+
+/* V18 independent refinement */
+.root{--paper:#f7f4ed;--ink:#27342d}.header{background:#f7f4ed;border-color:#d8d6cc}.lead{line-height:1.7}.inspector{background:#f6f4ec}.primary{min-height:46px}.pageHeading h1{line-height:1.1;letter-spacing:-.045em}.detailNote{line-height:1.7}
+
+/* V20: independent composition and interaction polish. */
+.inspector{padding:clamp(18px,3vw,45px)}.photoNavigation button{min-width:44px;min-height:44px;transition:background .2s}.indexGrid{gap:clamp(12px,2vw,25px)}.criterion{padding-block:18px}.selectedSpace{line-height:1.6}
+@media(prefers-reduced-motion:reduce){ .root :is(img,button,a){transition:none!important}}

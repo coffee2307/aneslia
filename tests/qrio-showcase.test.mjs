@@ -8,7 +8,7 @@ const versions=JSON.parse(read("data/template-preview-versions.json"));
 
 test("original Qrio HTML/CSS and native project selection replace the invented QR Studio landing",()=>{
  const qrio=registry.find(x=>x.slug==="saas-product");
- assert.equal(registry.length,15);
+ assert.equal(registry.length,16);
  assert.ok(qrio?.title.startsWith("Qrio"));
  assert.equal(qrio.industry,"Phần mềm");
  assert.equal(qrio.reference.license,"Owner project");

@@ -1,5 +1,4 @@
-import {normalizeAnesliaEnv as __anEnvCompat} from "../lib/env-compat.mjs";__anEnvCompat();
-/** Aneslia Phase 8B: LIVE, read-only anonymous boundary checks.
+/** Athena Phase 8B: LIVE, read-only anonymous boundary checks.
  * No users, tokens, writes, seeds, signups or storage changes.
  * A PASS is NOT evidence of real JWT A/B tenant isolation.
  */
@@ -12,7 +11,7 @@ export const PROTECTED_TABLES=Object.freeze([
 const REF_PATTERN=/^[a-z]{20}$/;
 const BLOCKED=new Set([401,403,404]);
 export function validateLiveTarget(env){
-  const ref=env.ANESLIA_STAGING_PROJECT_REF;
+  const ref=env.ATHENA_STAGING_PROJECT_REF;
   const raw=env.NEXT_PUBLIC_SUPABASE_URL;
   const key=env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
   if(!REF_PATTERN.test(ref||""))throw new Error("missing_or_invalid_staging_project_ref");
@@ -20,10 +19,10 @@ export function validateLiveTarget(env){
     throw new Error("staging_project_url_mismatch");
   if(typeof key!=="string"||!key.startsWith("sb_publishable_")||key.length<24)
     throw new Error("missing_publishable_key");
-  if(env.NEXT_PUBLIC_ANESLIA_AUTH_ENABLED==="true"||
-     env.NEXT_PUBLIC_ANESLIA_GOOGLE_ENABLED==="true"||
-     env.ANESLIA_OPERATIONS_ENABLED==="true"||
-     env.ANESLIA_SITEPULSE_ENABLED==="true")
+  if(env.NEXT_PUBLIC_ATHENA_AUTH_ENABLED==="true"||
+     env.NEXT_PUBLIC_ATHENA_GOOGLE_ENABLED==="true"||
+     env.ATHENA_OPERATIONS_ENABLED==="true"||
+     env.ATHENA_SITEPULSE_ENABLED==="true")
     throw new Error("public_features_must_remain_disabled");
   return {ref,origin:raw,key};
 }

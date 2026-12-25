@@ -289,3 +289,47 @@
 .drawerX{border:0!important;background:transparent!important;border-radius:999px;min-width:44px;min-height:44px;padding:6px 12px}
 .drawerX:hover{background:#e4eacb20!important}
 .drawerX span{line-height:1}
+
+/* V18 independent refinement */
+.sora{background:#f4f1e7;color:#263025}.masthead{background:#f4f1e7;border-bottom-color:#ced0bf}.livingWords h1{letter-spacing:-.055em;line-height:1.09}.livingPrimary{min-height:48px}.livingSecondary{min-height:44px}.livingArtboard{box-shadow:0 18px 45px #28342315}.sora p{line-height:1.7}
+
+/* V20: independent composition and interaction polish. */
+.livingHero{gap:clamp(26px,4vw,72px)}.livingWords h1{max-width:12ch}.livingPagePicker{gap:8px}.livingPagePicker button{min-height:44px}.projectImage{overflow:hidden}.projectImage img{transition:transform .45s cubic-bezier(.2,.7,.3,1)}@media(hover:hover){.project:hover .projectImage img{transform:scale(1.025)}}
+@media(prefers-reduced-motion:reduce){ .sora :is(img,button,a){transition:none!important}}
+/* SORA 26: visual work first, editorial rhythm, no decorative obstruction. */
+.sora{--paper:#f4f1e8;--ink:#26352c;--olive:#66734e;--accent:#d6e796;background:var(--paper);color:var(--ink);font-family:"Be Vietnam Pro",Arial,sans-serif}
+.sora .masthead{background:var(--paper);border-bottom:1px solid #d1d2c5;height:80px;padding-inline:5vw}
+.sora .logotype{font-family:"Noto Serif",serif;font-weight:700;font-size:40px;letter-spacing:-.085em}
+.sora .desktopIndex{gap:clamp(18px,2.5vw,38px)}.sora .desktopIndex a{font-weight:500;font-size:13px}.sora .desktopIndex small{display:none}
+.sora .livingHero{min-height:min(740px,92svh);padding:clamp(42px,6vw,100px) 5vw 55px;display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);align-items:center;gap:clamp(24px,5vw,76px);background:var(--paper)}
+.sora .livingWords{min-width:0;align-self:center}.sora .issueTop{border-top:1px solid #a6aa96;padding-top:14px;display:flex;gap:16px;flex-wrap:wrap;color:#5e6b53;font-size:10px;letter-spacing:.08em}
+.sora .livingWords h1{font:400 clamp(68px,8.5vw,130px)/.99 "Noto Serif",serif;letter-spacing:-.07em;max-width:none;margin:32px 0 28px}
+.sora .livingWords h1 em{font-weight:400;color:#63744d}.sora .livingWords>p{max-width:48ch;font-size:15px;line-height:1.8;color:#4d5548}
+.sora .livingActions{gap:18px;flex-wrap:wrap}.sora .livingPrimary{background:var(--ink);color:var(--paper);padding:13px 22px;border:1px solid var(--ink);font-size:13px;font-weight:600;min-height:48px}.sora .livingPrimary:hover{background:#526449}
+.sora .livingSecondary{color:var(--ink);font-size:12px}.sora .livingPagePicker{padding-top:20px;gap:7px}.sora .livingPagePicker button{border-radius:50%;width:44px;height:44px}.sora .livingPagePicker button i{display:none}
+.sora .livingVisual{transform:none;min-width:0}.sora .livingArtboard{height:auto;min-height:0;aspect-ratio:auto;overflow:visible;max-width:none;box-shadow:none;display:block}
+.sora .livingPhoto{position:relative;inset:auto;width:100%;height:auto;margin:0;border:0;transform:translate3d(var(--sora-drag-x),var(--sora-drag-y),0);box-shadow:0 22px 45px -24px #17261d66;overflow:hidden;background:#e8e6d8;animation:sora26Board .55s cubic-bezier(.2,.8,.2,1) both}
+.sora .livingPhoto img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;filter:none}.sora .livingPhoto figcaption{position:static;display:flex;justify-content:space-between;gap:8px;padding:15px 17px;background:#faf8f0;font-size:11px;font-weight:600;color:var(--ink);border:1px solid #d7d8cc}
+.sora .livingPhoto figcaption span{font-weight:400;color:#626959}.sora .livingFolio{bottom:15px;font-size:9px;letter-spacing:.1em}
+.sora .typeRibbon{height:58px;background:#dce9aa;border-color:#b6c291}.sora .typeRibbon>div{font:400 28px/1 "Noto Serif",serif;color:#35422f}
+.sora .manifesto{padding:clamp(70px,9vw,130px) 8vw;background:#26392f;color:#f3f0e5;grid-template-columns:1fr 3fr;gap:32px}.sora .manifesto p{font:400 clamp(34px,4.5vw,70px)/1.2 "Noto Serif",serif;letter-spacing:-.045em}.sora .manifesto em{color:#d8e7a0}
+.sora .featured{padding:clamp(55px,7vw,100px) 5vw;background:var(--paper)}.sora .sectionLabel{padding:18px 0 30px}.sora .sectionLabel>span{font-size:12px;letter-spacing:.08em}
+.sora .asymmetricGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:42px 24px}.sora .project:nth-child(n){width:auto;max-width:none;margin:0;grid-column:auto;min-width:0}.sora .project:first-child{grid-column:1/-1;display:grid;grid-template-columns:1.25fr .75fr;column-gap:clamp(20px,4vw,64px);align-content:center}.sora .project:first-child .projectImage{grid-row:1/4}
+.sora .project:nth-child(n) .projectImage{aspect-ratio:4/3;border-radius:0;clip-path:none;background:#d4d8c5;overflow:hidden}
+.sora .projectImage img,.sora .workPiece img{object-fit:contain;filter:none;display:block;width:100%;height:auto;aspect-ratio:4/3}.sora .projectImage>span{background:var(--paper);font-size:10px;letter-spacing:0;padding:8px 12px;left:12px;bottom:12px}.sora .project h2,.sora .workPiece h2{font:400 clamp(26px,3.2vw,46px)/1.2 "Noto Serif",serif;letter-spacing:-.035em;margin:20px 0 8px}.sora .project p,.sora .workPiece p{font-size:14px;color:#565e51;line-height:1.65;margin:0}
+.sora .editorialLab{background:#e7e9d8;padding:clamp(50px,7vw,100px) 5vw}.sora .labVisual{background:#d4d8c5;aspect-ratio:4/3;min-height:0;height:auto}.sora .labVisual img{object-fit:contain;width:100%;height:100%;filter:none}.sora .labIndex{display:none}
+.sora .workSpread,.sora .disciplines,.sora .aboutLetter,.sora .story,.sora .letterForm{background:var(--paper)}.sora .routeIntro h1,.sora .aboutLetter h1,.sora .storyHeading h1,.sora .letterForm h1{font:400 clamp(48px,7vw,106px)/1.08 "Noto Serif",serif;letter-spacing:-.05em;overflow-wrap:break-word}
+.sora .workGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 28px}.sora .workPiece:nth-child(n){width:100%;margin:0;padding:0;min-width:0}.sora .workPiece:nth-child(n) img{aspect-ratio:4/3}
+.sora .storyHero{width:100%;height:auto;aspect-ratio:4/3;max-height:75vh;object-fit:contain;background:#e5e6d9}.sora .storyText{gap:28px}.sora .storyHeading p{grid-column:1/-1;max-width:60ch}.sora .discipline img{aspect-ratio:4/3;height:auto;object-fit:contain}
+.sora .contactBand{background:#d9e9a2;color:var(--ink)}.sora .lastPage{background:#23342a;color:#eaeedc}.sora .footerName{font-size:clamp(110px,23vw,340px);letter-spacing:-.06em}
+.sora :global([data-dna04-artifact]:hover){box-shadow:none;filter:none}.sora .projectImage img,.sora .workPiece img{transition:transform .55s cubic-bezier(.22,1,.36,1)}.sora .project:hover img,.sora .workPiece:hover img{transform:scale(1.018)}
+@keyframes sora26Board{from{opacity:0;translate:0 12px;scale:.985}to{opacity:1;translate:0 0;scale:1}}
+@media(max-width:760px){
+ .sora .masthead{height:68px;padding-inline:6vw}.sora .logotype{font-size:33px}
+ .sora .livingHero{min-height:0;display:flex;flex-direction:column;align-items:stretch;padding:35px 6vw 48px;gap:28px}.sora .issueTop{font-size:8px;gap:6px;justify-content:space-between}.sora .livingWords h1{font-size:clamp(56px,13vw,92px);margin:20px 0 18px}.sora .livingWords>p{font-size:14px}.sora .livingActions{gap:12px}.sora .livingPrimary{font-size:12px;padding:10px 15px}.sora .livingSecondary{font-size:11px}.sora .livingPagePicker{padding-top:14px}
+ .sora .livingVisual{width:100%;margin:0}.sora .livingPhoto{border-radius:0}.sora .livingPhoto figcaption{padding:10px;font-size:9px}.sora .livingFolio{left:6vw;right:6vw;font-size:8px}
+ .sora .manifesto{display:block;padding:64px 6vw}.sora .manifesto p{font-size:clamp(32px,8.5vw,50px)}.sora .asymmetricGrid,.sora .workGrid{display:grid;grid-template-columns:1fr;gap:32px}.sora .project:first-child{display:block;grid-column:auto}.sora .project h2,.sora .workPiece h2{font-size:30px;margin:15px 0 8px}.sora .featured{padding:55px 6vw}.sora .workGrid{padding:0 6vw}
+ .sora .routeIntro h1,.sora .aboutLetter h1,.sora .storyHeading h1,.sora .letterForm h1{font-size:clamp(44px,10.5vw,68px)}.sora .storyHero{max-height:none}.sora .labStage{gap:16px}
+ .sora .discipline{grid-template-columns:1fr;gap:12px;padding:30px 6vw}.sora .discipline span{grid-column:auto}.sora .discipline img{height:auto;width:100%}
+}
+@media(prefers-reduced-motion:reduce){.sora .livingPhoto{animation:none!important;transform:none!important}.sora .projectImage img,.sora .workPiece img{transition:none!important}}

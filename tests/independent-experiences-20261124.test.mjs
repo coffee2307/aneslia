@@ -27,15 +27,12 @@ test("FORMA and Poppy have independent multi-page grammars, not the legacy artif
  assert.match(atlasCSS,/prefers-reduced-motion/);
  assert.match(marketCSS,/prefers-reduced-motion/);
 });
-test("Aneslia template collection is editorial and responsive rather than cloned card rows",()=>{
+test("Athena template collection is a responsive equal-card marketplace grid",()=>{
  const gallery=read("components/templates/TemplateGallery.tsx");
- const css=read("app/template-editorial-gallery.css");
- assert.match(gallery,/data-presentation=\{index%5===0/);
+ const css=read("app/athena-interaction-v21.css");
+ assert.match(gallery,/data-presentation="standard"/);
  assert.match(gallery,/data-template=\{item\.slug\}/);
- assert.match(css,/grid-template-columns:repeat\(12/);
- assert.match(css,/grid-column:span 8/);
- assert.match(css,/data-template="fashion-archive"/);
- assert.match(css,/data-template="pet-store"/);
- assert.match(css,/@media\(max-width:760px\)/);
- assert.doesNotMatch(gallery,/String\(index\+1\)\.padStart\(2,"0"\)/);
+ assert.match(css,/grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
+ assert.match(css,/grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/);
+ assert.match(css,/grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
 });

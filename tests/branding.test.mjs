@@ -4,7 +4,7 @@ import {readFile,stat} from "node:fs/promises";
 const root=new URL("../",import.meta.url);
 const src=(path)=>new URL(path,root);
 
-test("Aneslia owl artwork is used instead of the former A glyph",async()=>{
+test("Athena owl artwork is used instead of the former A glyph",async()=>{
  const nav=await readFile(src("components/layout/Navbar.tsx"),"utf8");
  const hero=await readFile(src("components/experience/HeroField.tsx"),"utf8");
  assert.match(nav,/logo-symbol-black\.svg/);
@@ -26,14 +26,14 @@ test("generated favicon preserves official owl path vectors",async()=>{
 test("core UI copy and accessibility language are Vietnamese",async()=>{
  const home=await readFile(src("app/page.tsx"),"utf8");
  const layout=await readFile(src("app/layout.tsx"),"utf8");
- assert.match(home,/Ý tưởng của bạn/);
+ assert.match(home,/Website chuyên nghiệp/);
  assert.match(layout,/html lang="vi"/);
- assert.match(home,/CREATIVE ENGINEERING STUDIO/);
- assert.match(home,/Ba hướng giải quyết/);
- assert.match(home,/AnesliaServiceShowcase/);
- assert.match(home,/dna-services-grid|AnesliaServiceShowcase/);
- assert.match(home,/Bắt đầu dự án/);
+ assert.match(home,/Website theo thương hiệu · Ưu đãi mở bán/);
+ assert.match(home,/Dịch vụ/);
+ assert.match(home,/AthenaServiceShowcase/);
+ assert.match(home,/dna-services-grid|AthenaServiceShowcase/);
+ assert.match(home,/Chọn gói 990.000đ/);
  assert.match(home,/Product Lab và SitePulse hiện ở giai đoạn nghiên cứu, chưa mở bán/);
  assert.match(home,/HomeTemplateShowcase/);
- assert.doesNotMatch(home,/không phải danh sách hợp đồng khách hàng Aneslia/);
+ assert.doesNotMatch(home,/không phải danh sách hợp đồng khách hàng Athena/);
 });

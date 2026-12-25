@@ -11,7 +11,7 @@ for(const p of pages){
  text=text.replace(/href="\/(terms|privacy|disclaimer|about|contact)"/g,'href="$1.html"');
  text=text.replace(/href="home\.html"/g,'href="index.html"');
  if(p==="home")text=text.replace(/<head>/i,'<head>\n  <meta name="robots" content="noindex,nofollow">');
- // Respect Aneslia VI/EN locale before the original Qrio app hydrates.
+ // Respect Athena VI/EN locale before the original Qrio app hydrates.
  text=text.replace(/<head>/i,'<head>\n  <script>try{const value=new URLSearchParams(location.search).get("lang");if(value==="vi"||value==="en")localStorage.setItem("qr_lang",value)}catch{}</script>');
  // Block calls to Qrio backend and emulate only basic QR rendering in the original
  // editor with a browser-local engine. Insert before inline scripts.
