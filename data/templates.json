@@ -339,28 +339,31 @@
   },
   {
     "slug": "campaign-landing",
-    "title": "Hiven — Raw Honey",
+    "title": "Hiven — Sound",
     "category": "Landing Page",
-    "industry": "Thực phẩm & Đồ uống",
-    "style": "Calm Warm Premium Product Story",
-    "purpose": "Kể câu chuyện sản phẩm mật ong qua bốn cảnh gắn một hũ mật",
-    "description": "HIVEN — landing page sản phẩm kể chuyện bằng bốn cảnh: hồ sương, vòng nguyên liệu, bàn tay nâng hũ mật và bàn bếp tối có bệ gỗ. Một hũ mật ong luôn hiện diện khi mỗi cử chỉ đưa sang cảnh kế tiếp.",
+    "industry": "Âm thanh & Thiết bị nghe nhạc",
+    "style": "Cool Violet Premium Audio Story",
+    "purpose": "Kể câu chuyện tai nghe không dây HIVEN qua bốn cảnh và trang Giới thiệu, Liên hệ đầy đủ",
+    "description": "HIVEN — website thương hiệu âm thanh kể chuyện bằng bốn cảnh: hồ sương tím, vòng tính năng, ba lợi ích và phòng nghe tối có bệ tròn. Một chiếc tai nghe không dây luôn hiện diện khi mỗi cử chỉ đưa sang cảnh kế tiếp, kèm trang Giới thiệu và Liên hệ đầy đủ.",
     "variant": "campaign",
     "tags": [
       "Campaign",
       "Product Story",
       "Motion",
-      "Honey"
+      "Audio",
+      "Headphones"
     ],
     "pages": [
-      "Trang chủ"
+      "Trang chủ",
+      "Giới thiệu",
+      "Liên hệ"
     ],
     "features": [
-      "Hũ mật ong HIVEN ở giữa xuyên suốt bốn cảnh",
+      "Tai nghe không dây HIVEN ở giữa xuyên suốt bốn cảnh",
       "Chuyển cảnh theo thời gian bằng bánh xe, vuốt, phím và thanh điều hướng",
-      "Vòng nguyên liệu với ảnh macro cắt tròn từ hai bảng ảnh gốc",
-      "Bàn tay nâng hũ mật cùng ba lợi ích",
-      "Cảnh bếp tối với bệ gỗ, khẩu hiệu và nút Discover"
+      "Vòng năm tính năng âm thanh với biểu tượng nét mảnh",
+      "Ba lợi ích nổi bật bên cạnh tai nghe",
+      "Trang Giới thiệu và Liên hệ đầy đủ cùng biểu mẫu gửi email"
     ],
     "modules": [
       "content"

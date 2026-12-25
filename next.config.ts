@@ -102,18 +102,14 @@ const nextConfig:NextConfig={
   {source:"/template-demos/fashion-archive/:path*",headers:[{key:"X-Frame-Options",value:"SAMEORIGIN"},{key:"Content-Security-Policy",value:policy.replace("frame-ancestors 'none'","frame-ancestors 'self'").replace("img-src 'self' data:","img-src 'self' data: blob: https://images.higgs.ai").replace("font-src 'self' data:","font-src 'self' data: https://fonts.gstatic.com").replace("connect-src 'self'","connect-src 'self' blob: https://images.higgs.ai").replace("script-src 'self' 'unsafe-inline'","script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'")+"; worker-src 'self' blob:"}]},
   // Poppy uses local pet photos, Pexels product photography and Google Fonts; same-origin preview only.
   {source:"/template-demos/pet-store/:path*",headers:[{key:"X-Frame-Options",value:"SAMEORIGIN"},{key:"Content-Security-Policy",value:policy.replace("frame-ancestors 'none'","frame-ancestors 'self'").replace("img-src 'self' data:","img-src 'self' data: https://images.pexels.com").replace("font-src 'self' data:","font-src 'self' data: https://fonts.gstatic.com").replace("style-src 'self' 'unsafe-inline'","style-src 'self' 'unsafe-inline' https://fonts.googleapis.com")}]},
-  // HIVEN campaign landing loads its owner-supplied remote media and Google Fonts (exact URLs, not re-hosted).
+  // HIVEN music campaign loads local template media and Google Fonts only.
   {source:"/template-demos/campaign-landing/:path*",headers:[
    {key:"X-Frame-Options",value:"SAMEORIGIN"},
    {key:"Content-Security-Policy",value:policy
     .replace("frame-ancestors 'none'","frame-ancestors 'self'")
-    .replace("img-src 'self' data:","img-src 'self' data: blob: https://images.higgs.ai https://d8j0ntlcm91z4.cloudfront.net")
+    .replace("img-src 'self' data:","img-src 'self' data: blob:")
     .replace("font-src 'self' data:","font-src 'self' data: https://fonts.gstatic.com")
-    .replace("style-src 'self' 'unsafe-inline'","style-src 'self' 'unsafe-inline' https://fonts.googleapis.com")
-    .replace("connect-src 'self'","connect-src 'self' blob:")
-    .replace("script-src 'self' 'unsafe-inline'","script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'")
-    .replace("frame-src 'self' https://challenges.cloudflare.com","frame-src 'self' https://challenges.cloudflare.com; media-src https://d8j0ntlcm91z4.cloudfront.net")
-    + "; worker-src 'self' blob:"}
+    .replace("style-src 'self' 'unsafe-inline'","style-src 'self' 'unsafe-inline' https://fonts.googleapis.com")}
   ]},
   {source:'/immersive/bep-chuyen/:path*',headers:[{key:'X-Frame-Options',value:'SAMEORIGIN'},{key:'Content-Security-Policy',value:policy.replace("frame-ancestors 'none'","frame-ancestors 'self'")}]},
   {source:'/immersive/meridian/:path*',headers:[{key:'X-Frame-Options',value:'SAMEORIGIN'},{key:'Content-Security-Policy',value:policy.replace("frame-ancestors 'none'","frame-ancestors 'self'")}]},

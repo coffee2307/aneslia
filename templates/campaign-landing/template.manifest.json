@@ -1,13 +1,13 @@
 {
   "slug": "campaign-landing",
-  "name": "Hiven — Raw Honey",
+  "name": "Hiven — Sound",
   "layout": "product-story",
   "originalDemo": "/template-demos/campaign-landing",
   "status": "sovereign-interactive-demo",
-  "fidelity": "HIVEN raw honey four-scene pinned-product story recreated from the owner brief. Images and video are loaded from the exact owner-supplied remote URLs (not re-hosted); verify downstream rights before production use.",
+  "fidelity": "HIVEN wireless headphones four-scene pinned-product story for a music brand, with full Home, About and Contact pages. Local images are bundled with the template and the host demo. HIVEN is a fictional brand for demo use.",
   "license": {
-    "name": "Owner brief (HIVEN recreation)",
-    "url": "https://images.higgs.ai",
+    "name": "HIVEN audio concept (demo)",
+    "url": "https://athena-studio-staging.onrender.com/template-demos/campaign-landing",
     "license": "Owner project"
   },
   "version": "5.0.0"

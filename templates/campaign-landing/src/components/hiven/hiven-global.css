@@ -1,3 +1,4 @@
 /* HIVEN route-scoped document styles. Active only while html.hiven-route is present. */
-html.hiven-route,html.hiven-route body{height:100%;overflow:hidden;overscroll-behavior:none;background:#FAF4EC;color:#2A2118;font-family:"Outfit","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+html.hiven-route,html.hiven-route body{background:#F3F1FB;color:#15122B;font-family:"Outfit","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+html.hiven-route.hiven-lock,html.hiven-route.hiven-lock body{height:100%;overflow:hidden;overscroll-behavior:none}
 html.hiven-route body{margin:0;padding:0}

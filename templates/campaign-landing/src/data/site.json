@@ -1,18 +1,18 @@
 {
   "slug": "campaign-landing",
-  "title": "Hiven — Raw Honey",
+  "title": "Hiven — Sound",
   "brand": "HIVEN",
-  "industry": "Food & Beverage",
-  "style": "Calm warm premium product story",
-  "purpose": "A four-scene pinned-product story for a raw honey brand",
-  "description": "HIVEN là câu chuyện sản phẩm bốn cảnh: hồ sương, vòng nguyên liệu, bàn tay nâng hũ mật và bàn bếp tối với bệ gỗ. Một hũ mật ong ở giữa trong suốt hành trình.",
-  "assets": "Remote assets are loaded from the exact owner-supplied URLs (Higgsfield image proxy and CloudFront); see public/ASSET-SOURCES.md.",
+  "industry": "Âm thanh & Thiết bị nghe nhạc",
+  "style": "Cool Violet Premium Audio Story",
+  "purpose": "Kể câu chuyện tai nghe không dây HIVEN qua bốn cảnh và trang Giới thiệu, Liên hệ đầy đủ",
+  "description": "HIVEN là website thương hiệu âm thanh: bốn cảnh gắn một chiếc tai nghe không dây xuyên suốt hồ sương tím, vòng tính năng, ba lợi ích và bối cảnh phòng nghe tối. Kèm trang chủ, trang Giới thiệu và trang Liên hệ có biểu mẫu.",
+  "assets": "Local music-themed images are bundled with the template and the host demo; see public/ASSET-SOURCES.md.",
   "features": [
-    "Hũ mật ong HIVEN ở giữa xuyên suốt bốn cảnh",
+    "Tai nghe không dây HIVEN ở giữa xuyên suốt bốn cảnh",
     "Chuyển cảnh theo thời gian bằng bánh xe, vuốt, phím và thanh điều hướng",
-    "Vòng nguyên liệu với ảnh macro cắt tròn từ hai bảng ảnh gốc",
-    "Bàn tay nâng hũ mật cùng ba lợi ích",
-    "Cảnh bếp tối với bệ gỗ, khẩu hiệu và nút Discover"
+    "Vòng năm tính năng âm thanh với biểu tượng nét mảnh",
+    "Ba lợi ích nổi bật bên cạnh tai nghe",
+    "Trang Giới thiệu và Liên hệ đầy đủ cùng biểu mẫu gửi email"
   ],
   "images": [
     "/images/cover-hero.jpg",

@@ -8,8 +8,8 @@ const campaignCss=read("templates/campaign-landing/src/components/hiven.module.c
 const luma=read("templates/saas-product/src/components/Site.tsx");
 const lumaCss=read("templates/saas-product/src/components/workspace-sovereign.module.css");
 test("HIVEN is an original pinned product story with four time-based scenes",()=>{
- assert.match(campaign,/FROM THE HIVE,/);
- assert.match(campaign,/STRAIGHT TO YOU\./);
+ assert.match(campaign,/HEAR EVERY DETAIL,/);
+ assert.match(campaign,/FEEL EVERY NOTE\./);
  assert.match(campaign,/Discover/);
  assert.match(campaign,/data-hiven-root/);
  assert.match(campaign,/hiven=api/);

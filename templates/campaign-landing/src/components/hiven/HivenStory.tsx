@@ -1,22 +1,21 @@
 "use client";
-/* HIVEN raw honey four-scene pinned product story. All measurements follow the owner brief. */
-import {useCallback,useEffect,useRef,useState} from "react";
+/* HIVEN wireless headphones four-scene pinned product story for a music brand. */
+import {useCallback,useEffect,useRef} from "react";
 import css from "../hiven.module.css";
 import "./hiven-global.css";
 import {Scalar,Vec} from "./engine";
-import {ASSETS,FONT_CSS,JAR_CROP,HAND_CROP,JAR_R,processCutout} from "./assets";
+import {FONT_CSS,DEVICE_R,imagePath} from "./assets";
 import {CHIPS,ROWS,computeLayout,type Layout,type Key} from "./layout";
+import {Icon} from "./icons";
 
-const NAV:[string,number][]=[["Home",0],["Products",1],["About",2],["Reviews",2],["Contact",3]];
-type Channels={jar:Vec;hero:Scalar;bene:Scalar;handOut:Scalar;rows:Scalar;scene:Scalar;intro:Scalar};
+type HivenStoryProps={brand?:string;basePath?:string;assetBase?:string;className?:string;marker?:string};
+type Channels={device:Vec;hero:Scalar;bene:Scalar;rows:Scalar;scene:Scalar;intro:Scalar};
 type HivenApi={go:(n:number,instant?:boolean)=>void;readonly state:number};
-type VideoState={active:"A"|"B";incoming:"A"|"B"|null;crossfading:boolean;fadeStart:number;started:boolean};
 const clampScene=(n:number)=>Math.max(0,Math.min(3,Math.round(n)));
 const keyFor=(L:Layout,s:number):Key=>s===0?L.K0:s===1?L.K1:s===2?L.K2:L.K4;
+const sceneFromView=(view:string|null)=>view==="products"?1:view==="features"?2:view==="story"?3:0;
 
-export function HivenStory({brand,className,marker}:{brand?:string;className?:string;marker?:string}={}){
- const [jarSrc,setJarSrc]=useState<string>(ASSETS.jar);
- const [handSrc,setHandSrc]=useState<string>(ASSETS.hand);
+export function HivenStory({brand,basePath="",assetBase,className,marker}:HivenStoryProps={}){
  const rootRef=useRef<HTMLDivElement>(null);
  const stageRef=useRef<HTMLDivElement>(null);
  const navRef=useRef<HTMLElement>(null);
@@ -29,10 +28,7 @@ export function HivenStory({brand,className,marker}:{brand?:string;className?:st
  const sceneFrameRef=useRef<HTMLDivElement>(null);
  const ctaRef=useRef<HTMLDivElement>(null);
  const ingrRef=useRef<HTMLDivElement>(null);
- const jarRef=useRef<HTMLImageElement>(null);
- const handRef=useRef<HTMLImageElement>(null);
- const videoARef=useRef<HTMLVideoElement>(null);
- const videoBRef=useRef<HTMLVideoElement>(null);
+ const deviceRef=useRef<HTMLImageElement>(null);
  const chipRefs=useRef<(HTMLDivElement|null)[]>([]);
  const labelRefs=useRef<(HTMLDivElement|null)[]>([]);
  const layoutRef=useRef<Layout|null>(null);
@@ -41,10 +37,8 @@ export function HivenStory({brand,className,marker}:{brand?:string;className?:st
  const lockUntilRef=useRef(0);
  const reducedRef=useRef(false);
  const introReadyRef=useRef(false);
- const videoStateRef=useRef<VideoState>({active:"A",incoming:null,crossfading:false,fadeStart:0,started:false});
  const timersRef=useRef<Set<number>>(new Set());
  const rafRef=useRef(0);
- const blobUrlsRef=useRef<string[]>([]);
 
  const later=(fn:()=>void,ms:number)=>{
   const id=window.setTimeout(()=>{timersRef.current.delete(id);fn();},ms);
@@ -54,56 +48,18 @@ export function HivenStory({brand,className,marker}:{brand?:string;className?:st
 
  const render=useCallback(()=>{
   const L=layoutRef.current, ch=channelsRef.current;
-  const jar=jarRef.current, hand=handRef.current;
-  if(!L||!ch||!jar||!hand)return;
-  const [jx,jy,jw]=ch.jar.value;
+  const device=deviceRef.current;
+  if(!L||!ch||!device)return;
+  const [jx,jy,jw]=ch.device.value;
   const W=Math.max(L.K0.w,L.K1.w,L.K2.w,L.K4.w);
-  jar.style.transform=`translate3d(${jx-W/2}px,${jy-W*JAR_R+ch.intro.value}px,0) scale(${jw/W})`;
-  const h=ch.hero.value, b=ch.bene.value, sc=ch.scene.value, ho=ch.handOut.value;
+  device.style.transform=`translate3d(${jx-W/2}px,${jy-W*DEVICE_R+ch.intro.value}px,0) scale(${jw/W})`;
+  const h=ch.hero.value, b=ch.bene.value, sc=ch.scene.value;
   if(heroRef.current)heroRef.current.style.opacity=String(h);
   if(heroFrameRef.current)heroFrameRef.current.style.transform=`scale(${1+(1-h)*0.06})`;
   if(beneRef.current)beneRef.current.style.transform=`translateY(${(1-b)*100}%)`;
   if(sceneRef.current)sceneRef.current.style.transform=`translateY(${(1-sc)*100}%)`;
   if(rowsRef.current)rowsRef.current.style.opacity=String(ch.rows.value);
-  hand.style.transform=`translate3d(${L.hand.hx0-ho*(L.hand.hx0+1.05*L.hand.hw)}px,${L.hand.top+(1-b)*L.vh}px,0)`;
   if(navRef.current)navRef.current.classList.toggle(css.light,sc>0.96);
- },[]);
-
- const updateVideo=useCallback(()=>{
-  const A=videoARef.current, B=videoBRef.current;
-  if(!A||!B)return;
-  const ch=channelsRef.current;
-  if(!ch)return;
-  if(!introReadyRef.current||reducedRef.current){
-   if(!A.paused)A.pause(); if(!B.paused)B.pause(); return;
-  }
-  const hidden=stateRef.current!==0&&ch.hero.value<0.01;
-  if(hidden){ if(!A.paused)A.pause(); if(!B.paused)B.pause(); return; }
-  const vs=videoStateRef.current;
-  if(!vs.started){
-   vs.started=true; vs.active="A"; A.currentTime=0; A.style.opacity="0";
-   const p=A.play(); if(p&&p.catch)p.catch(()=>{});
-  }
-  const active=vs.active==="A"?A:B, incoming=vs.active==="A"?B:A;
-  if(vs.crossfading){
-   const t=performance.now()-vs.fadeStart;
-   const inc=vs.incoming==="A"?A:B;
-   inc.style.opacity=String(Math.min(1,Math.max(0,t/600)));
-   if(t>=600){
-    active.pause(); active.style.opacity="0"; active.style.zIndex="1";
-    inc.style.zIndex="1"; inc.style.opacity="1";
-    vs.active=vs.incoming||vs.active; vs.incoming=null; vs.crossfading=false;
-   }
-   return;
-  }
-  if(active.paused){ const p=active.play(); if(p&&p.catch)p.catch(()=>{}); }
-  else if(active.style.opacity!=="1")active.style.opacity="1";
-  if(active.readyState>=2&&active.duration&&active.currentTime>=active.duration-0.6){
-   const name=vs.active==="A"?"B":"A";
-   incoming.currentTime=0; incoming.style.opacity="0"; incoming.style.zIndex="2";
-   const p=incoming.play(); if(p&&p.catch)p.catch(()=>{});
-   vs.incoming=name; vs.crossfading=true; vs.fadeStart=performance.now();
-  }
  },[]);
 
  const applyLayout=useCallback((L:Layout)=>{
@@ -132,8 +88,7 @@ export function HivenStory({brand,className,marker}:{brand?:string;className?:st
    rowsRef.current.style.textAlign="";
   }
   if(ctaRef.current){ctaRef.current.style.top=L.cta.top+"px"; ctaRef.current.style.gap=L.cta.gap+"px";}
-  if(jarRef.current)jarRef.current.style.width=Math.max(L.K0.w,L.K1.w,L.K2.w,L.K4.w)+"px";
-  if(handRef.current)handRef.current.style.width=L.hand.hw+"px";
+  if(deviceRef.current)deviceRef.current.style.width=Math.max(L.K0.w,L.K1.w,L.K2.w,L.K4.w)+"px";
   root.classList.toggle(css.portrait,L.portrait);
   root.style.setProperty("--vh",L.vh+"px");
  },[]);
@@ -161,8 +116,8 @@ export function HivenStory({brand,className,marker}:{brand?:string;className?:st
  const snapToState=useCallback((s:number)=>{
   const L=layoutRef.current, ch=channelsRef.current; if(!L||!ch)return;
   const k=keyFor(L,s);
-  ch.jar.snap([k.x,k.y,k.w]); ch.hero.snap(s===0?1:0); ch.bene.snap(s===2?1:0);
-  ch.scene.snap(s===3?1:0); ch.rows.snap(s===2?1:0); ch.handOut.snap(s===3?1:0);
+  ch.device.snap([k.x,k.y,k.w]); ch.hero.snap(s===0?1:0); ch.bene.snap(s===2?1:0);
+  ch.scene.snap(s===3?1:0); ch.rows.snap(s===2?1:0);
  },[]);
 
  const syncClassesInstant=useCallback((s:number)=>{
@@ -179,15 +134,12 @@ export function HivenStory({brand,className,marker}:{brand?:string;className?:st
  const animateTo=useCallback((to:number,from:number)=>{
   const L=layoutRef.current, ch=channelsRef.current; if(!L||!ch)return;
   const k=keyFor(L,to);
-  if(to===3&&from===2)ch.jar.set([k.x,k.y,k.w],[0,0,0],[700,1600,1600],["EJ","EY","EJ"]);
-  else ch.jar.set([k.x,k.y,k.w],0,1150,"EJ");
+  if(to===3&&from===2)ch.device.set([k.x,k.y,k.w],[0,0,0],[700,1600,1600],["EJ","EY","EJ"]);
+  else ch.device.set([k.x,k.y,k.w],0,1150,"EJ");
   ch.hero.set(to===0?1:0,0,700,"EP");
   ch.bene.set(to===2?1:0,0,650,"EP");
   ch.rows.set(to===2?1:0,to===2&&from===3?300:0,to===2?500:400,"EF");
   ch.scene.set(to===3?1:0,to===3?350:0,650,"EP");
-  if(to===3)ch.handOut.set(1,0,600,"EP");
-  else if(to===2&&from===3)ch.handOut.set(0,150,650,"EP");
-  else ch.handOut.set(0,0,650,"EP");
   clearTimers();
   ingrRef.current?.classList.remove(css.on); beneRef.current?.classList.remove(css.on); sceneRef.current?.classList.remove(css.on);
   if(to===1){const d=from===0?1000:600; later(()=>{if(stateRef.current===1)ingrRef.current?.classList.add(css.on);},d);}
@@ -234,7 +186,7 @@ export function HivenStory({brand,className,marker}:{brand?:string;className?:st
   const html=document.documentElement;
   const reducedQuery=window.matchMedia("(prefers-reduced-motion: reduce)");
   reducedRef.current=reducedQuery.matches;
-  html.classList.add("hiven-route","hiven-intro");
+  html.classList.add("hiven-route","hiven-intro","hiven-lock");
   const prevLang=html.lang;
   html.lang="en";
   document.body.classList.add("hiven-body");
@@ -244,7 +196,6 @@ export function HivenStory({brand,className,marker}:{brand?:string;className?:st
    const l=document.createElement("link"); l.rel=rel; l.href=href; if(cors)l.crossOrigin="anonymous"; l.dataset.hiven="true";
    document.head.appendChild(l); links.push(l); return l;
   };
-  addLink("preconnect","https://images.higgs.ai",true);
   addLink("preconnect","https://fonts.googleapis.com",false);
   addLink("preconnect","https://fonts.gstatic.com",true);
   const fontLink=addLink("stylesheet",FONT_CSS,false);
@@ -252,17 +203,18 @@ export function HivenStory({brand,className,marker}:{brand?:string;className?:st
   recompute();
   const L=layoutRef.current!;
   const vh0=stageRef.current?.clientHeight||window.innerHeight;
+  const start=sceneFromView(new URLSearchParams(window.location.search).get("view"));
+  const k0=keyFor(L,start);
   channelsRef.current={
-   jar:new Vec([L.K0.x,L.K0.y,L.K0.w]),hero:new Scalar(1),bene:new Scalar(0),handOut:new Scalar(0),
-   rows:new Scalar(0),scene:new Scalar(0),intro:new Scalar(reducedRef.current?0:0.276*vh0)
+   device:new Vec([k0.x,k0.y,k0.w]),hero:new Scalar(start===0?1:0),bene:new Scalar(start===2?1:0),
+   rows:new Scalar(start===2?1:0),scene:new Scalar(start===3?1:0),
+   intro:new Scalar(reducedRef.current?0:0.276*vh0)
   };
-  stateRef.current=0;
+  stateRef.current=start;
+  syncClassesInstant(start);
   render();
 
   let cancelled=false;
-  const A=videoARef.current, B=videoBRef.current;
-  if(A){A.muted=true; A.playsInline=true;} if(B){B.muted=true; B.playsInline=true;}
-
   const markReady=()=>{
    if(cancelled||introReadyRef.current)return;
    introReadyRef.current=true;
@@ -290,14 +242,7 @@ export function HivenStory({brand,className,marker}:{brand?:string;className?:st
     }
    }catch{}
   })();
-  const cutouts=(async()=>{
-   const [jar,hand]=await Promise.all([processCutout(ASSETS.jar,JAR_CROP),processCutout(ASSETS.hand,HAND_CROP)]);
-   for(const c of [jar,hand]){if(c.blobUrl){if(cancelled){URL.revokeObjectURL(c.blobUrl);}else{blobUrlsRef.current.push(c.blobUrl);}}}
-   if(cancelled)return;
-   if(jar.blobUrl)setJarSrc(jar.blobUrl);
-   if(hand.blobUrl)setHandSrc(hand.blobUrl);
-  })();
-  Promise.all([fontsReady,cutouts]).then(()=>{if(!cancelled)markReady();}).catch(()=>{if(!cancelled)markReady();});
+  fontsReady.then(()=>{if(!cancelled)markReady();}).catch(()=>{if(!cancelled)markReady();});
 
   let lastWheelTime=0,prevDelta=0,accum=0;
   const onWheel=(e:WheelEvent)=>{
@@ -359,9 +304,8 @@ export function HivenStory({brand,className,marker}:{brand?:string;className?:st
    rafRef.current=requestAnimationFrame(frame);
    const dt=Math.min(50,Math.max(0,t-last)); last=t;
    const ch=channelsRef.current; if(!ch)return;
-   ch.jar.advance(dt); ch.hero.advance(dt); ch.bene.advance(dt); ch.handOut.advance(dt);
+   ch.device.advance(dt); ch.hero.advance(dt); ch.bene.advance(dt);
    ch.rows.advance(dt); ch.scene.advance(dt); ch.intro.advance(dt);
-   updateVideo();
    render();
   };
   rafRef.current=requestAnimationFrame(frame);
@@ -377,12 +321,8 @@ export function HivenStory({brand,className,marker}:{brand?:string;className?:st
    window.removeEventListener("keydown",onKey);
    window.removeEventListener("resize",onResize);
    reducedQuery.removeEventListener?.("change",onReduced);
-   if(A){A.pause();A.removeAttribute("src");A.load();}
-   if(B){B.pause();B.removeAttribute("src");B.load();}
-   for(const u of blobUrlsRef.current)URL.revokeObjectURL(u);
-   blobUrlsRef.current=[];
    for(const l of links)l.remove();
-   html.classList.remove("hiven-route","hiven-intro");
+   html.classList.remove("hiven-route","hiven-intro","hiven-lock");
    html.lang=prevLang;
    document.body.classList.remove("hiven-body");
    root.classList.remove(css.ready,css.snap);
@@ -391,20 +331,22 @@ export function HivenStory({brand,className,marker}:{brand?:string;className?:st
   };
  },[]);
 
+ const homeHref=basePath||"/";
+ const aboutHref=basePath+"/about";
+ const contactHref=basePath+"/contact";
+
  return <div ref={rootRef} className={css.root+(className?" "+className:"")} data-template-no-translate data-hiven-root data-dna04-artifact={marker??brand??"hiven"}>
   <div ref={stageRef} className={css.stage}>
    <div ref={heroRef} className={css.hero}>
-    <div ref={heroFrameRef} className={css.frame}>
-     <img className={css.heroImg} src={ASSETS.hero} alt="" draggable={false}/>
-     <video ref={videoARef} className={css.heroVideo} src={ASSETS.video} muted playsInline preload="auto" aria-hidden="true" tabIndex={-1}/>
-     <video ref={videoBRef} className={css.heroVideo} src={ASSETS.video} muted playsInline preload="auto" aria-hidden="true" tabIndex={-1}/>
+    <div ref={heroFrameRef} className={css.frame} aria-hidden="true">
+     <img className={css.heroImg} src={imagePath(assetBase,"hero.jpg")} alt="" draggable={false}/>
     </div>
     <h1 ref={wordRef} className={css.wordmark}>HIVEN</h1>
    </div>
    <div ref={ingrRef} className={css.ingr}>
     {CHIPS.map((c,i)=><div key={c.name} ref={el=>{chipRefs.current[i]=el;}} className={css.chipWrap}>
      <div className={css.inW}>
-      <div className={css.chipCircle}><i style={{backgroundImage:`url(${c.sheet===1?ASSETS.sheet1:ASSETS.sheet2})`,backgroundPosition:c.pos}}/></div>
+      <div className={css.chipCircle}><span className={css.icon}><Icon name={c.icon}/></span></div>
       <div ref={el=>{labelRefs.current[i]=el;}} className={css.chipText}>
        <div className={css.chipName}>{c.name}</div>
        <div className={css.chipBenefit}>{c.benefit}</div>
@@ -415,25 +357,28 @@ export function HivenStory({brand,className,marker}:{brand?:string;className?:st
    <div ref={beneRef} className={css.bene}>
     <div ref={rowsRef} className={css.rows}>
      {ROWS.map(r=><div key={r.title} className={css.row}>
-      <div className={css.thumb}><i style={{backgroundImage:`url(${r.sheet===1?ASSETS.sheet1:ASSETS.sheet2})`,backgroundPosition:r.pos}}/></div>
+      <div className={css.thumb}><span className={css.icon}><Icon name={r.icon}/></span></div>
       <div className={css.rowText}><h3>{r.title}</h3><p>{r.text}</p></div>
      </div>)}
     </div>
    </div>
    <div ref={sceneRef} className={css.scene}>
-    <div ref={sceneFrameRef} className={css.frame}>
-     <img className={css.sceneImg} src={ASSETS.scene} alt="" draggable={false}/>
+    <div ref={sceneFrameRef} className={css.frame} aria-hidden="true">
+     <img className={css.sceneImg} src={imagePath(assetBase,"scene.jpg")} alt="" draggable={false}/>
     </div>
     <div ref={ctaRef} className={css.cta}>
-     <h2 className={css.tagline}>FROM THE HIVE,<br/>STRAIGHT TO YOU.</h2>
+     <h2 className={css.tagline}>HEAR EVERY DETAIL,<br/>FEEL EVERY NOTE.</h2>
      <a className={css.discover} href="#home" onClick={e=>{e.preventDefault();go(0);}}>Discover</a>
     </div>
    </div>
-   <img ref={jarRef} className={css.jar} src={jarSrc} alt="HIVEN raw honey jar" draggable={false} crossOrigin="anonymous" decoding="async"/>
-   <img ref={handRef} className={css.hand} src={handSrc} alt="" aria-hidden="true" draggable={false} crossOrigin="anonymous" decoding="async"/>
+   <img ref={deviceRef} className={css.device} src={imagePath(assetBase,"device.png")} alt="HIVEN wireless headphones" draggable={false} decoding="async"/>
   </div>
   <nav ref={navRef} className={css.nav} aria-label="HIVEN">
-   {NAV.map(([label,scene])=><a key={label} href={"#"+label.toLowerCase()} onClick={e=>{e.preventDefault();go(scene);}}>{label}</a>)}
+   <a href={homeHref} onClick={e=>{e.preventDefault();go(0);}}>Home</a>
+   <a href={homeHref+"?view=products"} onClick={e=>{e.preventDefault();go(1);}}>Products</a>
+   <a href={homeHref+"?view=features"} onClick={e=>{e.preventDefault();go(2);}}>Features</a>
+   <a href={aboutHref}>About</a>
+   <a href={contactHref}>Contact</a>
   </nav>
  </div>;
 }
