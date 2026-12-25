@@ -1,16 +1,24 @@
 "use client";
-/* HIVEN wireless headphones four-scene pinned product story for a music brand. */
-import {useCallback,useEffect,useRef} from "react";
+/* SONIQ wireless headphones four-scene pinned product story with rich motion effects. */
+import {Fragment,useCallback,useEffect,useRef,type CSSProperties} from "react";
 import css from "../hiven.module.css";
 import "./hiven-global.css";
 import {Scalar,Vec} from "./engine";
 import {FONT_CSS,DEVICE_R,imagePath} from "./assets";
 import {CHIPS,ROWS,computeLayout,type Layout,type Key} from "./layout";
 import {Icon} from "./icons";
+import {Equalizer} from "./effects";
 
 type HivenStoryProps={brand?:string;basePath?:string;assetBase?:string;className?:string;marker?:string};
 type Channels={device:Vec;hero:Scalar;bene:Scalar;rows:Scalar;scene:Scalar;intro:Scalar};
 type HivenApi={go:(n:number,instant?:boolean)=>void;readonly state:number};
+const BRAND_LETTERS=["S","O","N","I","Q"];
+const PARTICLES=[
+ {x:"8%",dl:"0s",du:"9s",s:"3px"},{x:"17%",dl:"-2s",du:"11s",s:"2px"},{x:"26%",dl:"-5s",du:"8s",s:"4px"},
+ {x:"36%",dl:"-1s",du:"12s",s:"2px"},{x:"47%",dl:"-7s",du:"10s",s:"3px"},{x:"56%",dl:"-3s",du:"13s",s:"2px"},
+ {x:"64%",dl:"-8s",du:"9s",s:"4px"},{x:"73%",dl:"-4s",du:"11s",s:"2px"},{x:"82%",dl:"-6s",du:"8s",s:"3px"},
+ {x:"91%",dl:"-1.5s",du:"12s",s:"2px"}
+];
 const clampScene=(n:number)=>Math.max(0,Math.min(3,Math.round(n)));
 const keyFor=(L:Layout,s:number):Key=>s===0?L.K0:s===1?L.K1:s===2?L.K2:L.K4;
 const sceneFromView=(view:string|null)=>view==="products"?1:view==="features"?2:view==="story"?3:0;
@@ -29,14 +37,17 @@ export function HivenStory({brand,basePath="",assetBase,className,marker}:HivenS
  const ctaRef=useRef<HTMLDivElement>(null);
  const ingrRef=useRef<HTMLDivElement>(null);
  const deviceRef=useRef<HTMLImageElement>(null);
+ const glowRef=useRef<HTMLDivElement>(null);
  const chipRefs=useRef<(HTMLDivElement|null)[]>([]);
  const labelRefs=useRef<(HTMLDivElement|null)[]>([]);
+ const dotRefs=useRef<(HTMLButtonElement|null)[]>([]);
  const layoutRef=useRef<Layout|null>(null);
  const channelsRef=useRef<Channels|null>(null);
  const stateRef=useRef(0);
  const lockUntilRef=useRef(0);
  const reducedRef=useRef(false);
  const introReadyRef=useRef(false);
+ const pointerRef=useRef({x:0,y:0,tx:0,ty:0});
  const timersRef=useRef<Set<number>>(new Set());
  const rafRef=useRef(0);
 
@@ -52,7 +63,11 @@ export function HivenStory({brand,basePath="",assetBase,className,marker}:HivenS
   if(!L||!ch||!device)return;
   const [jx,jy,jw]=ch.device.value;
   const W=Math.max(L.K0.w,L.K1.w,L.K2.w,L.K4.w);
-  device.style.transform=`translate3d(${jx-W/2}px,${jy-W*DEVICE_R+ch.intro.value}px,0) scale(${jw/W})`;
+  const p=pointerRef.current;
+  const calm=reducedRef.current;
+  const bob=calm?0:Math.sin(performance.now()/1500)*5;
+  const rx=calm?0:-p.y*3.5, ry=calm?0:p.x*4.5;
+  device.style.transform=`translate3d(${jx-W/2}px,${jy-W*DEVICE_R+ch.intro.value+bob}px,0) scale(${jw/W}) perspective(1000px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
   const h=ch.hero.value, b=ch.bene.value, sc=ch.scene.value;
   if(heroRef.current)heroRef.current.style.opacity=String(h);
   if(heroFrameRef.current)heroFrameRef.current.style.transform=`scale(${1+(1-h)*0.06})`;
@@ -60,6 +75,11 @@ export function HivenStory({brand,basePath="",assetBase,className,marker}:HivenS
   if(sceneRef.current)sceneRef.current.style.transform=`translateY(${(1-sc)*100}%)`;
   if(rowsRef.current)rowsRef.current.style.opacity=String(ch.rows.value);
   if(navRef.current)navRef.current.classList.toggle(css.light,sc>0.96);
+  dotRefs.current.forEach((d,i)=>{
+   if(!d)return;
+   d.classList.toggle(css.dotOn,i===stateRef.current);
+   d.classList.toggle(css.dotPast,i<stateRef.current);
+  });
  },[]);
 
  const applyLayout=useCallback((L:Layout)=>{
@@ -237,7 +257,7 @@ export function HivenStory({brand,basePath="",assetBase,className,marker}:HivenS
     });
     if("fonts" in document){
      const specs=["400 100px Outfit","500 100px Outfit","400 100px 'Playfair Display'","500 100px 'Playfair Display'"];
-     await Promise.allSettled(specs.map(spec=>document.fonts.load(spec,"HIVEN 0123456789")));
+     await Promise.allSettled(specs.map(spec=>document.fonts.load(spec,"SONIQ 0123456789")));
      await document.fonts.ready;
     }
    }catch{}
@@ -281,6 +301,13 @@ export function HivenStory({brand,basePath="",assetBase,className,marker}:HivenS
    if(!reducedRef.current&&performance.now()<lockUntilRef.current)return;
    if(target!==stateRef.current)go(target,false);
   };
+  const onPointer=(e:PointerEvent)=>{
+   const p=pointerRef.current;
+   p.tx=Math.max(-1,Math.min(1,(e.clientX/window.innerWidth-0.5)*2));
+   p.ty=Math.max(-1,Math.min(1,(e.clientY/window.innerHeight-0.5)*2));
+   if(glowRef.current)glowRef.current.style.transform=`translate3d(${e.clientX-260}px,${e.clientY-260}px,0)`;
+  };
+  const onPointerLeave=()=>{pointerRef.current.tx=0;pointerRef.current.ty=0;};
 
   const api:HivenApi={go:(n,instant)=>go(n,!!instant),get state(){return stateRef.current;}};
   (window as unknown as {hiven?:HivenApi}).hiven=api;
@@ -289,6 +316,8 @@ export function HivenStory({brand,basePath="",assetBase,className,marker}:HivenS
   window.addEventListener("touchmove",onTouchMove,{passive:false});
   window.addEventListener("keydown",onKey);
   window.addEventListener("resize",onResize);
+  window.addEventListener("pointermove",onPointer,{passive:true});
+  document.documentElement.addEventListener("pointerleave",onPointerLeave);
   const onReduced=()=>{
    reducedRef.current=reducedQuery.matches;
    const ch=channelsRef.current; if(!ch)return;
@@ -304,6 +333,8 @@ export function HivenStory({brand,basePath="",assetBase,className,marker}:HivenS
    rafRef.current=requestAnimationFrame(frame);
    const dt=Math.min(50,Math.max(0,t-last)); last=t;
    const ch=channelsRef.current; if(!ch)return;
+   const p=pointerRef.current;
+   p.x+=(p.tx-p.x)*Math.min(1,dt/140); p.y+=(p.ty-p.y)*Math.min(1,dt/140);
    ch.device.advance(dt); ch.hero.advance(dt); ch.bene.advance(dt);
    ch.rows.advance(dt); ch.scene.advance(dt); ch.intro.advance(dt);
    render();
@@ -320,6 +351,8 @@ export function HivenStory({brand,basePath="",assetBase,className,marker}:HivenS
    window.removeEventListener("touchmove",onTouchMove);
    window.removeEventListener("keydown",onKey);
    window.removeEventListener("resize",onResize);
+   window.removeEventListener("pointermove",onPointer);
+   document.documentElement.removeEventListener("pointerleave",onPointerLeave);
    reducedQuery.removeEventListener?.("change",onReduced);
    for(const l of links)l.remove();
    html.classList.remove("hiven-route","hiven-intro","hiven-lock");
@@ -335,17 +368,22 @@ export function HivenStory({brand,basePath="",assetBase,className,marker}:HivenS
  const aboutHref=basePath+"/about";
  const contactHref=basePath+"/contact";
 
- return <div ref={rootRef} className={css.root+(className?" "+className:"")} data-template-no-translate data-hiven-root data-dna04-artifact={marker??brand??"hiven"}>
+ return <div ref={rootRef} className={css.root+(className?" "+className:"")} data-template-no-translate data-hiven-root data-dna04-artifact={marker??brand??"soniq"}>
+  <div ref={glowRef} className={css.glow} aria-hidden="true"/>
   <div ref={stageRef} className={css.stage}>
    <div ref={heroRef} className={css.hero}>
+    <div className={css.aurora} aria-hidden="true"><i/><i/><i/></div>
     <div ref={heroFrameRef} className={css.frame} aria-hidden="true">
      <img className={css.heroImg} src={imagePath(assetBase,"hero.jpg")} alt="" draggable={false}/>
     </div>
-    <h1 ref={wordRef} className={css.wordmark}>HIVEN</h1>
+    <div className={css.rings} aria-hidden="true"><span/><span/><span/></div>
+    <Equalizer bars={36} className={css.heroEq}/>
+    <h1 ref={wordRef} className={css.wordmark}>{BRAND_LETTERS.map((ch,i)=><span key={i} style={{"--i":i} as CSSProperties}>{ch}</span>)}</h1>
+    <div className={css.hint} aria-hidden="true"><span>Scroll</span><i/></div>
    </div>
    <div ref={ingrRef} className={css.ingr}>
     {CHIPS.map((c,i)=><div key={c.name} ref={el=>{chipRefs.current[i]=el;}} className={css.chipWrap}>
-     <div className={css.inW}>
+     <div className={css.inW} style={{"--i":i} as CSSProperties}>
       <div className={css.chipCircle}><span className={css.icon}><Icon name={c.icon}/></span></div>
       <div ref={el=>{labelRefs.current[i]=el;}} className={css.chipText}>
        <div className={css.chipName}>{c.name}</div>
@@ -361,19 +399,35 @@ export function HivenStory({brand,basePath="",assetBase,className,marker}:HivenS
       <div className={css.rowText}><h3>{r.title}</h3><p>{r.text}</p></div>
      </div>)}
     </div>
+    <Equalizer bars={26} className={css.beneEq}/>
    </div>
    <div ref={sceneRef} className={css.scene}>
     <div ref={sceneFrameRef} className={css.frame} aria-hidden="true">
      <img className={css.sceneImg} src={imagePath(assetBase,"scene.jpg")} alt="" draggable={false}/>
     </div>
+    <div className={css.sceneBeam} aria-hidden="true"/>
+    <div className={css.sceneParticles} aria-hidden="true">
+     {PARTICLES.map((q,i)=><span key={i} style={{"--x":q.x,"--dl":q.dl,"--du":q.du,"--s":q.s} as CSSProperties}/>)}
+    </div>
+    <Equalizer bars={44} className={css.sceneEq}/>
     <div ref={ctaRef} className={css.cta}>
-     <h2 className={css.tagline}>HEAR EVERY DETAIL,<br/>FEEL EVERY NOTE.</h2>
-     <a className={css.discover} href="#home" onClick={e=>{e.preventDefault();go(0);}}>Discover</a>
+     <h2 className={css.tagline}>
+      {["HEAR","EVERY","DETAIL,"].map((w,i)=><Fragment key={w}><span style={{"--i":i} as CSSProperties}>{w}</span>{" "}</Fragment>)}
+      <br/>
+      {["FEEL","EVERY","NOTE."].map((w,i)=><Fragment key={w}><span style={{"--i":i+3} as CSSProperties}>{w}</span>{" "}</Fragment>)}
+     </h2>
+     <div className={css.ctaActions}>
+      <a className={css.discover} href="#home" onClick={e=>{e.preventDefault();go(0);}}>Discover</a>
+      <a className={css.secondary} href={aboutHref}>Meet {brand||"SONIQ"}</a>
+     </div>
     </div>
    </div>
-   <img ref={deviceRef} className={css.device} src={imagePath(assetBase,"device.png")} alt="HIVEN wireless headphones" draggable={false} decoding="async"/>
+   <img ref={deviceRef} className={css.device} src={imagePath(assetBase,"device.png")} alt="SONIQ wireless headphones" draggable={false} decoding="async"/>
+   <div className={css.dots} role="group" aria-label="Scenes">
+    {[0,1,2,3].map(i=><button key={i} type="button" aria-label={"Scene "+(i+1)} onClick={()=>go(i)} ref={el=>{dotRefs.current[i]=el;}}/>)}
+   </div>
   </div>
-  <nav ref={navRef} className={css.nav} aria-label="HIVEN">
+  <nav ref={navRef} className={css.nav} aria-label="SONIQ">
    <a href={homeHref} onClick={e=>{e.preventDefault();go(0);}}>Home</a>
    <a href={homeHref+"?view=products"} onClick={e=>{e.preventDefault();go(1);}}>Products</a>
    <a href={homeHref+"?view=features"} onClick={e=>{e.preventDefault();go(2);}}>Features</a>

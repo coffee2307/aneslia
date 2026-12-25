@@ -1,25 +1,26 @@
 import {test,expect} from "@playwright/test";
-test("HIVEN loads with the four-scene story, hook and single-row nav",async({page})=>{
+test("SONIQ loads with the four-scene story, hook and single-row nav",async({page})=>{
  const errors:string[]=[];
  page.on("pageerror",e=>errors.push(String(e)));
  await page.goto("/template-demos/campaign-landing?embed=1");
- await expect(page.locator("[data-hiven-root] h1")).toHaveText("HIVEN");
- await expect(page.locator("nav[aria-label='HIVEN'] a")).toHaveCount(5);
+ await expect(page.locator("[data-hiven-root] h1")).toHaveText("SONIQ");
+ await expect(page.locator("nav[aria-label='SONIQ'] a")).toHaveCount(5);
  await page.waitForFunction(()=>{const w=window as unknown as {hiven?:{state:number}};return !!w.hiven&&w.hiven.state===0;},{timeout:15000});
  const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);
  expect(overflow).toBeLessThanOrEqual(1);
  const htmlClass=await page.evaluate(()=>document.documentElement.className);
  expect(htmlClass).toContain("hiven-route");
+ expect(errors).toEqual([]);
 });
-test("HIVEN steps through all scenes with keys, nav, Discover and the test hook",async({page})=>{
+test("SONIQ steps through all scenes with keys, nav, Discover and the test hook",async({page})=>{
  await page.goto("/template-demos/campaign-landing?embed=1");
  await page.waitForFunction(()=>{const w=window as unknown as {hiven?:{state:number}};return !!w.hiven&&!document.documentElement.classList.contains("hiven-intro");},{timeout:15000});
  const state=()=>page.evaluate(()=>(window as unknown as {hiven:{state:number}}).hiven.state);
- await page.locator("nav[aria-label='HIVEN'] a",{hasText:"Products"}).click();
+ await page.locator("nav[aria-label='SONIQ'] a",{hasText:"Products"}).click();
  await expect.poll(state).toBe(1);
  await page.waitForTimeout(1250);
  await expect(page.locator("[data-hiven-root]")).toContainText("40h Playtime");
- await page.locator("nav[aria-label='HIVEN'] a",{hasText:"Features"}).click();
+ await page.locator("nav[aria-label='SONIQ'] a",{hasText:"Features"}).click();
  await expect.poll(state).toBe(2);
  await expect(page.locator("[data-hiven-root]")).toContainText("All-Day Comfort");
  await page.evaluate(()=>{(window as unknown as {hiven:{go:(n:number,i?:boolean)=>void;state:number}}).hiven.go(3,true);});
@@ -32,24 +33,24 @@ test("HIVEN steps through all scenes with keys, nav, Discover and the test hook"
  await page.keyboard.press("Home");
  await expect.poll(state).toBe(0);
 });
-test("HIVEN about and contact pages are full pages with real navigation",async({page})=>{
+test("SONIQ about and contact pages are full pages with real navigation",async({page})=>{
  await page.goto("/template-demos/campaign-landing?embed=1");
  await page.waitForFunction(()=>!!(window as unknown as {hiven?:unknown}).hiven,{timeout:15000});
- await page.locator("nav[aria-label='HIVEN'] a",{hasText:"About"}).click();
+ await page.locator("nav[aria-label='SONIQ'] a",{hasText:"About"}).click();
  await page.waitForURL("**/template-demos/campaign-landing/about**");
  await expect(page.locator("[data-hiven-root] h1")).toContainText("Sound,");
  await expect(page.locator("[data-hiven-root]")).toContainText("What we value");
- await page.locator("nav[aria-label='HIVEN'] a",{hasText:"Contact"}).click();
+ await page.locator("nav[aria-label='SONIQ'] a",{hasText:"Contact"}).click();
  await page.waitForURL("**/template-demos/campaign-landing/contact**");
  await expect(page.locator("[data-hiven-root] h1")).toContainText("Let's talk");
  await expect(page.locator("form input[name='name']")).toBeVisible();
  await expect(page.locator("form textarea[name='message']")).toBeVisible();
  await expect(page.locator("details")).toHaveCount(4);
- await page.locator("nav[aria-label='HIVEN'] a",{hasText:"Home"}).click();
+ await page.locator("nav[aria-label='SONIQ'] a",{hasText:"Home"}).click();
  await page.waitForURL("**/template-demos/campaign-landing**");
  await page.waitForFunction(()=>!!(window as unknown as {hiven?:unknown}).hiven,{timeout:15000});
 });
-test("HIVEN leaves no global state after navigating to another template",async({page})=>{
+test("SONIQ leaves no global state after navigating to another template",async({page})=>{
  await page.goto("/template-demos/campaign-landing?embed=1");
  await page.waitForFunction(()=>!!(window as unknown as {hiven?:unknown}).hiven,{timeout:15000});
  await page.evaluate(()=>{window.location.href="/template-demos/hospitality-booking?embed=1";});

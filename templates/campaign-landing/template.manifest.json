@@ -1,12 +1,12 @@
 {
   "slug": "campaign-landing",
-  "name": "Hiven — Sound",
+  "name": "Soniq — Sound",
   "layout": "product-story",
   "originalDemo": "/template-demos/campaign-landing",
   "status": "sovereign-interactive-demo",
-  "fidelity": "HIVEN wireless headphones four-scene pinned-product story for a music brand, with full Home, About and Contact pages. Local images are bundled with the template and the host demo. HIVEN is a fictional brand for demo use.",
+  "fidelity": "SONIQ wireless headphones four-scene pinned-product story for a music brand with rich motion effects (aurora, rings, equalizer, particles, pointer tilt, wordmark reveal), plus full Home, About and Contact pages with scroll reveal, counters and marquee. Local images are bundled with the template and the host demo. SONIQ is a fictional brand for demo use.",
   "license": {
-    "name": "HIVEN audio concept (demo)",
+    "name": "SONIQ audio concept (demo)",
     "url": "https://athena-studio-staging.onrender.com/template-demos/campaign-landing",
     "license": "Owner project"
   },

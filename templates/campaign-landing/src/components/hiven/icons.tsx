@@ -1,4 +1,4 @@
-/* HIVEN thin-line icons for audio features and page details. */
+/* SONIQ thin-line icons for audio features and page details. */
 export type IconName="battery"|"anc"|"spatial"|"hires"|"charge"|"comfort"|"focus"|"driver"|"shield"|"mail"|"pin"|"clock";
 
 const paths:Record<IconName,React.ReactNode>={

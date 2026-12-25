@@ -1,4 +1,4 @@
-/* HIVEN media paths (local music assets) and typography. */
+/* SONIQ media paths (local music assets) and typography. */
 export function imagePath(assetBase:string|undefined,name:string){
  const base=(assetBase||"").replace(/\/+$/,"");
  return `${base}/images/${name}`;

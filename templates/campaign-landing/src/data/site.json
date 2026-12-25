@@ -1,18 +1,18 @@
 {
   "slug": "campaign-landing",
-  "title": "Hiven — Sound",
-  "brand": "HIVEN",
+  "title": "Soniq — Sound",
+  "brand": "SONIQ",
   "industry": "Âm thanh & Thiết bị nghe nhạc",
   "style": "Cool Violet Premium Audio Story",
-  "purpose": "Kể câu chuyện tai nghe không dây HIVEN qua bốn cảnh và trang Giới thiệu, Liên hệ đầy đủ",
-  "description": "HIVEN là website thương hiệu âm thanh: bốn cảnh gắn một chiếc tai nghe không dây xuyên suốt hồ sương tím, vòng tính năng, ba lợi ích và bối cảnh phòng nghe tối. Kèm trang chủ, trang Giới thiệu và trang Liên hệ có biểu mẫu.",
+  "purpose": "Kể câu chuyện tai nghe không dây SONIQ qua bốn cảnh giàu hiệu ứng và trang Giới thiệu, Liên hệ đầy đủ",
+  "description": "SONIQ là website thương hiệu âm thanh: bốn cảnh gắn một chiếc tai nghe không dây xuyên suốt hồ sương tím, vòng tính năng, ba lợi ích và bối cảnh phòng nghe tối, kèm hiệu ứng chuyển động, parallax theo con trỏ, vòng sáng và bộ đàn cân. Có trang chủ, trang Giới thiệu và trang Liên hệ đầy đủ.",
   "assets": "Local music-themed images are bundled with the template and the host demo; see public/ASSET-SOURCES.md.",
   "features": [
-    "Tai nghe không dây HIVEN ở giữa xuyên suốt bốn cảnh",
-    "Chuyển cảnh theo thời gian bằng bánh xe, vuốt, phím và thanh điều hướng",
-    "Vòng năm tính năng âm thanh với biểu tượng nét mảnh",
+    "Tai nghe không dây SONIQ ở giữa xuyên suốt bốn cảnh",
+    "Chuyển cảnh theo thời gian và nhiều hiệu ứng: aurora, vòng sáng, bộ đàn cân, hạt bay, nghiêng theo con trỏ",
+    "Vòng năm tính năng âm thanh với biểu tượng nét mảnh và vòng xoay",
     "Ba lợi ích nổi bật bên cạnh tai nghe",
-    "Trang Giới thiệu và Liên hệ đầy đủ cùng biểu mẫu gửi email"
+    "Trang Giới thiệu và Liên hệ với hiệu ứng cuộn, đếm số, dải chữ chạy và biểu mẫu gửi email"
   ],
   "images": [
     "/images/cover-hero.jpg",

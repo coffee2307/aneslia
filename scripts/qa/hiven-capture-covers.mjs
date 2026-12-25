@@ -10,14 +10,14 @@ await p.waitForTimeout(2200);
 const shots=[];
 for(const n of [0,1,2,3]){
  await p.evaluate(n=>window.hiven.go(n,true),n);
- await p.waitForTimeout(700);
+ await p.waitForTimeout(1800);
  const file=`.artifacts/hiven/screenshots/cover-s${n}.jpg`;
  await p.screenshot({path:file,type:"jpeg",quality:92});
  shots.push(file);
 }
 await p.setViewportSize({width:390,height:844});
 await p.evaluate(()=>window.hiven.go(0,true));
-await p.waitForTimeout(700);
+await p.waitForTimeout(1800);
 await p.screenshot({path:".artifacts/hiven/screenshots/cover-mobile.jpg",type:"jpeg",quality:92});
 await b.close();
 for(const name of ["campaign-landing.jpg","campaign-landing-vi.jpg","campaign-landing-en.jpg"])fs.copyFileSync(shots[0],"public/template-previews/"+name);

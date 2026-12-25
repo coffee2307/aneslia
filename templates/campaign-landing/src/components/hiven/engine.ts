@@ -1,4 +1,4 @@
-/* HIVEN motion engine: measured channels with per-axis segments and bezier eases. */
+/* SONIQ motion engine: measured channels with per-axis segments and bezier eases. */
 export type EaseName="EJ"|"EP"|"EF"|"EY"|"INTRO";
 export type EaseFn=(x:number)=>number;
 const CURVES:Record<EaseName,[number,number,number,number]>={

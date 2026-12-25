@@ -1,4 +1,4 @@
-/* HIVEN layout: two units (s cover, c contain), desktop and portrait. */
+/* SONIQ layout: two units (s cover, c contain), desktop and portrait. */
 import {DEVICE_R} from "./assets";
 import type {IconName} from "./icons";
 export type Key={x:number;y:number;w:number};

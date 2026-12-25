@@ -5,12 +5,14 @@ import {createHash} from "node:crypto";
 const read=file=>readFileSync(file,"utf8");
 const story=read("templates/campaign-landing/src/components/hiven/HivenStory.tsx");
 const pages=read("templates/campaign-landing/src/components/hiven/HivenPages.tsx");
+const effects=read("templates/campaign-landing/src/components/hiven/effects.tsx");
 const css=read("templates/campaign-landing/src/components/hiven.module.css")+read("templates/campaign-landing/src/components/hiven/hiven-global.css");
 const pageCss=read("templates/campaign-landing/src/components/hiven/hiven-pages.module.css");
+const effectsCss=read("templates/campaign-landing/src/components/hiven/effects.module.css");
 const assets=read("templates/campaign-landing/src/components/hiven/assets.ts");
 const layout=read("templates/campaign-landing/src/components/hiven/layout.ts");
 const engine=read("templates/campaign-landing/src/components/hiven/engine.ts");
-test("HIVEN music theme uses local headphones assets in the template and the host demo",()=>{
+test("SONIQ music theme uses local headphones assets in the template and the host demo",()=>{
  assert.match(assets,/export function imagePath/);
  assert.match(assets,/DEVICE_R=1021\/720/);
  for(const name of ["hero.jpg","scene.jpg","device.png","about.jpg"]){
@@ -22,15 +24,20 @@ test("HIVEN music theme uses local headphones assets in the template and the hos
  assert.match(story,/imagePath\(assetBase,"scene\.jpg"\)/);
  assert.match(story,/imagePath\(assetBase,"device\.png"\)/);
  assert.match(pages,/imagePath\(assetBase,"about\.jpg"\)/);
- assert.match(story,/alt="HIVEN wireless headphones"/);
+ assert.match(story,/alt="SONIQ wireless headphones"/);
+ assert.match(story,/BRAND_LETTERS=\["S","O","N","I","Q"\]/);
+ assert.match(pages,/SONIQ/);
+ assert.match(pages,/hello@soniq\.audio/);
  assert.doesNotMatch(story,/higgs\.ai|cloudfront|<video/);
+ assert.doesNotMatch(story+pages,/HIVEN|Hiven —|hiven\.audio/);
+ assert.match(pages,/hello@soniq\.audio/);
  const layoutSrc=read("templates/campaign-landing/src/components/hiven/layout.ts");
  assert.match(layoutSrc,/40h Playtime/);
  assert.match(layoutSrc,/Adaptive ANC/);
  assert.match(layoutSrc,/All-Day Comfort/);
  assert.match(layoutSrc,/Studio-Grade Drivers/);
 });
-test("HIVEN follows the measured motion, input lock, hook and layout contract",()=>{
+test("SONIQ follows the measured motion, input lock, hook and layout contract",()=>{
  for(const c of ["[.3,0,.05,1]","[.3,0,.15,1]","[.25,.1,.25,1]","[.5,0,.1,1]"])assert.ok(engine.includes(c),c);
  assert.match(engine,/INTRO:\[\.5,0,0,1\]/);
  assert.match(engine,/duration|dur/);
@@ -56,14 +63,43 @@ test("HIVEN follows the measured motion, input lock, hook and layout contract",(
  assert.match(layout,/Math\.min\(0\.72\*vw,0\.42\*vh\)/);
  assert.match(layout,/Math\.min\(0\.36\*vw,0\.20\*vh\)/);
 });
-test("HIVEN adds real About and Contact pages with the same music tone",()=>{
+test("SONIQ adds rich motion effects on the story and subpages",()=>{
+ assert.match(effects,/export function Equalizer/);
+ assert.match(effects,/export function CursorGlow/);
+ assert.match(effectsCss,/@keyframes eqBounce/);
+ assert.match(story,/Equalizer/);
+ assert.match(story,/aurora/);
+ assert.match(story,/rings/);
+ assert.match(story,/sceneBeam/);
+ assert.match(story,/sceneParticles/);
+ assert.match(story,/onPointer/);
+ assert.match(story,/pointerRef/);
+ assert.match(story,/rotateX\(/);
+ assert.match(story,/rotateY\(/);
+ assert.match(story,/dotRefs/);
+ assert.match(story,/BRAND_LETTERS/);
+ assert.match(story,/css\.hint/);
+ assert.match(story,/CSSProperties/);
+ assert.match(story,/prefers-reduced-motion/);
+ for(const k of ["soniqLetter","soniqShine","ringOut","chipFloat","spin","iconPop","beamPulse","particleRise","btnShine","deviceGlow","auroraDrift","hintDrop"])assert.match(css,new RegExp("@keyframes "+k),k);
+ assert.match(pages,/useReveal/);
+ assert.match(pages,/IntersectionObserver/);
+ assert.match(pages,/CountUp/);
+ assert.match(pages,/Marquee/);
+ assert.match(pages,/CursorGlow/);
+ assert.match(pages,/useScrolled/);
+ assert.match(pages,/data-reveal/);
+ assert.match(pageCss,/\[data-reveal\]/);
+ for(const k of ["pageRise","marqueeMove","orbDrift","logoPulse","btnShine","qaOpen"])assert.match(pageCss,new RegExp("@keyframes "+k),k);
+});
+test("SONIQ adds real About and Contact pages with the same music tone",()=>{
  assert.match(story,/aboutHref=basePath\+"\/about"/);
  assert.match(story,/contactHref=basePath\+"\/contact"/);
  assert.match(pages,/export function HivenAbout/);
  assert.match(pages,/export function HivenContact/);
  assert.match(pages,/<form className=\{p\.form\} onSubmit=/);
- assert.match(pages,/mailto:hello@hiven\.audio\?subject=/);
- assert.match(pages,/<details className=\{p\.qa\}>/);
+ assert.match(pages,/mailto:hello@soniq\.audio\?subject=/);
+ assert.match(pages,/<details key=\{q\}/);
  assert.match(pages,/data-hiven-root/);
  assert.match(pages,/aria-current=/);
  assert.match(pages,/No data is stored on this site/);
@@ -74,19 +110,21 @@ test("HIVEN adds real About and Contact pages with the same music tone",()=>{
  assert.match(pageCss,/prefers-reduced-motion:reduce/);
  assert.match(pageCss,/--accent:#6C5CE7/);
 });
-test("HIVEN metadata and gallery covers are consistent",()=>{
+test("SONIQ metadata and gallery covers are consistent",()=>{
  const manifest=JSON.parse(read("templates/campaign-landing/template.manifest.json"));
  const site=JSON.parse(read("templates/campaign-landing/src/data/site.json"));
  const templates=JSON.parse(read("data/templates.json"));
  const meta=templates.find(t=>t.slug==="campaign-landing");
  assert.equal(manifest.version,"5.0.0");
  assert.equal(manifest.slug,"campaign-landing");
- assert.equal(site.title,"Hiven — Sound");
+ assert.equal(manifest.name,"Soniq — Sound");
+ assert.equal(site.title,"Soniq — Sound");
+ assert.equal(site.brand,"SONIQ");
  assert.equal(meta.version,"5.0.0");
- assert.equal(meta.title,"Hiven — Sound");
+ assert.equal(meta.title,"Soniq — Sound");
  assert.equal(meta.demoPath,"/template-demos/campaign-landing");
  assert.equal(meta.features.length,5);
- assert.match(meta.description,/HIVEN/);
+ assert.match(meta.description,/SONIQ/);
  assert.deepEqual(meta.pages,["Trang chủ","Giới thiệu","Liên hệ"]);
  for(let i=1;i<=5;i++)assert.ok(existsSync("public/template-demos/campaign-landing/image-"+i+".jpg"));
  const versions=JSON.parse(read("data/template-preview-versions.json"));

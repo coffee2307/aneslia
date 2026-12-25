@@ -4,13 +4,14 @@ import {readFileSync,existsSync} from "node:fs";
 import {resolve,join} from "node:path";
 const root=resolve(import.meta.dirname,"..");
 const config=JSON.parse(readFileSync(join(root,"src/data/site.json"),"utf8"));
-test("HIVEN template has standalone metadata, routes and music subpages",()=>{
+test("SONIQ template has standalone metadata, routes, music subpages and effects",()=>{
  assert.equal(config.slug,"campaign-landing");
- assert.equal(config.title,"Hiven — Sound");
- assert.equal(config.brand,"HIVEN");
+ assert.equal(config.title,"Soniq — Sound");
+ assert.equal(config.brand,"SONIQ");
  assert.ok(existsSync(join(root,"src/app/page.tsx")));
  assert.ok(existsSync(join(root,"src/components/hiven/HivenStory.tsx")));
  assert.ok(existsSync(join(root,"src/components/hiven/HivenPages.tsx")));
+ assert.ok(existsSync(join(root,"src/components/hiven/effects.tsx")));
  const site=readFileSync(join(root,"src/components/Site.tsx"),"utf8");
  assert.match(site,/HivenStory/);
  assert.match(site,/HivenAbout/);
@@ -21,4 +22,8 @@ test("HIVEN template has standalone metadata, routes and music subpages",()=>{
  assert.match(pages,/export function HivenAbout/);
  assert.match(pages,/export function HivenContact/);
  assert.match(pages,/<form/);
+ assert.match(pages,/CursorGlow/);
+ assert.match(pages,/data-reveal/);
+ assert.match(pages,/CountUp/);
+ assert.match(pages,/Marquee/);
 });

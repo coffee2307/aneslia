@@ -4,7 +4,7 @@ import hiven from "./hiven.module.css";
 import {HivenStory} from "./hiven/HivenStory";
 import {HivenAbout,HivenContact} from "./hiven/HivenPages";
 export type SiteProps={section?:string;itemIndex?:number;basePath?:string;assetBase?:string;embedded?:boolean};
-/** Campaign landing template: HIVEN wireless audio story with full Home, About and Contact pages. */
+/** Campaign landing template: SONIQ wireless audio story with full Home, About and Contact pages. */
 export function Site({section="home",basePath="",assetBase=""}:SiteProps){
  const brand=site.brand;
  if(section==="about")return <HivenAbout brand={brand} basePath={basePath} assetBase={assetBase}/>;

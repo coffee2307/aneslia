@@ -8,8 +8,8 @@ const campaignCss=read("templates/campaign-landing/src/components/hiven.module.c
 const luma=read("templates/saas-product/src/components/Site.tsx");
 const lumaCss=read("templates/saas-product/src/components/workspace-sovereign.module.css");
 test("HIVEN is an original pinned product story with four time-based scenes",()=>{
- assert.match(campaign,/HEAR EVERY DETAIL,/);
- assert.match(campaign,/FEEL EVERY NOTE\./);
+ assert.match(campaign,/\["HEAR","EVERY","DETAIL,"\]/);
+ assert.match(campaign,/\["FEEL","EVERY","NOTE\."\]/);
  assert.match(campaign,/Discover/);
  assert.match(campaign,/data-hiven-root/);
  assert.match(campaign,/hiven=api/);
@@ -39,7 +39,7 @@ test("both websites remain standalone, accessible and non-deceptive",()=>{
  const campaignData=JSON.parse(read("templates/campaign-landing/src/data/site.json"));
  const lumaData=JSON.parse(read("templates/saas-product/src/data/site.json"));
  assert.ok(campaignData.brand); assert.ok(lumaData.brand);
- assert.equal(campaignData.brand,"HIVEN");
+ assert.equal(campaignData.brand,"SONIQ");
  assert.match(campaign,/inert|aria-hidden="true"/);
  assert.match(campaign,/prefers-reduced/);
  assert.match(campaignCss,/@media\(prefers-reduced-motion:reduce\)/);

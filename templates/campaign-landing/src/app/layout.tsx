@@ -1,8 +1,8 @@
 import CloudAnalytics from "../components/CloudAnalytics";
 import type {Metadata, Viewport} from "next";
 export const metadata:Metadata={
- title:"Hiven — Wireless Audio",
- description:"HIVEN wireless headphones: a four-scene pinned product story for a music brand, with full About and Contact pages."
+ title:"Soniq — Wireless Audio",
+ description:"SONIQ wireless headphones: a four-scene pinned product story for a music brand, with full About and Contact pages and rich motion effects."
 };
 export const viewport:Viewport={width:"device-width",initialScale:1};
 export default function RootLayout({children}:{children:React.ReactNode}){
