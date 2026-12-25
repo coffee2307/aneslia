@@ -4,7 +4,7 @@
   "commerce-standard": "dc1de6bb67c8d841",
   "fashion-archive": "49f22243abb3116a",
   "saas-product": "e31838f9c7a847a3",
-  "campaign-landing": "afd65df6a21084b5",
+  "campaign-landing": "accad35c41022747",
   "hospitality-booking": "8317bd5c81e15ff1",
   "architecture-studio": "272e24e111ba331c",
   "wellness-clinic": "82ea29c0bf6edacd",
@@ -24,8 +24,8 @@
   "fashion-archive-en": "7b6086caf009fec4",
   "saas-product-vi": "e31838f9c7a847a3",
   "saas-product-en": "5055e4f17299094e",
-  "campaign-landing-vi": "afd65df6a21084b5",
-  "campaign-landing-en": "afd65df6a21084b5",
+  "campaign-landing-vi": "accad35c41022747",
+  "campaign-landing-en": "4b452bd338bc8b30",
   "hospitality-booking-vi": "8317bd5c81e15ff1",
   "hospitality-booking-en": "8317bd5c81e15ff1",
   "architecture-studio-vi": "272e24e111ba331c",
@@ -46,11 +46,5 @@
   "construction-firm-en": "e75250c17ac598dc",
   "mellow-cafe-vi": "625c4af355317353",
   "mellow-cafe": "625c4af355317353",
-  "mellow-cafe-en": "5760cdd73e2f9d1b",
-  "property-showcase-vi-webp": "c40cb284ea46e272",
-  "property-showcase-en-webp": "c40cb284ea46e272",
-  "fashion-archive-vi-webp": "1551150d4e8756c2",
-  "fashion-archive-en-webp": "488ca0431e1bc3e6",
-  "hospitality-booking-vi-webp": "5fba440070ce17ac",
-  "hospitality-booking-en-webp": "5fba440070ce17ac"
+  "mellow-cafe-en": "5760cdd73e2f9d1b"
 }
